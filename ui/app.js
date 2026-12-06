@@ -18,7 +18,8 @@ const dict = {
     sourceNoteSingle: '由选中的 Agent 回看自己的历史，不混合其他来源。',
     sourceNoteJoint: '多选模式：阶段一各 Agent 在自己受限环境里独立提炼脱敏摘要；阶段二由汇总主笔合并，原始聊天记录绝不跨家混读。',
     synthesizerLabel: '阶段二汇总主笔',
-    range: '回看范围', d7: '最近 7 天', d30: '最近 30 天', d90: '最近 90 天', all: '全部可见记录', custom: '自定义日期',
+    range: '回看范围', d7: '最近 7 天', d30: '最近 30 天', d90: '最近 90 天', d365: '近 1 年', all: '全部可见记录', custom: '自定义日期',
+    annualLabel: '{y} 年度', annualToDate: '{y} 年度（截至今天）', annualRec: '（推荐）',
     from: '开始日期', to: '结束日期',
     advanced: '高级选项（意图、高亮与隐私分源）',
     intention: '这次，你想更看重什么？（选填）',
@@ -94,7 +95,8 @@ const dict = {
     aboutLimits: '当前接入：DSH、Codex。支持单源或两阶段隔离联合复盘，每家默认最多覆盖 24 段会话；原始记录绝不跨家混读，来源由本机根据已校验出处重算。',
     saved: '已保存', deleted: '已删除',
     exportTitle: '把想留下的，留成一张卡片。',
-    exportNote: '导出由你主动发起，仅包含「你的用法 / AI 的表现 / 社会互动」，绝不包含「自我观察」、出处编号、内部路径或完整上下文。',
+    exportNote: '导出仅包含「你的用法 / AI 的表现 / 社会互动」，自动过滤邮箱、密钥、路径、会话编号与「自我观察」。日常项目名默认保留，需要隐藏可开启下方开关。',
+    hideProjectsToggle: '隐藏项目名（替换为「某项目」）',
     html: '保存 HTML', png: '保存图片',
     pngDone: '图片已保存到本机 Melete 导出目录', htmlDone: 'HTML 已保存到本机 Melete 导出目录',
     showRecords: '查看复盘记录', version: '开发版 0.2.0', tooling: '工具与环境',
@@ -110,7 +112,8 @@ const dict = {
     sourceNoteSingle: 'The selected agent reviews only its own history.',
     sourceNoteJoint: 'Joint mode: Stage 1 runs each agent in its own isolated scope to extract redacted summaries; Stage 2 synthesizes via your chosen lead without touching raw logs.',
     synthesizerLabel: 'Stage 2 synthesis lead',
-    range: 'Time range', d7: 'Last 7 days', d30: 'Last 30 days', d90: 'Last 90 days', all: 'All available history', custom: 'Custom dates',
+    range: 'Time range', d7: 'Last 7 days', d30: 'Last 30 days', d90: 'Last 90 days', d365: 'Last 1 year', all: 'All available history', custom: 'Custom dates',
+    annualLabel: '{y} Annual', annualToDate: '{y} Annual (to date)', annualRec: ' (Recommended)',
     from: 'From', to: 'To',
     advanced: 'Advanced options (Intention, Highlights & Privacy)',
     intention: 'What matters to you this time? (Optional)',
@@ -185,7 +188,8 @@ const dict = {
     aboutLimits: 'Sources: DSH & Codex. Supports single or isolated two-stage joint debriefs (up to 24 sessions per source). Source badges are recomputed locally from verified citations.',
     saved: 'Saved', deleted: 'Deleted',
     exportTitle: 'Keep what you would like to remember.',
-    exportNote: 'Exports include only the three public domains and never include Self-observation, session IDs, paths, or full logs.',
+    exportNote: 'Exports include only the three public domains and automatically mask emails, keys, paths, session IDs, and Self-observation. Project names stay visible by default unless hidden below.',
+    hideProjectsToggle: 'Hide project names (replace with "a project")',
     html: 'Save HTML', png: 'Save image',
     pngDone: 'Image saved to local exports folder', htmlDone: 'HTML saved to local exports folder',
     showRecords: 'Past debriefs', version: 'Version 0.2.0', tooling: 'Tools & environment',
@@ -193,11 +197,16 @@ const dict = {
   },
 };
 
+function defaultAnnualYear(now = new Date()) {
+  return now.getMonth() < 2 ? now.getFullYear() - 1 : now.getFullYear();
+}
+
 let state = { agents: [], settings: {}, reviews: [], lensMeta: { labels: {}, methods: {} } };
 let view = 'home';
 let selectedSources = ['dsh'];
 let synthesizer = 'dsh';
-let days = 7;
+let rangeKey = 'year:' + defaultAnnualYear();
+let hideProjects = false;
 let job = null;
 let review = null;
 let domain = 'H';
@@ -286,12 +295,33 @@ function go(v) {
   window.scrollTo(0, 0);
 }
 
+function rangeOptions() {
+  const now = new Date();
+  const curY = now.getFullYear();
+  const recY = defaultAnnualYear(now);
+  const years = [];
+  for (let y = curY; y >= Math.min(2024, recY); y--) {
+    const base = y === curY ? t('annualToDate', { y }) : t('annualLabel', { y });
+    years.push([`year:${y}`, y === recY ? `${base}${t('annualRec')}` : base]);
+  }
+  return [
+    ...years,
+    ['days:7', t('d7')],
+    ['days:30', t('d30')],
+    ['days:90', t('d90')],
+    ['days:365', t('d365')],
+    ['all', t('all')],
+    ['custom', t('custom')],
+  ];
+}
+
 function home() {
   const availSelected = selectedSources.filter(id => state.agents.some(a => a.id === id && a.available));
   const isJoint = availSelected.length > 1;
   if (availSelected.length && !availSelected.includes(synthesizer)) synthesizer = availSelected[0];
   const hlEnabled = state.settings.highlightsAndMaxims !== false;
   const isoSelf = !!state.settings.isolateSelfObservation;
+  const opts = rangeOptions();
 
   return `<section class="hero"><div class="eyebrow">MELETE · ${language === 'en' ? 'DEBRIEF' : '复盘'}</div><h1>${t('hero')}</h1><p class="sub">${t('intro')}</p></section>
   <section class="panel">
@@ -309,9 +339,9 @@ function home() {
     </fieldset>
     <p class="source-note">${isJoint ? t('sourceNoteJoint') : t('sourceNoteSingle')}</p>
     ${isJoint ? `<div class="range-row"><label for="synthesizer">${t('synthesizerLabel')}</label><select id="synthesizer">${availSelected.map(id => `<option value="${id}" ${synthesizer === id ? 'selected' : ''}>${shortSource(id)} (${sourceName(id)})</option>`).join('')}</select></div>` : ''}
-    <div class="range-row"><label for="range">${t('range')}</label><select id="range">${[['7', 'd7'], ['30', 'd30'], ['90', 'd90'], ['0', 'all'], ['custom', 'custom']].map(([v, k]) => `<option value="${v}" ${String(days) === v ? 'selected' : ''}>${t(k)}</option>`).join('')}</select></div>
-    ${days === 'custom' ? `<div class="dates"><label>${t('from')}<input id="date-from" type="date" value="${h(dates.from)}"></label><label>${t('to')}<input id="date-to" type="date" value="${h(dates.to)}"></label></div>` : ''}
-    ${days === 0 ? `<p class="footnote">${t('allWarning')}</p>` : ''}
+    <div class="range-row"><label for="range">${t('range')}</label><select id="range">${opts.map(([v, label]) => `<option value="${v}" ${rangeKey === v ? 'selected' : ''}>${h(label)}</option>`).join('')}</select></div>
+    ${rangeKey === 'custom' ? `<div class="dates"><label>${t('from')}<input id="date-from" type="date" value="${h(dates.from)}"></label><label>${t('to')}<input id="date-to" type="date" value="${h(dates.to)}"></label></div>` : ''}
+    ${rangeKey === 'all' ? `<p class="footnote">${t('allWarning')}</p>` : ''}
     <details class="intention" ${formIntention || showHighlightsInfo ? 'open' : ''}>
       <summary>${t('advanced')}</summary>
       <div class="adv-block">
@@ -336,7 +366,7 @@ function home() {
 
 function recent(r) {
   const srcs = reviewSources(r);
-  return `<button class="recent" data-review="${r.id}"><span><b>${h(r.title)}</b><small class="meta-inline">${sourceBadges(srcs)} <span>${date(r.createdAt)}</span></small></span><span class="chevron">›</span></button>`;
+  return `<button class="recent" data-review="${r.id}"><span><b>${h(r.title)}</b><small class="meta-inline">${sourceBadges(srcs)}${r.rangeLabel ? `<span>${h(r.rangeLabel)}</span>` : ''}<span>${date(r.createdAt)}</span></small></span><span class="chevron">›</span></button>`;
 }
 
 function historyView() {
@@ -350,7 +380,7 @@ function historyView() {
   ${state.reviews.length ? `<div class="filter-bar">${[['all', t('filterAll')], ['dsh', 'DSH'], ['codex', 'Codex'], ['joint', t('filterJoint')]].map(([k, l]) => `<button class="filter-pill ${historyFilter === k ? 'active' : ''}" data-hist-filter="${k}">${h(l)}</button>`).join('')}</div>` : ''}
   ${filtered.length ? `<div class="panel compact">${filtered.map(r => {
     const srcs = reviewSources(r);
-    return `<div class="history-item"><button data-review="${r.id}"><h2>${h(r.title)}</h2><div class="meta-inline">${sourceBadges(srcs)}${srcs.length > 1 ? `<span class="badge">${t('filterJoint')}</span>` : ''}${r.partial ? `<span class="badge">${t('partial')}</span>` : ''}<small>${date(r.createdAt)}</small></div></button></div>`;
+    return `<div class="history-item"><button data-review="${r.id}"><h2>${h(r.title)}</h2><div class="meta-inline">${sourceBadges(srcs)}${srcs.length > 1 ? `<span class="badge">${t('filterJoint')}</span>` : ''}${r.rangeLabel ? `<span class="badge">${h(r.rangeLabel)}</span>` : ''}${r.partial ? `<span class="badge">${t('partial')}</span>` : ''}<small>${date(r.createdAt)}</small></div></button></div>`;
   }).join('')}</div>` : `<section class="panel empty"><div class="empty-glyph">M</div><h2>${t('noHistory')}</h2><p>${t('noHistoryText')}</p><button class="secondary" data-nav="home">${t('start')}</button></section>`}`;
 }
 
@@ -531,6 +561,20 @@ function coverage() {
 
 function result() {
   if (!review) return '';
+  if (review.format === 'markdown') {
+    const srcs = reviewSources(review);
+    return `<button class="back" data-nav="history">${t('back')}</button>
+    <section class="card cover">
+      <div class="cover-top">${sourceBadges(srcs)}<span class="meta-date">${date(review.meta.createdAt)}</span></div>
+      <h1>${h(review.title)}</h1>
+      <div class="prelude">${h(review.markdown || '')}</div>
+    </section>
+    <details class="panel compact">
+      <summary>${t('more')}</summary>
+      <div class="actions"><button class="text danger" id="delete-review">${t('delete')}</button></div>
+      ${deleteConfirm ? `<div class="delete-confirm"><p>${t('deleteQuestion')}</p><div class="actions"><button class="secondary danger" id="confirm-delete">${t('confirmDelete')}</button><button class="text" id="cancel-delete">${t('cancel')}</button></div></div>` : ''}
+    </details>`;
+  }
   const groups = domainGroups();
   const srcs = reviewSources(review);
   const allCards = groups[domain] || [];
@@ -538,7 +582,7 @@ function result() {
 
   return `<button class="back" data-nav="history">${t('back')}</button>
   <section class="card cover">
-    <div class="cover-top">${sourceBadges(srcs)}${srcs.length > 1 ? `<span class="meta-synth">${t('synthesizedBy')} ${h(shortSource(review.meta.synthesizer))}</span>` : ''}<span class="meta-date">${date(review.meta.createdAt)}</span></div>
+    <div class="cover-top">${sourceBadges(srcs)}${srcs.length > 1 ? `<span class="meta-synth">${t('synthesizedBy')} ${h(shortSource(review.meta.synthesizer))}</span>` : ''}${review.meta.rangeLabel ? `<span class="badge">${h(review.meta.rangeLabel)}</span>` : ''}<span class="meta-date">${date(review.meta.createdAt)}</span></div>
     <h1>${h(review.title)}</h1>
     ${review.prelude ? `<p class="prelude">${h(review.prelude)}</p>` : ''}
     ${review.meta.intention ? `<div class="meta-line">${h(review.meta.intention)}</div>` : ''}
@@ -664,16 +708,100 @@ function settingsView() {
   <details class="panel"><summary>${t('about')}</summary><p class="muted-block">${t('aboutText')}</p><p class="muted-block">${t('aboutLimits')}</p><p class="version">${t('version')} · Apache-2.0 / CC BY 4.0</p></details>`;
 }
 
+const IGNORED_PROJECTS = new Set(['', '?', '未知项目', '未命名项目', 'unknown']);
+
+function collectReviewProjects(r) {
+  const projs = new Set();
+  if (!r) return projs;
+  if (r.meta?.project) projs.add(String(r.meta.project).trim());
+  for (const p of (r.meta?.projects || [])) if (p) projs.add(String(p).trim());
+  for (const p of (r.meta?.shareStats?.projects || [])) if (p) projs.add(String(p).trim());
+  for (const s of (r.meta?.coverage?.sessions || [])) if (s?.project) projs.add(String(s.project).trim());
+  const cards = [...(r.mirrors || []), ...(r.ai_side?.mirrors || []), ...(r.society || []), ...(r.self || [])];
+  for (const c of cards) {
+    for (const e of (c?.evidence || [])) if (e?.project) projs.add(String(e.project).trim());
+  }
+  return new Set([...projs].filter(p => p.length >= 2 && !IGNORED_PROJECTS.has(p)));
+}
+
+function replaceProjectsSmoothly(text, projects = [], lang = 'zh') {
+  if (typeof text !== 'string' || !text) return ''
+  const isCjkPlaceholder = /^(?:zh|ja)/i.test(String(lang || 'zh'))
+  const placeholder = isCjkPlaceholder ? '某项目' : 'a project'
+
+  const uniqueProjects = [...new Set(
+    [...(projects || [])].map(p => String(p || '').trim()).filter(p => p.length >= 2 && !IGNORED_PROJECTS.has(p) && p !== placeholder),
+  )].sort((a, b) => b.length - a.length)
+
+  const withKnownNames = uniqueProjects.length ? replaceKnownNames(text, uniqueProjects, placeholder) : text
+  return withKnownNames.replace(/([在和与及对把从到给])(?:(?![在和与及对把从到给的了里中])\p{Script=Han}){2,10}(?:项目|工程|计划|工作区|研究中心)(?=[中里内])/gu, (_, prefix) =>
+    prefix + placeholder)
+}
+
+function replaceKnownNames(text, uniqueProjects, placeholder) {
+  const names = uniqueProjects.map(name => {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const left = /^[A-Za-z0-9_]/.test(name) ? '(?<![A-Za-z0-9_])' : ''
+    const right = /[A-Za-z0-9_]$/.test(name) ? '(?![A-Za-z0-9_])' : ''
+    return left + escaped + right
+  }).join('|')
+  const quoted = ['「」', '“”', '""'].map(([left, right]) => left + '(?:' + names + ')' + right)
+  return text.replace(new RegExp([...quoted, names].join('|'), 'gi'), placeholder)
+}
+
+function sanitizeClientExport(s, r, shouldHideProjects = false, lang = 'zh') {
+  if (typeof s !== 'string') return '';
+  let out = s;
+  const cards = [...(r?.mirrors || []), ...(r?.ai_side?.mirrors || []), ...(r?.society || []), ...(r?.self || [])];
+  for (const c of cards) {
+    for (const e of (c?.evidence || [])) {
+      if (typeof e?.quote === 'string' && e.quote.length >= 8) out = out.replaceAll(e.quote, '');
+    }
+  }
+  out = out
+    .replace(/\b(?:Bearer|Basic)\s+[A-Za-z0-9._+/=-]+/gi, '')
+    .replace(/\b(?:sk|pk|ghp|gho|xox[abp])[-_][A-Za-z0-9_-]{10,}\b/g, '')
+    .replace(/\b(?:api[_-]?key|access[_-]?token|password|secret)\s*["']?\s*[:=]\s*(?:"[^"]*"|'[^']*'|[^\s,;]+)/gi, '')
+    .replace(/\[(?:邮箱|电话|密钥|长串|项目|出处|密码|私密|token|key|secret)[^\]]*\]/gi, '')
+    .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '')
+    .replace(/(?<!\d)(?:\+?\d{1,4}[-.\s]?)?(?:\(?\d{2,4}\)?[-.\s]?)?\d{3,4}[-.\s]?\d{3,5}\b/g, '')
+    .replace(/\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/gi, '')
+    .replace(/\b[0-9a-f]{6,}\b/gi, '')
+    .replace(/#\d+\b/g, '')
+    .replace(/(?:[A-Za-z]:)?[\/\\~](?:[^\s\/\\:*?"<>|\r\n]+[\/\\])+[^\s\/\\:*?"<>|\r\n]*/g, '');
+
+  if (shouldHideProjects) out = replaceProjectsSmoothly(out, collectReviewProjects(r), lang);
+  return out.replace(/\s+/g, ' ').trim();
+}
+
+function publicExportCopy(r) {
+  const cards = [...(r?.mirrors || []), ...(r?.ai_side?.mirrors || []), ...(r?.society || []), ...Object.values(r?.tooling || {})];
+  const isPrivate = card => [card?.dimension, card?.domain, card?.code, card?.title].some(value => typeof value === 'string' &&
+    (/^(?:I(?:[1-6](?:\.\d+)?)?(?:$|[^A-Z0-9])|inner(?:$|[^a-z])|self(?:[-_ ]?(?:observation|reflection))?(?:$|[^a-z]))/i.test(value.trim()) ||
+      /自我观察|写给你自己的信|本心|健康与心理提示/.test(value)));
+  const hasPrivate = cards.some(isPrivate) || [r.self, r.inner, r.self_letter].some(group => Array.isArray(group) ? group.length : group);
+  const publicSummary = r.meta?.schema === 'melete.magpie.review@2' || r.meta?.generation?.stages === 2 || !hasPrivate;
+  return publicSummary
+    ? { title: r.share?.headline || r.title || '', lines: (r.share?.lines?.length ? r.share.lines : [r.prelude]).filter(Boolean) }
+    : { title: t('export'), lines: cards.filter(card => card && !isPrivate(card)).slice(0, 3).map(card => card.body || card.title).filter(Boolean) };
+}
+
 function exportView() {
   const srcs = reviewSources(review);
+  const copy = publicExportCopy(review);
+  const previewTitle = sanitizeClientExport(copy.title, review, hideProjects, language);
+  const previewBody = sanitizeClientExport(copy.lines[0], review, hideProjects, language);
   return `<button class="back" id="back-result">${t('back')}</button>
   <div class="hero"><h1>${t('exportTitle')}</h1></div>
   <section class="panel">
     <p class="privacy-note">${t('exportNote')}</p>
+    <div class="adv-toggle-row" style="margin:0 0 12px">
+      <label class="toggle-wrap"><input type="checkbox" id="opt-hide-projects" ${hideProjects ? 'checked' : ''}><span>${t('hideProjectsToggle')}</span></label>
+    </div>
     <div class="export-preview">
       <div class="eyebrow">MELETE · ${srcs.map(shortSource).join(' · ')}</div>
-      <h2>${h(review.share?.headline || review.title)}</h2>
-      <p>${h(review.prelude || '')}</p>
+      <h2>${h(previewTitle)}</h2>
+      <p>${h(previewBody)}</p>
       <p class="version">${date(review.meta.createdAt)} · Melete</p>
     </div>
     <div class="actions"><button class="primary" id="html">${t('html')}</button><button class="secondary" id="png">${t('png')}</button></div>
@@ -705,7 +833,8 @@ function bind() {
     render();
   }));
   $('#synthesizer')?.addEventListener('change', e => { synthesizer = e.target.value; });
-  $('#range')?.addEventListener('change', e => { days = e.target.value === 'custom' ? 'custom' : Number(e.target.value); render(); });
+  $('#range')?.addEventListener('change', e => { rangeKey = e.target.value; render(); });
+  $('#opt-hide-projects')?.addEventListener('change', e => { hideProjects = e.target.checked; render(); });
   $('#intention')?.addEventListener('input', e => { formIntention = e.target.value; });
   $('#date-from')?.addEventListener('change', e => (dates.from = e.target.value));
   $('#date-to')?.addEventListener('change', e => (dates.to = e.target.value));
@@ -840,7 +969,7 @@ function bind() {
     try { await api('exports/open', { method: 'POST', body: {} }); } catch { toast(t('errorConnection')); }
   };
   if ($('#html')) $('#html').onclick = async () => {
-    try { await api('export?id=' + review.meta.id); toast(t('htmlDone')); } catch { toast(t('errorConnection')); }
+    try { await api(`export?id=${review.meta.id}&hideProjects=${hideProjects ? '1' : '0'}`); toast(t('htmlDone')); } catch { toast(t('errorConnection')); }
   };
   if ($('#png')) $('#png').onclick = saveImage;
 }
@@ -865,15 +994,28 @@ async function start() {
   if (!availSelected.length) return;
   busy = true;
   try {
-    let since = days === 0 ? 0 : Date.now() - Number(days) * 86400000;
-    let until = Date.now();
-    if (days === 'custom') {
-      since = new Date(dates.from + 'T00:00:00').getTime();
-      until = new Date(dates.to + 'T23:59:59.999').getTime();
+    let rangePayload;
+    let settingsPatch;
+    if (rangeKey.startsWith('year:')) {
+      const year = Number(rangeKey.slice(5)) || defaultAnnualYear();
+      rangePayload = { rangeKind: 'year', year };
+      settingsPatch = { rangeKind: 'year', year };
+    } else if (rangeKey.startsWith('days:')) {
+      const n = Number(rangeKey.slice(5)) || 30;
+      rangePayload = { rangeKind: 'days', days: n };
+      settingsPatch = { rangeKind: 'days', days: n };
+    } else if (rangeKey === 'all') {
+      rangePayload = { rangeKind: 'all', since: 0, until: Date.now() };
+      settingsPatch = { rangeKind: 'all', days: 0 };
+    } else {
+      const since = new Date(dates.from + 'T00:00:00').getTime();
+      const until = new Date(dates.to + 'T23:59:59.999').getTime();
       if (!Number.isFinite(since) || !Number.isFinite(until) || since > until) {
         toast(language === 'en' ? 'Choose a valid date range.' : '请选择有效的起止日期。');
         return;
       }
+      rangePayload = { rangeKind: 'custom', since, until };
+      settingsPatch = {};
     }
     const lead = availSelected.includes(synthesizer) ? synthesizer : availSelected[0];
     state.settings = await api('settings', {
@@ -881,7 +1023,7 @@ async function start() {
       body: {
         agents: availSelected,
         synthesizer: lead,
-        ...(typeof days === 'number' ? { days } : {}),
+        ...settingsPatch,
       },
     });
     job = await api('jobs', {
@@ -891,8 +1033,7 @@ async function start() {
         synthesizer: lead,
         highlightsAndMaxims: state.settings.highlightsAndMaxims !== false,
         isolateSelfObservation: !!state.settings.isolateSelfObservation,
-        since,
-        until,
+        ...rangePayload,
         intention: formIntention,
         language,
       },
@@ -934,17 +1075,21 @@ async function saveImage() {
   const b = $('#png');
   b.disabled = true;
   try {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    const pal = isDark
+      ? { bg: '#161819', card: '#1f2326', eyebrow: '#7ca395', title: '#eceae4', body: '#b8c3bd', foot: '#8d938c' }
+      : { bg: '#f4f3ef', card: '#fffefa', eyebrow: '#526b62', title: '#292d29', body: '#526b62', foot: '#73796f' };
     const c = document.createElement('canvas');
     c.width = 1080;
     c.height = 1440;
     const x = c.getContext('2d');
-    x.fillStyle = '#f4f3ef';
+    x.fillStyle = pal.bg;
     x.fillRect(0, 0, c.width, c.height);
-    x.fillStyle = '#fffefa';
+    x.fillStyle = pal.card;
     x.beginPath();
     x.roundRect(70, 80, 940, 1280, 30);
     x.fill();
-    x.fillStyle = '#526b62';
+    x.fillStyle = pal.eyebrow;
     x.font = '28px sans-serif';
     const srcs = reviewSources(review).map(shortSource).join(' · ');
     x.fillText('MELETE · ' + srcs, 125, 160);
@@ -962,12 +1107,14 @@ async function saveImage() {
       }
       if (line) { x.fillText(line, 125, y); y += gap; }
     }
-    wrap(review.share?.headline || review.title, 48, '#292d29', 72);
+    const copy = publicExportCopy(review);
+    const cleanTitle = sanitizeClientExport(copy.title, review, hideProjects, language);
+    wrap(cleanTitle, 48, pal.title, 72);
     y += 55;
-    const previewLines = (review.share?.lines?.length ? review.share.lines : [review.prelude]).filter(Boolean);
-    for (const line of previewLines) { wrap(line.slice(0, 220), 34, '#526b62', 60); y += 18; }
+    const previewLines = copy.lines.map(l => sanitizeClientExport(l, review, hideProjects, language)).filter(Boolean);
+    for (const line of previewLines) { wrap(line.slice(0, 220), 34, pal.body, 60); y += 18; }
     x.font = '24px sans-serif';
-    x.fillStyle = '#73796f';
+    x.fillStyle = pal.foot;
     x.fillText(date(review.meta.createdAt) + ' · Melete', 125, 1280);
     const png = c.toDataURL('image/png').split(',')[1];
     await api('export/png', { method: 'POST', body: { id: review.meta.id, png } });
@@ -991,7 +1138,9 @@ async function boot() {
     selectedSources = saved.filter(id => avail.includes(id));
     if (!selectedSources.length && avail.length) selectedSources = [avail[0]];
     synthesizer = selectedSources.includes(state.settings.synthesizer) ? state.settings.synthesizer : (selectedSources[0] || 'dsh');
-    days = state.settings.days ?? 7;
+    if (state.settings.rangeKind === 'all' || state.settings.days === 0) rangeKey = 'all';
+    else if (state.settings.rangeKind === 'days') rangeKey = 'days:' + (state.settings.days ?? 30);
+    else rangeKey = 'year:' + (state.settings.year || defaultAnnualYear());
     job = state.job;
     if (job && (job.state === 'running' || job.state === 'partial_failed')) {
       view = 'running';

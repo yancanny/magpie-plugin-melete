@@ -5,8 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { zstdCompressSync } from 'node:zlib';
 import { HistoryScope, parseHistory, redact } from '../lib/history.mjs';
-import { parseSourceReview, finalizeSingleReview, parseJointReview, applyPolish } from '../lib/review.mjs';
-import { exportHtml, normalizeReviewMeta } from '../lib/store.mjs';
+import { parseSourceReview, finalizeSingleReview, parseJointReview, applyPolish, mergeSourceStats, toMarkdown } from '../lib/review.mjs';
+import { exportHtml, normalizeReviewMeta, saveReview, getReview, listReviews, defaultAnnualYear, settings } from '../lib/store.mjs';
+import { resolveJobRange } from '../lib/server.mjs';
 import { fixtures, rawResult } from './fixtures.mjs';
 
 const temp = () => fs.mkdtemp(path.join(os.tmpdir(), 'melete-unit-'));
@@ -120,7 +121,10 @@ test('verification enforces read evidence, user-only self domain, no intention =
     assert.equal(r.mirrors.length, 1);
     assert.deepEqual(r.experiments, []);
     assert.equal(r.meta.schema, 'melete.magpie.review@2');
-    assert.equal(r.meta.lens, 'melete-official@0.5.0');
+    assert.equal(r.meta.lens, 'melete-official@0.5.2');
+    assert.equal(r.meta.rhythmDetail.hours_24.length, 24);
+    assert.equal(r.meta.rhythmDetail.monthly_intensity.length, 12);
+    assert.ok(r.meta.shareStats.activeDays >= 1);
 
     const html = exportHtml(r);
     assert(!html.includes('dsh-fixture-1'));
@@ -212,4 +216,99 @@ test('secrets, markup safety, and legacy @1 review compatibility', () => {
   const html = exportHtml(legacy);
   assert(!html.includes('<script>'));
   assert(html.includes('&lt;script&gt;'));
+  assert(html.includes('prefers-color-scheme:dark'));
+});
+
+test('annual March 1 rule, >90d uniform sampling, full-range stats, MD dual write/fallback, and hideProjects export', async () => {
+  assert.equal(defaultAnnualYear(new Date(2026, 1, 28)), 2025);
+  assert.equal(defaultAnnualYear(new Date(2026, 2, 1)), 2026);
+  const janRange = resolveJobRange({ rangeKind: 'year' }, new Date(2026, 1, 15).getTime());
+  assert.equal(janRange.year, 2025);
+
+  const root = await temp();
+  const dataDir = await temp();
+  try {
+    // Build 30 DSH sessions spanning 180 days with tool calls across different hours & months
+    const baseMs = Date.UTC(2026, 0, 10, 21, 30);
+    for (let i = 0; i < 30; i++) {
+      const t = baseMs + i * 6 * 86400_000;
+      const dir = path.join(root, `proj-alpha/session-${i}`);
+      await fs.mkdir(dir, { recursive: true });
+      const rows = [
+        { type: 'session', version: 4, id: `sess-${String(i).padStart(2, '0')}`, createdAt: t, cwd: '/tmp/proj-alpha', delegationDepth: 0 },
+        { type: 'request/context', seq: 1, time: t + 100, data: { provider: 'ds', model: 'chat-1' } },
+        { type: 'user/message', seq: 2, time: t + 200, data: { source: { kind: 'user' }, content: [{ type: 'text', text: `第 ${i} 段在 proj-alpha 和星火项目中核对输入` }] } },
+        { type: 'tool/call', seq: 3, time: t + 300, data: { callId: `c${i}`, name: i % 2 === 0 ? 'read_file' : 'edit_file', arguments: '{}' } },
+        { type: 'assistant/message', seq: 4, time: t + 400, data: { message: { content: [{ type: 'text', text: '收到，已核对。' }] } } },
+      ];
+      await fs.writeFile(path.join(dir, 'session.v4.jsonl'), rows.map(r => JSON.stringify(r)).join('\n') + '\n');
+    }
+
+    const scope = new HistoryScope({ source: 'dsh', root, since: baseMs - 1000, until: baseMs + 200 * 86400_000, maxSessions: 24 });
+    const manifest = scope.list();
+    assert.equal(manifest.total, 30);
+    assert.equal(manifest.included, 24);
+    // Uniform sampling across >90 days retains earliest and latest sessions
+    const ids = scope.sessions.map(s => s.id);
+    assert(ids.includes('sess-00'));
+    assert(ids.includes('sess-29'));
+
+    // Zero-token stats cover all 30 sessions, not capped at 24
+    const st = scope.stats();
+    assert.equal(st.shareStats.sessions, 30);
+    assert.equal(st.shareStats.toolCalls, 30);
+    assert.equal(st.shareStats.activeDays, 30);
+    assert.equal(st.rhythmDetail.hours_24.length, 24);
+    assert.equal(st.rhythmDetail.monthly_intensity.length, 12);
+    assert.equal(st.toolbox.caps.look.calls, 15);
+    assert.equal(st.toolbox.caps.change.calls, 15);
+    assert.deepEqual(st.shareStats.projects, ['proj-alpha']);
+
+    const merged = mergeSourceStats({ dsh: st, codex: st });
+    assert.equal(merged.shareStats.sessions, 60);
+    assert.equal(merged.shareStats.activeDays, 30);
+
+    // JSON + Markdown dual write & Markdown fallback when JSON removed
+    const rev = {
+      title: '在 proj-alpha 与星火项目中的年度合作',
+      prelude: '这一年在 proj-alpha 坚持先核对。',
+      mirrors: [{ dimension: 'H2.2', title: '核对 proj-alpha', body: '在「proj-alpha」和星火项目中每次都跑检查。', mechanism: '前置核验。', glossary: [{ term: '前置核验', definition: '先查再定' }], judgment: '稳健。', counterHypothesis: '风险高时才如此。', evidence: [], ask: '下一步呢？' }],
+      ai_side: { mirrors: [], note_to_ai: '' },
+      society: [],
+      self: [],
+      advice: { H: [{ title: '继续', body: '在 proj-alpha 保持。' }], A: [], S: [], I: [] },
+      question: '明年想把什么留在手里？',
+      experiments: [],
+      meta: { id: 'abcdef0123456789abcdef01', createdAt: Date.now(), source: 'dsh', sources: ['dsh'], rangeKind: 'year', year: 2026, shareStats: st.shareStats, language: 'zh' },
+    };
+    const md = toMarkdown(rev);
+    assert(md.includes('year: 2026'));
+    assert(md.includes('前置核验'));
+    await saveReview(rev, md, dataDir);
+
+    const htmlDefault = exportHtml(rev);
+    assert(htmlDefault.includes('proj-alpha'));
+    assert(htmlDefault.includes('星火项目'));
+
+    const htmlHidden = exportHtml(rev, { hideProjects: true });
+    assert(!htmlHidden.includes('proj-alpha'));
+    assert(!htmlHidden.includes('星火项目'));
+    assert(htmlHidden.includes('某项目'));
+
+    // Remove .json and verify MD fallback works in getReview & listReviews
+    await fs.rm(path.join(dataDir, 'reviews', `${rev.meta.id}.json`));
+    const list = await listReviews(dataDir);
+    assert.equal(list.length, 1);
+    assert.equal(list[0].format, 'markdown');
+    const fallbackRev = await getReview(rev.meta.id, dataDir);
+    assert.equal(fallbackRev.format, 'markdown');
+    assert(fallbackRev.markdown.includes('在 proj-alpha 保持'));
+
+    const cfg = await settings({ rangeKind: 'year', year: 2026 }, dataDir);
+    assert.equal(cfg.rangeKind, 'year');
+    assert.equal(cfg.year, 2026);
+  } finally {
+    await fs.rm(root, { recursive: true, force: true });
+    await fs.rm(dataDir, { recursive: true, force: true });
+  }
 });

@@ -79,8 +79,17 @@ test('authenticated API, idempotent single jobs, highlights toggle, export and i
     assert(!ex.html.includes('你在意信息是否站得住'));
     assert.equal((await call('context', 'POST', { id: j.reviewId, sessionId: 'another', seq: 1 })).status, 403);
 
+    // Verify dual JSON + MD files exist on disk, and export supports hideProjects=1
+    const filesBeforeDelete = await fs.readdir(path.join(root, 'data/reviews'));
+    assert(filesBeforeDelete.includes(`${j.reviewId}.json`));
+    assert(filesBeforeDelete.includes(`${j.reviewId}.md`));
+    const exHidden = await (await call(`export?id=${j.reviewId}&hideProjects=1`)).json();
+    assert(exHidden.html.includes('Melete'));
+
     await call('review?id=' + j.reviewId, 'DELETE');
     assert.equal((await call('review?id=' + j.reviewId)).status, 404);
+    const filesAfterDelete = await fs.readdir(path.join(root, 'data/reviews'));
+    assert.equal(filesAfterDelete.filter(f => f.startsWith(j.reviewId)).length, 0);
   } finally {
     if (app) await app.close();
     await fs.rm(root, { recursive: true, force: true });
