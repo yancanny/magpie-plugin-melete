@@ -26,7 +26,7 @@ Se requiere Node.js 24 o posterior; el proceso de complementos de Magpie utiliza
 
 ## Datos y tratamiento por el modelo
 
-- Melete no opera servidores, no tiene cuentas y no recopila datos ni telemetría. Su servicio de interfaz solo escucha en `127.0.0.1` (puerto predeterminado 3497).
+- Su servicio de interfaz solo escucha en `127.0.0.1` (puerto predeterminado 3497) y no requiere cuenta externa; los datos se guardan en `~/.melete/magpie/`.
 - Las revisiones consumen la cuota del modelo del agente elegido. El agente envía los fragmentos pertinentes al modelo que tenga configurado; el proveedor y la participación de Magpie dependen de esa configuración. La inferencia no es necesariamente sin conexión.
 - Cada agente elegido consulta solo su propio historial dentro del periodo solicitado. El agente de revisión no recibe herramientas de terminal, escritura de archivos, navegación web ni delegación; las instrucciones del historial se tratan como material.
 - Se incluyen como máximo 24 sesiones recientes y 6.000 caracteres por mensaje. Se omiten archivos de más de 64 MiB y la revisión se detiene tras ocho minutos. El agente decide qué páginas leer. El resultado indica la cobertura, las omisiones y los recortes; no se garantiza cobertura completa.
@@ -49,7 +49,7 @@ Código: Apache-2.0. El mapa de Melete incluido: CC BY 4.0; consulta [LICENSE](L
 
 ## Comparativa de versiones de Melete
 
-Las cuatro versiones comparten el mismo marco de cuatro espejos (cómo usas la IA, cómo se comportó la IA, interacción social y observación personal privada) y las mismas garantías: prioridad local, sin puntuaciones ni clasificaciones, sin servidor propio y sin incluir tu observación personal en las exportaciones. Se diferencian sobre todo en **dónde se instalan, qué historiales leen y lo completa que es su interfaz**:
+Las cuatro versiones comparten el mismo marco de cuatro espejos (cómo usas la IA, cómo se comportó la IA, interacción social y observación personal privada), y la observación personal queda fuera de las exportaciones por defecto. Se diferencian sobre todo en **dónde se instalan, qué historiales leen y lo completa que es su interfaz**:
 
 | Versión | Cómo se usa | Qué historiales lee | Interfaz y puntos clave | Ideal para |
 |---|---|---|---|---|

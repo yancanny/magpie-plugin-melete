@@ -24,7 +24,7 @@ Node.js 24+ is required; Magpie's plugin host runs Bun. Tested on macOS with Mag
 
 ## Data and model processing
 
-- Melete operates no server, has no account, and collects no data or telemetry. Its interface service listens only on `127.0.0.1` (default port 3497).
+- Its interface service listens only on local `127.0.0.1` (default port 3497) with no external account; reviews and settings are stored under `~/.melete/magpie/`.
 - Reviews consume the selected agent's model quota. Relevant history is sent by that agent to its configured model; the provider and whether Magpie is involved depend on the agent's configuration. Inference is not necessarily offline.
 - Each selected agent reads only its own history within the requested range. The review agent receives no shell, file-writing, web-browsing or delegation tools; instructions inside history are treated as material.
 - At most 24 recent sessions are included, with 6,000 characters per message. Files above 64 MiB are skipped and a review stops after eight minutes. The agent decides which pages to read. Results disclose actual coverage, omissions and truncation; complete coverage is not guaranteed.
@@ -47,7 +47,7 @@ Code: Apache-2.0. The bundled Melete Lens: CC BY 4.0; see [LICENSE](LICENSE) and
 
 ## Compare Melete versions
 
-All four versions use the same four-mirror review framework (how you use AI, how AI performed, social interaction, and private self-observation) and share the same core boundaries: local-first, no scores or rankings, no server, and self-observation never leaves your device or enters exports. They mainly differ in **where they run, which histories they read, and how rich the interface is**:
+All four versions use the same four-mirror review framework (how you use AI, how AI performed, social interaction, and private self-observation), with self-observation excluded from exports by default. They mainly differ in **where they run, which histories they read, and how rich the interface is**:
 
 | Version | How to use it | What history it reads | Interface & highlights | Best for |
 |---|---|---|---|---|
