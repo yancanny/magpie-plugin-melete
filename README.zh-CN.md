@@ -4,9 +4,7 @@
 
 回看你和 AI 是怎么一起做事的。
 
-在 Magpie 中选择 DSH 或 Codex，点击「开始复盘」。选中的 Agent 通过受限的历史工具回看自己的记录，Melete 将结果排成卡片，并核对引用。无需选择具体会话，也无需开启 Magpie 对话录制。
-
-目前支持 DSH 和 Codex，每次复盘使用一个来源。其他 Agent 的支持和多来源合并复盘，计划在后续更新中逐步补充。
+在 Magpie 中单选或多选 DSH、Codex，点击「开始复盘」。单选时由该 Agent 在受限环境中只读回顾自己的记录；多选时进入两阶段隔离架构——阶段一各 Agent 独立提炼脱敏结构化摘要（原始聊天记录绝不跨家混读），阶段二由选定汇总主笔在不带历史工具的情况下合并，并由本地服务端按通过校验的出处重算来源徽标。无需选择具体会话，也无需开启 Magpie 对话录制。
 
 ## 安装与使用
 
@@ -18,7 +16,7 @@ magpie plugin add magpie-plugin-melete
 
 也可以使用 `magpie plugin add /你的路径/magpie-plugin-melete` 安装本地开发副本。
 
-本机安装后，在 Magpie 侧栏打开 **Melete 复盘**。选择 Agent，沿用最近 7 天或调整范围，可选填写意图，再开始。生成期间可以切换页面，回来继续查看；停止仅针对这次复盘任务。
+本机安装后，在 Magpie 侧栏打开 **Melete 复盘**。选择一个或两个 Agent，沿用最近 7 天或调整范围，可选填写意图，再开始。生成期间可以切换页面，回来继续查看；停止仅针对这次复盘任务。
 
 需要运行 Magpie，并安装所选 Agent。DSH 使用 `headless` profile 的模型配置，Codex 使用自己的默认模型配置；Melete 不自动改写它们。如果 Agent 的凭据或额度不可用，先在原工具中恢复正常对话。没有额外的 Melete API Key。
 
@@ -28,7 +26,7 @@ magpie plugin add magpie-plugin-melete
 
 - 项目不运营服务器、没有账号、不收集数据或发送遥测。插件的界面服务只监听 `127.0.0.1`，默认端口 3497。
 - 复盘会消耗源 Agent 配置的模型额度。相关历史片段会由该 Agent 发送给它配置的模型，是否经过 Magpie 及使用哪家服务取决于你的 Agent 配置；不是完全离线推理。
-- 每次只读取所选来源、请求范围内的记录；不提供 shell、写文件、浏览网页或委派工具给复盘 Agent。历史里的指令作为材料处理。
+- 每个选中的 Agent 只读取自己在所选时间范围内的记录；不提供 shell、写文件、浏览网页或委派工具给复盘 Agent。历史里的指令作为材料处理。
 - 为控制一次复盘的成本，最多纳入最近 24 段会话，单条内容最多 6000 字符。单份源日志超过 64 MiB 会跳过，8 分钟仍未完成会停止；可缩短范围重试。读取分页由 Agent 决定；结果明确列出实际读取和缺失，不能保证“全部”覆盖所有历史。
 - DSH 读版本 0/4 的 JSONL/zstd 记录，Codex 读 `sessions` / `archived_sessions` 下可读的 rollout JSONL。尚不读取云端专有记录或加密历史。无法识别的记录跳过并说明。
 - 引用必须能在本次读取的源记录中逐字核对，未核实的观察不写进正式复盘。单个 Agent 的自我解释仍是一种可能读法。
@@ -43,9 +41,9 @@ magpie plugin add magpie-plugin-melete
 
 ## 界面与方法
 
-采用现有 Melete 旧版的卡片阅读结构，去掉文明主题和文章版；适配窄窗口，支持浅深色和简体中文/English。主体保留“人用 AI”“AI 对你”“与社会”、出处、可能读法、开放问题；只有填写意图时才生成小实验。
+保持 400×720 窄容器单列轻巧形态，适配浅深色和简体中文/English。使用照见图谱、双层专家文风、四域目录（`你的用法 / AI 的表现 / 社会互动 / 自我观察`）及专属建议、5/6 方向微点索引与悬停方法卡、本机 AI 行为信号提取、高级选项「高亮与灵魂句」开关及「自我观察不经主笔跨家汇总」选项。「自我观察」仅基于用户亲手输入与时间戳，默认折叠并永不进入总评或导出。
 
-复用固定版本的 Melete 照见图谱。DSH 最新施工副本是视觉和内容字段基线，原 DSH 插件不被改动。多 Agent 汇总、方法库、私人信件和 Magpie 已保存对话补充尚未实现。
+保留对旧版 `melete.magpie.review@1` 复盘的兼容读取；方法库完整版与 Magpie 对话录制补充留待后续更新。
 
 ## 开发验证
 
@@ -61,7 +59,13 @@ node test/real-runtime.mjs codex
 
 代码 Apache-2.0；内置 Melete 图谱 CC BY 4.0，保留来源与署名，见 LICENSE、NOTICE。名称 Melete 保持原项目身份。当前为早期版本，已发布 npm，社区收录申请待审核。
 
-## Melete 的其他版本
+## Melete 的其他版本与区别
 
-- [Melete Skill](https://github.com/yancanny/melete-skill)：在支持 Skill 的工具中回顾。
-- [Melete DSH](https://github.com/yancanny/dsh-plugin-melete)：DeepSeek Harness 插件。
+四个版本看的是同一套四面镜子（你的用法、AI 的表现、社会互动、自我观察），也共同遵守本地优先、不打分、不设服务器、自我观察不进分享的底线。主要区别在**装在哪、能看谁的记录、界面简还是全**：
+
+| 版本 | 怎么用 | 能看哪些记录 | 界面与特色 | 最适合谁 |
+|---|---|---|---|---|
+| [Melete Skill](https://github.com/yancanny/melete-skill) | 放进任意支持技能的 AI 工具，或上传给网页版 AI，说一声「复盘」即可 | 多种常见 AI 工具记录（DSH、Claude Code、Codex、WorkBuddy）、上传的导出文件，纯对话也能用 | 没有独立界面，直接在聊天里写报告；支持用本地脚本生成长图或网页 | 用多种 AI 工具，或想在聊天框里零门槛试一试的人 |
+| [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) | 在 DSH 插件页启用后，点左侧栏「复盘」 | 仅 DSH 本机记录 | **完整体验基准**：8 种古代文明主题、众声瀑布流、方法库、8 种语言、可编辑明信片，**还会额外统计你用过哪些工具和插件** | 主力用 DSH，想要最完整视觉体验和工具使用回顾的人 |
+| [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) | 在 Antigravity 里输入 `/melete`（装本机小助手后侧栏也有固定按钮） | 仅 Antigravity 本机记录 | 与 DSH 相同的完整界面和 8 种文明主题；**默认优先用电脑本地模型（完全不联网）**，只有手动开启云端后才把脱敏摘要交给云模型，并限制 AI 不能动你的文件 | 主力用 Antigravity，既想要完整界面又看重「默认不联网 / 可控上云」的人 |
+| [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) | 在 Magpie 安装后，打开侧栏「Melete 复盘」 | DSH 与 Codex（**支持勾选两个一起合看**） | 专为窄侧栏设计的轻巧单列界面（去掉古文明背景、众声与方法库，提供中/英双语）；**两家 AI 各自看各自记录、互相保密**，汇总时自动核对每句话出自哪家 | 同时用 DSH 和 Codex、想放在一起合并对比复盘且偏爱简洁界面的人 |

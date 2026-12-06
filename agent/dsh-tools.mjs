@@ -12,7 +12,7 @@ export async function apply(ctx) {
     const properties = Object.fromEntries(Object.entries(t.inputSchema.properties).map(([key,value]) => [key,{...value,...(t.inputSchema.required?.includes(key)?{required:true}:{})}]));
     ctx.tools.register(defineTool({name:t.name,description:t.description,parameters:properties,output:{schema:{type:'string'},render:(_args,v)=>[{type:'text',text:v}]},execute:async args=>JSON.stringify(callHistory(scope,t.name,args))}));
   }
-  // Only these two tools can execute; no shell, writes, network or delegation.
+  // Only scoped read-only historyTools can execute; no shell, writes, network or delegation.
   const allowed = new Set(historyTools.map(t=>t.name));
   if (ctx.tools.definitions().some(t => !allowed.has(t.name))) throw new Error('Unexpected tool in Melete read-only runtime');
   ctx.provide('meleteHistoryReady', true);
