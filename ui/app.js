@@ -1081,41 +1081,53 @@ async function saveImage() {
       : { bg: '#f4f3ef', card: '#fffefa', eyebrow: '#526b62', title: '#292d29', body: '#526b62', foot: '#73796f' };
     const c = document.createElement('canvas');
     c.width = 1080;
-    c.height = 1440;
     const x = c.getContext('2d');
+    let y = 285;
+    const lines = [];
+    function wrap(s, size, color, gap) {
+      x.font = `${size}px sans-serif`;
+      let line = '';
+      for (const ch of s) {
+        if (line && x.measureText(line + ch).width > 820) {
+          lines.push({ line, size, color, y });
+          y += gap;
+          line = ch;
+        } else line += ch;
+      }
+      if (line) {
+        lines.push({ line, size, color, y });
+        y += gap;
+      }
+    }
+    const copy = publicExportCopy(review);
+    const cleanTitle = sanitizeClientExport(copy.title, review, hideProjects, language);
+    wrap(cleanTitle.slice(0, 180), 48, pal.title, 72);
+    y += 55;
+    const previewLines = copy.lines.map(l => sanitizeClientExport(l, review, hideProjects, language)).filter(Boolean);
+    for (const line of previewLines.slice(0, 3)) {
+      wrap(line.slice(0, 220), 34, pal.body, 60);
+      y += 18;
+    }
+    const footerY = Math.max(1280, y + 48);
+    c.height = footerY + 160;
     x.fillStyle = pal.bg;
     x.fillRect(0, 0, c.width, c.height);
     x.fillStyle = pal.card;
     x.beginPath();
-    x.roundRect(70, 80, 940, 1280, 30);
+    x.roundRect(70, 80, 940, c.height - 160, 30);
     x.fill();
     x.fillStyle = pal.eyebrow;
     x.font = '28px sans-serif';
     const srcs = reviewSources(review).map(shortSource).join(' · ');
     x.fillText('MELETE · ' + srcs, 125, 160);
-    let y = 285;
-    function wrap(s, size, color, gap) {
+    for (const { line, size, color, y: baseline } of lines) {
       x.font = `${size}px sans-serif`;
       x.fillStyle = color;
-      let line = '';
-      for (const ch of String(s || '')) {
-        if (x.measureText(line + ch).width > 820) {
-          x.fillText(line, 125, y);
-          y += gap;
-          line = ch;
-        } else line += ch;
-      }
-      if (line) { x.fillText(line, 125, y); y += gap; }
+      x.fillText(line, 125, baseline);
     }
-    const copy = publicExportCopy(review);
-    const cleanTitle = sanitizeClientExport(copy.title, review, hideProjects, language);
-    wrap(cleanTitle, 48, pal.title, 72);
-    y += 55;
-    const previewLines = copy.lines.map(l => sanitizeClientExport(l, review, hideProjects, language)).filter(Boolean);
-    for (const line of previewLines) { wrap(line.slice(0, 220), 34, pal.body, 60); y += 18; }
     x.font = '24px sans-serif';
     x.fillStyle = pal.foot;
-    x.fillText(date(review.meta.createdAt) + ' · Melete', 125, 1280);
+    x.fillText(date(review.meta.createdAt) + ' · Melete', 125, footerY);
     const png = c.toDataURL('image/png').split(',')[1];
     await api('export/png', { method: 'POST', body: { id: review.meta.id, png } });
     toast(t('pngDone'));
