@@ -3,11 +3,20 @@
 (function () {
   const hash = new URLSearchParams(location.hash.slice(1));
   const token = hash.get('token') || '';
-  const hostTheme = hash.get('theme') || 'light';
   const hostLang = hash.get('lang') || 'zh';
 
-  if (hostTheme === 'dark') document.body.setAttribute('data-ds-dark-theme', 'true');
-  else document.body.removeAttribute('data-ds-dark-theme');
+  const syncTheme = window.__meleteApplyMagpieTheme || (() => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const t = params.get('theme');
+    const isDark = t === 'dark' || (t !== 'light' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const targets = [document.documentElement, document.body].filter(Boolean);
+    for (const el of targets) {
+      if (isDark) el.setAttribute?.('data-ds-dark-theme', 'true');
+      else el.removeAttribute?.('data-ds-dark-theme');
+    }
+  });
+  syncTheme();
+  if (!window.__meleteApplyMagpieTheme) window.addEventListener?.('hashchange', syncTheme);
 
   if (!token) {
     document.body.innerHTML = '<div style="padding:32px;font-family:system-ui;text-align:center"><h2>Melete</h2><p>请从 Magpie 中重新打开 Melete。<br>Open Melete from Magpie to connect securely.</p></div>';
@@ -193,10 +202,55 @@
     }
   };
 
+  const saveFailures = new Map([
+    ['这次没有保存上。完全退出 DSH（⌘Q）再打开，新风格就能用了。', '这次没有保存上，请点右上角刷新按钮重试。'],
+    ['This was not saved. Quit DSH completely (⌘Q) and reopen it, then try again.', 'This was not saved. Refresh the Melete tab and try again.'],
+    ['保存できませんでした。DSH を完全に終了（⌘Q）して開き直してから、もう一度お試しください。', '保存できませんでした。Melete のタブを再読み込みして、もう一度お試しください。'],
+    ['No se guardó. Cierra DSH por completo (⌘Q), vuelve a abrirlo e inténtalo de nuevo.', 'No se guardó. Recarga la pestaña de Melete e inténtalo de nuevo.'],
+    ['Non enregistré. Quittez complètement DSH (⌘Q), rouvrez-le, puis réessayez.', 'Échec de l’enregistrement. Actualisez l’onglet Melete, puis réessayez.'],
+    ['Nicht gespeichert. Beende DSH vollständig (⌘Q), öffne es erneut und versuche es noch einmal.', 'Nicht gespeichert. Lade den Melete-Tab neu und versuche es erneut.'],
+    ['Не сохранилось. Полностью закройте DSH (⌘Q), откройте снова и повторите.', 'Не сохранилось. Обновите вкладку Melete и повторите попытку.'],
+    ['Não foi salvo. Feche o DSH por completo (⌘Q), abra de novo e tente outra vez.', 'Não foi salvo. Atualize a aba do Melete e tente novamente.'],
+  ]);
+
+  function rewriteMagpiePrivacyText(text) {
+    if (typeof text !== 'string' || !text.includes('DSH')) return text;
+    return text
+      .replace(/由 DSH 当前模型/g, '由 Magpie 当前模型')
+      .replace(/你在 DSH 里选的模型/g, '你在 Magpie 里选的模型')
+      .replace(/\bcurrent DSH model\b/g, 'current Magpie model')
+      .replace(/\bconfigured DSH model\b/g, 'configured Magpie model')
+      .replace(/現在のDSHモデル/g, '現在のMagpieモデル')
+      .replace(/DSHで選んだモデル/g, 'Magpieで選んだモデル')
+      .replace(/modelo actual de DSH/g, 'modelo actual de Magpie')
+      .replace(/elegido en DSH/g, 'elegido en Magpie')
+      .replace(/modèle DSH actuel/g, 'modèle Magpie actuel')
+      .replace(/choisi dans DSH/g, 'choisi dans Magpie')
+      .replace(/aktuelle DSH-Modell/g, 'aktuelle Magpie-Modell')
+      .replace(/gewählte DSH-Modell/g, 'gewählte Magpie-Modell')
+      .replace(/текущей модели DSH/g, 'текущей модели Magpie')
+      .replace(/выбранной модели DSH/g, 'выбранной модели Magpie')
+      .replace(/modelo atual do DSH/g, 'modelo atual do Magpie')
+      .replace(/escolhido no DSH/g, 'escolhido no Magpie');
+  }
+
   window.__ModuleLoader__ = {
     load(definition) {
       const { React, createRoot } = window.MeleteReactRuntime;
-      const plugin = definition.factory(() => React);
+      const wrappedReact = Object.assign(Object.create(React), {
+        createElement(type, props, ...children) {
+          if (type === 'p' && props?.className === 'mel-err' && saveFailures.has(children[0])) {
+            children[0] = saveFailures.get(children[0]);
+          } else if (type === 'p' && props?.className === 'mel-sub' && props.style?.margin === 0) {
+            children[0] = rewriteMagpiePrivacyText(children[0]);
+          } else if (type === 'div' && props?.className === 'mel-note') {
+            const note = children[1];
+            if (note?.type === 'span') children[1] = React.cloneElement(note, null, rewriteMagpiePrivacyText(note.props.children));
+          }
+          return React.createElement(type, props, ...children);
+        },
+      });
+      const plugin = definition.factory(() => wrappedReact);
       let Page = null;
       const subs = new Set();
       plugin.apply({

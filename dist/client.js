@@ -10989,6 +10989,8 @@ ${markup}
         const [pollRetry, setPollRetry] = useState(0)
         const [intention, setIntention] = useState('')
         const defaultYear = getDefaultReviewYear()
+        const initialRange = s => s.edition === 'Magpie' && s.settings.defaultDays == null
+          ? { kind: 'year', year: defaultYear } : rangeFromDefault(s.settings.defaultDays)
         const [range, setRange] = useState({ kind: 'year', year: defaultYear })
         const [selectedYear, setSelectedYear] = useState(defaultYear)
         const [from, setFrom] = useState(`${defaultYear}-01-01`)
@@ -11057,6 +11059,7 @@ ${markup}
           let alive = true
           refresh().then(s => {
             if (!alive) return
+            if (s.edition === 'Magpie') setRange(initialRange(s))
             if (['reading', 'writing', 'saving', 'partial_failed'].includes(s.job.state)) setView('running')
             else setView('home')
           }).catch(err => {
@@ -11124,7 +11127,7 @@ ${markup}
           if (act === 'load') {
             try {
               const s = await refresh()
-              setRange(rangeFromDefault(s.settings.defaultDays))
+              setRange(initialRange(s))
               if (['reading', 'writing', 'saving', 'partial_failed'].includes(s.job.state)) setView('running')
               else if (s.reviews.length) await openReview(s.reviews[0].id).catch(() => setView('home'))
               else setView('home')
@@ -11274,7 +11277,7 @@ ${markup}
               h('label', null, t('settingsDays')),
               h('div', { className: 'mel-seg' }, ...RANGE_OPTIONS.filter(o => o.id !== 'custom').map(o => {
                 const n = o.id === 'all' ? 0 : Number(o.id)
-                const current = rangeFromDefault(settings.defaultDays)
+                const current = state ? initialRange(state) : rangeFromDefault(settings.defaultDays)
                 return h('button', {
                   key: o.id, type: 'button', 'aria-pressed': rangeId(current) === o.id, onClick: () => { saveSetting({ defaultDays: n }); setRange(rangeFromDefault(n)) },
                 }, t(o.label))

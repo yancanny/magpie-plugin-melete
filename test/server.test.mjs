@@ -359,3 +359,136 @@ test('shared panel preserves the selected range and source through an offline su
     await fs.rm(root, { recursive: true, force: true });
   }
 });
+
+test('app html loads CSP-safe theme-init before scripts, persists token across restarts, and includes CORS on 403', async () => {
+  const html = await fs.readFile(new URL('../ui/index.html', import.meta.url), 'utf8');
+  const scriptIdx = html.indexOf('<script src="/ui/react-runtime.js">');
+  assert.ok(scriptIdx > 0);
+  const headPart = html.slice(0, scriptIdx);
+  assert.match(headPart, /<script src="\/ui\/theme-init\.js"><\/script>/);
+  assert.match(headPart, /--dsw-alias-bg-base:\s*#141518/);
+  assert.match(headPart, /--dsw-alias-surface-panel:\s*#1d1f24/);
+  assert.match(headPart, /--dsw-alias-danger:\s*#ffb4ab/);
+  assert.match(headPart, /color-scheme:\s*dark/);
+
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'melete-token-persist-'));
+  let app1, app2;
+  try {
+    const start = () => startServer({ port: 0, dataDir: root, writeBootstrap: false, agents: () => [], providers: () => ({ providers: [], gateway: null }) });
+    [app1, app2] = await Promise.all([start(), start()]);
+    const token1 = app1.token;
+    assert.equal(app2.token, token1);
+    assert.equal((await fs.stat(path.join(root, '.auth-token'))).mode & 0o777, 0o600);
+    await app2.close();
+    app2 = null;
+    const themeScript = await fetch(`http://127.0.0.1:${app1.port}/ui/theme-init.js`);
+    assert.equal(themeScript.status, 200);
+    assert.match(await themeScript.text(), /__meleteApplyMagpieTheme/);
+    const unauth = await fetch(`http://127.0.0.1:${app1.port}/api/state`, {
+      headers: { Origin: 'null', 'x-melete-token': '0'.repeat(64) },
+    });
+    assert.equal(unauth.status, 403);
+    assert.equal(unauth.headers.get('access-control-allow-origin'), 'null');
+    const saved = await fetch(`http://127.0.0.1:${app1.port}/api/settings`, {
+      method: 'POST',
+      headers: { Origin: 'null', 'x-melete-token': token1, 'content-type': 'application/json' },
+      body: JSON.stringify({ style: 'maya', occasionalSwitch: false, defaultDays: 0 }),
+    });
+    assert.equal(saved.status, 200);
+    const savedJson = await saved.json();
+    assert.equal(savedJson.style, 'maya');
+    assert.equal(savedJson.occasionalSwitch, false);
+    await app1.close();
+    app1 = null;
+
+    app2 = await start();
+    assert.equal(app2.token, token1);
+    const afterRestart = await fetch(`http://127.0.0.1:${app2.port}/api/state`, {
+      headers: { Origin: 'null', 'x-melete-token': token1 },
+    });
+    assert.equal(afterRestart.status, 200);
+    const { settings } = await afterRestart.json();
+    assert.equal(settings.style, 'maya');
+    assert.equal(settings.occasionalSwitch, false);
+    assert.equal(settings.defaultDays, 0);
+  } finally {
+    await app1?.close();
+    await app2?.close();
+    await fs.rm(root, { recursive: true, force: true });
+  }
+
+  const bridge = await fs.readFile(new URL('../ui/shared-bridge.js', import.meta.url), 'utf8');
+  const attrs = new Map();
+  const rootAttrs = new Map();
+  const rendered = [];
+  const React = {
+    createElement(type, props, ...children) {
+      const element = { type, props: { ...props, children: children.length === 1 ? children[0] : children } };
+      rendered.push(element);
+      return element;
+    },
+    cloneElement: (element, props, children) => ({ ...element, props: { ...element.props, ...props, children } }),
+  };
+  const window = {
+    fetch: async () => new Response('{}'),
+    MeleteReactRuntime: { React, createRoot: () => ({ render: () => {} }) },
+  };
+  runInNewContext(bridge, {
+    window, Response, URL, URLSearchParams,
+    location: { hash: '#token=test-tok&theme=dark&lang=zh', href: 'http://127.0.0.1/app' },
+    document: {
+      documentElement: { setAttribute: (k, v) => rootAttrs.set(k, v), removeAttribute: k => rootAttrs.delete(k) },
+      body: { setAttribute: (k, v) => attrs.set(k, v), removeAttribute: k => attrs.delete(k) },
+      getElementById: () => ({}),
+    },
+  });
+  assert.equal(attrs.get('data-ds-dark-theme'), 'true');
+  assert.equal(rootAttrs.get('data-ds-dark-theme'), 'true');
+  window.__ModuleLoader__.load({
+    factory: req => {
+      const h = req().createElement;
+      const text = '替换邮箱、电话和密钥后，由 DSH 当前模型（Codex）处理。';
+      h('div', { className: 'mel-note' }, h('svg'), h('span', null, text));
+      h('p', { className: 'mel-err' }, '这次没有保存上。完全退出 DSH（⌘Q）再打开，新风格就能用了。');
+      h('p', { className: 'mel-err' }, 'Não foi salvo. Feche o DSH por completo (⌘Q), abra de novo e tente outra vez.');
+      h('span', null, text);
+      return { apply: () => {} };
+    },
+  });
+  assert.equal(rendered[2].props.children[1].props.children, '替换邮箱、电话和密钥后，由 Magpie 当前模型（Codex）处理。');
+  assert.equal(rendered[3].props.children, '这次没有保存上，请点右上角刷新按钮重试。');
+  assert.match(rendered[4].props.children, /Atualize a aba do Melete/);
+  assert.equal(rendered[5].props.children, '替换邮箱、电话和密钥后，由 DSH 当前模型（Codex）处理。');
+});
+
+test('plugin entrypoint falls back to an ephemeral port when preferred port is occupied', async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'melete-fallback-'));
+  const blocker = await new Promise((resolve, reject) => {
+    const srv = http.createServer();
+    srv.once('error', reject);
+    srv.listen(0, '127.0.0.1', () => resolve(srv));
+  });
+  const occupiedPort = blocker.address().port;
+  const previousDataDir = process.env.MELETE_DATA_DIR;
+  let plugin;
+  try {
+    process.env.MELETE_DATA_DIR = path.join(root, 'data');
+    await fs.mkdir(path.join(root, 'page'));
+    for (const entry of ['index.mjs', 'lib']) {
+      await fs.cp(new URL(`../${entry}`, import.meta.url), path.join(root, entry), { recursive: true });
+    }
+    ({ default: plugin } = await import(path.join(root, 'index.mjs')));
+    const t0 = Date.now();
+    await plugin.server({}, { port: occupiedPort });
+    assert.ok(Date.now() - t0 < 3000, 'fallback should not wait on EADDRINUSE');
+    const nextSession = await fs.readFile(path.join(root, 'page/session.js'), 'utf8');
+    const m = /"port":(\d+)/.exec(nextSession);
+    assert.ok(m && Number(m[1]) > 0 && Number(m[1]) !== occupiedPort);
+  } finally {
+    await plugin?.close?.();
+    await new Promise(resolve => blocker.close(resolve));
+    if (previousDataDir === undefined) delete process.env.MELETE_DATA_DIR;
+    else process.env.MELETE_DATA_DIR = previousDataDir;
+    await fs.rm(root, { recursive: true, force: true });
+  }
+});
