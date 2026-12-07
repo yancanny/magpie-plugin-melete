@@ -121,7 +121,7 @@ test('verification enforces read evidence, user-only self domain, no intention =
     assert.equal(r.mirrors.length, 1);
     assert.deepEqual(r.experiments, []);
     assert.equal(r.meta.schema, 'melete.magpie.review@2');
-    assert.equal(r.meta.lens, 'melete-official@0.5.2');
+    assert.equal(r.meta.lens, 'melete-official@0.5.3');
     assert.equal(r.meta.rhythmDetail.hours_24.length, 24);
     assert.equal(r.meta.rhythmDetail.monthly_intensity.length, 12);
     assert.ok(r.meta.shareStats.activeDays >= 1);
@@ -310,5 +310,38 @@ test('annual March 1 rule, >90d uniform sampling, full-range stats, MD dual writ
   } finally {
     await fs.rm(root, { recursive: true, force: true });
     await fs.rm(dataDir, { recursive: true, force: true });
+  }
+});
+
+test('model changes are linked to individual replies and conflicting turn metadata stays unknown', async () => {
+  const root = await temp();
+  try {
+    const at = new Date('2026-02-09T09:00:00Z').toISOString();
+    const range = { since: 0, until: Date.parse(at) + 1 };
+    const p = path.join(root, 'fixture.jsonl');
+    const row = (type, payload) => ({ type, timestamp: at, payload });
+    const model = (turn_id, name) => row('turn_context', { turn_id, model: name });
+    const reply = (turn_id, text) => row('response_item', {
+      type: 'message', role: 'assistant', turn_id, content: [{ type: 'output_text', text }],
+    });
+    await fs.writeFile(p, [
+      row('session_meta', { id: 'fixture-models' }),
+      model('a', 'FixtureAlpha'), reply('a', 'The synthetic first reply.'),
+      model('b', 'FixtureBeta'), reply('b', 'The synthetic second reply.'),
+      reply(undefined, 'The synthetic unlinked reply.'),
+      model('c', 'FixtureAlpha'), model('c', 'FixtureBeta'), reply('c', 'The synthetic ambiguous reply.'),
+    ].map(o => JSON.stringify(o)).join('\n'));
+    const parsed = parseHistory(p, 'codex', range);
+    assert.deepEqual(parsed.events.map(e => e.identity?.model), ['FixtureAlpha', 'FixtureBeta', undefined, undefined]);
+    assert.deepEqual(parsed.meta.modelTimeline.map(e => e.seq), [2, 4, 7, 8]);
+    const review = { meta: { language: 'en' }, ai_side: { mirrors: [{
+      dimension: 'A1.1', title: 'Synthetic observation', body: 'FixtureAlpha verified. FixtureUnknown had missing data.',
+      evidence: [{ source: 'codex', identity: parsed.events[0].identity }, { identity: { model: 'FixtureUnknown' } }],
+    }] }, chapterQuestions: { I: 'Private fixture marker' } };
+    assert.doesNotMatch(exportHtml(review), /FixtureAlpha|FixtureUnknown|Private fixture marker/);
+    assert.match(exportHtml(review, { showVerifiedSources: true }), /Codex · FixtureAlpha/);
+    assert.doesNotMatch(exportHtml(review, { showVerifiedSources: true }), /FixtureUnknown|Private fixture marker/);
+  } finally {
+    await fs.rm(root, { recursive: true, force: true });
   }
 });

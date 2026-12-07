@@ -207,6 +207,10 @@ let selectedSources = ['dsh'];
 let synthesizer = 'dsh';
 let rangeKey = 'year:' + defaultAnnualYear();
 let hideProjects = false;
+let showVerifiedSources = false;
+let includeSelfExport = true;
+let exportPageId = 'overview';
+let methodsCatalog = [];
 let job = null;
 let review = null;
 let domain = 'H';
@@ -286,6 +290,7 @@ function nav() {
 }
 
 function go(v) {
+  if (v !== 'result') selfOpened = false;
   view = v;
   deleteConfirm = false;
   activeMethodDir = null;
@@ -438,9 +443,27 @@ function renderMechanism(card, cardKey) {
   return `<div class="mech-box"><div class="sub-label">${t('mechanism')}</div><p>${html}</p>${activePiece?.term ? `<div class="term-pop"><b>${h(activePiece.term.term)}</b>：${h(activePiece.term.definition)}</div>` : ''}</div>`;
 }
 
+function evidenceIdentity(e) {
+  const identity = e.identity || {};
+  const zh = language === 'zh';
+  if (e.who === 'user') return `<small>${zh ? '用户发言' : 'User message'}</small>`;
+  const source = ['dsh', 'codex'].includes(e.source) ? shortSource(e.source) : '';
+  const label = [source, identity.agent, identity.model].filter(Boolean).join(' · ');
+  const state = !label ? (zh ? '来源未确认' : 'Source unconfirmed')
+    : [!identity.agent && (zh ? 'Agent 未确认' : 'Agent unconfirmed'), !identity.model && (zh ? '模型未确认' : 'Model unconfirmed')].filter(Boolean).join(' · ') || (zh ? '已核实' : 'Verified');
+  const reason = identity.basis === 'event'
+    ? (zh ? '身份来自这条事件自身的记录。' : 'Identity is recorded on this event.')
+    : identity.basis === 'request'
+      ? (zh ? '身份来自同一请求或回合。' : 'Identity is linked to the same request or turn.')
+      : (zh ? '这条记录缺少可唯一对应的执行者或模型。' : 'This record does not uniquely identify the actor or model.');
+  const timeline = (identity.timeline || []).map(item =>
+    `<li>#${h(item.seq)} · ${h(item.model)} · ${zh ? '会话模型记录' : 'Session model record'}</li>`).join('');
+  return `<details class="identity"><summary title="${h(reason)}">${h([label, state].filter(Boolean).join(' · '))}</summary><p>${h(reason)}</p>${timeline ? `<ul>${timeline}</ul>` : ''}</details>`;
+}
+
 function mirror(m, index, domKey) {
   const cardKey = `${domKey}-${index}`;
-  const srcs = Array.isArray(m.sources) && m.sources.length ? m.sources : reviewSources(review);
+  const srcs = [...new Set((m.evidence || []).map(e => e.source).filter(source => ['dsh', 'codex'].includes(source)))];
   const dir = dimDir(m.dimension);
   return `<article class="card" id="card-${h(domKey)}-${h(dir || index)}" data-dir="${h(dir)}">
     <div class="card-top">
@@ -457,11 +480,12 @@ function mirror(m, index, domKey) {
       ${m.counterHypothesis ? `<div class="reason-box"><b>${t('counterHypothesis')}</b><p>${h(m.counterHypothesis)}</p></div>` : ''}
       ${!m.judgment && !m.counterHypothesis && m.readings?.length ? `<div class="readings">${m.readings.map(r => `<p>${h(r.text)}</p>`).join('')}</div>` : ''}
       ${(m.evidence || []).map((e, i) => {
-        const evSrc = e.source || srcs[0] || 'dsh';
+        const evSrc = ['dsh', 'codex'].includes(e.source) ? e.source : '';
         return `<div class="evidence">
           <blockquote>「${h(e.quote)}」</blockquote>
-          <div class="location">${sourceBadges([evSrc])} <span>${h(e.project)} · ${dt(e.time)} · ${t('verified')}</span></div>
-          <button class="text" data-context="${domKey}:${index}:${i}">${t('context')}</button>
+          <div class="location">${evSrc ? sourceBadges([evSrc]) : ''} <span>${h(e.project)} · ${dt(e.time)} · ${t('verified')}</span></div>
+          ${domKey === 'A' ? evidenceIdentity(e) : ''}
+          ${evSrc ? `<button class="text" data-context="${domKey}:${index}:${i}">${t('context')}</button>` : ''}
           <div class="context" id="ctx-${domKey}-${index}-${i}" hidden></div>
         </div>`;
       }).join('')}
@@ -563,12 +587,17 @@ function result() {
   if (!review) return '';
   if (review.format === 'markdown') {
     const srcs = reviewSources(review);
+    const markdown = String(review.markdown || '');
+    const privateStart = markdown.search(/^#{1,3} +(自我观察|写给你自己的信|健康与心理提示|Self[- ]observation|Health and wellbeing)/im);
     return `<button class="back" data-nav="history">${t('back')}</button>
     <section class="card cover">
       <div class="cover-top">${sourceBadges(srcs)}<span class="meta-date">${date(review.meta.createdAt)}</span></div>
       <h1>${h(review.title)}</h1>
-      <div class="prelude">${h(review.markdown || '')}</div>
+      <div class="prelude">${h(privateStart < 0 ? markdown : markdown.slice(0, privateStart))}</div>
     </section>
+    ${privateStart < 0 ? '' : selfOpened
+      ? `<section class="card"><div class="prelude">${h(markdown.slice(privateStart))}</div><button type="button" id="hide-self">${t('back')}</button></section>`
+      : `<button type="button" class="secondary" id="open-self">${t('selfOpen')}</button>`}
     <details class="panel compact">
       <summary>${t('more')}</summary>
       <div class="actions"><button class="text danger" id="delete-review">${t('delete')}</button></div>
@@ -586,6 +615,7 @@ function result() {
     <h1>${h(review.title)}</h1>
     ${review.prelude ? `<p class="prelude">${h(review.prelude)}</p>` : ''}
     ${review.meta.intention ? `<div class="meta-line">${h(review.meta.intention)}</div>` : ''}
+    ${review.question ? `<p class="meta-line"><b>${t('question')}</b> · ${h(review.question)}</p>` : ''}
     ${coverage()}
   </section>
   <div class="domain-sticky">
@@ -613,10 +643,10 @@ function result() {
       ${domain !== 'I' && review.tooling?.[domain === 'H' ? 'human' : domain === 'A' ? 'ai' : 'society']
         ? `<details class="card"><summary>${t('tooling')}</summary>${mirror(review.tooling[domain === 'H' ? 'human' : domain === 'A' ? 'ai' : 'society'], 'tooling', domain)}</details>` : ''}
       ${renderAdviceBlock(domain)}
+      ${review.chapterQuestions?.[domain] ? `<article class="card question"><div class="form-label">${t('question')}</div><p>${h(review.chapterQuestions[domain])}</p></article>` : ''}
       ${domain === 'I' ? `<div class="self-fold-row"><button type="button" class="text" id="hide-self">${t('selfHide')}</button></div>` : ''}
     `}
   </section>
-  ${review.question ? `<article class="card question"><div class="form-label">${t('question')}</div><p>${h(review.question)}</p></article>` : ''}
   <details class="panel compact">
     <summary>${t('more')}</summary>
     <div class="actions"><button class="secondary" id="share">${t('export')}</button><button class="text danger" id="delete-review">${t('delete')}</button></div>
@@ -749,9 +779,43 @@ function replaceKnownNames(text, uniqueProjects, placeholder) {
   return text.replace(new RegExp([...quoted, names].join('|'), 'gi'), placeholder)
 }
 
+function exportSourceNames(review) {
+  const stats = review.meta?.shareStats?.models || review.meta?.stats?.models || []
+  const events = (review.ai_side?.mirrors || []).flatMap(card => card.evidence || [])
+  return [...new Set(['DSH', 'Codex', 'Antigravity', 'DeepSeek', 'Claude', 'Gemini', 'WorkBuddy',
+    ...stats, review.meta?.by, review.meta?.model,
+    ...events.flatMap(e => [e.identity?.model, e.identity?.agent, ...(e.identity?.timeline || []).map(item => item.model)]),
+  ].flatMap(value => typeof value === 'string' ? [value, ...value.split('/')] : []).filter(value => value.length >= 2))]
+    .sort((a, b) => b.length - a.length)
+}
+
+function withoutSourceNames(value, names) {
+  if (typeof value !== 'string') return ''
+  return names.reduce((text, name) => {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const left = /^\w/.test(name) ? '(?<![A-Za-z0-9_])' : ''
+    const right = /\w$/.test(name) ? '(?![A-Za-z0-9_])' : ''
+    return text.replace(new RegExp(left + escaped + right, 'gi'), 'AI')
+  }, value.replace(/(?<![A-Za-z0-9])(?:gpt|o[134]|gemini|claude|deepseek|codex|grok|qwen|llama|mistral)[._-][a-z0-9]+(?:[._-][a-z0-9]+)*/gi, 'AI'))
+}
+
+function verifiedSourceLabels(card) {
+  return [...new Set((card.evidence || []).flatMap(e => {
+    const info = e.identity
+    if (!info || !['event', 'request'].includes(info.basis) || (!info.model && !info.agent) || e.who === 'user') return []
+    return [[info.host || ({ dsh: 'DSH', codex: 'Codex' })[e.source], info.agent, info.model].filter(Boolean).join(' · ')]
+  }))]
+}
+
+function sourceExportNote(zh, named) {
+  return named
+    ? (zh ? 'AI 生成的个人复盘。名称仅标明对应记录的来源，观察限于所选会话。Melete 独立整理，所提及的厂商未审核或背书。' : 'AI-generated personal review. Names identify the cited sources. Observations are limited to the selected sessions. Prepared independently by Melete, without review or endorsement by the providers named.')
+    : (zh ? 'AI 生成的个人复盘，基于分享者选定的会话。' : 'AI-generated personal review of selected sessions.')
+}
+
 function sanitizeClientExport(s, r, shouldHideProjects = false, lang = 'zh') {
   if (typeof s !== 'string') return '';
-  let out = s;
+  let out = withoutSourceNames(s, exportSourceNames(r));
   const cards = [...(r?.mirrors || []), ...(r?.ai_side?.mirrors || []), ...(r?.society || []), ...(r?.self || [])];
   for (const c of cards) {
     for (const e of (c?.evidence || [])) {
@@ -774,37 +838,268 @@ function sanitizeClientExport(s, r, shouldHideProjects = false, lang = 'zh') {
   return out.replace(/\s+/g, ' ').trim();
 }
 
-function publicExportCopy(r) {
-  const cards = [...(r?.mirrors || []), ...(r?.ai_side?.mirrors || []), ...(r?.society || []), ...Object.values(r?.tooling || {})];
-  const isPrivate = card => [card?.dimension, card?.domain, card?.code, card?.title].some(value => typeof value === 'string' &&
+function privateExportCard(card) {
+  return [card?.dimension, card?.domain, card?.code, card?.title].some(value => typeof value === 'string' &&
     (/^(?:I(?:[1-6](?:\.\d+)?)?(?:$|[^A-Z0-9])|inner(?:$|[^a-z])|self(?:[-_ ]?(?:observation|reflection))?(?:$|[^a-z]))/i.test(value.trim()) ||
       /自我观察|写给你自己的信|本心|健康与心理提示/.test(value)));
-  const hasPrivate = cards.some(isPrivate) || [r.self, r.inner, r.self_letter].some(group => Array.isArray(group) ? group.length : group);
+}
+
+
+function publicExportCopy(r) {
+  const cards = [...(r?.mirrors || []), ...(r?.ai_side?.mirrors || []), ...(r?.society || []), ...Object.values(r?.tooling || {})];
+  const hasPrivate = cards.some(privateExportCard) || [r.self, r.inner, r.self_letter].some(group => Array.isArray(group) ? group.length : group);
   const publicSummary = r.meta?.schema === 'melete.magpie.review@2' || r.meta?.generation?.stages === 2 || !hasPrivate;
   return publicSummary
     ? { title: r.share?.headline || r.title || '', lines: (r.share?.lines?.length ? r.share.lines : [r.prelude]).filter(Boolean) }
-    : { title: t('export'), lines: cards.filter(card => card && !isPrivate(card)).slice(0, 3).map(card => card.body || card.title).filter(Boolean) };
+    : { title: t('export'), lines: cards.filter(card => card && !privateExportCard(card)).slice(0, 3).map(card => card.body || card.title).filter(Boolean) };
+}
+
+function exportAttributionCards(r) {
+  return (r.ai_side?.mirrors || []).filter(card => /^A[1-5]/.test(card.dimension || '') && !privateExportCard(card))
+    .flatMap(card => {
+      const names = verifiedSourceLabels(card);
+      return names.length ? [{ title: sanitizeClientExport(card.title, r, hideProjects, language), names }] : [];
+    }).slice(0, 3);
+}
+
+function matchMethodsForReview(r, limit = 3) {
+  if (!Array.isArray(methodsCatalog) || !methodsCatalog.length) return [];
+  const mirrors = [...(r?.mirrors || []), ...(r?.ai_side?.mirrors || []), ...(r?.society || [])]
+    .filter(m => m && !privateExportCard(m) && typeof m.dimension === 'string')
+    .map(m => ({ code: (m.dimension.trim().match(/^[A-Z]\d+(?:\.\d+)?/) || [])[0] || '', title: String(m.title || '') }))
+    .filter(m => m.code);
+  const dirOf = c => String(c).split('.')[0];
+  const scored = [];
+  methodsCatalog.forEach((m, index) => {
+    let best = 0;
+    let hits = 0;
+    for (const mir of mirrors) {
+      let s = 0;
+      for (const d of (m.dims || [])) {
+        if (d === mir.code) s = Math.max(s, 2);
+        else if (dirOf(d) === dirOf(mir.code)) s = Math.max(s, 1);
+      }
+      if (s > 0) hits += 1;
+      if (s > best) best = s;
+    }
+    if (best > 0) scored.push({ m, index, score: best, hits });
+  });
+  const picks = [];
+  const left = scored.slice();
+  while (picks.length < limit && left.length) {
+    const top = Math.max(...left.map(x => x.score));
+    const pool = left.filter(x => x.score === top);
+    const kinds = new Set(picks.map(p => p.m.kind));
+    pool.sort((a, b) => (kinds.has(b.m.kind) ? 0 : 1) - (kinds.has(a.m.kind) ? 0 : 1) || b.hits - a.hits || a.index - b.index);
+    picks.push(pool[0]);
+    left.splice(left.indexOf(pool[0]), 1);
+  }
+  const chosen = picks.length ? picks.map(p => p.m) : ['workflow', 'skill', 'technique'].map(k => methodsCatalog.find(m => m.kind === k)).filter(Boolean);
+  const code = String(language || 'zh').slice(0, 2);
+  return chosen.slice(0, limit).map(m => {
+    const txt = Object.assign({}, m.text?.en || {}, m.text?.[code] || {});
+    return { id: m.id, kind: m.kind, title: txt.title || '', near: txt.near || txt.what || '', tryText: txt.try || '', sourceName: m.source?.name || '' };
+  });
+}
+
+function buildMagpieShareFilename(r, stamp, index, ext = 'png') {
+  const isZh = language === 'zh';
+  const cleanTok = s => String(s || '').replace(/[^\p{L}\p{N}_.-]+/gu, '').replace(/\.+/g, '.').replace(/^[._-]+|[._-]+$/g, '').slice(0, 32);
+  const rk = r?.meta?.rangeKind;
+  const period = rk === 'year'
+    ? String(r.meta.year || new Date().getFullYear()) + (isZh ? '年度' : '')
+    : (Number(r?.meta?.days) > 0 ? (isZh ? '近' + r.meta.days + '天' : r.meta.days + 'd') : (isZh ? '全部' : 'all'));
+  const parts = [isZh ? 'Melete复盘' : 'Melete', cleanTok(period), 'Magpie', cleanTok(stamp)];
+  if (typeof index === 'number' && index > 0) parts.push(String(index).padStart(2, '0'));
+  return parts.filter(Boolean).join('-') + '.' + ext;
+}
+
+function magpieConcise(text, maxChars = 72) {
+  const s = String(text || '').trim();
+  if (!s) return '';
+  const first = s.split(/(?<=[。！？!?.])\s*/).filter(Boolean)[0] || s;
+  return first.length <= maxChars ? first : first.slice(0, maxChars - 1).trim() + '…';
+}
+
+function magpieCoverNote(r, clean) {
+  if (r?.shareCoverNote) return clean(r.shareCoverNote);
+  const raw = clean(r?.prelude || r?.summary || '');
+  if (!raw) return '';
+  const auditRe = /现有记录|无法确认|未能访问|并行写入|覆盖|样本|抽样|局限|复核|cannot confirm|limited to|sampled|unverified/i;
+  const kept = raw.split(/(?<=[。！？!?.])\s*/).filter(s => s && !auditRe.test(s));
+  const joined = (kept.length ? kept.slice(0, 2) : raw.split(/(?<=[。！？!?.])\s*/).slice(0, 1)).join('');
+  return joined.length > 130 ? joined.slice(0, 129).trim() + '…' : joined;
+}
+
+function magpieGlossaryBlock(cards, clean, isZh) {
+  const seen = new Set();
+  const lines = [];
+  for (const c of cards) {
+    for (const g of (c.glossary || [])) {
+      const term = clean(g?.term || '');
+      const def = clean(g?.definition || '');
+      if (!term || !def || seen.has(term)) continue;
+      seen.add(term);
+      lines.push(`${term} · ${def}`);
+    }
+  }
+  return lines.length ? [{ kind: 'box', label: isZh ? '词注小笺' : 'Glossary notes', text: lines.slice(0, 6).join('\n') }] : [];
+}
+
+function buildMagpieSharePages(r) {
+  const isZh = language === 'zh';
+  const clean = s => sanitizeClientExport(s, r, hideProjects, language);
+  const copy = publicExportCopy(r);
+  const stats = r?.meta?.shareStats || r?.meta?.stats || {};
+  const hCards = (r?.mirrors || []).filter(c => c && !privateExportCard(c) && !/^[AS]/.test(c.dimension || ''));
+  const aCards = [...(r?.ai_side?.mirrors || []), ...(r?.mirrors || []).filter(c => c && !privateExportCard(c) && /^A/.test(c.dimension || ''))].filter(c => c && !privateExportCard(c));
+  const sCards = [...(r?.society || []), ...(r?.mirrors || []).filter(c => c && !privateExportCard(c) && /^S/.test(c.dimension || ''))].filter(c => c && !privateExportCard(c));
+  const rawSelf = Array.isArray(r?.self) ? r.self : (Array.isArray(r?.inner) ? r.inner : []);
+  const iCards = includeSelfExport ? rawSelf : [];
+  const methods = matchMethodsForReview(r, 3);
+  const kindMap = isZh ? { workflow: '工作流', skill: 'Skill', technique: '技巧' } : { workflow: 'Workflow', skill: 'Skill', technique: 'Technique' };
+  const cardLine = c => {
+    const sl = clean(c.shareLine || '');
+    const hl = clean(c.highlight || '');
+    const b = clean(c.body || c.seen || '');
+    return sl || (hl && hl.length >= 12 ? hl : magpieConcise(b, isZh ? 68 : 130));
+  };
+
+  const pages = [];
+  const statLines = [
+    stats.activeDays ? `${stats.activeDays} ${isZh ? '天活跃' : 'active days'}` : '',
+    (stats.sessions || stats.withUserInput) ? `${stats.sessions || stats.withUserInput} ${isZh ? '段对话' : 'sessions'}` : '',
+    stats.toolCalls ? `${stats.toolCalls} ${isZh ? '次工具动手' : 'tool calls'}` : '',
+    stats.longestStreak ? `${stats.longestStreak} ${isZh ? '天最长连续' : 'd streak'}` : '',
+  ].filter(Boolean);
+  const anchor = clean(r?.meta?.rhythmDetail?.anchor_moment || r?.meta?.rhythmDetail?.peak_window || '');
+  const coverNote = magpieCoverNote(r, clean) || (copy.lines[0] ? clean(copy.lines[0]) : '');
+  pages.push({
+    id: 'overview',
+    title: isZh ? '简介' : 'Overview',
+    sub: isZh ? '这一年的轮廓' : 'The shape of this period',
+    headline: clean(copy.title),
+    blocks: [
+      ...(coverNote ? [{ kind: 'text', text: coverNote }] : []),
+      ...(statLines.length ? [{ kind: 'meta', text: statLines.join(' · ') }] : []),
+      ...(anchor ? [{ kind: 'meta', text: (isZh ? '时间锚点：' : 'Time anchor: ') + anchor }] : []),
+      ...(r?.question && !rawSelf.length ? [{ kind: 'quote', text: clean(r.question) }] : []),
+    ],
+  });
+
+  if (hCards.length || r?.advice?.H?.length || r?.chapterQuestions?.H) {
+    pages.push({
+      id: 'usage',
+      title: isZh ? '你的用法' : 'How you use AI',
+      sub: isZh ? '怎么和 AI 分工' : 'How work is divided',
+      blocks: [
+        ...hCards.map(c => ({ kind: 'card', title: clean(c.title), body: cardLine(c), dim: clean(c.dimension) })),
+        ...(r?.advice?.H?.[0]?.body ? [{ kind: 'box', label: isZh ? '优化建议' : 'Advice', text: clean(r.advice.H[0].body) }] : []),
+        ...magpieGlossaryBlock(hCards, clean, isZh),
+        ...(r?.chapterQuestions?.H ? [{ kind: 'quote', text: clean(r.chapterQuestions.H) }] : []),
+      ],
+    });
+  }
+
+  if (aCards.length || r?.ai_side?.note_to_ai || r?.advice?.A?.length || r?.chapterQuestions?.A) {
+    pages.push({
+      id: 'ai',
+      title: isZh ? 'AI 的表现' : 'How AI performed',
+      sub: isZh ? '它的长处与失手' : 'Strengths and slips',
+      blocks: [
+        ...aCards.map(c => ({
+          kind: 'card',
+          title: clean(c.title),
+          body: cardLine(c),
+          dim: clean(c.dimension),
+          sources: showVerifiedSources ? verifiedSourceLabels(c) : [],
+        })),
+        ...(r?.ai_side?.note_to_ai ? [{ kind: 'box', label: isZh ? '可复制给 AI 的纠偏指令' : 'Steering note for AI', text: magpieConcise(clean(r.ai_side.note_to_ai), isZh ? 96 : 180) }] : []),
+        ...magpieGlossaryBlock(aCards, clean, isZh),
+        ...(r?.chapterQuestions?.A ? [{ kind: 'quote', text: clean(r.chapterQuestions.A) }] : []),
+      ],
+    });
+  }
+
+  if (sCards.length || r?.advice?.S?.length || r?.chapterQuestions?.S) {
+    pages.push({
+      id: 'society',
+      title: isZh ? '社会互动' : 'Social interaction',
+      sub: isZh ? '流向外界的回声' : 'Echoes sent outward',
+      blocks: [
+        ...sCards.map(c => ({ kind: 'card', title: clean(c.title), body: cardLine(c), dim: clean(c.dimension) })),
+        ...(r?.advice?.S?.[0]?.body ? [{ kind: 'box', label: isZh ? '外部应对' : 'Working with others', text: clean(r.advice.S[0].body) }] : []),
+        ...magpieGlossaryBlock(sCards, clean, isZh),
+        ...(r?.chapterQuestions?.S ? [{ kind: 'quote', text: clean(r.chapterQuestions.S) }] : []),
+      ],
+    });
+  }
+
+  if (includeSelfExport && (iCards.length || r?.advice?.I?.length || r?.chapterQuestions?.I)) {
+    pages.push({
+      id: 'self',
+      title: isZh ? '自我观察' : 'Self-observation',
+      sub: isZh ? '写给自己的信' : 'A letter to yourself',
+      blocks: [
+        ...iCards.map(c => ({ kind: 'card', title: clean(c.title), body: cardLine(c), dim: clean(c.dimension) })),
+        ...magpieGlossaryBlock(iCards, clean, isZh),
+        ...(r?.chapterQuestions?.I ? [{ kind: 'quote', text: clean(r.chapterQuestions.I) }] : []),
+        { kind: 'note', text: isZh ? '私密自省页 · 外发前请自行决定是否上传。AI 的判断并不准确，涉及健康与心理请以专业医生诊断为准。' : 'Private page · Decide before sharing. AI observations are not medical advice.' },
+      ],
+    });
+  }
+
+  if (methods.length) {
+    pages.push({
+      id: 'newworld',
+      title: isZh ? '你的新世界' : 'Your New World',
+      sub: isZh ? '照完镜子，下一步试什么' : 'Skills & workflows to try next',
+      blocks: methods.map(m => ({
+        kind: 'card',
+        dim: `${kindMap[m.kind] || m.kind}${m.sourceName ? ' · ' + m.sourceName : ''}`,
+        title: m.title,
+        body: [m.near, m.tryText ? (isZh ? '怎么试：' : 'How to try: ') + m.tryText : ''].filter(Boolean).join('\n'),
+      })),
+    });
+  }
+
+  return { pages, hasSelfAvailable: rawSelf.length > 0 };
 }
 
 function exportView() {
-  const srcs = reviewSources(review);
-  const copy = publicExportCopy(review);
-  const previewTitle = sanitizeClientExport(copy.title, review, hideProjects, language);
-  const previewBody = sanitizeClientExport(copy.lines[0], review, hideProjects, language);
+  const isZh = language === 'zh';
+  const { pages, hasSelfAvailable } = buildMagpieSharePages(review);
+  const current = pages.find(p => p.id === exportPageId) || pages[0];
+  exportPageId = current.id;
+  const pageIdx = pages.findIndex(p => p.id === current.id) + 1;
   return `<button class="back" id="back-result">${t('back')}</button>
   <div class="hero"><h1>${t('exportTitle')}</h1></div>
   <section class="panel">
     <p class="privacy-note">${t('exportNote')}</p>
-    <div class="adv-toggle-row" style="margin:0 0 12px">
-      <label class="toggle-wrap"><input type="checkbox" id="opt-hide-projects" ${hideProjects ? 'checked' : ''}><span>${t('hideProjectsToggle')}</span></label>
+    <div style="position:sticky;top:0;z-index:5;background:var(--paper);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:-4px 0 10px;padding:8px 0;border-bottom:1px solid var(--line)">
+      ${pages.map((p, i) => `<button type="button" class="${p.id === current.id ? 'primary' : 'secondary'}" style="padding:4px 9px;font-size:12px;border-radius:999px" data-export-page="${h(p.id)}">${String(i + 1).padStart(2, '0')} ${h(p.title)}</button>`).join('')}
     </div>
     <div class="export-preview">
-      <div class="eyebrow">MELETE · ${srcs.map(shortSource).join(' · ')}</div>
-      <h2>${h(previewTitle)}</h2>
-      <p>${h(previewBody)}</p>
+      <div class="eyebrow">MELETE · ${String(pageIdx).padStart(2, '0')} / ${String(pages.length).padStart(2, '0')}</div>
+      <h2>${h(current.headline || current.title)}</h2>
+      <p class="version" style="margin-top:-4px">${h(current.sub)}</p>
+      ${current.blocks.map(b => {
+        if (b.kind === 'card') return `<div style="margin:8px 0;padding:8px 10px;border-radius:8px;border:1px solid var(--line)"><div class="version">${h(b.dim || '')}</div><strong>${h(b.title)}</strong><p style="margin:4px 0 0">${h(b.body)}</p>${b.sources?.length ? `<div class="version">${h(b.sources.join(' / '))}</div>` : ''}</div>`;
+        if (b.kind === 'box') return `<div style="margin:8px 0;padding:8px 10px;border-radius:8px;border:1px dashed var(--line)"><div class="version">${h(b.label)}</div><p style="margin:4px 0 0;white-space:pre-line">${h(b.text)}</p></div>`;
+        return `<p>${h(b.text || '')}</p>`;
+      }).join('')}
+      <p class="version">${h(sourceExportNote(isZh, showVerifiedSources))}</p>
       <p class="version">${date(review.meta.createdAt)} · Melete</p>
     </div>
-    <div class="actions"><button class="primary" id="html">${t('html')}</button><button class="secondary" id="png">${t('png')}</button></div>
+    <details style="margin:12px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px">
+      <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted)">${isZh ? '⚙ 高级选项' : '⚙ Advanced options'}</summary>
+      <div class="adv-toggle-row" style="margin:10px 0 2px;flex-direction:column;align-items:flex-start;gap:8px">
+        <label class="toggle-wrap"><input type="checkbox" id="opt-hide-projects" ${hideProjects ? 'checked' : ''}><span>${t('hideProjectsToggle')}</span></label>
+        <label class="toggle-wrap"><input type="checkbox" id="opt-show-sources" ${showVerifiedSources ? 'checked' : ''}><span>${isZh ? '显示已核实来源' : 'Show verified sources'}</span></label>
+        ${hasSelfAvailable ? `<label class="toggle-wrap"><input type="checkbox" id="opt-include-self" ${includeSelfExport ? 'checked' : ''}><span>${isZh ? '包含「自我观察」页（默认输出，外发时可自行不选）' : 'Include Self-observation page (on by default)'}</span></label>` : ''}
+      </div>
+    </details>
+    <div class="actions"><button class="primary" id="html">${t('html')}</button><button class="secondary" id="png">${isZh ? `保存全部 ${pages.length} 张 PNG` : `Save all ${pages.length} PNGs`}</button></div>
     <button class="text" id="open-exports">${t('openExports')}</button>
   </section>`;
 }
@@ -834,6 +1129,7 @@ function bind() {
   }));
   $('#synthesizer')?.addEventListener('change', e => { synthesizer = e.target.value; });
   $('#range')?.addEventListener('change', e => { rangeKey = e.target.value; render(); });
+  $('#opt-show-sources')?.addEventListener('change', e => { showVerifiedSources = e.target.checked; render(); });
   $('#opt-hide-projects')?.addEventListener('change', e => { hideProjects = e.target.checked; render(); });
   $('#intention')?.addEventListener('input', e => { formIntention = e.target.value; });
   $('#date-from')?.addEventListener('change', e => (dates.from = e.target.value));
@@ -850,11 +1146,12 @@ function bind() {
   $$('[data-hist-filter]').forEach(b => (b.onclick = () => { historyFilter = b.dataset.histFilter; render(); }));
   $$('[data-src-filter]').forEach(b => (b.onclick = () => { sourceFilter = b.dataset.srcFilter; activeMethodDir = null; pinnedMethodDir = null; render(); }));
   $$('[data-domain]').forEach(b => {
-    b.onclick = () => { domain = b.dataset.domain; activeMethodDir = null; pinnedMethodDir = null; openGlossaryKey = null; render(); };
+    b.onclick = () => { if (domain !== b.dataset.domain) selfOpened = false; domain = b.dataset.domain; activeMethodDir = null; pinnedMethodDir = null; openGlossaryKey = null; render(); };
     b.onkeydown = e => {
       if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
       e.preventDefault();
       const ds = ['H', 'A', 'S', 'I'];
+      selfOpened = false;
       domain = ds[(ds.indexOf(domain) + (e.key === 'ArrowRight' ? 1 : 3)) % 4];
       activeMethodDir = null;
       pinnedMethodDir = null;
@@ -917,7 +1214,7 @@ function bind() {
       const ev = card.evidence[Number(n)];
       const data = await api('context', {
         method: 'POST',
-        body: { id: review.meta.id, source: ev.source || review.meta.source, sessionId: ev.sessionId, seq: ev.seq },
+        body: { id: review.meta.id, source: ev.source, sessionId: ev.sessionId, seq: ev.seq },
       });
       box.innerHTML = data.items?.length
         ? data.items.map(it => `<p><b>${h(it.who)} · ${dt(it.time)}</b>${h(it.text)}</p>`).join('')
@@ -969,9 +1266,18 @@ function bind() {
     try { await api('exports/open', { method: 'POST', body: {} }); } catch { toast(t('errorConnection')); }
   };
   if ($('#html')) $('#html').onclick = async () => {
-    try { await api(`export?id=${review.meta.id}&hideProjects=${hideProjects ? '1' : '0'}`); toast(t('htmlDone')); } catch { toast(t('errorConnection')); }
+    try { await api(`export?id=${review.meta.id}&hideProjects=${hideProjects ? '1' : '0'}&showVerifiedSources=${showVerifiedSources ? '1' : '0'}`); toast(t('htmlDone')); } catch { toast(t('errorConnection')); }
   };
   if ($('#png')) $('#png').onclick = saveImage;
+  $$('[data-export-page]').forEach(btn => (btn.onclick = () => {
+    exportPageId = btn.dataset.exportPage;
+    render();
+  }));
+  if ($('#opt-include-self')) $('#opt-include-self').onchange = e => {
+    includeSelfExport = e.target.checked;
+    if (!includeSelfExport && exportPageId === 'self') exportPageId = 'overview';
+    render();
+  };
 }
 
 async function openReview(id) {
@@ -980,6 +1286,9 @@ async function openReview(id) {
     domain = 'H';
     sourceFilter = 'all';
     selfOpened = false;
+    showVerifiedSources = false;
+    includeSelfExport = true;
+    exportPageId = 'overview';
     activeMethodDir = null;
     pinnedMethodDir = null;
     go('result');
@@ -1077,64 +1386,95 @@ async function saveImage() {
   try {
     const isDark = document.documentElement.dataset.theme === 'dark';
     const pal = isDark
-      ? { bg: '#161819', card: '#1f2326', eyebrow: '#7ca395', title: '#eceae4', body: '#b8c3bd', foot: '#8d938c' }
-      : { bg: '#f4f3ef', card: '#fffefa', eyebrow: '#526b62', title: '#292d29', body: '#526b62', foot: '#73796f' };
-    const c = document.createElement('canvas');
-    c.width = 1080;
-    const x = c.getContext('2d');
-    let y = 285;
-    const lines = [];
-    function wrap(s, size, color, gap) {
-      x.font = `${size}px sans-serif`;
-      let line = '';
-      for (const ch of s) {
-        if (line && x.measureText(line + ch).width > 820) {
-          lines.push({ line, size, color, y });
-          y += gap;
-          line = ch;
-        } else line += ch;
+      ? { bg: '#161819', card: '#1f2326', panel: '#262b2f', line: 'rgba(255,255,255,0.12)', eyebrow: '#7ca395', title: '#eceae4', body: '#b8c3bd', foot: '#8d938c' }
+      : { bg: '#f4f3ef', card: '#fffefa', panel: '#f7f5ef', line: 'rgba(41,45,41,0.14)', eyebrow: '#526b62', title: '#292d29', body: '#526b62', foot: '#73796f' };
+    const { pages } = buildMagpieSharePages(review);
+    const now = new Date();
+    const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+    const isZh = language === 'zh';
+
+    for (let pi = 0; pi < pages.length; pi++) {
+      const page = pages[pi];
+      b.textContent = isZh ? `正在保存 ${pi + 1}/${pages.length}…` : `Saving ${pi + 1}/${pages.length}…`;
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      const x = c.getContext('2d');
+      let y = 250;
+      const drawItems = [];
+      function wrap(s, size, color, gap, bold = false, maxW = 820, leftX = 125) {
+        if (!s) return;
+        x.font = `${bold ? '600 ' : ''}${size}px sans-serif`;
+        for (const para of String(s).split('\n')) {
+          let line = '';
+          for (const ch of para) {
+            if (line && x.measureText(line + ch).width > maxW) {
+              drawItems.push({ line, size, color, y, bold, leftX });
+              y += gap;
+              line = ch;
+            } else line += ch;
+          }
+          if (line) {
+            drawItems.push({ line, size, color, y, bold, leftX });
+            y += gap;
+          }
+        }
       }
-      if (line) {
-        lines.push({ line, size, color, y });
-        y += gap;
+
+      wrap(page.headline || page.title, 48, pal.title, 66, true);
+      if (page.sub) wrap(page.sub, 28, pal.eyebrow, 44);
+      y += 28;
+      for (const blk of page.blocks) {
+        if (blk.kind === 'card') {
+          if (blk.dim) wrap('● ' + blk.dim, 26, pal.eyebrow, 40, true);
+          if (blk.title) wrap(blk.title.slice(0, 140), 42, pal.title, 58, true);
+          if (blk.body) wrap(blk.body.slice(0, 280), 33, pal.body, 50);
+          if (blk.sources?.length) wrap(blk.sources.join(' / '), 24, pal.eyebrow, 38);
+          y += 30;
+        } else if (blk.kind === 'box') {
+          wrap(blk.label, 26, pal.eyebrow, 40, true);
+          wrap((blk.text || '').slice(0, 320), 30, pal.title, 46);
+          y += 28;
+        } else if (blk.kind === 'quote') {
+          y += 14;
+          wrap('“ ' + (blk.text || '').slice(0, 180) + ' ”', 36, pal.title, 54, true);
+          y += 22;
+        } else {
+          wrap((blk.text || '').slice(0, 240), 32, blk.kind === 'note' ? pal.foot : pal.body, 48);
+          y += 18;
+        }
       }
+      wrap(sourceExportNote(isZh, showVerifiedSources), 22, pal.foot, 34);
+      const footerY = Math.max(1210, y + 48);
+      c.height = footerY + 140;
+      x.fillStyle = pal.bg;
+      x.fillRect(0, 0, c.width, c.height);
+      x.fillStyle = pal.card;
+      x.beginPath();
+      x.roundRect(70, 70, 940, c.height - 140, 30);
+      x.fill();
+      x.fillStyle = pal.eyebrow;
+      x.font = '600 26px sans-serif';
+      x.fillText('MELETE', 125, 148);
+      const pageLabel = `${String(pi + 1).padStart(2, '0')} / ${String(pages.length).padStart(2, '0')}`;
+      x.fillText(pageLabel, 955 - x.measureText(pageLabel).width, 148);
+      for (const item of drawItems) {
+        x.font = `${item.bold ? '600 ' : ''}${item.size}px sans-serif`;
+        x.fillStyle = item.color;
+        x.fillText(item.line, item.leftX, item.y);
+      }
+      x.font = '24px sans-serif';
+      x.fillStyle = pal.foot;
+      x.fillText(`${date(review.meta.createdAt)} · Melete · ${pageLabel}`, 125, footerY);
+      const png = c.toDataURL('image/png').split(',')[1];
+      const filename = buildMagpieShareFilename(review, stamp, pi + 1, 'png');
+      await api('export/png', { method: 'POST', body: { id: review.meta.id, png, filename } });
     }
-    const copy = publicExportCopy(review);
-    const cleanTitle = sanitizeClientExport(copy.title, review, hideProjects, language);
-    wrap(cleanTitle.slice(0, 180), 48, pal.title, 72);
-    y += 55;
-    const previewLines = copy.lines.map(l => sanitizeClientExport(l, review, hideProjects, language)).filter(Boolean);
-    for (const line of previewLines.slice(0, 3)) {
-      wrap(line.slice(0, 220), 34, pal.body, 60);
-      y += 18;
-    }
-    const footerY = Math.max(1280, y + 48);
-    c.height = footerY + 160;
-    x.fillStyle = pal.bg;
-    x.fillRect(0, 0, c.width, c.height);
-    x.fillStyle = pal.card;
-    x.beginPath();
-    x.roundRect(70, 80, 940, c.height - 160, 30);
-    x.fill();
-    x.fillStyle = pal.eyebrow;
-    x.font = '28px sans-serif';
-    const srcs = reviewSources(review).map(shortSource).join(' · ');
-    x.fillText('MELETE · ' + srcs, 125, 160);
-    for (const { line, size, color, y: baseline } of lines) {
-      x.font = `${size}px sans-serif`;
-      x.fillStyle = color;
-      x.fillText(line, 125, baseline);
-    }
-    x.font = '24px sans-serif';
-    x.fillStyle = pal.foot;
-    x.fillText(date(review.meta.createdAt) + ' · Melete', 125, footerY);
-    const png = c.toDataURL('image/png').split(',')[1];
-    await api('export/png', { method: 'POST', body: { id: review.meta.id, png } });
-    toast(t('pngDone'));
+    toast(isZh ? `已保存 ${pages.length} 张图片到本机导出目录` : `Saved ${pages.length} images to local exports folder`);
   } catch {
     toast(t('errorConnection'));
   } finally {
     b.disabled = false;
+    render();
   }
 }
 
@@ -1145,6 +1485,7 @@ async function boot() {
   }
   try {
     state = await api('state');
+    try { const mRes = await api('methods'); methodsCatalog = Array.isArray(mRes?.methods) ? mRes.methods : []; } catch { methodsCatalog = []; }
     const avail = state.agents.filter(a => a.available).map(a => a.id);
     const saved = Array.isArray(state.settings.agents) ? state.settings.agents : [state.settings.agent || 'dsh'];
     selectedSources = saved.filter(id => avail.includes(id));

@@ -1,5 +1,6 @@
 import http from 'node:http';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -287,6 +288,74 @@ test('cancel, clear, and timeout behave safely', async () => {
     assert.equal((await call('state')).job, null);
   } finally {
     if (app) await app.close();
+    await fs.rm(root, { recursive: true, force: true });
+  }
+});
+
+test('shared panel preserves the selected range and source through an offline summary provider', async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'melete-bridge-'));
+  let app;
+  try {
+    const history = path.join(root, 'history');
+    const range = await fixtures(history);
+    const provider = 'fixture-provider';
+    const calls = [];
+    let gatewayCalls = 0;
+    app = await startServer({
+      port: 0, dataDir: path.join(root, 'data'), writeBootstrap: false,
+      agents: () => [{ id: 'dsh', available: true, applied: true }, { id: 'codex', available: false, applied: true }],
+      providers: () => ({ providers: [{ id: provider, name: 'Fixture' }], gateway: '127.0.0.1:12345' }),
+      scopeFactory: options => { calls.push(options); return new HistoryScope({ ...options, root: history }); },
+      runners: { dsh: async ({ scope }) => ({ text: JSON.stringify(rawResult(scope)), runtime: 'fixture' }) },
+      gatewayRunner: async ({ provider: selected, prompt }) => {
+        gatewayCalls++;
+        assert.equal(selected, provider);
+        assert.match(prompt, /MELETE_POLISH/);
+        assert.doesNotMatch(prompt, /sessionId|readSessionIds|evidence"/);
+        throw new Error('magpie-gateway-unavailable');
+      },
+    });
+    const base = 'http://127.0.0.1:' + app.port;
+    const bridge = await fs.readFile(new URL('../ui/shared-bridge.js', import.meta.url), 'utf8');
+    const window = { fetch: (url, init) => fetch(base + url, init) };
+    runInNewContext(bridge, {
+      window, Response, URL, URLSearchParams,
+      location: { hash: '#token=' + app.token + '&lang=fr', href: base + '/app' },
+      document: { body: { removeAttribute() {} } },
+    });
+    const request = async (route, payload) => {
+      const res = await window.fetch('/melete/' + route, payload === undefined ? {} : {
+        method: 'POST', body: JSON.stringify(payload),
+      });
+      assert.ok(res.ok, await res.clone().text());
+      return res.json();
+    };
+    assert.deepEqual((await request('state')).selectedAgents, ['dsh']);
+    await request('settings', { agents: ['dsh', 'codex'], provider });
+    assert.deepEqual((await request('state')).selectedAgents, ['dsh', 'codex']);
+    await request('review', { range: { kind: 'year', year: new Date(range.since).getFullYear() }, lang: 'fr', highlightsAndMaxims: false });
+    let job;
+    for (let i = 0; i < 100; i++) {
+      job = await request('job');
+      if (job.state === 'partial_failed') break;
+      await delay(10);
+    }
+    assert.equal(job.state, 'partial_failed');
+    assert.equal(new Date(calls[0].since).getMonth(), 0);
+    assert.equal(new Date(calls[0].since).getDate(), 1);
+    assert.deepEqual(job.failedSources.map(item => item.source), ['codex']);
+    const finished = await request('job/resolve', { action: 'continue_single' });
+    assert.equal(finished.state, 'done');
+    const review = await request('review?id=' + finished.reviewId);
+    assert.deepEqual(review.meta.requestedSources, ['dsh', 'codex']);
+    assert.deepEqual(review.meta.sources, ['dsh']);
+    assert.equal(review.meta.summaryProviderUnavailable, true);
+    assert.equal(gatewayCalls, 1);
+    const evidence = review.mirrors[0].evidence[0];
+    const context = await request('context?id=' + finished.reviewId + '&where=' + encodeURIComponent(evidence.where));
+    assert.ok(context.items.some(item => item.seq === evidence.seq));
+  } finally {
+    await app?.close();
     await fs.rm(root, { recursive: true, force: true });
   }
 });

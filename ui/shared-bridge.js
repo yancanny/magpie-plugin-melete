@@ -1,0 +1,218 @@
+// Magpie Route A bridge: mounts the shared DSH/Antigravity React panel inside Magpie,
+// defaulting to all applied & available Magpie agents and exposing Magpie providers.
+(function () {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const token = hash.get('token') || '';
+  const hostTheme = hash.get('theme') || 'light';
+  const hostLang = hash.get('lang') || 'zh';
+
+  if (hostTheme === 'dark') document.body.setAttribute('data-ds-dark-theme', 'true');
+  else document.body.removeAttribute('data-ds-dark-theme');
+
+  if (!token) {
+    document.body.innerHTML = '<div style="padding:32px;font-family:system-ui;text-align:center"><h2>Melete</h2><p>请从 Magpie 中重新打开 Melete。<br>Open Melete from Magpie to connect securely.</p></div>';
+    return;
+  }
+
+  const rawFetch = window.fetch.bind(window);
+  let cachedState = { agents: [], providers: [], settings: {}, reviews: [], job: null };
+  let selectedAgents = [];
+  let activeJobId = '';
+
+  async function magpieApi(path, opts = {}) {
+    const res = await rawFetch('/api/' + path, {
+      ...opts,
+      headers: {
+        'x-melete-token': token,
+        ...(opts.body ? { 'content-type': 'application/json' } : {}),
+        ...(opts.headers || {}),
+      },
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+    const text = await res.text();
+    let data = {};
+    try { data = JSON.parse(text); } catch {}
+    if (!res.ok) throw new Error(data.error || ('http-' + res.status));
+    return data;
+  }
+
+  function jsonResp(obj, status = 200) {
+    return new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json' } });
+  }
+
+  function defaultSelectedAgents(s) {
+    const avail = (s.agents || []).filter(a => a.available).map(a => a.id);
+    const appliedAvail = (s.agents || []).filter(a => a.available && a.applied).map(a => a.id);
+    if (Array.isArray(s.settings?.agents)) return s.settings.agents;
+    return appliedAvail.length ? appliedAvail : avail;
+  }
+
+  function toSharedJob(job) {
+    const state = {
+      running: 'writing', completed: 'done', partial_failed: 'partial_failed',
+      failed: 'error', cancelled: 'error', interrupted: 'error',
+    }[job?.state] || 'idle';
+    return { state, error: job?.error || '', reviewId: job?.reviewId || '', failedSources: job?.failedSources || [] };
+  }
+
+  function toSharedState(s) {
+    cachedState = s;
+    selectedAgents = defaultSelectedAgents(s);
+    const provModels = (s.providers || []).map(p => ({ id: p.id, name: p.name || p.id }));
+    const agentModels = (s.agents || []).filter(a => a.available).map(a => ({ id: a.id, name: a.name || a.id }));
+    const models = provModels.length ? provModels : agentModels;
+    const currentModel = s.settings?.provider || agentModels.filter(m => selectedAgents.includes(m.id)).map(m => m.name).join(' + ');
+    if (s.job?.id) activeJobId = s.job.id;
+    return {
+      version: s.version || '0.3.0',
+      edition: 'Magpie',
+      models: models.map(m => m.id),
+      model: currentModel,
+      agents: s.agents || [],
+      providers: s.providers || [],
+      selectedAgents,
+      settings: {
+        language: s.settings?.language || 'auto',
+        style: s.settings?.style || 'auto',
+        theme: s.settings?.theme || 'auto',
+        occasionalSwitch: s.settings?.occasionalSwitch !== false,
+        defaultDays: s.settings?.defaultDays ?? null,
+        highlightsAndMaxims: s.settings?.highlightsAndMaxims !== false,
+        model: currentModel,
+        provider: s.settings?.provider || '',
+        agents: selectedAgents,
+      },
+      job: toSharedJob(s.job),
+      reviews: (s.reviews || []).map(r => ({
+        id: r.id,
+        title: r.title || '',
+        range: typeof r.range === 'string' ? r.range : r.rangeLabel || '',
+        rangeKind: r.rangeKind,
+        createdAt: r.createdAt || Date.now(),
+        format: r.format || 'json',
+      })),
+    };
+  }
+
+  function formatRange(range) {
+    if (!range || typeof range !== 'object') return range || '';
+    const format = stamp => new Date(stamp).toLocaleDateString('sv');
+    return range.since ? format(range.since) + ' ~ ' + format(range.until) : format(range.until);
+  }
+
+  window.fetch = async function (input, init = {}) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (!url.startsWith('/melete/')) return rawFetch(input, init);
+    const parsed = new URL(url, location.href);
+    const sub = parsed.pathname.slice('/melete/'.length);
+    const method = (init.method || 'GET').toUpperCase();
+    const bodyObj = init.body ? JSON.parse(init.body) : {};
+
+    try {
+      if (sub === 'state' && method === 'GET') {
+        const s = await magpieApi('state');
+        return jsonResp(toSharedState(s));
+      }
+      if (sub === 'review' && method === 'GET') {
+        const id = parsed.searchParams.get('id') || '';
+        const report = await magpieApi('review?id=' + encodeURIComponent(id));
+        if (report.format === 'markdown') return jsonResp(report);
+        const withCoordinates = cards => (cards || []).map(card => ({
+          ...card,
+          evidence: (card.evidence || []).map(e => ({
+            ...e, where: [e.source || report.meta.source, e.sessionId, '#' + e.seq].join(' · '),
+          })),
+        }));
+        const meta = { ...report.meta, range: report.meta.rangeLabel || formatRange(report.meta.range), by: report.meta.model, edition: 'Magpie' };
+        return jsonResp({
+          ...report, meta, mirrors: withCoordinates(report.mirrors), society: withCoordinates(report.society), self: withCoordinates(report.self),
+          ai_side: { ...report.ai_side, mirrors: withCoordinates(report.ai_side?.mirrors) },
+          tooling: Object.fromEntries(Object.entries(report.tooling || {}).map(([key, card]) => [key, card && withCoordinates([card])[0]])),
+        });
+      }
+      if (sub === 'job' && method === 'GET') {
+        const job = activeJobId ? await magpieApi('job?id=' + encodeURIComponent(activeJobId)) : null;
+        return jsonResp(toSharedJob(job));
+      }
+      if (sub === 'job/resolve' && method === 'POST') {
+        const job = await magpieApi('job/resolve', { method: 'POST', body: { id: activeJobId, action: bodyObj.action } });
+        return jsonResp(toSharedJob(job));
+      }
+      if (sub === 'review' && method === 'POST') {
+        const range = bodyObj.range || { kind: 'days', days: bodyObj.days };
+        const job = await magpieApi('jobs', { method: 'POST', body: {
+          sources: bodyObj.sources || selectedAgents,
+          provider: bodyObj.provider ?? cachedState.settings?.provider ?? '',
+          rangeKind: range.kind, year: range.year, days: range.days,
+          since: range.from ? new Date(range.from + 'T00:00:00').getTime() : undefined,
+          until: range.to ? new Date(range.to + 'T23:59:59.999').getTime() : undefined,
+          intention: bodyObj.intention || '',
+          highlightsAndMaxims: bodyObj.highlightsAndMaxims !== false,
+          language: bodyObj.lang || hostLang,
+        } });
+        activeJobId = job.id;
+        return jsonResp({ ok: true, id: job.id }, 202);
+      }
+      if (sub === 'settings' && method === 'POST') {
+        const patch = { ...bodyObj };
+        if (patch.model) patch.provider = patch.model;
+        await magpieApi('settings', { method: 'POST', body: patch });
+        return jsonResp(toSharedState(await magpieApi('state')).settings);
+      }
+      if (sub === 'delete-review' && method === 'POST') {
+        await magpieApi('review?id=' + encodeURIComponent(bodyObj.id || ''), { method: 'DELETE' });
+        return jsonResp({ ok: true });
+      }
+      if (sub === 'delete-all' && method === 'POST') {
+        await magpieApi('data/clear', { method: 'POST', body: { confirm: 'DELETE_MELETE_MAGPIE' } });
+        return jsonResp({ ok: true });
+      }
+      if (sub === 'context' && method === 'GET') {
+        const where = parsed.searchParams.get('where') || '';
+        const [source, sessionId, seq] = where.split(' · ');
+        const context = await magpieApi('context', { method: 'POST', body: {
+          id: parsed.searchParams.get('id'), source, sessionId, seq: Number(seq?.slice(1)),
+        } });
+        return jsonResp({ found: Array.isArray(context.items), items: context.items?.map(item => ({ ...item, isTarget: item.seq === Number(seq?.slice(1)) })) });
+      }
+      if (sub === 'share/save' && method === 'POST') {
+        const filename = String(bodyObj.filename || '').replace(/-DSH-/g, '-Magpie-');
+        return jsonResp(await magpieApi('share/save', { method: 'POST', body: { ...bodyObj, filename } }));
+      }
+      if (sub === 'share/reveal' && method === 'POST') {
+        const filename = String(bodyObj.filename || '').replace(/-DSH-/g, '-Magpie-');
+        return jsonResp(await magpieApi('share/reveal', { method: 'POST', body: { filename } }));
+      }
+      if (sub === 'export/review' && method === 'POST') {
+        const res = await magpieApi(`export?id=${encodeURIComponent(bodyObj.id || '')}&hideProjects=${bodyObj.hideProjects ? '1' : '0'}&showVerifiedSources=${bodyObj.showVerifiedSources ? '1' : '0'}`);
+        return jsonResp({ ok: true, filename: res.filename });
+      }
+      return jsonResp({ error: 'not-found' }, 404);
+    } catch (err) {
+      return jsonResp({ error: err.message || String(err) }, 400);
+    }
+  };
+
+  window.__ModuleLoader__ = {
+    load(definition) {
+      const { React, createRoot } = window.MeleteReactRuntime;
+      const plugin = definition.factory(() => React);
+      let Page = null;
+      const subs = new Set();
+      plugin.apply({
+        effect() {},
+        locale: {
+          bind: () => () => '',
+          getSnapshot: () => ({ active: hostLang }),
+          subscribe: fn => { subs.add(fn); return () => subs.delete(fn); },
+        },
+        slots: {
+          inject: (slot, render) => { if (slot === 'main') render(); },
+          register: (_cfg, comp) => { Page = comp; },
+        },
+      });
+      const rootEl = document.getElementById('root') || document.body;
+      if (Page) createRoot(rootEl).render(React.createElement(Page));
+    },
+  };
+})();

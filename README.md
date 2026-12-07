@@ -6,6 +6,9 @@ Look back at how you and AI work together.
 
 Choose DSH, Codex, or both in Magpie and start a debrief. When multiple agents are selected, Stage 1 runs each agent in its own isolated scope to extract redacted summaries (raw histories never cross over), and Stage 2 merges them via your chosen synthesis lead. Source badges are recomputed deterministically from verified citations.
 
+
+The panel keeps your selected history sources and date range. For a partial run, you can keep the completed review and see which sources were available at the end of the report. An optional Magpie gateway provider polishes the public summary from the written analysis. The source agents continue to read their own history.
+
 ## Install and use
 
 Install from npm:

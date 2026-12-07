@@ -11,6 +11,8 @@
     "lib",
     "agent",
     "ui",
+    "dist",
+    "assets",
     "lens",
     "README.md",
     "LICENSE",
