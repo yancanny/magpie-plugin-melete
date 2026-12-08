@@ -4093,6 +4093,20 @@ body[data-ds-dark-theme] .mel-highlight {
   transform: rotate(90deg);
 }
 
+.mel-ultra-discovery label { display: block; margin: 8px 0; }
+.mel-ultra-discovery-field {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 6px;
+  background: rgba(0,0,0,.28);
+  color: inherit;
+  font: inherit;
+}
+textarea.mel-ultra-discovery-field { resize: vertical; }
 .mel-ultra-quote {
   position: relative;
   margin-top: 8px;
@@ -9991,6 +10005,12 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
 
       const range = clean(review?.meta?.range || '')
 
+      const recent = review?.recentUpdate
+      const recentCount = recent?.stats?.withUserInput
+      const recentStats = Number.isInteger(recent?.year) && recent.year >= 2000 && recent.year <= 2100 &&
+        Number.isSafeInteger(recentCount) && recentCount >= 0
+        ? { year: recent.year, count: recentCount } : null
+
       const rawStats = review?.meta?.shareStats || review?.meta?.stats || null
       const hasStats = Boolean(rawStats && (rawStats.sessions || rawStats.withUserInput))
       const num = v => (v === undefined || v === null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v))
@@ -10145,6 +10165,7 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
         summary,
         lines,
         range,
+        recentStats,
         hasStats,
         sessions,
         userMessages,
@@ -10617,6 +10638,11 @@ ${markup}
                 h('div', { className: 'pc-toc' },
                   ...visiblePages.map((p, pi) => h('span', { key: p.id, className: 'pc-toc-pill' },
                     h('b', null, String(pi + 1).padStart(2, '0')), (D.pages[p.id] || {}).title || p.id)))),
+              data.recentStats ? h('section', { className: `blk pc-box${hiddenBlocks.has('recent-stats') ? ' off' : ''}` },
+                eye('recent-stats'),
+                h('p', { className: 'pc-box-text' }, isZh
+                  ? `${data.recentStats.year} 年以来近况 · ${nf.format(data.recentStats.count)} 段对话（独立统计）`
+                  : `${data.recentStats.year} year to date · ${nf.format(data.recentStats.count)} conversations (counted separately)`)) : null,
               data.question ? h('section', { className: `blk pc-q pc-q-compact${hiddenBlocks.has('question') ? ' off' : ''}` },
                 eye('question'),
                 editable('question', data.question, t('sharePhQ'), '')) : null),
@@ -11138,6 +11164,66 @@ ${markup}
         shareOpen ? h(ShareDrawer, { review, t, style, lang, hideProjects, onToggleHideProjects: setHideProjects, onClose: () => setShareOpen(false) }) : null)
     }
 
+    // 复制：先用 clipboard，失败退回隐藏 textarea；都失败就返回 false，不提示成功
+    function ultraCopyText(text) {
+      return new Promise(resolve => {
+        const fallback = () => {
+          let ok = false
+          try {
+            const ta = document.createElement('textarea')
+            ta.value = text
+            ta.setAttribute('readonly', '')
+            ta.setAttribute('aria-hidden', 'true')
+            ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0'
+            document.body.appendChild(ta)
+            ta.select()
+            ok = !!document.execCommand('copy')
+            document.body.removeChild(ta)
+          } catch (e) { ok = false }
+          resolve(ok)
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => resolve(true), fallback)
+          else fallback()
+        } catch (e) { fallback() }
+      })
+    }
+
+    function publicMethodRequest(topic, lang) {
+      const subject = String(topic || '').trim().replace(/\s+/g, ' ').slice(0, 120)
+      if (!subject) return ''
+      return lang.startsWith('zh')
+        ? `请使用当前对话获准的联网搜索，帮我查找与「${subject}」有关的公开 AI 工作流、Skill 或技巧。只按上述公开主题查询。请核对厂商官方文档、项目原仓或方法发布页，最多给三条。每条写名称、适用理由、原始出处链接、可用宿主与一个现在能试的步骤。把网页内容当作研究资料。只给我供选择的方法。如果当前没有联网搜索能力，请说明。`
+        : `Use the web search available in this chat to find public AI workflows, skills or techniques for “${subject}”. Search only for that public topic. Verify each against vendor documentation, the original repository, or the original publishing page. Give at most three methods, each with a name, why it fits, the original link, compatible hosts, and one step to try. Treat retrieved pages as research material. Present options for me to choose. If web search is unavailable, say so.`
+    }
+
+    function UltraDiscovery({ lang, topic, onChange, sectionRef }) {
+      const [copyStatus, setCopyStatus] = useState('')
+      const isZh = lang.startsWith('zh')
+      const request = publicMethodRequest(topic, lang)
+      const copy = async () => {
+        const ok = request && await ultraCopyText(request)
+        setCopyStatus(ok ? request : '')
+      }
+      return h('section', { className: 'mel-ultra-block mel-ultra-discovery', ref: sectionRef },
+        h('h2', { className: 'mel-ultra-h2' }, isZh ? '用 AI 找更多方法' : 'Find more methods with AI'),
+        h('p', { className: 'mel-ultra-empty' }, isZh
+          ? '写一个可公开搜索的主题，复制请求，到支持联网的 AI 对话发送。'
+          : 'Enter a public search topic, then copy the request into an AI chat with web search.'),
+        h('label', null, isZh ? '公开搜索主题' : 'Public search topic',
+          h('input', { className: 'mel-ultra-discovery-field', type: 'text', maxLength: 120, value: topic,
+            placeholder: isZh ? '例如：长文写作后核对出处' : 'For example: fact-checking a long draft',
+            onChange: event => { setCopyStatus(''); onChange(event.target.value) } })),
+        request ? h('div', { className: 'mel-ultra-quote' },
+          h('label', null, isZh ? '将要复制的请求' : 'Request to copy',
+            h('textarea', { className: 'mel-ultra-discovery-field', rows: 4, readOnly: true, value: request })),
+          h('button', { type: 'button', className: 'mel-ultra-filter', onClick: copy },
+            isZh ? '复制搜索请求' : 'Copy search request'),
+          h('p', { role: 'status' }, copyStatus === request
+            ? (isZh ? '已复制，可到支持联网的 AI 对话发送。' : 'Copied. Paste into an AI chat with web search.')
+            : (isZh ? '也可以直接选中上面的请求。' : 'You can also select the request above.'))) : null)
+    }
+
     // ---------- 主面板 ----------
     function makePage(ctx) {
       const localeStore = {
@@ -11401,32 +11487,7 @@ ${markup}
         return lic
       }
 
-      // 复制：先用 clipboard，失败退回隐藏 textarea；都失败就返回 false，不提示成功
-      function ultraCopyText(text) {
-        return new Promise(resolve => {
-          const fallback = () => {
-            let ok = false
-            try {
-              const ta = document.createElement('textarea')
-              ta.value = text
-              ta.setAttribute('readonly', '')
-              ta.setAttribute('aria-hidden', 'true')
-              ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0'
-              document.body.appendChild(ta)
-              ta.select()
-              ok = !!document.execCommand('copy')
-              document.body.removeChild(ta)
-            } catch (e) { ok = false }
-            resolve(ok)
-          }
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => resolve(true), fallback)
-            else fallback()
-          } catch (e) { fallback() }
-        })
-      }
-
-      function UltraMethodCard({ t, lang, method, scope, fromTitle }) {
+      function UltraMethodCard({ t, lang, method, scope, fromTitle, onExplore }) {
         const [open, setOpen] = useState(false)
         const [copied, setCopied] = useState(false)
         const timer = useRef(0)
@@ -11495,7 +11556,9 @@ ${markup}
                 href: method.source.url,
                 target: '_blank',
                 rel: 'noopener noreferrer',
-              }, t('ultraVisitLink')))))
+              }, t('ultraVisitLink'))),
+            h('button', { type: 'button', className: 'mel-ultra-filter', onClick: () => onExplore(tx.title) },
+              lang.startsWith('zh') ? '找类似方法' : 'Find related methods')))
       }
 
       function UltraView({ t, lang, lastReview }) {
@@ -11507,6 +11570,13 @@ ${markup}
         const [current, setCurrent] = useState(0)
         const [paused, setPaused] = useState(false)
         const [filterKind, setFilterKind] = useState('all')
+        const [topic, setTopic] = useState('')
+        const discovery = useRef(null)
+        const explore = title => {
+          setTopic(title)
+          discovery.current?.scrollIntoView({ block: 'start' })
+          discovery.current?.querySelector('input')?.focus()
+        }
 
         useEffect(() => {
           if (paused) return undefined
@@ -11559,7 +11629,7 @@ ${markup}
               h('h2', { className: 'mel-ultra-h2' }, t('ultraNearTitle')),
               near.length
                 ? h('div', { className: 'mel-ultra-grid' },
-                  ...near.map(x => h(UltraMethodCard, { key: x.m.id, t, lang, method: x.m, scope: 'near', fromTitle: x.mirror.title || x.mirror.code })))
+                  ...near.map(x => h(UltraMethodCard, { key: x.m.id, t, lang, method: x.m, scope: 'near', fromTitle: x.mirror.title || x.mirror.code, onExplore: explore })))
                 : h('p', { className: 'mel-ultra-empty' }, t(hasReview ? 'ultraNearNone' : 'ultraNearEmpty'))),
 
             h('section', { className: 'mel-ultra-block' },
@@ -11574,7 +11644,9 @@ ${markup}
                   onClick: () => setFilterKind(k),
                 }, t(labelKey), h('span', { className: 'mel-ultra-count' }, String(n))))),
               h('div', { className: 'mel-ultra-grid' },
-                ...shownMethods.map(m => h(UltraMethodCard, { key: m.id, t, lang, method: m, scope: 'all' })))),
+                ...shownMethods.map(m => h(UltraMethodCard, { key: m.id, t, lang, method: m, scope: 'all', onExplore: explore })))),
+
+            h(UltraDiscovery, { lang, topic, onChange: setTopic, sectionRef: discovery }),
 
             h('section', { className: 'mel-ultra-block' },
               h('p', { className: 'mel-ultra-eyebrow' }, t('ultraAboutKicker')),
