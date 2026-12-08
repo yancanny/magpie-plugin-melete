@@ -297,12 +297,16 @@ test('shared panel preserves the selected range and source through an offline su
   let app;
   try {
     const history = path.join(root, 'history');
-    const range = await fixtures(history);
+    const range = await fixtures(history, 'dsh', new Date(2026, 11, 31, 12).getTime());
+    const recent = path.join(root, 'recent');
+    await fixtures(recent, 'dsh', new Date(2027, 0, 2, 12).getTime());
+    await fs.cp(path.join(recent, 'project'), path.join(history, 'recent'), { recursive: true });
     const provider = 'fixture-provider';
     const calls = [];
     let gatewayCalls = 0;
     app = await startServer({
       port: 0, dataDir: path.join(root, 'data'), writeBootstrap: false,
+      currentTime: () => new Date(2027, 0, 15, 12).getTime(),
       agents: () => [{ id: 'dsh', available: true, applied: true }, { id: 'codex', available: false, applied: true }],
       providers: () => ({ providers: [{ id: provider, name: 'Fixture' }], gateway: '127.0.0.1:12345' }),
       scopeFactory: options => { calls.push(options); return new HistoryScope({ ...options, root: history }); },
@@ -331,9 +335,10 @@ test('shared panel preserves the selected range and source through an offline su
       return res.json();
     };
     assert.deepEqual((await request('state')).selectedAgents, ['dsh']);
+    assert.match((await request('state')).lensVersion, /^\d+\.\d+\.\d+$/);
     await request('settings', { agents: ['dsh', 'codex'], provider });
     assert.deepEqual((await request('state')).selectedAgents, ['dsh', 'codex']);
-    await request('review', { range: { kind: 'year', year: new Date(range.since).getFullYear() }, lang: 'fr', highlightsAndMaxims: false });
+    await request('review', { range: { kind: 'year', year: new Date(range.since).getFullYear(), includeRecentYtd: true }, lang: 'fr', highlightsAndMaxims: false });
     let job;
     for (let i = 0; i < 100; i++) {
       job = await request('job');
@@ -350,6 +355,9 @@ test('shared panel preserves the selected range and source through an offline su
     assert.deepEqual(review.meta.requestedSources, ['dsh', 'codex']);
     assert.deepEqual(review.meta.sources, ['dsh']);
     assert.equal(review.meta.summaryProviderUnavailable, true);
+    assert.equal(review.meta.stats.shareStats.withUserInput, 2);
+    assert.equal(review.recentUpdate.year, 2027);
+    assert.equal(review.recentUpdate.stats.withUserInput, 2);
     assert.equal(gatewayCalls, 1);
     const evidence = review.mirrors[0].evidence[0];
     const context = await request('context?id=' + finished.reviewId + '&where=' + encodeURIComponent(evidence.where));

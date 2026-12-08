@@ -75,6 +75,7 @@
     return {
       version: s.version || '0.3.0',
       edition: 'Magpie',
+      lensVersion: s.lensVersion || '',
       models: models.map(m => m.id),
       model: currentModel,
       agents: s.agents || [],
@@ -153,6 +154,7 @@
           sources: bodyObj.sources || selectedAgents,
           provider: bodyObj.provider ?? cachedState.settings?.provider ?? '',
           rangeKind: range.kind, year: range.year, days: range.days,
+          includeRecentYtd: Boolean(range.includeRecentYtd),
           since: range.from ? new Date(range.from + 'T00:00:00').getTime() : undefined,
           until: range.to ? new Date(range.to + 'T23:59:59.999').getTime() : undefined,
           intention: bodyObj.intention || '',

@@ -1,8 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-export async function fixtures(root, source = 'dsh') {
-  const now = Date.now();
+export async function fixtures(root, source = 'dsh', now = Date.now()) {
   for (let n = 1; n <= 2; n++) {
     const dir = path.join(root, source === 'dsh' ? `project/session-${n}` : 'sessions/2026/11/12');
     await fs.mkdir(dir, { recursive: true });
