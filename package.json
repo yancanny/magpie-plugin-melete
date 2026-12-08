@@ -1,36 +1,13 @@
 {
   "name": "magpie-plugin-melete",
-  "version": "0.2.0",
-  "description": "Melete：请源 Agent 回看你们如何一起做事。",
+  "version": "0.3.0",
+  "description": "Melete for Magpie by yancanny — AI collaboration debriefs in the sidebar（Magpie 侧栏 AI 协作复盘）",
   "type": "module",
   "main": "index.mjs",
   "license": "Apache-2.0",
   "author": "Yan Canny",
-  "files": [
-    "index.mjs",
-    "lib",
-    "agent",
-    "ui",
-    "dist",
-    "assets",
-    "lens",
-    "README.md",
-    "LICENSE",
-    "NOTICE",
-    "page/index.html",
-    "page/boot.js",
-    "page/boot.css",
-    "page/icon.svg",
-    "README.zh-CN.md",
-    "README.es.md"
-  ],
-  "keywords": [
-    "magpie",
-    "magpie-plugin",
-    "magpie-page",
-    "opencode-plugin",
-    "melete"
-  ],
+  "files": ["index.mjs", "lib", "agent", "ui", "dist", "assets", "lens", "README.md", "LICENSE", "NOTICE", "page/index.html", "page/boot.js", "page/boot.css", "page/icon.svg", "README.zh-CN.md", "README.es.md", "README.ja.md", "README.fr.md", "README.de.md", "README.ru.md", "README.pt.md", "docs/demo", "CHANGELOG.md"],
+  "keywords": ["magpie", "magpie-plugin", "magpie-page", "opencode-plugin", "melete", "melete-ai-review", "debrief", "ai-collaboration", "ai-retrospective", "AI复盘", "AI协作"],
   "engines": {
     "node": ">=24"
   },

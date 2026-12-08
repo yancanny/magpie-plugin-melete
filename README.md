@@ -1,13 +1,28 @@
 # Melete for Magpie
 
-English | [简体中文](README.zh-CN.md) | [Español](README.es.md)
+[简体中文](README.zh-CN.md) · English · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
-Look back at how you and AI work together.
+Reflect on how you work with AI. After installing, open Melete Debrief in the Magpie sidebar.
 
-Choose DSH, Codex, or both in Magpie and start a debrief. When multiple agents are selected, Stage 1 runs each agent in its own isolated scope to extract redacted summaries (raw histories never cross over), and Stage 2 merges them via your chosen synthesis lead. Source badges are recomputed deterministically from verified citations.
+**In your AI agent chat, say**
 
+```text
+Help me install magpie-plugin-melete from npm for Magpie.
+```
 
-The panel keeps your selected history sources and date range. For a partial run, you can keep the completed review and see which sources were available at the end of the report. An optional Magpie gateway provider polishes the public summary from the written analysis. The source agents continue to read their own history.
+**Four editions**
+
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete)
+
+All four editions share the four-mirror framework: how you use AI, how AI performed, social interaction, and self-observation.
+
+### Fictional example
+
+![Fictional example · Melete](docs/demo/en.png)
+
+- **I tried to cut a meeting and ended up rehearsing five conversations with AI.**
+- **I ran an A/B test overnight. The agent had set up both groups the same way.**
+- **Turn your workflow into a Skill** · **Ask AI to quiz you after studying**
 
 ## Install and use
 

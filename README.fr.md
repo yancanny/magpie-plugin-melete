@@ -1,0 +1,27 @@
+# Melete for Magpie
+
+[简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · Français · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
+
+Reviens sur ta façon de travailler avec l’IA. Après l’installation, ouvre le bilan Melete dans la barre latérale de Magpie.
+
+**Dans le chat de ton agent IA, écris**
+
+```text
+Aide-moi à installer magpie-plugin-melete depuis npm pour Magpie.
+```
+
+**Quatre versions**
+
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete)
+
+Les quatre versions examinent les mêmes aspects : ton usage de l’IA, ce qu’elle a fait, les interactions sociales et l’observation de soi.
+
+### Exemple fictif
+
+![Exemple fictif · Melete](docs/demo/fr.png)
+
+- **Je voulais annuler une réunion. J’ai fini par en préparer cinq avec l’IA.**
+- **Le test A/B a tourné toute la nuit avec les mêmes réglages pour les deux groupes.**
+- **Transforme ta méthode en Skill** · **Demande à l’IA de te faire passer un quiz**
+
+[English](README.md)

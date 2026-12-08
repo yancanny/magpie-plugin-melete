@@ -1,10 +1,28 @@
 # Melete for Magpie
 
-[English](README.md) | 简体中文 | [Español](README.es.md)
+简体中文 · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
-回看你和 AI 是怎么一起做事的。
+回看你和 AI 怎么一起做事。 安装后打开 Magpie 侧栏的「Melete 复盘」。
 
-在 Magpie 中单选或多选 DSH、Codex，点击「开始复盘」。单选时由该 Agent 在受限环境中只读回顾自己的记录；多选时进入两阶段隔离架构——阶段一各 Agent 独立提炼脱敏结构化摘要（原始聊天记录绝不跨家混读），阶段二由选定汇总主笔在不带历史工具的情况下合并，并由本地服务端按通过校验的出处重算来源徽标。无需选择具体会话，也无需开启 Magpie 对话录制。
+**在你的 AI Agent 对话中，说**
+
+```text
+帮我给 Magpie 安装 npm 上的 magpie-plugin-melete。
+```
+
+**四个版本**
+
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete)
+
+四版共用「四域镜」，回看你的用法、AI 的表现、社会互动和自我观察。
+
+### 虚构示例
+
+![虚构示例 · Melete](docs/demo/zh.png)
+
+- **为了少开会，我和 AI 开了一场更长的会。**
+- **我跑了一夜 A/B，早上发现它把两组设成了一样。**
+- **把你的做法写成 Skill** · **学完之后，让 AI 出题考你**
 
 ## 安装与使用
 

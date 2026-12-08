@@ -73,7 +73,9 @@
     const currentModel = s.settings?.provider || agentModels.filter(m => selectedAgents.includes(m.id)).map(m => m.name).join(' + ');
     if (s.job?.id) activeJobId = s.job.id;
     return {
-      version: s.version || '0.3.0',
+      version: s.version || '',
+      updateKey: s.updateKey,
+      updateChannel: s.updateChannel,
       edition: 'Magpie',
       lensVersion: s.lensVersion || '',
       models: models.map(m => m.id),
@@ -83,6 +85,7 @@
       selectedAgents,
       settings: {
         language: s.settings?.language || 'auto',
+        checkUpdatesOnOpen: s.settings?.checkUpdatesOnOpen === true,
         style: s.settings?.style || 'auto',
         theme: s.settings?.theme || 'auto',
         occasionalSwitch: s.settings?.occasionalSwitch !== false,
@@ -163,6 +166,9 @@
         } });
         activeJobId = job.id;
         return jsonResp({ ok: true, id: job.id }, 202);
+      }
+      if (sub === 'check-update' && method === 'POST') {
+        return jsonResp(await magpieApi('check-update', { method: 'POST', body: bodyObj }));
       }
       if (sub === 'settings' && method === 'POST') {
         const patch = { ...bodyObj };

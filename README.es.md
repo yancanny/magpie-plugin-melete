@@ -1,12 +1,28 @@
-# Melete para Magpie
+# Melete for Magpie
 
-[English](README.md) | [简体中文](README.zh-CN.md) | Español
+[简体中文](README.zh-CN.md) · [English](README.md) · Español · [日本語](README.ja.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
-Revisa cómo trabajáis tú y la IA.
+Revisa cómo trabajas con la IA. Tras la instalación, abre Melete Debrief en la barra lateral de Magpie.
 
-Elige DSH, Codex o ambos en Magpie e inicia una revisión. El agente elegido consulta su propio historial mediante herramientas restringidas; Melete presenta las observaciones en tarjetas y comprueba sus citas. No necesitas seleccionar sesiones individuales ni activar la grabación de conversaciones de Magpie.
+**En el chat de tu agente de IA, escribe**
 
-Si eliges ambos, cada uno revisa su historial por separado. Después, el agente que elijas reúne los resúmenes anonimizados y Melete vuelve a comprobar de dónde salió cada cita.
+```text
+Ayúdame a instalar magpie-plugin-melete desde npm para Magpie.
+```
+
+**Cuatro versiones**
+
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete)
+
+Las cuatro versiones comparten un marco de cuatro espejos: cómo usas la IA, cómo actuó, la interacción social y la autoobservación.
+
+### Ejemplo ficticio
+
+![Ejemplo ficticio · Melete](docs/demo/es.png)
+
+- **Quería cancelar una reunión y acabé ensayando cinco conversaciones.**
+- **Dejé una prueba A/B toda la noche. Ambos grupos tenían la misma configuración.**
+- **Convierte tu método en una Skill** · **Pídele a la IA que te ponga a prueba**
 
 ## Instalación y uso
 

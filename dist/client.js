@@ -11710,6 +11710,33 @@ ${markup}
           (t('makerLetterSign') || t('letterSign')) ? h('div', { className: 'mel-letter-sign', style: { marginTop: 32, textAlign: 'right', color: 'var(--t2)', fontSize: 13, fontStyle: 'italic' } }, t('makerLetterSign') || t('letterSign')) : null)
       }
 
+      const updateLabels = {
+        zh: ['Melete 有新版', '查看更新说明', '稍后提醒', '检查更新', '打开面板时检查更新', '正在检查…', '已是当前渠道的最新版', '暂时无法核实发布版本', '本机开发副本或安装来源未核实'],
+        en: ['Melete update available', 'Release notes', 'Remind me later', 'Check for updates', 'Check for updates when opening Melete', 'Checking…', 'You have the latest release for this channel', 'Could not verify the published version', 'Local copy or unverified installation source'],
+        ja: ['Melete の新バージョン', 'リリースノート', '後で通知', '更新を確認', '開くときに更新を確認', '確認中…', 'この配布元の最新版です', '公開バージョンを確認できません', 'ローカル版または配布元未確認'],
+        es: ['Hay una versión nueva de Melete', 'Notas de la versión', 'Recordar más tarde', 'Buscar actualizaciones', 'Buscar actualizaciones al abrir Melete', 'Comprobando…', 'Tienes la última versión de este canal', 'No se pudo verificar la versión publicada', 'Copia local u origen de instalación sin verificar'],
+        fr: ['Une mise à jour de Melete est disponible', 'Notes de version', 'Me le rappeler plus tard', 'Rechercher des mises à jour', 'Vérifier les mises à jour à l’ouverture de Melete', 'Vérification…', 'Votre version est à jour sur ce canal', 'Version publiée impossible à vérifier', 'Copie locale ou source d’installation non vérifiée'],
+        de: ['Melete-Update verfügbar', 'Versionshinweise', 'Später erinnern', 'Nach Updates suchen', 'Beim Öffnen nach Updates suchen', 'Wird geprüft…', 'Sie nutzen die neueste Version dieses Kanals', 'Die veröffentlichte Version konnte nicht geprüft werden', 'Lokale Kopie oder ungeprüfte Installationsquelle'],
+        ru: ['Доступно обновление Melete', 'Список изменений', 'Напомнить позже', 'Проверить обновления', 'Проверять при открытии Melete', 'Проверка…', 'Установлена последняя версия этого канала', 'Не удалось проверить опубликованную версию', 'Локальная копия или неизвестный источник установки'],
+        pt: ['Há uma nova versão do Melete', 'Notas da versão', 'Lembrar mais tarde', 'Verificar atualizações', 'Verificar atualizações ao abrir o Melete', 'A verificar…', 'Tem a versão mais recente deste canal', 'Não foi possível confirmar a versão publicada', 'Cópia local ou origem de instalação não verificada'],
+      }
+
+      function updateCache(key, value) {
+        try {
+          const storageKey = 'melete.update.' + key
+          if (value !== undefined) localStorage.setItem(storageKey, JSON.stringify(value))
+          else return JSON.parse(localStorage.getItem(storageKey) || 'null')
+        } catch { return null }
+      }
+
+      function updateLink(info, edition) {
+        if (!/^\d+\.\d+\.\d+$/.test(info?.latest)) return ''
+        const repo = edition === 'Magpie' ? 'magpie-plugin-melete'
+          : edition === 'Antigravity' ? 'agy-plugin-melete' : 'dsh-plugin-melete'
+        const root = 'https://github.com/yancanny/' + repo + '/releases'
+        return [root, root + '/tag/v' + info.latest, root + '/tag/' + info.latest].includes(info.url) ? info.url : ''
+      }
+
       return function MeletePage() {
         useEffect(ensureStyle, [])
         const dshLang = useSyncExternalStore(localeStore.subscribe, localeStore.get)
@@ -11746,6 +11773,9 @@ ${markup}
         const [showIntention, setShowIntention] = useState(false)
         const [doc, setDoc] = useState('')
         const [notice, setNotice] = useState('')
+        const [updateInfo, setUpdateInfo] = useState(null)
+        const [updateBusy, setUpdateBusy] = useState(false)
+        const [snoozedUpdate, setSnoozedUpdate] = useState('')
         const [settingsHint, setSettingsHint] = useState('')
         // 众声卡片的随机顺序：每次打开插件洗一次牌，这次浏览里保持不变
         const [voiceSeed] = useState(() => Math.floor(Math.random() * 2147483647))
@@ -11774,6 +11804,40 @@ ${markup}
         const [savingSettings, setSavingSettings] = useState(false)
         const settings = (state && state.settings) || { language: 'auto', style: 'auto', occasionalSwitch: true, defaultDays: 14 }
         const lang = settings.language === 'auto' ? (TERMS[dshLang] ? dshLang : 'en') : settings.language
+        const [updateTitle, updateNotes, remindLater, checkUpdate, checkOnOpen, checkingUpdate, currentRelease, updateUnavailable, localRelease] = updateLabels[lang] || updateLabels.en
+        const updateKey = state?.updateKey
+        const checkAutomatically = settings.checkUpdatesOnOpen === true
+        const checkPluginUpdate = async (mode) => {
+          if (!updateKey) return
+          setUpdateBusy(true)
+          try {
+            const result = await api('/check-update', { mode })
+            setUpdateInfo(result)
+            updateCache(updateKey, result)
+            if (mode === 'manual') {
+              setSnoozedUpdate('')
+              updateCache(updateKey + '.later', null)
+            }
+          } catch {
+            const result = { status: 'unavailable', checkedAt: Date.now() }
+            setUpdateInfo(result)
+            updateCache(updateKey, result)
+          } finally { setUpdateBusy(false) }
+        }
+        useEffect(() => {
+          if (!updateKey) return
+          const cached = updateCache(updateKey)
+          const fresh = cached?.checkedAt && Date.now() - cached.checkedAt < 86400000
+          const later = updateCache(updateKey + '.later')
+          setSnoozedUpdate(later?.until > Date.now() ? later.version : '')
+          setUpdateInfo(fresh ? cached : null)
+          if (checkAutomatically && state.updateChannel !== 'local' && !fresh) checkPluginUpdate('auto')
+        }, [updateKey, checkAutomatically])
+        const releaseLink = updateInfo?.status === 'available' ? updateLink(updateInfo, state?.edition) : ''
+        const releaseStatus = updateBusy ? checkingUpdate : releaseLink ? updateTitle
+          : updateInfo?.status === 'current' ? currentRelease
+          : updateInfo?.status === 'unavailable' ? updateUnavailable
+          : state?.updateChannel === 'local' ? localRelease : ''
         const baseT = makeT(lang)
         const t = (key, vars) => (key === '__term' ? (TERMS[lang] || TERMS.en) : baseT(key, vars))
         let style = settings.style === 'auto'
@@ -12049,6 +12113,15 @@ ${markup}
                     onClick: () => setConfirmDelAll(true),
                   }, t('deleteAll'))),
               h('label', null, t('settingsAbout')), h('p', { className: 'mel-sub', style: { margin: 0 } }, t('aboutText', { v: state.version, ed: state.edition || '', lv: state.lensVersion || (lang === 'zh' ? '图谱版本未核实' : 'unverified') })),
+              updateKey ? h('label', null, checkUpdate) : null,
+              updateKey ? h('div', { className: 'mel-btns', style: { flexWrap: 'wrap', gap: 8 } },
+                h('button', { type: 'button', className: 'mel-btn', disabled: updateBusy || state.updateChannel === 'local',
+                  onClick: () => checkPluginUpdate('manual') }, checkUpdate),
+                state.updateChannel !== 'local' ? h('label', null,
+                  h('input', { type: 'checkbox', checked: checkAutomatically, onChange: e => saveSetting({ checkUpdatesOnOpen: e.target.checked }) }),
+                  ' ', checkOnOpen) : null,
+                releaseStatus ? h('span', { className: 'mel-sub', role: 'status' }, releaseStatus) : null,
+                releaseLink ? h('a', { className: 'mel-ultra-link', href: releaseLink, target: '_blank', rel: 'noopener noreferrer' }, updateNotes) : null) : null,
               h('label', null, t('projectRepo')),
               h('div', { style: { wordBreak: 'break-all', minWidth: 0 } },
                 h('a', { className: 'mel-ultra-link', style: { wordBreak: 'break-all' }, href: REPO_URL, target: '_blank', rel: 'noopener noreferrer' }, REPO_URL)),
@@ -12223,6 +12296,14 @@ ${markup}
                     onClick: () => setIntention(v => (v.includes(c) ? v.replace(c, '').replace(/^[；;\s]+|[；;\s]+$/g, '') : (v ? `${v}；${c}` : c))),
                   }, c))),
                   h('textarea', { value: intention, placeholder: t('intentionPlaceholder'), maxLength: 500, onChange: e => setIntention(e.target.value) }))) : null),
+            releaseLink && updateInfo.latest !== snoozedUpdate ? h('details', { className: 'mel-adv-box' },
+              h('summary', { className: 'mel-adv-head' }, updateTitle + ' · ' + updateInfo.current + ' → ' + updateInfo.latest),
+              h('div', { className: 'mel-adv-body mel-btns' },
+                h('a', { className: 'mel-ultra-link', href: releaseLink, target: '_blank', rel: 'noopener noreferrer' }, updateNotes),
+                h('button', { type: 'button', className: 'mel-btn', onClick: () => {
+                  setSnoozedUpdate(updateInfo.latest)
+                  updateCache(updateKey + '.later', { version: updateInfo.latest, until: Date.now() + 86400000 })
+                } }, remindLater))) : null,
             h('div', { className: 'mel-note' },
               h(LockIcon),
               h('span', null, t('privacyNote', { model: model || '—' }))))
