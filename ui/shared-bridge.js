@@ -80,15 +80,16 @@
     if (s.job?.id) activeJobId = s.job.id;
     return {
       version: s.version || '',
-      release: s.release || '2026.12.09 · Kairos Pro',
+      release: s.release || '2026.12.10 · Kairos Pro',
       packageName: s.packageName || 'magpie-plugin-melete',
       platform: s.platform || '',
       updateKey: s.updateKey,
       updateChannel: s.updateChannel,
       edition: 'Magpie',
       lensVersion: s.lensVersion || '',
-      framework: s.framework || { id: 'melete-lens', name: { zh: '照见图谱', en: 'Lens' }, version: s.lensVersion || '' },
+      framework: s.framework || { id: 'melete-lens', name: { zh: '照见图谱', en: 'Lens', ko: '조견 도표' }, version: s.lensVersion || '' },
       changelog: s.changelog || '',
+      changelogs: s.changelogs || null,
       models: models.map(m => m.id),
       model: currentModel,
       agents: s.agents || [],

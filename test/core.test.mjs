@@ -348,3 +348,92 @@ test('model changes are linked to individual replies and conflicting turn metada
     await fs.rm(root, { recursive: true, force: true });
   }
 });
+
+
+test('Magpie supports Korean settings, 9-language changelogs, and short-ref [E01] joint synthesis with anti-cross-ref check', async () => {
+  const { existsSync, readFileSync } = await import('node:fs');
+  const { dirname, join } = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const { buildSynthesisPrompt } = await import('../lib/review.mjs');
+
+  const pkgRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
+  assert.equal(existsSync(join(pkgRoot, 'CHANGELOG.md')), true);
+  assert.match(readFileSync(join(pkgRoot, 'CHANGELOG.md'), 'utf8'), /0\.3\.1/);
+  for (const code of ['zh', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt']) {
+    const file = join(pkgRoot, 'changelog', `${code}.md`);
+    assert.equal(existsSync(file), true, `missing Magpie changelog/${code}.md`);
+    assert.match(readFileSync(file, 'utf8'), /0\.3\.1/);
+  }
+
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'melete-magpie-ko-'));
+  try {
+    await settings({ language: 'ko' }, dir);
+    assert.equal((await settings(null, dir)).language, 'ko');
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+
+  const stage1 = {
+    dsh: {
+      scope: 'DSH',
+      coverage: { total: 1, included: 1, readSessions: 1, messages: 1, readMessages: 1, clippedMessages: 0, unreadable: 0, capped: false, sessions: [] },
+      readSessionIds: ['s1'],
+      mirrors: [{
+        dimension: 'H1.1', title: 'Clear spec', body: 'Wrote clear spec.',
+        evidence: [{ source: 'dsh', sessionId: 's1', seq: 1, who: 'user', quote: 'Please write a clear specification first' }],
+      }],
+      ai_side: { mirrors: [], note_to_ai: '' },
+      society: [], self: [], advice: { H: [], A: [], S: [], I: [] }, chapterQuestions: {}, experiments: [], limitations: [],
+    },
+    codex: {
+      scope: 'Codex',
+      coverage: { total: 1, included: 1, readSessions: 1, messages: 1, readMessages: 1, clippedMessages: 0, unreadable: 0, capped: false, sessions: [] },
+      readSessionIds: ['s2'],
+      mirrors: [{
+        dimension: 'H2.1', title: 'Verified build', body: 'Ran tests.',
+        evidence: [{ source: 'codex', sessionId: 's2', seq: 2, who: 'user', quote: 'Run unit tests before reporting done' }],
+      }],
+      ai_side: { mirrors: [], note_to_ai: '' },
+      society: [], self: [], advice: { H: [], A: [], S: [], I: [] }, chapterQuestions: {}, experiments: [], limitations: [],
+    },
+  };
+  stage1.dsh.self.push({
+    dimension: 'I1', title: 'Private observation', body: 'Private detail',
+    evidence: [{ source: 'dsh', sessionId: 's1', seq: 98, who: 'user', quote: 'PRIVATE_CONTEXT' }],
+  });
+  const isolatedPrompt = buildSynthesisPrompt({ stage1BySource: stage1, synthesizer: 'dsh', isolateSelfObservation: true });
+  assert.doesNotMatch(isolatedPrompt, /PRIVATE_CONTEXT/);
+  const prompt = buildSynthesisPrompt({ stage1BySource: stage1, synthesizer: 'dsh', language: 'ko' });
+  assert.match(prompt, /한국어/);
+  assert.match(prompt, /"id":"E01"/);
+  assert.match(prompt, /"ref":"E02"/);
+
+  const joint = parseJointReview(JSON.stringify({
+    title: 'Joint KO', prelude: 'Summary', scope: 'Both',
+    mirrors: [
+      {
+        dimension: 'H1.1', title: 'Valid short ref card', body: 'Combined body.',
+        evidence: [
+          { id: 'E01', hint: 'clear' },
+          { id: 'E02', hint: 'tests' },
+        ],
+      },
+      {
+        dimension: 'H2.2', title: 'Cross-ref card must be dropped', body: 'Bad.',
+        evidence: [
+          { id: 'E01', hint: 'tests' }, // E01 paired with E02's hint!
+          { id: 'E01', hint: 'cl' },
+          { source: 'dsh', sessionId: 's1', seq: 98, quote: 'PRIVATE_CONTEXT' },
+        ],
+      },
+    ],
+    ai_side: { mirrors: [], note_to_ai: '', notesBySource: {} },
+    society: [], self: [], advice: { H: [], A: [], S: [], I: [] }, question: 'Next?', chapterQuestions: {}, experiments: [], limitations: [],
+  }), stage1, { isolateSelfObservation: true, sources: ['dsh', 'codex'] });
+
+  assert.equal(joint.mirrors.length, 1);
+  assert.equal(joint.mirrors[0].title, 'Valid short ref card');
+  assert.deepEqual(joint.mirrors[0].sources, ['dsh', 'codex']);
+  assert.equal(joint.mirrors[0].evidence[0].quote, 'Please write a clear specification first');
+  assert.equal('id' in joint.mirrors[0].evidence[0], false);
+});

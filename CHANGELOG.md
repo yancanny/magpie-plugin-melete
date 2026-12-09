@@ -1,11 +1,17 @@
 # Changelog
 
+## 0.3.1 — 2026.12.10
+
+- Review references are checked against their source text before saving. The in-app changelog uses English if the selected translation is unavailable.
+- Ensure the local exports directory exists before revealing or opening it, falling back to the exports directory if a target file was moved or removed.
+- Add complete Korean (`한국어`) support across the interface, sidebar entry (`복기`), review prompts, 16-method catalog, offline interactive HTML export, and all 62 Voices entries.
+- Add 9-language built-in changelogs (`CHANGELOG.md` + `changelog/<lang>.md`) that automatically match your active plugin language and fall back to English.
+- Smooth the Sun/Moon sky orbit into a continuous arc with horizon fade-in/out, eliminating noon/midnight jumps and 6:00/18:00 hard cuts.
+- Speed up review generation with memory-only short evidence references (`[E01]` + short anchor verification, backward compatible), shared prefix ordering across the three public domains for provider Prefix Cache (keeping Self-observation strictly user-only), and local incremental session digest caching (cleared on Delete All).
+
 ## 0.3.0 — 2026.12.09 Kairos Pro
 
-- Review one selected source or combine DSH and Codex. Each source agent reviews its own accessible history with source-linked citations.
-- Streamline the home screen with an interactive Time Capsule (horizontal year ruler with Jan–Feb YTD indicator) and a Model Capsule for switching the summary provider with lightweight model guidance.
-- Follow live source-review progress and session activity through the eight civilization dials in the "Entering Time-Space" transition.
-- Unify sharing and export into a single panel with "Export detailed interactive HTML", default-on Self-observation checkbox (with sealed envelope and toast reminder), and cross-platform folder reveal on Windows (`explorer.exe /select,` with exit-code handling), macOS, and Linux.
-- Quiet the background (remove drifting quote banners and mouse-fleeing creatures, keep full home architecture and clickable Sun/Moon lore) and align the default 75/25 Random civilization theme.
-- Upgrade About to a three-layer display (release codename, package version, replaceable framework metadata), render the built-in Changelog directly from `CHANGELOG.md` (up to 10 recent releases), and keep plugin update checks in About.
-- Browse nine localized GitHub introductions, including Korean, with fictional review examples.
+- Review one selected source or combine DSH and Codex with isolated source reading and source-linked citations.
+- Streamline the home screen with an interactive Time Capsule, Model Capsule for switching the summary provider, and the eight-civilization "Entering Time-Space" transition.
+- Unify sharing and export into a single panel with "Export detailed interactive HTML", default-on Self-observation checkbox, and cross-platform folder reveal on Windows, macOS, and Linux.
+- Quiet the background and align the default 75/25 Random civilization theme, three-layer About display, and built-in Changelog reader.

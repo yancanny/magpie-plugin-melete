@@ -4,6 +4,8 @@
 
 Schau zurück, wie du mit KI arbeitest. Öffne nach der Installation den Melete-Rückblick in der Seitenleiste von Magpie.
 
+Die Oberfläche und das integrierte Änderungsprotokoll sind in neun Sprachen verfügbar, darunter Koreanisch (한국어).
+
 **Schreib in den Chat deines KI-Agenten**
 
 ```text
