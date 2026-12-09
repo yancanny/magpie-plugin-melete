@@ -24,7 +24,7 @@ window.__ModuleLoader__.load({
   intentionLabel: '这段时间你在意什么？',
   intentionHint: '可以不填。写了意图，复盘才会给出小实验。',
   intentionPlaceholder: '你希望复盘时更看重什么？可以在这里告诉我。此处可以不填写。',
-  chips: '想更高效|想学会新东西|想保住自己的文风|想让交出去的东西更可靠|只是想看看',
+  chips: '想更高效|想学会新东西|想保住自己的文风|想让交出去的东西更可靠',
   rangeLabel: '回看',
   r7: '7 天', r30: '30 天', r90: '90 天', r365: '1 年', rAll: '全部', rCustom: '手选日期',
   rFrom: '从', rTo: '到',
@@ -44,7 +44,6 @@ window.__ModuleLoader__.load({
   privacyNote: "在本机从所选记录摘取你的发言、AI 回复和必要的工具线索，替换邮箱、电话和密钥后，由 DSH 当前模型（{model}）处理。",
   noModel: 'DSH 里还没有可用的模型，先在 DSH 里选一个模型。',
   run1: '翻开本机的记录', run2: '{model} 正在读，正在写', run3: '装订成册',
-  runHint: '通常要一两分钟。去倒杯水，回来就好了。',
   'error.no-records': '这段时间没有找到你亲手输入的会话。换一个更长的时间范围再试试。',
   'error.no-model': 'DSH 里还没有可用的模型，先在 DSH 里选一个模型。',
   'error.empty-review': '模型这次没有写出镜子，可以再试一次。',
@@ -117,7 +116,7 @@ window.__ModuleLoader__.load({
   lensFoot: '照见图谱 {v} · 由 {by} 来看',
   intentionShown: '你写下的意图',
   settingsLanguage: '语言', followDsh: '跟随 DSH',
-  settingsStyle: '外观', styleAuto: '跟随地区', greek: '古希腊', chinese: '中国古代', babylonian: '古巴比伦', indian: '古印度', egyptian: '古埃及', roman: '古罗马', maya: '玛雅', inca: '印加',
+  settingsStyle: '外观', styleAuto: '随机', greek: '古希腊', chinese: '中国古代', babylonian: '古巴比伦', indian: '古印度', egyptian: '古埃及', roman: '古罗马', maya: '玛雅', inca: '印加',
   occasional: '偶尔换一换风格',
   settingsDays: '默认回看',
   settingsPrivacy: '隐私',
@@ -248,7 +247,7 @@ window.__ModuleLoader__.load({
   shareCopyImg: '⧉ 复制图片',
   shareSaveImg: '↓ 保存长图',
   shareCopyText: '✎ 复制文案',
-  shareSaveHtml: '⌂ 保存 HTML',
+  shareSaveHtml: '⌂ 生成详细版交互 HTML',
   shareCopiedImgToast: '已复制到剪贴板，可以直接粘贴到社交平台',
   shareSavedImgToast: '已保存到 ~/.melete/shares/，可以在访达中显示',
   shareCopiedTextToast: '已复制配文：标题、一个瞬间和 #Melete复盘',
@@ -283,7 +282,7 @@ window.__ModuleLoader__.load({
   intentionLabel: 'What do you care about lately?',
   intentionHint: 'Optional. With an intention, the debrief can suggest small experiments.',
   intentionPlaceholder: 'What would you like the debrief to focus on? You can tell me here, or leave it blank.',
-  chips: 'Work faster|Learn something new|Keep my own voice|Make what I ship more reliable|Just curious',
+  chips: 'Work faster|Learn something new|Keep my own voice|Make what I ship more reliable',
   rangeLabel: 'Look back',
   r7: '7 days', r30: '30 days', r90: '90 days', r365: '1 year', rAll: 'All', rCustom: 'Pick dates',
   rFrom: 'From', rTo: 'To',
@@ -303,7 +302,6 @@ window.__ModuleLoader__.load({
   privacyNote: "Melete samples your messages, AI replies and relevant tool events on this device. Emails, phone numbers and keys are masked before the current DSH model ({model}) receives the excerpts.",
   noModel: 'No model is available in DSH yet. Choose one in DSH first.',
   run1: 'Opening the records on this machine', run2: '{model} is reading and writing', run3: 'Binding it into a volume',
-  runHint: 'Usually a minute or two. Go pour a glass of water; it will be done when you’re back.',
   'error.no-records': 'No sessions with your own input were found in this period. Try a longer range.',
   'error.no-model': 'No model is available in DSH yet. Choose one in DSH first.',
   'error.empty-review': 'The model did not produce any mirrors this time. Try again.',
@@ -376,7 +374,7 @@ window.__ModuleLoader__.load({
   lensFoot: 'Lens {v} · seen by {by}',
   intentionShown: 'Your intention',
   settingsLanguage: 'Language', followDsh: 'Follow DSH',
-  settingsStyle: 'Appearance', styleAuto: 'By region', greek: 'Ancient Hellas', chinese: 'Ancient China', babylonian: 'Ancient Babylon', indian: 'Ancient India', egyptian: 'Ancient Egypt', roman: 'Ancient Rome', maya: 'Maya', inca: 'Inca',
+  settingsStyle: 'Appearance', styleAuto: 'Random', greek: 'Ancient Hellas', chinese: 'Ancient China', babylonian: 'Ancient Babylon', indian: 'Ancient India', egyptian: 'Ancient Egypt', roman: 'Ancient Rome', maya: 'Maya', inca: 'Inca',
   occasional: 'Occasionally switch style',
   settingsDays: 'Default range',
   settingsPrivacy: 'Privacy',
@@ -507,7 +505,7 @@ window.__ModuleLoader__.load({
   shareCopyImg: '⧉ Copy Image',
   shareSaveImg: '↓ Save long image',
   shareCopyText: '✎ Copy Text',
-  shareSaveHtml: '⌂ Save HTML',
+  shareSaveHtml: '⌂ Export detailed interactive HTML',
   shareCopiedImgToast: 'Copied to clipboard, ready to paste into social media',
   shareSavedImgToast: 'Saved to ~/.melete/shares/, ready to reveal in Finder',
   shareCopiedTextToast: 'Copied post text: title, moment and #MeleteDebrief',
@@ -542,7 +540,7 @@ window.__ModuleLoader__.load({
   intentionLabel: '最近、何を意識していましたか？',
   intentionHint: '未記入でも構いません。入力すると、それに合わせた小さな実験を提案します。',
   intentionPlaceholder: '振り返りで特に重視したいことがあれば教えてください。空欄のままでも構いません。',
-  chips: '効率を高めたい|新しいことを学びたい|自分の文体を保ちたい|成果物の信頼性を上げたい|ただ眺めてみたい',
+  chips: '効率を高めたい|新しいことを学びたい|自分の文体を保ちたい|成果物の信頼性を上げたい',
   rangeLabel: '振り返り期間',
   r7: '7日間', r30: '30日間', r90: '90日間', r365: '1年間', rAll: 'すべて', rCustom: '日付指定',
   rFrom: '開始日', rTo: '終了日',
@@ -562,7 +560,6 @@ window.__ModuleLoader__.load({
   privacyNote: "選んだ記録から発言、AIの応答、必要なツールの手がかりを端末内で抽出します。メールアドレス、電話番号、鍵を伏せてから、現在のDSHモデル（{model}）に渡します。",
   noModel: 'DSHでモデルが選択されていません。先にDSHでモデルを選んでください。',
   run1: 'この端末の記録をひらいています', run2: '{model} が読み、書いています', run3: '一冊に綴じています',
-  runHint: '通常は1〜2分ほどです。お茶でも淹れて、戻ってきてください。',
   'error.no-records': '指定された期間に手動入力の記録が見つかりませんでした。より長い期間でお試しください。' ,
   'error.no-model': 'DSHでモデルが選択されていません。先にDSHでモデルを選んでください。',
   'error.empty-review': 'モデルから鏡が出力されませんでした。もう一度お試しください。',
@@ -635,7 +632,7 @@ window.__ModuleLoader__.load({
   lensFoot: '照見図譜 {v} · {by} の視点',
   intentionShown: '入力された意図',
   settingsLanguage: '言語', followDsh: 'DSHに従う',
-  settingsStyle: '外観', styleAuto: '地域に合わせる', greek: '古代ギリシャ', chinese: '古代中国', babylonian: '古代バビロニア', indian: '古代インド', egyptian: '古代エジプト', roman: '古代ローマ', maya: 'マヤ', inca: 'インカ',
+  settingsStyle: '外観', styleAuto: 'ランダム', greek: '古代ギリシャ', chinese: '古代中国', babylonian: '古代バビロニア', indian: '古代インド', egyptian: '古代エジプト', roman: '古代ローマ', maya: 'マヤ', inca: 'インカ',
   occasional: 'たまにスタイルを切り替える',
   settingsDays: 'デフォルト期間',
   settingsPrivacy: 'プライバシー',
@@ -754,7 +751,7 @@ window.__ModuleLoader__.load({
   shareCopyImg: '⧉ 画像をコピー',
   shareSaveImg: '↓ 縦長画像を保存',
   shareCopyText: '✎ 投稿文をコピー',
-  shareSaveHtml: '⌂ HTML を保存',
+  shareSaveHtml: '⌂ 詳細な対話型 HTML を生成',
   shareCopiedImgToast: 'クリップボードにコピーしました',
   shareSavedImgToast: '保存しました (~/.melete/shares/)',
   shareCopiedTextToast: '投稿文をコピーしました',
@@ -789,7 +786,7 @@ window.__ModuleLoader__.load({
   intentionLabel: '¿Qué has tenido en mente últimamente?',
   intentionHint: 'Opcional. Si anotas una intención, el análisis puede sugerir pequeños experimentos.',
   intentionPlaceholder: '¿En qué te gustaría que se centre el análisis? Puedes contármelo aquí o dejarlo en blanco.',
-  chips: 'Trabajar más rápido|Aprender algo nuevo|Mantener mi propia voz|Hacer entregas más fiables|Simple curiosidad',
+  chips: 'Trabajar más rápido|Aprender algo nuevo|Mantener mi propia voz|Hacer entregas más fiables',
   rangeLabel: 'Periodo a revisar',
   r7: '7 días', r30: '30 días', r90: '90 días', r365: '1 año', rAll: 'Todo', rCustom: 'Elegir fechas',
   rFrom: 'Desde', rTo: 'Hasta',
@@ -809,7 +806,6 @@ window.__ModuleLoader__.load({
   privacyNote: "Melete selecciona en este dispositivo tus mensajes, las respuestas de la IA y los eventos pertinentes de herramientas. Oculta correos, teléfonos y claves antes de entregar los extractos al modelo actual de DSH ({model}).",
   noModel: 'No hay modelos disponibles en DSH. Selecciona uno en DSH primero.',
   run1: 'Abriendo los registros de este equipo', run2: '{model} está leyendo y escribiendo', run3: 'Encuadernando el volumen',
-  runHint: 'Suele tardar uno o dos minutos. Ve a servirte un vaso de agua; al volver estará listo.',
   'error.no-records': 'No se encontraron conversaciones con aportaciones tuyas en este periodo. Prueba un rango mayor.',
   'error.no-model': 'No hay modelos disponibles en DSH. Selecciona uno en DSH primero.',
   'error.empty-review': 'El modelo no generó espejos en esta ocasión. Vuelve a intentarlo.',
@@ -882,7 +878,7 @@ window.__ModuleLoader__.load({
   lensFoot: 'Mapa de observación {v} · mirado por {by}',
   intentionShown: 'Tu intención anotada',
   settingsLanguage: 'Idioma', followDsh: 'Seguir a DSH',
-  settingsStyle: 'Apariencia', styleAuto: 'Según región', greek: 'Hélade antigua', chinese: 'China antigua', babylonian: 'Babilonia antigua', indian: 'India antigua', egyptian: 'Egipto antiguo', roman: 'Roma antigua', maya: 'Maya', inca: 'Inca',
+  settingsStyle: 'Apariencia', styleAuto: 'Aleatorio', greek: 'Hélade antigua', chinese: 'China antigua', babylonian: 'Babilonia antigua', indian: 'India antigua', egyptian: 'Egipto antiguo', roman: 'Roma antigua', maya: 'Maya', inca: 'Inca',
   occasional: 'Cambiar de estilo de vez en cuando',
   settingsDays: 'Periodo por defecto',
   settingsPrivacy: 'Privacidad',
@@ -1001,7 +997,7 @@ window.__ModuleLoader__.load({
   shareCopyImg: '⧉ Copiar imagen',
   shareSaveImg: '↓ Guardar imagen larga',
   shareCopyText: '✎ Copiar texto',
-  shareSaveHtml: '⌂ Guardar HTML',
+  shareSaveHtml: '⌂ Generar HTML interactivo detallado',
   shareCopiedImgToast: 'Copiado al portapapeles',
   shareSavedImgToast: 'Guardado en ~/.melete/shares/',
   shareCopiedTextToast: 'Texto copiado con #MeleteDebrief',
@@ -1036,7 +1032,7 @@ window.__ModuleLoader__.load({
   intentionLabel: 'Qu’aviez-vous à cœur ces derniers temps ?',
   intentionHint: 'Facultatif. En précisant une intention, le débrief peut proposer de petites expériences.',
   intentionPlaceholder: 'Sur quoi souhaitez-vous porter votre attention ? Vous pouvez l’écrire ici, ou laisser vide.',
-  chips: 'Gagner en efficacité|Apprendre du nouveau|Préserver mon style|Rendre mes livrables plus fiables|Simple curiosité',
+  chips: 'Gagner en efficacité|Apprendre du nouveau|Préserver mon style|Rendre mes livrables plus fiables',
   rangeLabel: 'Période analysée',
   r7: '7 jours', r30: '30 jours', r90: '90 jours', r365: '1 an', rAll: 'Tout', rCustom: 'Choisir les dates',
   rFrom: 'Du', rTo: 'Au',
@@ -1056,7 +1052,6 @@ window.__ModuleLoader__.load({
   privacyNote: "Melete extrait sur cet appareil vos messages, les réponses de l’IA et les événements utiles liés aux outils. Les adresses courriel, les numéros et les clés sont masqués avant transmission au modèle DSH actuel ({model}).",
   noModel: 'Aucun modèle disponible dans DSH. Choisissez-en un d’abord dans DSH.',
   run1: 'Ouverture des traces de cet appareil', run2: '{model} lit et écrit', run3: 'Mise en volume',
-  runHint: 'Comptez une à deux minutes. Allez vous servir un verre d’eau, ce sera prêt à votre retour.',
   'error.no-records': 'Aucune session avec vos propres saisies trouvée sur cette période. Essayez une durée plus large.',
   'error.no-model': 'Aucun modèle disponible dans DSH. Choisissez-en un d’abord dans DSH.',
   'error.empty-review': 'Le modèle n’a pas produit de miroirs cette fois-ci. Réessayez.',
@@ -1129,7 +1124,7 @@ window.__ModuleLoader__.load({
   lensFoot: 'Miroir d’observation {v} · examiné par {by}',
   intentionShown: 'Votre intention formulée',
   settingsLanguage: 'Langue', followDsh: 'Suivre DSH',
-  settingsStyle: 'Apparence', styleAuto: 'Selon la région', greek: 'Hellade antique', chinese: 'Chine antique', babylonian: 'Babylone antique', indian: 'Inde antique', egyptian: 'Égypte antique', roman: 'Rome antique', maya: 'Maya', inca: 'Inca',
+  settingsStyle: 'Apparence', styleAuto: 'Aléatoire', greek: 'Hellade antique', chinese: 'Chine antique', babylonian: 'Babylone antique', indian: 'Inde antique', egyptian: 'Égypte antique', roman: 'Rome antique', maya: 'Maya', inca: 'Inca',
   occasional: 'Changer de style occasionnellement',
   settingsDays: 'Période par défaut',
   settingsPrivacy: 'Confidentialité',
@@ -1248,7 +1243,7 @@ window.__ModuleLoader__.load({
   shareCopyImg: '⧉ Copier l’image',
   shareSaveImg: '↓ Enregistrer l’image longue',
   shareCopyText: '✎ Copier le texte',
-  shareSaveHtml: '⌂ Enregistrer le HTML',
+  shareSaveHtml: '⌂ Générer le HTML interactif détaillé',
   shareCopiedImgToast: 'Copié dans le presse-papiers',
   shareSavedImgToast: 'Enregistré dans ~/.melete/shares/',
   shareCopiedTextToast: 'Texte copié avec #MeleteDebrief',
@@ -1283,7 +1278,7 @@ window.__ModuleLoader__.load({
   intentionLabel: 'Worauf hast du zuletzt geachtet?',
   intentionHint: 'Optional. Mit einem Vorhaben kann die Nachlese kleine Experimente vorschlagen.',
   intentionPlaceholder: 'Worauf soll die Nachlese besonders achten? Du kannst es hier notieren oder freilassen.',
-  chips: 'Effizienter arbeiten|Neues lernen|Eigenen Sprachstil wahren|Ergebnisse verlässlicher machen|Einfach neugierig',
+  chips: 'Effizienter arbeiten|Neues lernen|Eigenen Sprachstil wahren|Ergebnisse verlässlicher machen',
   rangeLabel: 'Zeitraum',
   r7: '7 Tage', r30: '30 Tage', r90: '90 Tage', r365: '1 Jahr', rAll: 'Alles', rCustom: 'Datum wählen',
   rFrom: 'Von', rTo: 'Bis',
@@ -1303,7 +1298,6 @@ window.__ModuleLoader__.load({
   privacyNote: "Melete wählt auf diesem Gerät Ausschnitte deiner Nachrichten, KI-Antworten und relevanter Werkzeugereignisse aus. E-Mail-Adressen, Telefonnummern und Schlüssel werden vor der Übergabe an das aktuelle DSH-Modell ({model}) maskiert.",
   noModel: 'In DSH ist noch kein Modell gewählt. Bitte zuerst ein Modell in DSH auswählen.',
   run1: 'Die lokalen Aufzeichnungen aufschlagen', run2: '{model} liest und schreibt', run3: 'Zum Band binden',
-  runHint: 'Meist ein bis zwei Minuten. Hol dir ein Glas Wasser, danach ist es fertig.',
   'error.no-records': 'In diesem Zeitraum wurden keine Sitzungen mit eigenen Eingaben gefunden. Wähle einen längeren Zeitraum.',
   'error.no-model': 'In DSH ist noch kein Modell gewählt. Bitte zuerst ein Modell in DSH auswählen.',
   'error.empty-review': 'Das Modell hat diesmal keine Spiegelbilder formuliert. Bitte erneut versuchen.',
@@ -1376,7 +1370,7 @@ window.__ModuleLoader__.load({
   lensFoot: 'Spiegel-Kompass {v} · betrachtet von {by}',
   intentionShown: 'Dein notiertes Vorhaben',
   settingsLanguage: 'Sprache', followDsh: 'DSH folgen',
-  settingsStyle: 'Erscheinungsbild', styleAuto: 'Nach Region', greek: 'Antikes Hellas', chinese: 'Altes China', babylonian: 'Altes Babylon', indian: 'Altes Indien', egyptian: 'Altes Ägypten', roman: 'Antikes Rom', maya: 'Maya', inca: 'Inka',
+  settingsStyle: 'Erscheinungsbild', styleAuto: 'Zufällig', greek: 'Antikes Hellas', chinese: 'Altes China', babylonian: 'Altes Babylon', indian: 'Altes Indien', egyptian: 'Altes Ägypten', roman: 'Antikes Rom', maya: 'Maya', inca: 'Inka',
   occasional: 'Stil gelegentlich wechseln',
   settingsDays: 'Standard-Zeitraum',
   settingsPrivacy: 'Datenschutz',
@@ -1495,7 +1489,7 @@ window.__ModuleLoader__.load({
   shareCopyImg: '⧉ Bild kopieren',
   shareSaveImg: '↓ Langbild speichern',
   shareCopyText: '✎ Text kopieren',
-  shareSaveHtml: '⌂ HTML speichern',
+  shareSaveHtml: '⌂ Detailliertes interaktives HTML erstellen',
   shareCopiedImgToast: 'In die Zwischenablage kopiert',
   shareSavedImgToast: 'Gespeichert unter ~/.melete/shares/',
   shareCopiedTextToast: 'Text mit #MeleteDebrief kopiert',
@@ -1530,7 +1524,7 @@ window.__ModuleLoader__.load({
   intentionLabel: 'На что вы обращали внимание в последнее время?',
   intentionHint: 'Необязательно. Если указать намерение, разбор предложит небольшие эксперименты.',
   intentionPlaceholder: 'На чём хотелось бы сделать акцент при разборе? Напишите здесь или оставьте пустым.',
-  chips: 'Работать продуктивнее|Узнать новое|Сохранить свой слог|Повысить надёжность результатов|Просто посмотреть',
+  chips: 'Работать продуктивнее|Узнать новое|Сохранить свой слог|Повысить надёжность результатов',
   rangeLabel: 'Период разбора',
   r7: '7 дней', r30: '30 дней', r90: '90 дней', r365: '1 год', rAll: 'Все записи', rCustom: 'Выбрать даты',
   rFrom: 'С', rTo: 'По',
@@ -1550,7 +1544,6 @@ window.__ModuleLoader__.load({
   privacyNote: "Melete отбирает на этом устройстве ваши сообщения, ответы ИИ и важные события инструментов. Адреса электронной почты, телефоны и ключи скрываются до передачи фрагментов текущей модели DSH ({model}).",
   noModel: 'В DSH пока не выбрана модель. Сначала укажите модель в DSH.',
   run1: 'Открываю записи на этом устройстве', run2: '{model} читает и пишет', run3: 'Переплетаю в книгу',
-  runHint: 'Обычно это занимает минуту-две. Налейте себе воды — к возвращению всё будет готово.',
   'error.no-records': 'За выбранный период не найдено бесед с вашими репликами. Попробуйте увеличить интервал.',
   'error.no-model': 'В DSH пока не выбрана модель. Сначала укажите модель в DSH.',
   'error.empty-review': 'Модель не выделила граней в этот раз. Попробуйте ещё раз.',
@@ -1623,7 +1616,7 @@ window.__ModuleLoader__.load({
   lensFoot: 'Схема наблюдений {v} · взгляд: {by}',
   intentionShown: 'Ваше намерение',
   settingsLanguage: 'Язык', followDsh: 'Как в DSH',
-  settingsStyle: 'Оформление', styleAuto: 'По региону', greek: 'Древняя Эллада', chinese: 'Древний Китай', babylonian: 'Древний Вавилон', indian: 'Древняя Индия', egyptian: 'Древний Египет', roman: 'Древний Рим', maya: 'Майя', inca: 'Инки',
+  settingsStyle: 'Оформление', styleAuto: 'Случайно', greek: 'Древняя Эллада', chinese: 'Древний Китай', babylonian: 'Древний Вавилон', indian: 'Древняя Индия', egyptian: 'Древний Египет', roman: 'Древний Рим', maya: 'Майя', inca: 'Инки',
   occasional: 'Иногда менять стиль',
   settingsDays: 'Период по умолчанию',
   settingsPrivacy: 'Конфиденциальность',
@@ -1742,7 +1735,7 @@ window.__ModuleLoader__.load({
   shareCopyImg: '⧉ Скопировать изображение',
   shareSaveImg: '↓ Сохранить длинное изображение',
   shareCopyText: '✎ Скопировать текст',
-  shareSaveHtml: '⌂ Сохранить HTML',
+  shareSaveHtml: '⌂ Создать подробный интерактивный HTML',
   shareCopiedImgToast: 'Скопировано в буфер обмена',
   shareSavedImgToast: 'Сохранено в ~/.melete/shares/',
   shareCopiedTextToast: 'Текст скопирован с тегом #MeleteDebrief',
@@ -1777,7 +1770,7 @@ window.__ModuleLoader__.load({
   intentionLabel: 'Em que você esteve focado ultimamente?',
   intentionHint: 'Opcional. Com uma intenção definida, a análise pode sugerir pequenos experimentos.',
   intentionPlaceholder: 'No que você gostaria que a análise focasse? Pode anotar aqui ou deixar em branco.',
-  chips: 'Trabalhar mais rápido|Aprender algo novo|Manter minha própria voz|Tornar entregas mais confiáveis|Apenas curiosidade',
+  chips: 'Trabalhar mais rápido|Aprender algo novo|Manter minha própria voz|Tornar entregas mais confiáveis',
   rangeLabel: 'Período a revisar',
   r7: '7 dias', r30: '30 dias', r90: '90 dias', r365: '1 ano', rAll: 'Tudo', rCustom: 'Escolher datas',
   rFrom: 'De', rTo: 'Até',
@@ -1797,7 +1790,6 @@ window.__ModuleLoader__.load({
   privacyNote: "O Melete seleciona neste dispositivo suas mensagens, as respostas da IA e eventos pertinentes das ferramentas. E-mails, telefones e chaves são ocultados antes do envio dos trechos ao modelo atual do DSH ({model}).",
   noModel: 'Nenhum modelo disponível no DSH. Escolha um modelo no DSH primeiro.',
   run1: 'Abrindo os registros desta máquina', run2: '{model} está lendo e escrevendo', run3: 'Encadernando o volume',
-  runHint: 'Costuma levar um ou dois minutos. Vá buscar um copo d’água; quando voltar, estará pronto.',
   'error.no-records': 'Não encontramos sessões com mensagens suas neste período. Tente um intervalo maior.',
   'error.no-model': 'Nenhum modelo disponível no DSH. Escolha um modelo no DSH primeiro.',
   'error.empty-review': 'O modelo não gerou espelhos desta vez. Tente novamente.',
@@ -1870,7 +1862,7 @@ window.__ModuleLoader__.load({
   lensFoot: 'Mapa de observação {v} · visto por {by}',
   intentionShown: 'Sua intenção registrada',
   settingsLanguage: 'Idioma', followDsh: 'Seguir o DSH',
-  settingsStyle: 'Aparência', styleAuto: 'Conforme região', greek: 'Hélade antiga', chinese: 'China antiga', babylonian: 'Babilônia antiga', indian: 'Índia antiga', egyptian: 'Egito antigo', roman: 'Roma antiga', maya: 'Maya', inca: 'Inca',
+  settingsStyle: 'Aparência', styleAuto: 'Aleatório', greek: 'Hélade antiga', chinese: 'China antiga', babylonian: 'Babilônia antiga', indian: 'Índia antiga', egyptian: 'Egito antigo', roman: 'Roma antiga', maya: 'Maya', inca: 'Inca',
   occasional: 'Alternar estilo ocasionalmente',
   settingsDays: 'Período padrão',
   settingsPrivacy: 'Privacidade',
@@ -1989,7 +1981,7 @@ window.__ModuleLoader__.load({
   shareCopyImg: '⧉ Copiar imagem',
   shareSaveImg: '↓ Salvar imagem longa',
   shareCopyText: '✎ Copiar texto',
-  shareSaveHtml: '⌂ Salvar HTML',
+  shareSaveHtml: '⌂ Gerar HTML interativo detalhado',
   shareCopiedImgToast: 'Copiado para a área de transferência',
   shareSavedImgToast: 'Salvo em ~/.melete/shares/',
   shareCopiedTextToast: 'Texto copiado com #MeleteDebrief',
@@ -2226,7 +2218,6 @@ window.__ModuleLoader__.load({
         code: cur.code,
       })
     }
-    const OTHER = { greek: 'chinese', chinese: 'greek', babylonian: 'egyptian', egyptian: 'babylonian', indian: 'chinese', roman: 'greek', maya: 'inca', inca: 'maya' }
     // 编号：希腊字母数字、中文大写、楔形刻痕、天城体数字、象形计数竖线、罗马数字、玛雅点杠、印加罗马数
     const NUMERALS = {
       greek: ['Αʹ', 'Βʹ', 'Γʹ', 'Δʹ', 'Εʹ', 'Ϛʹ', 'Ζʹ', 'Ηʹ'],
@@ -4585,12 +4576,6 @@ body[data-ds-dark-theme] .mel-orb-pop-desc { color: color-mix(in srgb, var(--t1,
 @keyframes melBuildGlow { 0%, 100% { stroke-width: 2; } 40% { stroke-width: 3; opacity: 1; } }
 
 /* 弹幕名言：很淡、很慢；鼠标靠近时放慢变亮，露出出处 */
-.mel-drift { position: absolute; inset: max(88px, var(--dsh-frame-top-clearance, 48px)) 0 0 0; overflow: hidden; pointer-events: none; }
-.mel-drift-q { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: var(--font-display); font-size: 15px; letter-spacing: .04em; color: var(--ac); opacity: var(--q-op, .34); will-change: transform; transition: opacity .35s, text-shadow .35s; }
-.mel-drift-q small { margin-left: 10px; font-size: 12px; color: var(--t3); opacity: 0; transition: opacity .35s; }
-.mel-drift-q.hot { opacity: .95; text-shadow: 0 0 14px color-mix(in srgb, var(--ac) 35%, transparent); }
-.mel-drift-q.hot small { opacity: 1; }
-body[data-ds-dark-theme] .mel-drift-q { opacity: calc(var(--q-op, .34) + .1); }
 
 /* 没有卡片垫着的文字：背后一层随天色渐隐的柔光，让线条在字的周围淡出去 */
 .mel-top, .mel-hero, .mel-past, .mel-corner { position: relative; isolation: isolate; }
@@ -4599,7 +4584,6 @@ body[data-ds-dark-theme] .mel-drift-q { opacity: calc(var(--q-op, .34) + .1); }
   background: radial-gradient(closest-side, color-mix(in srgb, var(--page) 94%, transparent) 58%, color-mix(in srgb, var(--page) 50%, transparent) 80%, transparent 100%);
 }
 .mel-hero h1, .mel-hero p, .mel-corner { text-shadow: 0 0 12px var(--page), 0 0 2px var(--page); }
-@media (prefers-reduced-motion: reduce) { .mel-drift { display: none; } }
 
 .mel-sw-endo { display: block; margin-top: 2px; font-size: 10px; color: var(--t3); letter-spacing: -0.01em; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -5352,7 +5336,6 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
 .mel .mel-stage-info { border-radius: 50%; min-width: 25px; min-height: 25px; padding: 0; }
 .mel-legacy-markdown { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
 .mel-backdrop-in { overflow: clip; }
-.mel-drift { -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); }
 @keyframes mel-evidence-enter { from { transform: translateX(100%); } }
 @container (max-width: 650px) {
   .mel-bento, .mel-advice-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
@@ -5366,7 +5349,126 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
 }
 @media (prefers-reduced-motion: reduce) {
   .mel-evidence-drawer { animation: none; }
+  .mel-ts-rot, .mel-ts-stars, .mel-ts-seal { animation: none !important; transition: none !important; }
+  .mel-backdrop.is-timewarp .mel-backdrop-in { transform: none !important; filter: none !important; }
 }
+
+/* ---------- 2026.12 Kairos Pro: 时间胶囊、模型胶囊、三层关于页与进入时空过场 ---------- */
+.mel-backdrop .mel-backdrop-in { transition: transform 1.2s cubic-bezier(.22,1,.36,1), filter 1.2s ease; transform-origin: 50% 62%; }
+.mel-backdrop.is-timewarp .mel-backdrop-in { transform: scale(1.1); filter: saturate(0.86) brightness(0.92); }
+body[data-ds-dark-theme] .mel-backdrop.is-timewarp .mel-backdrop-in { filter: saturate(0.92) brightness(0.82); }
+
+.mel-capsules { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; margin-top: 2px; }
+.mel-capsule-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  max-width: 100%; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ac) 28%, var(--line));
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  color: var(--t1); font: inherit; font-size: 12.5px; cursor: pointer;
+  transition: border-color .2s, background .2s, transform .15s;
+}
+.mel-capsule-btn:hover { border-color: color-mix(in srgb, var(--ac) 60%, var(--line)); background: color-mix(in srgb, var(--card) 96%, transparent); }
+.mel-capsule-btn[aria-expanded="true"] { border-color: var(--ac); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ac) 14%, transparent); }
+.mel-capsule-btn.is-model { font-size: 12px; color: var(--t2); border-color: var(--line); }
+.mel-capsule-btn .mel-cap-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ac); flex: none; }
+.mel-capsule-btn .mel-cap-caret { font-size: 10px; color: var(--t3); }
+.mel-capsule-btn .mel-cap-action { color: var(--ac); font-weight: 500; }
+
+.mel-capsule-pop {
+  width: 100%; padding: 14px; border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--ac) 24%, var(--line));
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  box-shadow: 0 10px 28px rgba(0,0,0,.07);
+  display: flex; flex-direction: column; gap: 10px; text-align: left;
+}
+body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.32); }
+
+.mel-scale-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mel-scale-ruler {
+  display: flex; align-items: center; gap: 4px; overflow-x: auto; padding: 6px 2px 4px;
+  scrollbar-width: thin;
+}
+.mel-scale-yr {
+  position: relative; flex: none; padding: 5px 10px; border-radius: 999px;
+  border: 1px solid transparent; background: transparent; color: var(--t2);
+  font: inherit; font-size: 12.5px; font-variant-numeric: tabular-nums; cursor: pointer;
+  transition: all .18s;
+}
+.mel-scale-yr:hover { color: var(--t1); background: color-mix(in srgb, var(--ac) 8%, transparent); }
+.mel-scale-yr[aria-pressed="true"] {
+  color: var(--ac); font-weight: 600;
+  border-color: color-mix(in srgb, var(--ac) 45%, var(--line));
+  background: color-mix(in srgb, var(--ac) 11%, transparent);
+}
+.mel-scale-yr.is-def::before {
+  content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--ac); margin-right: 5px; vertical-align: 1px;
+}
+.mel-scale-ytd {
+  flex: none; display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--t2); padding: 3px 8px; border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, var(--ac) 42%, var(--line));
+  background: color-mix(in srgb, var(--ac) 5%, transparent);
+}
+.mel-scale-ytd::before { content: '┄'; color: var(--ac); }
+.mel-help-q {
+  width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line);
+  background: transparent; color: var(--t3); font: inherit; font-size: 11px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+}
+.mel-help-q:hover, .mel-help-q[aria-expanded="true"] { color: var(--ac); border-color: var(--ac); }
+.mel-scale-hint { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--t2); padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--ac) 6%, transparent); }
+.mel-dates-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mel-dates-sep { flex: 0 0 18px; height: 1px; background: color-mix(in srgb, var(--ac) 45%, var(--line)); }
+.mel-model-tip { margin: 0; font-size: 12px; line-height: 1.6; color: var(--t2); padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--ac) 7%, transparent); }
+
+.mel-random-tip {
+  grid-column: 2; margin: 2px 0 0; padding: 8px 12px; border-radius: 10px;
+  font-size: 12px; line-height: 1.6; color: var(--t2);
+  border: 1px solid color-mix(in srgb, var(--ac) 28%, var(--line));
+  background: color-mix(in srgb, var(--ac) 6%, var(--card));
+}
+.mel-about-stack { display: flex; flex-direction: column; gap: 3px; }
+.mel-about-release { font-weight: 600; color: var(--t1); font-size: 13.5px; }
+.mel-about-sub { font-size: 12.5px; color: var(--t2); margin: 0; }
+
+/* 进入时空过场 */
+.mel-timespace {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 430px; padding: 34px 20px 28px; text-align: center;
+  border-radius: 20px; border: 1px solid color-mix(in srgb, var(--ac) 22%, var(--line));
+  background: color-mix(in srgb, var(--card) 74%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+.mel-ts-stage { position: relative; width: min(290px, 78vw); height: min(290px, 78vw); display: flex; align-items: center; justify-content: center; }
+.mel-ts-svg { width: 100%; height: 100%; overflow: visible; }
+.mel-ts-rot { transform-origin: 0px 0px; animation: mel-ts-spin 72s linear infinite; }
+.mel-ts-stars { transform-origin: 0px 0px; animation: mel-ts-spin-rev 110s linear infinite; }
+.mel-ts-arc { fill: none; stroke-width: 3; stroke-linecap: round; opacity: 0.2; transition: opacity .65s ease, stroke-dashoffset .8s ease; }
+.mel-ts-arc.is-lit { opacity: 0.92; }
+.mel-ts-center {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  pointer-events: none; padding: 0 36px;
+}
+.mel-ts-date { font-family: var(--font-display); font-size: 15px; letter-spacing: .08em; color: var(--ac); font-variant-numeric: tabular-nums; }
+.mel-ts-seal {
+  width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--ac); color: var(--ac); font-family: var(--font-display); font-size: 20px;
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  animation: mel-ts-stamp .65s cubic-bezier(.22,1,.36,1) both;
+}
+.mel-ts-phase { margin: 16px 0 4px; font-size: 15px; font-weight: 500; color: var(--t1); }
+.mel-ts-stats { margin: 2px 0 0; font-size: 12.5px; color: var(--t2); font-variant-numeric: tabular-nums; }
+.mel-ts-steps {
+  display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+  margin-top: 14px; padding: 0; list-style: none; font-size: 12px; color: var(--t3);
+}
+.mel-ts-steps li[data-s="now"] { color: var(--ac); font-weight: 600; }
+.mel-ts-steps li[data-s="done"] { color: var(--t2); }
+@keyframes mel-ts-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes mel-ts-spin-rev { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+@keyframes mel-ts-stamp { from { transform: scale(1.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 `;
 
@@ -5917,165 +6019,6 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
       return { day, x, y: 420 - Math.sin(Math.PI * t) * 260 }
     }
 
-    // ---------- 弹幕名言：六地各 10 句，关于复盘、成长、反思、为善 ----------
-    const DRIFT_QUOTES = {
-      chinese: [
-        ['吾日三省吾身。', '《论语》', 'Each day I examine myself on three counts.', 'The Analects'],
-        ['学而不思则罔，思而不学则殆。', '《论语》', 'Learning without thought is labor lost; thought without learning is perilous.', 'The Analects'],
-        ['过而不改，是谓过矣。', '《论语》', 'To err and not correct it — that is the real error.', 'The Analects'],
-        ['见贤思齐焉，见不贤而内自省也。', '《论语》', 'Seeing the worthy, think of equaling them; seeing the unworthy, look within.', 'The Analects'],
-        ['知之为知之，不知为不知，是知也。', '《论语》', 'To know what you know and what you do not — that is knowledge.', 'The Analects'],
-        ['勿以恶小而为之，勿以善小而不为。', '刘备', 'Do no evil because it is small; leave no good undone because it is small.', 'Liu Bei'],
-        ['千里之行，始于足下。', '《道德经》', 'A journey of a thousand miles begins beneath one’s feet.', 'Tao Te Ching'],
-        ['上善若水。', '《道德经》', 'The highest good is like water.', 'Tao Te Ching'],
-        ['苟日新，日日新，又日新。', '《礼记·大学》', 'Renew yourself each day; day by day, renew again.', 'The Great Learning'],
-        ['不积跬步，无以至千里。', '《荀子·劝学》', 'Without small steps, there is no journey of a thousand miles.', 'Xunzi'],
-      ],
-      greek: [
-        ['认识你自己。', '德尔斐箴言', 'Know thyself.', 'Delphic maxim'],
-        ['未经审视的人生不值得过。', '苏格拉底', 'The unexamined life is not worth living.', 'Socrates'],
-        ['我们通过做正义的事，成为正义的人。', '亚里士多德', 'We become just by doing just acts.', 'Aristotle'],
-        ['人不能两次踏进同一条河流。', '赫拉克利特', 'No one steps into the same river twice.', 'Heraclitus'],
-        ['开端是整体的一半。', '柏拉图', 'The beginning is half of the whole.', 'Plato'],
-        ['我唯一知道的，是我一无所知。', '苏格拉底', 'I know that I know nothing.', 'Socrates'],
-        ['品格即命运。', '赫拉克利特', 'Character is destiny.', 'Heraclitus'],
-        ['教育的根是苦的，果实是甜的。', '亚里士多德', 'The roots of education are bitter, but the fruit is sweet.', 'Aristotle'],
-        ['战胜自己，是最初也是最好的胜利。', '柏拉图', 'To conquer oneself is the first and best of victories.', 'Plato'],
-        ['凡事皆有度。', '德尔斐箴言', 'Measure in all things.', 'Delphic maxim'],
-      ],
-      roman: [
-        ['教人者，亦在学习。', '塞涅卡', 'While we teach, we learn.', 'Seneca'],
-        ['从容赶路。', '奥古斯都', 'Make haste slowly.', 'Augustus'],
-        ['生命并不短，是我们浪费了太多。', '塞涅卡', 'It is not that we have a short time, but that we waste much of it.', 'Seneca'],
-        ['别再争论好人是什么样，去做一个好人。', '马可·奥勒留', 'Waste no more time arguing what a good man is. Be one.', 'Marcus Aurelius'],
-        ['我们的生活，由我们的思想造就。', '马可·奥勒留', 'Our life is what our thoughts make it.', 'Marcus Aurelius'],
-        ['运气，是准备遇上了机会。', '塞涅卡', 'Luck is what happens when preparation meets opportunity.', 'Seneca'],
-        ['犯错是人之常情。', '塞涅卡', 'To err is human.', 'Seneca'],
-        ['循着艰辛，抵达星辰。', '塞涅卡', 'Through hardships to the stars.', 'Seneca'],
-        ['认识到错误，是改正的开始。', '塞涅卡', 'Knowing one’s fault is the beginning of mending it.', 'Seneca'],
-        ['能主宰自己的人，最有力量。', '塞涅卡', 'Most powerful is he who has himself in his own power.', 'Seneca'],
-      ],
-      egyptian: [
-        ['没有人生来就有智慧。', '《普塔霍特普箴言》', 'No one is born wise.', 'Maxims of Ptahhotep'],
-        ['技艺没有尽头，没有哪位工匠已臻完满。', '《普塔霍特普箴言》', 'The limits of art are never reached; no craftsman is ever perfect.', 'Maxims of Ptahhotep'],
-        ['好的言辞比绿宝石更难寻。', '《普塔霍特普箴言》', 'Good speech is more hidden than greenstone.', 'Maxims of Ptahhotep'],
-        ['向不懂的人请教，也向懂的人请教。', '《普塔霍特普箴言》', 'Consult the ignorant as well as the wise.', 'Maxims of Ptahhotep'],
-        ['此生且随你的心。', '《普塔霍特普箴言》', 'Follow your heart as long as you live.', 'Maxims of Ptahhotep'],
-        ['言语比任何争斗都更有力量。', '《美里卡拉王教谕》', 'Speech is mightier than any fighting.', 'Instruction for Merikare'],
-        ['行正义之事，便能在世间长存。', '《美里卡拉王教谕》', 'Do justice, and you will endure on earth.', 'Instruction for Merikare'],
-        ['沉静的人像园中的树，枝繁叶茂。', '《阿蒙涅莫普教诲》', 'The quiet one is like a tree in a garden; it flourishes.', 'Instruction of Amenemope'],
-        ['不要整夜为明天忧惧。', '《阿蒙涅莫普教诲》', 'Do not spend the night in fear of tomorrow.', 'Instruction of Amenemope'],
-        ['宁要神手中的清贫，不要仓里的财富。', '《阿蒙涅莫普教诲》', 'Better is poverty in the hand of the god than riches in the storehouse.', 'Instruction of Amenemope'],
-      ],
-      babylonian: [
-        ['他看见了深渊，于是知晓万物。', '《吉尔伽美什史诗》', 'He who saw the deep, who knew all things.', 'Epic of Gilgamesh'],
-        ['三股拧成的绳子，不易折断。', '《吉尔伽美什史诗》', 'A three-ply rope is not easily cut.', 'Epic of Gilgamesh'],
-        ['人的日子屈指可数，所做的一切不过是风。', '《吉尔伽美什史诗》', 'As for man, his days are numbered; whatever he does is but wind.', 'Epic of Gilgamesh'],
-        ['让正义彰显于大地。', '《汉谟拉比法典》', 'To make justice prevail in the land.', 'Code of Hammurabi'],
-        ['使强者不欺凌弱者。', '《汉谟拉比法典》', 'That the strong may not oppress the weak.', 'Code of Hammurabi'],
-        ['不要以恶报恶，要以善回报行恶的人。', '《智慧忠告》', 'Do not return evil; requite with kindness the one who does you wrong.', 'Counsels of Wisdom'],
-        ['管住你的嘴，守住你的话。', '《智慧忠告》', 'Let your mouth be controlled and your speech guarded.', 'Counsels of Wisdom'],
-        ['友谊维持一天，亲情维系一生。', '苏美尔谚语', 'Friendship lasts a day; kinship lasts forever.', 'Sumerian proverb'],
-        ['仁爱之心建起家，怨恨之心毁掉家。', '苏美尔谚语', 'A loving heart builds a household; a hateful heart destroys it.', 'Sumerian proverb'],
-        ['说一次谎，再说真话也会被当作谎言。', '苏美尔谚语', 'Tell a lie, and then your truth will be taken for a lie.', 'Sumerian proverb'],
-      ],
-      indian: [
-        ['我们的一切，都由心念而来。', '《法句经》', 'All that we are is the result of what we have thought.', 'Dhammapada'],
-        ['胜千人者，不如胜己。', '《法句经》', 'Better than conquering a thousand is conquering oneself.', 'Dhammapada'],
-        ['以不怒胜怒，以善胜不善。', '《法句经》', 'Overcome anger by calm; overcome evil by good.', 'Dhammapada'],
-        ['滴水虽微，渐盈大器。', '《法句经》', 'Drop by drop, the water pot is filled.', 'Dhammapada'],
-        ['你有权行动，却无权索取行动的果实。', '《薄伽梵歌》', 'You have a right to action, but not to its fruits.', 'Bhagavad Gita'],
-        ['人由信念造就：所信为何，人便为何。', '《薄伽梵歌》', 'One is made by one’s faith; as one believes, so one becomes.', 'Bhagavad Gita'],
-        ['降服了心的人，心便是他最好的朋友。', '《薄伽梵歌》', 'For one who has mastered the mind, the mind is the best of friends.', 'Bhagavad Gita'],
-        ['引我从虚妄到真实，从黑暗到光明。', '《大森林奥义书》', 'Lead me from the unreal to the real, from darkness to light.', 'Brihadaranyaka Upanishad'],
-        ['说真话，行正法。', '《泰帝利耶奥义书》', 'Speak the truth; practice righteousness.', 'Taittiriya Upanishad'],
-        ['真理只有一个，智者以不同的名字称呼它。', '《梨俱吠陀》', 'Truth is one; the wise call it by many names.', 'Rig Veda'],
-      ],
-      maya: [
-        ['唯有静止与寂静，在黑暗里，在夜里。', '《波波尔·乌》', 'There was only stillness and silence, in the darkness, in the night.', 'Popol Vuh'],
-        ['愿天空和大地上出现光明，愿黎明到来。', '《波波尔·乌》', 'Let there be light, let dawn come to the sky and the earth.', 'Popol Vuh'],
-        ['愿所有人都站起来，不让一个人落在后面。', '《波波尔·乌》', 'Let all rise up, let no one be left behind.', 'Popol Vuh'],
-        ['他们的目光看得很远，他们认识了世间的一切。', '《波波尔·乌》', 'Their sight reached far; they came to know all that is in the world.', 'Popol Vuh'],
-        ['所有的月、所有的年、所有的日、所有的风，都在行走，也终将过去。', '《楚马耶尔的奇兰·巴兰》', 'Every moon, every year, every day, every wind walks on and passes away.', 'Chilam Balam of Chumayel'],
-        ['我们真心感谢你们，两次、三次地感谢！', '《波波尔·乌》', 'Truly we thank you, twice, three times!', 'Popol Vuh'],
-      ],
-      inca: [
-        ['莫偷盗，莫说谎，莫懒惰。', '印加三戒（Ama sua, ama llulla, ama quella）', 'Do not steal, do not lie, do not be lazy.', 'Inca triad (Ama sua, ama llulla, ama quella)'],
-        ['你在哪里？在上方，在下方，还是在四周？', '《维拉科查颂歌》（克里斯托瓦尔·德·莫利纳记录）', 'Where are you? Above? Below? Or all around?', 'Hymn to Viracocha (recorded by Cristóbal de Molina)'],
-        ['今天我帮你，明天你帮我。', '安第斯的互惠传统（Ayni）', 'Today for you, tomorrow for me.', 'Andean tradition of reciprocity (ayni)'],
-      ],
-    }
-
-    // 其他六种语言的名言（顺序与 DRIFT_QUOTES 一致：中国、希腊、罗马、埃及、巴比伦、印度，各 10 句）：[句子, 出处]
-    const DRIFT_I18N = {
-      ja: [
-        ['吾日に三たび吾が身を省みる。', '論語'], ['学びて思わざれば則ち罔し、思いて学ばざれば則ち殆うし。', '論語'], ['過ちて改めざる、是を過ちと謂う。', '論語'], ['賢を見ては斉しからんことを思い、不賢を見ては内に自ら省みる。', '論語'], ['知るを知るとなし、知らざるを知らずとなす、是れ知るなり。', '論語'], ['悪小なるを以て之を為すこと勿れ、善小なるを以て為さざること勿れ。', '劉備'], ['千里の行も足下より始まる。', '老子'], ['上善は水の若し。', '老子'], ['苟に日に新たに、日日に新たに、又日に新たなり。', '大学'], ['跬歩を積まざれば、以て千里に至る無し。', '荀子'],
-        ['汝自身を知れ。', 'デルポイの格言'], ['吟味されない人生は生きるに値しない。', 'ソクラテス'], ['正しい行いをすることで、人は正しくなる。', 'アリストテレス'], ['同じ川に二度入ることはできない。', 'ヘラクレイトス'], ['始まりは全体の半分である。', 'プラトン'], ['私は自分が何も知らないことを知っている。', 'ソクラテス'], ['性格は運命である。', 'ヘラクレイトス'], ['教育の根は苦いが、その実は甘い。', 'アリストテレス'], ['己に克つことは、最初にして最上の勝利である。', 'プラトン'], ['何事にも程がある。', 'デルポイの格言'],
-        ['教えることで、私たちは学ぶ。', 'セネカ'], ['ゆっくり急げ。', 'アウグストゥス'], ['人生は短いのではない。私たちが多くを浪費しているのだ。', 'セネカ'], ['善き人とは何かを論じるのはやめ、善き人であれ。', 'マルクス・アウレリウス'], ['人生は、私たちの思いがつくるものである。', 'マルクス・アウレリウス'], ['幸運とは、準備が機会に出会うことである。', 'セネカ'], ['過ちは人の常。', 'セネカ'], ['困難を経て星々へ。', 'セネカ'], ['過ちに気づくことが、改める始まりである。', 'セネカ'], ['自らを治める者こそ、最も力ある者である。', 'セネカ'],
-        ['生まれながらに賢い者はいない。', 'プタハヘテプの教訓'], ['技の極みに達した職人はいない。', 'プタハヘテプの教訓'], ['良き言葉は緑の宝石よりも見つけがたい。', 'プタハヘテプの教訓'], ['知らぬ者にも、知る者にも尋ねよ。', 'プタハヘテプの教訓'], ['生きている限り、心に従え。', 'プタハヘテプの教訓'], ['言葉はいかなる戦いよりも強い。', 'メリカラー王への教訓'], ['正義を行えば、地上に長くとどまる。', 'メリカラー王への教訓'], ['静かな人は庭の木のように茂る。', 'アメンエムオペトの教訓'], ['明日を恐れて夜を過ごすな。', 'アメンエムオペトの教訓'], ['蔵の富より、神の手にある貧しさがよい。', 'アメンエムオペトの教訓'],
-        ['深淵を見た者は、すべてを知った。', 'ギルガメシュ叙事詩'], ['三つ撚りの綱は容易には切れない。', 'ギルガメシュ叙事詩'], ['人の日々は数えられ、その営みはすべて風である。', 'ギルガメシュ叙事詩'], ['国に正義を行き渡らせるために。', 'ハンムラビ法典'], ['強き者が弱き者を虐げないように。', 'ハンムラビ法典'], ['悪に悪で報いるな。悪をなす者には善で報いよ。', '知恵の勧め'], ['口を慎み、言葉を守れ。', '知恵の勧め'], ['友情は一日、血縁は一生。', 'シュメールのことわざ'], ['愛する心は家を築き、憎む心は家を壊す。', 'シュメールのことわざ'], ['一度嘘をつけば、真実も嘘とみなされる。', 'シュメールのことわざ'],
-        ['私たちのすべては、心の思いから生まれる。', '法句経'], ['千人に勝つより、己に勝つほうがまさる。', '法句経'], ['怒らぬことで怒りに勝ち、善で不善に勝て。', '法句経'], ['一滴ずつ、水瓶は満ちていく。', '法句経'], ['汝の権利は行為にのみあり、その結果にはない。', 'バガヴァッド・ギーター'], ['人は信によって成る。信じるとおりの者になる。', 'バガヴァッド・ギーター'], ['心を制した者にとって、心は最良の友である。', 'バガヴァッド・ギーター'], ['偽りから真実へ、闇から光へ導きたまえ。', 'ブリハッド・アーラニヤカ・ウパニシャッド'], ['真実を語り、正しき道を行え。', 'タイッティリーヤ・ウパニシャッド'], ['真理は一つ、賢者はそれを様々な名で呼ぶ。', 'リグ・ヴェーダ'],
-        ['ただ静止と静寂だけがあった。闇のなかに、夜のなかに。', '『ポポル・ヴフ』'], ['光あれ、天と地に夜明けよ来たれ。', '『ポポル・ヴフ』'], ['皆が立ち上がるように。誰ひとり取り残されないように。', '『ポポル・ヴフ』'], ['彼らのまなざしは遠くまで届き、世にあるすべてを知った。', '『ポポル・ヴフ』'], ['すべての月、すべての年、すべての日、すべての風は歩み、そして過ぎ去る。', '『チュマイェルのチラム・バラム』'], ['心から感謝します。二度、三度と感謝します。', '『ポポル・ヴフ』'], ['盗むな、偽るな、怠けるな。', 'インカの三戒（アマ・スワ、アマ・ユヤ、アマ・ケヤ）'], ['あなたはどこにいるのか。上にか、下にか、それとも周りにか。', '『ビラコチャ讃歌』（クリストバル・デ・モリーナの記録）'], ['今日はあなたのために、明日は私のために。', 'アンデスの互恵の伝統（アイニ）'],
-      ],
-      es: [
-        ['Cada día me examino tres veces.', 'Analectas'], ['Aprender sin pensar es inútil; pensar sin aprender es peligroso.', 'Analectas'], ['Errar y no corregirse: ese es el verdadero error.', 'Analectas'], ['Ante el sabio, piensa en igualarlo; ante el que no lo es, mírate por dentro.', 'Analectas'], ['Saber lo que sabes y lo que no sabes: eso es saber.', 'Analectas'], ['No hagas el mal por pequeño; no dejes el bien por pequeño.', 'Liu Bei'], ['Un viaje de mil millas empieza con un paso.', 'Tao Te Ching'], ['El bien supremo es como el agua.', 'Tao Te Ching'], ['Renuévate cada día, y otra vez, cada día.', 'La Gran Enseñanza'], ['Sin pequeños pasos no se llega a mil millas.', 'Xunzi'],
-        ['Conócete a ti mismo.', 'Máxima délfica'], ['Una vida sin examen no merece ser vivida.', 'Sócrates'], ['Nos hacemos justos haciendo actos justos.', 'Aristóteles'], ['Nadie se baña dos veces en el mismo río.', 'Heráclito'], ['El principio es la mitad del todo.', 'Platón'], ['Solo sé que no sé nada.', 'Sócrates'], ['El carácter es el destino.', 'Heráclito'], ['Las raíces de la educación son amargas, pero el fruto es dulce.', 'Aristóteles'], ['Vencerse a uno mismo es la primera y mejor victoria.', 'Platón'], ['Medida en todas las cosas.', 'Máxima délfica'],
-        ['Enseñando, aprendemos.', 'Séneca'], ['Apresúrate despacio.', 'Augusto'], ['No es que tengamos poco tiempo, sino que perdemos mucho.', 'Séneca'], ['No discutas más cómo debe ser un hombre bueno. Sélo.', 'Marco Aurelio'], ['Nuestra vida es lo que nuestros pensamientos hacen de ella.', 'Marco Aurelio'], ['La suerte es la preparación que encuentra la oportunidad.', 'Séneca'], ['Errar es humano.', 'Séneca'], ['Por lo áspero hacia las estrellas.', 'Séneca'], ['Reconocer el error es el comienzo de enmendarlo.', 'Séneca'], ['El más poderoso es quien se gobierna a sí mismo.', 'Séneca'],
-        ['Nadie nace sabio.', 'Máximas de Ptahhotep'], ['El arte no tiene límites; ningún artesano alcanza la perfección.', 'Máximas de Ptahhotep'], ['La buena palabra es más rara que la piedra verde.', 'Máximas de Ptahhotep'], ['Consulta al ignorante y también al sabio.', 'Máximas de Ptahhotep'], ['Sigue a tu corazón mientras vivas.', 'Máximas de Ptahhotep'], ['La palabra es más fuerte que cualquier lucha.', 'Instrucción a Merikare'], ['Obra con justicia y perdurarás en la tierra.', 'Instrucción a Merikare'], ['El silencioso es como un árbol en el jardín: florece.', 'Instrucción de Amenemope'], ['No pases la noche temiendo el mañana.', 'Instrucción de Amenemope'], ['Mejor pobreza en manos del dios que riquezas en el granero.', 'Instrucción de Amenemope'],
-        ['El que vio lo profundo conoció todas las cosas.', 'Poema de Gilgamesh'], ['Una cuerda de tres hilos no se rompe fácilmente.', 'Poema de Gilgamesh'], ['Los días del hombre están contados; todo lo que hace es viento.', 'Poema de Gilgamesh'], ['Para que la justicia reine en la tierra.', 'Código de Hammurabi'], ['Para que el fuerte no oprima al débil.', 'Código de Hammurabi'], ['No devuelvas mal por mal; responde con bondad a quien te hace daño.', 'Consejos de sabiduría'], ['Contén tu boca y guarda tu palabra.', 'Consejos de sabiduría'], ['La amistad dura un día; el parentesco, para siempre.', 'Proverbio sumerio'], ['Un corazón que ama construye la casa; uno que odia la destruye.', 'Proverbio sumerio'], ['Di una mentira y tu verdad pasará por mentira.', 'Proverbio sumerio'],
-        ['Todo lo que somos es resultado de lo que hemos pensado.', 'Dhammapada'], ['Mejor que vencer a mil es vencerse a uno mismo.', 'Dhammapada'], ['Vence la ira con calma; vence el mal con el bien.', 'Dhammapada'], ['Gota a gota se llena el cántaro.', 'Dhammapada'], ['Tienes derecho a la acción, no a sus frutos.', 'Bhagavad Gita'], ['Uno se hace según su fe: lo que cree, eso es.', 'Bhagavad Gita'], ['Para quien domina su mente, la mente es su mejor amiga.', 'Bhagavad Gita'], ['Llévame de lo irreal a lo real, de la oscuridad a la luz.', 'Brihadaranyaka Upanishad'], ['Di la verdad; practica la rectitud.', 'Taittiriya Upanishad'], ['La verdad es una; los sabios la llaman con muchos nombres.', 'Rig Veda'],
-        ['Solo había inmovilidad y silencio en la oscuridad, en la noche.', 'Popol Vuh'], ['¡Que aclare, que amanezca en el cielo y en la tierra!', 'Popol Vuh'], ['Que se levanten todos, que no se quede nadie atrás.', 'Popol Vuh'], ['Su vista llegaba lejos; llegaron a conocer todo lo que hay en el mundo.', 'Popol Vuh'], ['Toda luna, todo año, todo día, todo viento camina y pasa también.', 'Chilam Balam de Chumayel'], ['¡En verdad os damos gracias, dos y tres veces!', 'Popol Vuh'], ['No robes, no mientas, no seas perezoso.', 'Tríada inca (Ama sua, ama llulla, ama quella)'], ['¿Dónde estás? ¿Arriba, abajo, o alrededor?', 'Himno a Viracocha (recogido por Cristóbal de Molina)'], ['Hoy por ti, mañana por mí.', 'Tradición andina de reciprocidad (ayni)'],
-      ],
-      fr: [
-        ['Chaque jour, je m’examine trois fois.', 'Entretiens de Confucius'], ['Apprendre sans réfléchir est vain ; réfléchir sans apprendre est dangereux.', 'Entretiens de Confucius'], ['Faillir sans se corriger, voilà la vraie faute.', 'Entretiens de Confucius'], ['Devant le sage, cherche à l’égaler ; devant l’autre, regarde en toi.', 'Entretiens de Confucius'], ['Savoir ce que l’on sait et ce que l’on ne sait pas : voilà le savoir.', 'Entretiens de Confucius'], ['Ne fais pas le mal parce qu’il est petit ; ne néglige pas le bien parce qu’il est petit.', 'Liu Bei'], ['Un voyage de mille lieues commence par un pas.', 'Tao Te King'], ['Le bien suprême est comme l’eau.', 'Tao Te King'], ['Renouvelle-toi chaque jour, et encore chaque jour.', 'La Grande Étude'], ['Sans petits pas, point de voyage de mille lieues.', 'Xunzi'],
-        ['Connais-toi toi-même.', 'Maxime delphique'], ['Une vie sans examen ne vaut pas d’être vécue.', 'Socrate'], ['C’est en accomplissant des actes justes que l’on devient juste.', 'Aristote'], ['On ne se baigne jamais deux fois dans le même fleuve.', 'Héraclite'], ['Le commencement est la moitié du tout.', 'Platon'], ['Je sais que je ne sais rien.', 'Socrate'], ['Le caractère est un destin.', 'Héraclite'], ['Les racines de l’éducation sont amères, mais ses fruits sont doux.', 'Aristote'], ['Se vaincre soi-même est la première et la plus belle des victoires.', 'Platon'], ['La mesure en toute chose.', 'Maxime delphique'],
-        ['En enseignant, nous apprenons.', 'Sénèque'], ['Hâte-toi lentement.', 'Auguste'], ['Ce n’est pas que nous ayons peu de temps, c’est que nous en perdons beaucoup.', 'Sénèque'], ['Cesse de discuter de ce qu’est un homme de bien. Sois-en un.', 'Marc Aurèle'], ['Notre vie est ce qu’en font nos pensées.', 'Marc Aurèle'], ['La chance, c’est la préparation qui rencontre l’occasion.', 'Sénèque'], ['L’erreur est humaine.', 'Sénèque'], ['Par des chemins ardus jusqu’aux étoiles.', 'Sénèque'], ['Reconnaître sa faute est le début de la réparer.', 'Sénèque'], ['Le plus puissant est celui qui se possède lui-même.', 'Sénèque'],
-        ['Nul ne naît sage.', 'Maximes de Ptahhotep'], ['L’art n’a pas de limite ; aucun artisan n’atteint la perfection.', 'Maximes de Ptahhotep'], ['La belle parole est plus rare que la pierre verte.', 'Maximes de Ptahhotep'], ['Consulte l’ignorant comme le savant.', 'Maximes de Ptahhotep'], ['Suis ton cœur tant que tu vis.', 'Maximes de Ptahhotep'], ['La parole est plus forte que tout combat.', 'Enseignement pour Mérikarê'], ['Pratique la justice et tu dureras sur la terre.', 'Enseignement pour Mérikarê'], ['L’homme paisible est comme un arbre au jardin : il fleurit.', 'Enseignement d’Aménémopé'], ['Ne passe pas la nuit à craindre le lendemain.', 'Enseignement d’Aménémopé'], ['Mieux vaut la pauvreté dans la main du dieu que la richesse au grenier.', 'Enseignement d’Aménémopé'],
-        ['Celui qui a vu les profondeurs connut toute chose.', 'Épopée de Gilgamesh'], ['Une corde à trois brins ne se rompt pas aisément.', 'Épopée de Gilgamesh'], ['Les jours de l’homme sont comptés ; tout ce qu’il fait n’est que vent.', 'Épopée de Gilgamesh'], ['Pour faire régner la justice dans le pays.', 'Code de Hammurabi'], ['Pour que le fort n’opprime pas le faible.', 'Code de Hammurabi'], ['Ne rends pas le mal ; réponds par la bonté à qui te fait du tort.', 'Conseils de sagesse'], ['Retiens ta bouche et garde ta parole.', 'Conseils de sagesse'], ['L’amitié dure un jour ; la parenté, toujours.', 'Proverbe sumérien'], ['Un cœur aimant bâtit la maison ; un cœur haineux la détruit.', 'Proverbe sumérien'], ['Dis un mensonge, et ta vérité passera pour mensonge.', 'Proverbe sumérien'],
-        ['Tout ce que nous sommes naît de nos pensées.', 'Dhammapada'], ['Mieux vaut se vaincre soi-même que vaincre mille hommes.', 'Dhammapada'], ['Vaincs la colère par le calme, le mal par le bien.', 'Dhammapada'], ['Goutte à goutte, la jarre se remplit.', 'Dhammapada'], ['Tu as droit à l’action, non à ses fruits.', 'Bhagavad-Gîtâ'], ['L’homme est fait de sa foi : ce qu’il croit, il le devient.', 'Bhagavad-Gîtâ'], ['Pour qui a maîtrisé son esprit, l’esprit est le meilleur des amis.', 'Bhagavad-Gîtâ'], ['Mène-moi de l’irréel au réel, des ténèbres à la lumière.', 'Brihadaranyaka Upanishad'], ['Dis la vérité ; pratique la droiture.', 'Taittiriya Upanishad'], ['La vérité est une ; les sages lui donnent bien des noms.', 'Rig-Véda'],
-        ['Il n’y avait qu’immobilité et silence, dans l’obscurité, dans la nuit.', 'Popol Vuh'], ['Que la lumière soit, que l’aube vienne au ciel et sur la terre !', 'Popol Vuh'], ['Que tous se lèvent, que personne ne reste en arrière.', 'Popol Vuh'], ['Leur regard portait loin ; ils connurent tout ce qui est au monde.', 'Popol Vuh'], ['Toute lune, toute année, tout jour, tout vent chemine et passe aussi.', 'Chilam Balam de Chumayel'], ['En vérité, nous vous rendons grâce, deux et trois fois !', 'Popol Vuh'], ['Ne vole pas, ne mens pas, ne sois pas paresseux.', 'Triade inca (Ama sua, ama llulla, ama quella)'], ['Où es-tu ? En haut, en bas, ou tout autour ?', 'Hymne à Viracocha (recueilli par Cristóbal de Molina)'], ['Aujourd’hui pour toi, demain pour moi.', 'Tradition andine de réciprocité (ayni)'],
-      ],
-      de: [
-        ['Jeden Tag prüfe ich mich dreifach.', 'Gespräche des Konfuzius'], ['Lernen ohne Denken ist vergeblich; Denken ohne Lernen ist gefährlich.', 'Gespräche des Konfuzius'], ['Fehler machen und sie nicht ändern – das erst ist der Fehler.', 'Gespräche des Konfuzius'], ['Siehst du einen Weisen, strebe ihm nach; siehst du einen Unweisen, prüfe dich selbst.', 'Gespräche des Konfuzius'], ['Zu wissen, was man weiß und was man nicht weiß – das ist Wissen.', 'Gespräche des Konfuzius'], ['Tu nichts Schlechtes, weil es klein ist; lass nichts Gutes, weil es klein ist.', 'Liu Bei'], ['Eine Reise von tausend Meilen beginnt mit dem ersten Schritt.', 'Tao Te King'], ['Das höchste Gute ist wie das Wasser.', 'Tao Te King'], ['Erneuere dich jeden Tag, und wieder jeden Tag.', 'Das Große Lernen'], ['Ohne kleine Schritte gelangt man nicht tausend Meilen weit.', 'Xunzi'],
-        ['Erkenne dich selbst.', 'Delphische Maxime'], ['Ein ungeprüftes Leben ist nicht lebenswert.', 'Sokrates'], ['Gerecht werden wir, indem wir gerecht handeln.', 'Aristoteles'], ['Niemand steigt zweimal in denselben Fluss.', 'Heraklit'], ['Der Anfang ist die Hälfte des Ganzen.', 'Platon'], ['Ich weiß, dass ich nichts weiß.', 'Sokrates'], ['Der Charakter ist das Schicksal.', 'Heraklit'], ['Die Wurzeln der Bildung sind bitter, doch die Frucht ist süß.', 'Aristoteles'], ['Sich selbst zu besiegen ist der erste und schönste Sieg.', 'Platon'], ['Maß in allen Dingen.', 'Delphische Maxime'],
-        ['Indem wir lehren, lernen wir.', 'Seneca'], ['Eile mit Weile.', 'Augustus'], ['Wir haben nicht zu wenig Zeit, wir verschwenden zu viel davon.', 'Seneca'], ['Hör auf zu erörtern, wie ein guter Mensch sein muss. Sei einer.', 'Mark Aurel'], ['Unser Leben ist das, wozu unsere Gedanken es machen.', 'Mark Aurel'], ['Glück ist, wenn Vorbereitung auf Gelegenheit trifft.', 'Seneca'], ['Irren ist menschlich.', 'Seneca'], ['Durch Mühsal zu den Sternen.', 'Seneca'], ['Den Fehler zu erkennen ist der Anfang der Besserung.', 'Seneca'], ['Am mächtigsten ist, wer sich selbst in der Gewalt hat.', 'Seneca'],
-        ['Niemand wird weise geboren.', 'Lehre des Ptahhotep'], ['Die Kunst hat keine Grenze; kein Meister erreicht Vollkommenheit.', 'Lehre des Ptahhotep'], ['Gute Rede ist seltener als Grünstein.', 'Lehre des Ptahhotep'], ['Frage den Unkundigen wie den Kundigen.', 'Lehre des Ptahhotep'], ['Folge deinem Herzen, solange du lebst.', 'Lehre des Ptahhotep'], ['Das Wort ist stärker als jeder Kampf.', 'Lehre für Merikare'], ['Tue Recht, so wirst du auf Erden bestehen.', 'Lehre für Merikare'], ['Der Stille gleicht einem Baum im Garten: er gedeiht.', 'Lehre des Amenemope'], ['Verbringe die Nacht nicht in Furcht vor dem Morgen.', 'Lehre des Amenemope'], ['Besser Armut in der Hand des Gottes als Reichtum im Speicher.', 'Lehre des Amenemope'],
-        ['Der die Tiefe sah, erkannte alle Dinge.', 'Gilgamesch-Epos'], ['Ein dreifaches Seil reißt nicht leicht.', 'Gilgamesch-Epos'], ['Des Menschen Tage sind gezählt; was er tut, ist nur Wind.', 'Gilgamesch-Epos'], ['Damit Gerechtigkeit im Land herrsche.', 'Codex Hammurapi'], ['Damit der Starke den Schwachen nicht bedrücke.', 'Codex Hammurapi'], ['Vergilt nicht Böses; antworte mit Güte dem, der dir Unrecht tut.', 'Ratschläge der Weisheit'], ['Zügle deinen Mund und hüte dein Wort.', 'Ratschläge der Weisheit'], ['Freundschaft währt einen Tag, Verwandtschaft ewig.', 'Sumerisches Sprichwort'], ['Ein liebendes Herz baut das Haus, ein hassendes zerstört es.', 'Sumerisches Sprichwort'], ['Sag eine Lüge, und deine Wahrheit gilt als Lüge.', 'Sumerisches Sprichwort'],
-        ['Alles, was wir sind, entspringt unseren Gedanken.', 'Dhammapada'], ['Besser als tausend zu besiegen ist, sich selbst zu besiegen.', 'Dhammapada'], ['Besiege Zorn durch Ruhe, Böses durch Gutes.', 'Dhammapada'], ['Tropfen um Tropfen füllt sich der Krug.', 'Dhammapada'], ['Dein Recht ist das Handeln, nicht seine Früchte.', 'Bhagavad Gita'], ['Der Mensch ist, was er glaubt.', 'Bhagavad Gita'], ['Wer seinen Geist bezwungen hat, dem ist der Geist der beste Freund.', 'Bhagavad Gita'], ['Führe mich vom Unwirklichen zum Wirklichen, vom Dunkel zum Licht.', 'Brihadaranyaka-Upanishad'], ['Sprich die Wahrheit; handle recht.', 'Taittiriya-Upanishad'], ['Die Wahrheit ist eine; die Weisen nennen sie mit vielen Namen.', 'Rigveda'],
-        ['Es gab nur Reglosigkeit und Stille, in der Dunkelheit, in der Nacht.', 'Popol Vuh'], ['Es werde Licht, es dämmere am Himmel und auf der Erde!', 'Popol Vuh'], ['Mögen alle sich erheben, möge keiner zurückbleiben.', 'Popol Vuh'], ['Ihr Blick reichte weit; sie lernten alles kennen, was auf der Welt ist.', 'Popol Vuh'], ['Jeder Mond, jedes Jahr, jeder Tag, jeder Wind wandert und vergeht.', 'Chilam Balam von Chumayel'], ['Wahrlich, wir danken euch, zweimal und dreimal!', 'Popol Vuh'], ['Stiehl nicht, lüg nicht, sei nicht faul.', 'Inka-Trias (Ama sua, ama llulla, ama quella)'], ['Wo bist du? Oben, unten oder ringsum?', 'Hymne an Viracocha (aufgezeichnet von Cristóbal de Molina)'], ['Heute für dich, morgen für mich.', 'Andine Tradition der Gegenseitigkeit (Ayni)'],
-      ],
-      ru: [
-        ['Каждый день я трижды испытываю себя.', 'Беседы и суждения'], ['Учиться без размышлений — напрасно; размышлять без учёбы — опасно.', 'Беседы и суждения'], ['Ошибиться и не исправиться — вот настоящая ошибка.', 'Беседы и суждения'], ['Видя достойного, стремись сравняться; видя недостойного, загляни в себя.', 'Беседы и суждения'], ['Знать, что знаешь, и знать, чего не знаешь, — это и есть знание.', 'Беседы и суждения'], ['Не делай зла, считая его малым; не оставляй добра, считая его малым.', 'Лю Бэй'], ['Путь в тысячу ли начинается с первого шага.', 'Дао дэ цзин'], ['Высшее благо подобно воде.', 'Дао дэ цзин'], ['Обновляйся каждый день, и снова каждый день.', 'Великое учение'], ['Без малых шагов не пройти тысячу ли.', 'Сюнь-цзы'],
-        ['Познай самого себя.', 'Дельфийское изречение'], ['Жизнь без исследования не стоит того, чтобы жить.', 'Сократ'], ['Справедливыми мы становимся, совершая справедливые дела.', 'Аристотель'], ['Нельзя войти в одну реку дважды.', 'Гераклит'], ['Начало — половина целого.', 'Платон'], ['Я знаю, что ничего не знаю.', 'Сократ'], ['Характер — это судьба.', 'Гераклит'], ['Корни учения горьки, но плоды сладки.', 'Аристотель'], ['Победить себя — первая и лучшая из побед.', 'Платон'], ['Мера во всём.', 'Дельфийское изречение'],
-        ['Уча, мы учимся.', 'Сенека'], ['Спеши медленно.', 'Август'], ['Жизнь не коротка — это мы тратим её впустую.', 'Сенека'], ['Хватит рассуждать, каким должен быть хороший человек. Будь им.', 'Марк Аврелий'], ['Наша жизнь — то, что делают из неё наши мысли.', 'Марк Аврелий'], ['Удача — это когда подготовка встречает возможность.', 'Сенека'], ['Человеку свойственно ошибаться.', 'Сенека'], ['Через тернии к звёздам.', 'Сенека'], ['Осознать ошибку — начало её исправления.', 'Сенека'], ['Сильнее всех тот, кто владеет собой.', 'Сенека'],
-        ['Никто не рождается мудрым.', 'Поучение Птахотепа'], ['У искусства нет предела; ни один мастер не достиг совершенства.', 'Поучение Птахотепа'], ['Доброе слово реже зелёного камня.', 'Поучение Птахотепа'], ['Советуйся и с незнающим, и со знающим.', 'Поучение Птахотепа'], ['Следуй своему сердцу, пока живёшь.', 'Поучение Птахотепа'], ['Слово сильнее любого сражения.', 'Поучение Мерикара'], ['Твори справедливость — и пребудешь на земле.', 'Поучение Мерикара'], ['Спокойный подобен дереву в саду: он цветёт.', 'Поучение Аменемопе'], ['Не проводи ночь в страхе перед завтрашним днём.', 'Поучение Аменемопе'], ['Лучше бедность в руке бога, чем богатство в амбаре.', 'Поучение Аменемопе'],
-        ['Тот, кто видел глубины, познал всё.', 'Эпос о Гильгамеше'], ['Верёвку в три пряди нелегко порвать.', 'Эпос о Гильгамеше'], ['Дни человека сочтены; всё, что он делает, — лишь ветер.', 'Эпос о Гильгамеше'], ['Чтобы справедливость воцарилась в стране.', 'Законы Хаммурапи'], ['Чтобы сильный не притеснял слабого.', 'Законы Хаммурапи'], ['Не воздавай злом за зло; отвечай добром тому, кто вредит тебе.', 'Советы мудрости'], ['Сдерживай уста и береги слово.', 'Советы мудрости'], ['Дружба длится день, родство — вечно.', 'Шумерская пословица'], ['Любящее сердце строит дом, ненавидящее — рушит.', 'Шумерская пословица'], ['Солги однажды — и твою правду сочтут ложью.', 'Шумерская пословица'],
-        ['Всё, что мы есть, — плод наших мыслей.', 'Дхаммапада'], ['Победить себя лучше, чем победить тысячу.', 'Дхаммапада'], ['Побеждай гнев спокойствием, зло — добром.', 'Дхаммапада'], ['Капля за каплей наполняется кувшин.', 'Дхаммапада'], ['Твоё право — действие, но не его плоды.', 'Бхагавад-гита'], ['Человек таков, какова его вера.', 'Бхагавад-гита'], ['Для того, кто покорил ум, ум — лучший друг.', 'Бхагавад-гита'], ['Веди меня от нереального к реальному, от тьмы к свету.', 'Брихадараньяка-упанишада'], ['Говори правду; следуй праведности.', 'Тайттирия-упанишада'], ['Истина одна; мудрые называют её многими именами.', 'Ригведа'],
-        ['Была лишь неподвижность и тишина, во тьме, в ночи.', '«Пополь-Вух»'], ['Да будет свет, да наступит рассвет на небе и на земле!', '«Пополь-Вух»'], ['Пусть поднимутся все, пусть никто не останется позади.', '«Пополь-Вух»'], ['Их взор простирался далеко; они познали всё, что есть в мире.', '«Пополь-Вух»'], ['Всякая луна, всякий год, всякий день, всякий ветер идёт и проходит.', '«Чилам Балам из Чумайеля»'], ['Воистину благодарим вас дважды и трижды!', '«Пополь-Вух»'], ['Не кради, не лги, не ленись.', 'Три заповеди инков (Ama sua, ama llulla, ama quella)'], ['Где ты? Вверху, внизу или вокруг?', 'Гимн Виракоче (записан Кристобалем де Молиной)'], ['Сегодня — тебе, завтра — мне.', 'Андская традиция взаимопомощи (айни)'],
-      ],
-      pt: [
-        ['Todos os dias examino a mim mesmo três vezes.', 'Analectos'], ['Aprender sem pensar é inútil; pensar sem aprender é perigoso.', 'Analectos'], ['Errar e não se corrigir: eis o verdadeiro erro.', 'Analectos'], ['Diante do sábio, busque igualá-lo; diante do contrário, olhe para dentro.', 'Analectos'], ['Saber o que se sabe e o que não se sabe: isso é saber.', 'Analectos'], ['Não faça o mal por ser pequeno; não deixe o bem por ser pequeno.', 'Liu Bei'], ['Uma jornada de mil milhas começa com um passo.', 'Tao Te Ching'], ['O bem supremo é como a água.', 'Tao Te Ching'], ['Renove-se a cada dia, e de novo a cada dia.', 'O Grande Ensinamento'], ['Sem pequenos passos não se chega a mil milhas.', 'Xunzi'],
-        ['Conhece-te a ti mesmo.', 'Máxima délfica'], ['Uma vida sem exame não vale a pena ser vivida.', 'Sócrates'], ['Tornamo-nos justos praticando atos justos.', 'Aristóteles'], ['Ninguém entra duas vezes no mesmo rio.', 'Heráclito'], ['O começo é a metade do todo.', 'Platão'], ['Só sei que nada sei.', 'Sócrates'], ['O caráter é o destino.', 'Heráclito'], ['As raízes da educação são amargas, mas os frutos são doces.', 'Aristóteles'], ['Vencer a si mesmo é a primeira e melhor vitória.', 'Platão'], ['Medida em todas as coisas.', 'Máxima délfica'],
-        ['Ensinando, aprendemos.', 'Sêneca'], ['Apressa-te devagar.', 'Augusto'], ['Não temos pouco tempo; desperdiçamos muito.', 'Sêneca'], ['Chega de discutir como deve ser um homem bom. Seja um.', 'Marco Aurélio'], ['Nossa vida é o que nossos pensamentos fazem dela.', 'Marco Aurélio'], ['Sorte é quando a preparação encontra a oportunidade.', 'Sêneca'], ['Errar é humano.', 'Sêneca'], ['Pelas asperezas até as estrelas.', 'Sêneca'], ['Reconhecer o erro é o começo de corrigi-lo.', 'Sêneca'], ['Mais poderoso é quem governa a si mesmo.', 'Sêneca'],
-        ['Ninguém nasce sábio.', 'Máximas de Ptahhotep'], ['A arte não tem limites; nenhum artesão atinge a perfeição.', 'Máximas de Ptahhotep'], ['A boa palavra é mais rara que a pedra verde.', 'Máximas de Ptahhotep'], ['Consulte o ignorante e também o sábio.', 'Máximas de Ptahhotep'], ['Siga seu coração enquanto viver.', 'Máximas de Ptahhotep'], ['A palavra é mais forte que qualquer luta.', 'Instrução para Merikare'], ['Pratique a justiça e você perdurará na terra.', 'Instrução para Merikare'], ['O sereno é como uma árvore no jardim: floresce.', 'Instrução de Amenemope'], ['Não passe a noite temendo o amanhã.', 'Instrução de Amenemope'], ['Melhor a pobreza na mão do deus que a riqueza no celeiro.', 'Instrução de Amenemope'],
-        ['Aquele que viu o abismo conheceu todas as coisas.', 'Epopeia de Gilgamesh'], ['Uma corda de três fios não se rompe facilmente.', 'Epopeia de Gilgamesh'], ['Os dias do homem são contados; tudo o que ele faz é vento.', 'Epopeia de Gilgamesh'], ['Para que a justiça reine na terra.', 'Código de Hamurabi'], ['Para que o forte não oprima o fraco.', 'Código de Hamurabi'], ['Não pague o mal com o mal; responda com bondade a quem lhe faz mal.', 'Conselhos de sabedoria'], ['Contenha a boca e guarde a palavra.', 'Conselhos de sabedoria'], ['A amizade dura um dia; o parentesco, para sempre.', 'Provérbio sumério'], ['Um coração que ama constrói a casa; um que odeia a destrói.', 'Provérbio sumério'], ['Conte uma mentira e sua verdade passará por mentira.', 'Provérbio sumério'],
-        ['Tudo o que somos é resultado do que pensamos.', 'Dhammapada'], ['Melhor que vencer mil é vencer a si mesmo.', 'Dhammapada'], ['Vença a raiva com calma; vença o mal com o bem.', 'Dhammapada'], ['Gota a gota enche-se o pote.', 'Dhammapada'], ['Você tem direito à ação, não aos seus frutos.', 'Bhagavad Gita'], ['O homem é feito de sua fé: o que crê, isso ele é.', 'Bhagavad Gita'], ['Para quem dominou a mente, a mente é a melhor amiga.', 'Bhagavad Gita'], ['Leva-me do irreal ao real, da escuridão à luz.', 'Brihadaranyaka Upanishad'], ['Fale a verdade; pratique a retidão.', 'Taittiriya Upanishad'], ['A verdade é uma; os sábios a chamam por muitos nomes.', 'Rig Veda'],
-        ['Havia apenas imobilidade e silêncio, na escuridão, na noite.', 'Popol Vuh'], ['Que haja luz, que amanheça no céu e na terra!', 'Popol Vuh'], ['Que todos se levantem, que ninguém fique para trás.', 'Popol Vuh'], ['Sua vista alcançava longe; conheceram tudo o que há no mundo.', 'Popol Vuh'], ['Toda lua, todo ano, todo dia, todo vento caminha e também passa.', 'Chilam Balam de Chumayel'], ['Em verdade vos damos graças, duas e três vezes!', 'Popol Vuh'], ['Não roube, não minta, não seja preguiçoso.', 'Tríade inca (Ama sua, ama llulla, ama quella)'], ['Onde estás? Em cima, embaixo ou ao redor?', 'Hino a Viracocha (registrado por Cristóbal de Molina)'], ['Hoje por você, amanhã por mim.', 'Tradição andina de reciprocidade (ayni)'],
-      ],
-    }
-    const DRIFT_ORDER = ['chinese', 'greek', 'roman', 'egyptian', 'babylonian', 'indian', 'maya', 'inca']
-    function driftQuotes(style, lang) {
-      const base = DRIFT_QUOTES[style] || DRIFT_QUOTES.greek
-      const l = (lang || 'en').slice(0, 2)
-      if (l === 'zh') return base.map(q => ({ text: q[0], from: q[1] }))
-      if (DRIFT_I18N[l]) {
-        const key = DRIFT_QUOTES[style] ? style : 'greek'
-        const off = DRIFT_ORDER.slice(0, DRIFT_ORDER.indexOf(key)).reduce((n, k) => n + DRIFT_QUOTES[k].length, 0)
-        return DRIFT_I18N[l].slice(off, off + DRIFT_QUOTES[key].length).map(q => ({ text: q[0], from: q[1] }))
-      }
-      return base.map(q => ({ text: q[2], from: q[3] }))
-    }
-
     // 各地日月的意象、描述与典籍/文物出处（点击日月弹出临时气泡）
     const ORB_LORE = {
       zh: {
@@ -6369,13 +6312,12 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
       render() { return this.state.failed ? null : this.props.children }
     }
 
-    function Backdrop({ style, grow, lang, showArch = true }) {
+    function Backdrop({ style, grow, lang, showArch = true, timeWarp = false }) {
       const ref = useRef(null)
       const html = useMemo(() => archSvgInner(style), [style])
       const life = useMemo(() => lifeSvgInner(style), [style])
       const still = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
-      // 建筑生长；长全的那一刻放一次小动效（线条亮一下，一群鸟飞过）
       useEffect(() => {
         if (!showArch) return undefined
         const box = ref.current
@@ -6419,131 +6361,38 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
         }
       }, [html, grow, showArch])
 
-      // 生机层：日月按本机时间定位；鼠标靠近时云被拨开、动物和人跑开、鸟飞走，日月放光弹跳
+      // 静谧天色层：动物与人物保持静止剪影；日月按本机时间定位，点击弹出文明典故；进入时空过场时日月沿弧线倒退
       useEffect(() => {
         const box = ref.current
         const scroller = box && box.closest('.mel')
         const svg = box && box.querySelector('svg.life')
         if (!svg || !scroller) return undefined
         const orb = svg.querySelector('.orb')
-        const placeOrb = () => {
-          const o = orbPlace(new Date())
+        if (!orb) return undefined
+        let warpRaf = 0
+        const placeOrb = (date = new Date()) => {
+          const o = orbPlace(date)
           orb.dataset.x = String(o.x); orb.dataset.y = String(o.y)
           orb.setAttribute('transform', `translate(${o.x.toFixed(1)} ${o.y.toFixed(1)})`)
           orb.classList.toggle('is-day', o.day); orb.classList.toggle('is-night', !o.day)
         }
         placeOrb()
-        const orbTimer = setInterval(placeOrb, 300000)
-        const NS = 'http://www.w3.org/2000/svg'
-        const cloudLayer = svg.querySelector('.clouds')
-        const cloudPath = LIFE_SHAPES[style === 'chinese' ? 'xiangyun' : 'cloud']
-        let clouds = [], cloudTarget = 1 + Math.floor(Math.random() * 3), cloudTimer = 0, craf = 0, clast = 0
-        const viewX = () => {
-          const m = svg.getScreenCTM && svg.getScreenCTM()
-          const r = svg.getBoundingClientRect()
-          if (!m || !r.width) return [0, 1200]
-          const inv = m.inverse()
-          return [new DOMPoint(r.left, r.top).matrixTransform(inv).x, new DOMPoint(r.right, r.top).matrixTransform(inv).x]
-        }
-        const addCloud = x => {
-          let y = 0
-          for (let n = 0; n < 8; n++) { y = 90 + Math.random() * 210; if (clouds.every(c => Math.abs(c.y - y) > 50)) break }
-          const sc = 0.6 + Math.random() * 0.6
-          const g = document.createElementNS(NS, 'g')
-          g.setAttribute('class', 'crit cloud')
-          const b = document.createElementNS(NS, 'g')
-          b.setAttribute('transform', `scale(${sc.toFixed(2)})`)
-          const pth = document.createElementNS(NS, 'path')
-          pth.setAttribute('d', cloudPath)
-          b.appendChild(pth); g.appendChild(b); cloudLayer.appendChild(g)
-          const c = { el: g, x, y, v: 6 + Math.random() * 6 + (sc - 0.6) * 5, dx: 0, vx: 0 }
-          g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`)
-          clouds.push(c)
-        }
-        if (cloudLayer) {
-          const [l, r] = viewX()
-          for (let n = 0; n < cloudTarget; n++) addCloud(l + (r - l) * (0.1 + Math.random() * 0.8))
-        }
-        if (still()) return () => { clearInterval(orbTimer); clouds.forEach(c => c.el.remove()) }
-        const cast = LIFE_CAST[style] || LIFE_CAST.greek
-        const crits = Array.from(svg.querySelectorAll('.crit[data-i]')).map(el => {
-          const c = cast[+el.dataset.i]
-          return { el, body: el.firstElementChild, kind: c[0], x0: c[2], y0: c[3], s: c[4], dx: 0, dy: 0, vx: 0, vy: 0, face: 1, ph: 0 }
-        })
-        const R = { cloud: 150, run: 120, swim: 110, fly: 130 }
-        const mouse = { x: -9999, y: -9999, on: false, at: 0 }
-        let raf = 0
-        const step = () => {
-          raf = 0
-          let busy = false
-          for (const c of crits) {
-            const x = c.x0 + c.dx, y = c.y0 + c.dy
-            let pushed = false
-            if (mouse.on) {
-              const ddx = x - mouse.x, ddy = (y - 20) - mouse.y, d = Math.hypot(ddx, ddy), r = R[c.kind] || 120
-              if (d < r) {
-                // 越靠近推得越用力，但加速度很小，像被轻轻惊动
-                const k = (1 - d / r) * (1 - d / r), sx = ddx === 0 ? 1 : Math.sign(ddx)
-                pushed = true
-                if (c.kind === 'cloud') c.vx += sx * 0.1 * k
-                else if (c.kind === 'fly') { c.vx += sx * 0.2 * k; c.vy -= 0.16 * k }
-                else c.vx += sx * (c.kind === 'run' ? 0.2 : 0.12) * k
-              }
+        let orbTimer = 0
+        if (timeWarp && !still()) {
+          const started = performance.now()
+          const baseMs = Date.now()
+          const tickWarp = now => {
+            if (!document.hidden) {
+              const elapsed = (now - started) / 1000
+              const backHours = Math.min(6, elapsed * 2.2) + elapsed * 0.35
+              placeOrb(new Date(baseMs - backHours * 3600 * 1000))
             }
-            // 慢慢回家：弹簧很软，阻尼较大，并限制最高速度，动作平滑不突兀
-            // 躲开时稍快，走回来时更慢、更悠闲
-            const spring = c.kind === 'cloud' ? 0.0006 : 0.001
-            const vmax = pushed ? (c.kind === 'cloud' ? 0.7 : c.kind === 'run' ? 1.3 : 1.0) : (c.kind === 'cloud' ? 0.22 : 0.45)
-            c.vx = Math.max(-vmax, Math.min(vmax, (c.vx - c.dx * spring) * 0.955))
-            c.vy = Math.max(-vmax, Math.min(vmax, (c.vy - c.dy * spring) * 0.955))
-            c.dx = Math.max(-280, Math.min(280, c.dx + c.vx))
-            c.dy = Math.max(-200, Math.min(30, c.dy + c.vy))
-            c.ph += Math.abs(c.vx) * 0.32
-            let bob = 0
-            if (c.kind === 'run' && Math.abs(c.vx) > 0.25) bob = -Math.abs(Math.sin(c.ph)) * Math.min(4, Math.abs(c.vx) * 2)
-            if (c.kind === 'swim') bob = Math.sin(c.ph) * 2
-            if (Math.abs(c.vx) > 0.35) c.face = c.vx < 0 ? -1 : 1
-            c.el.setAttribute('transform', `translate(${(c.x0 + c.dx).toFixed(1)} ${(c.y0 + c.dy + bob).toFixed(1)})`)
-            if (c.kind !== 'cloud' && c.body) c.body.setAttribute('transform', `scale(${(c.s * c.face).toFixed(2)} ${c.s})`)
-            if (Math.abs(c.dx) > 0.3 || Math.abs(c.dy) > 0.3 || Math.abs(c.vx) > 0.02 || Math.abs(c.vy) > 0.02) busy = true
+            warpRaf = requestAnimationFrame(tickWarp)
           }
-          const hot = mouse.on && Math.hypot(mouse.x - +orb.dataset.x, mouse.y - +orb.dataset.y) < 90
-          if (hot !== orb.classList.contains('hot')) orb.classList.toggle('hot', hot)
-          if (busy || (mouse.on && performance.now() - mouse.at < 1200)) raf = requestAnimationFrame(step)
+          warpRaf = requestAnimationFrame(tickWarp)
+        } else {
+          orbTimer = setInterval(() => placeOrb(), 300000)
         }
-        const kick = () => { if (!raf) raf = requestAnimationFrame(step) }
-        const ctick = now => {
-          const dt = Math.min(0.1, (now - clast) / 1000)
-          clast = now
-          const [l] = viewX()
-          clouds = clouds.filter(c => {
-            let pushed = false
-            if (mouse.on) {
-              const ddx = c.x + c.dx - mouse.x, ddy = c.y - 14 - mouse.y, d = Math.hypot(ddx, ddy)
-              if (d < 150) { const k = (1 - d / 150) * (1 - d / 150); c.vx += (ddx === 0 ? 1 : Math.sign(ddx)) * 0.1 * k; pushed = true }
-            }
-            const vm = pushed ? 0.7 : 0.22
-            c.vx = Math.max(-vm, Math.min(vm, (c.vx - c.dx * 0.0006) * 0.955))
-            c.dx += c.vx
-            c.x -= c.v * dt
-            c.el.setAttribute('transform', `translate(${(c.x + c.dx).toFixed(1)} ${c.y.toFixed(1)})`)
-            if (c.x + c.dx < l - 90) { c.el.remove(); return false }
-            return true
-          })
-          craf = document.hidden ? 0 : requestAnimationFrame(ctick)
-        }
-        const startClouds = () => { if (!craf && !document.hidden) { clast = performance.now(); craf = requestAnimationFrame(ctick) } }
-        const scheduleCloud = () => {
-          cloudTimer = setTimeout(() => {
-            if (!document.hidden && clouds.length < cloudTarget) { const [, r] = viewX(); addCloud(r + 80) }
-            cloudTarget = 1 + Math.floor(Math.random() * 3)
-            scheduleCloud()
-          }, 15000 + Math.random() * 25000)
-        }
-        const onVis = () => startClouds()
-        document.addEventListener('visibilitychange', onVis)
-        startClouds()
-        scheduleCloud()
         let popTimer = 0
         let popEl = null
         const hidePop = () => {
@@ -6618,116 +6467,22 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
         scroller.addEventListener('scroll', hidePop, { passive: true })
         window.addEventListener('resize', hidePop, { passive: true })
 
-        const move = e => {
-          const r = scroller.getBoundingClientRect()
-          const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom
-          if (!inside) { if (mouse.on) { mouse.on = false; kick() } return }
-          const m = svg.getScreenCTM && svg.getScreenCTM()
-          if (!m) return
-          const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse())
-          mouse.x = pt.x; mouse.y = pt.y; mouse.on = true; mouse.at = performance.now()
-          kick()
-        }
-        const leave = () => { mouse.on = false; kick() }
-        window.addEventListener('mousemove', move, { passive: true })
-        document.addEventListener('mouseleave', leave)
         return () => {
           hidePop()
           clearInterval(orbTimer)
-          clearTimeout(cloudTimer)
-          cancelAnimationFrame(raf)
-          cancelAnimationFrame(craf)
-          document.removeEventListener('visibilitychange', onVis)
-          clouds.forEach(c => c.el.remove())
+          cancelAnimationFrame(warpRaf)
           orb.removeEventListener('click', onOrbClick)
           window.removeEventListener('click', onGlobalClick)
           scroller.removeEventListener('scroll', hidePop)
           window.removeEventListener('resize', hidePop)
-          window.removeEventListener('mousemove', move)
-          document.removeEventListener('mouseleave', leave)
         }
-      }, [life, style, lang])
+      }, [life, style, lang, timeWarp])
 
-      // 弹幕名言：按界面语言，同时 1～3 条，高度随机、分布不均；快慢、字号和深浅略有不同，像远近不同。
-      // 鼠标靠近时放慢、变亮，并露出出处
-      useEffect(() => {
-        const box = ref.current
-        const scroller = box && box.closest('.mel')
-        const layer = box && box.querySelector('.mel-drift')
-        if (!layer || !scroller || still()) return undefined
-        const qs = driftQuotes(style, lang).slice().sort(() => Math.random() - 0.5)
-        let idx = 0, items = [], raf = 0, timer = 0, last = 0
-        const mouse = { x: -9999, y: -9999 }
-        const tick = now => {
-          const dt = Math.min(0.05, (now - last) / 1000)
-          last = now
-          items = items.filter(it => {
-            const r = it.el.getBoundingClientRect()
-            const hot = mouse.x > r.left - 30 && mouse.x < r.right + 30 && mouse.y > r.top - 24 && mouse.y < r.bottom + 24
-            if (hot !== it.hot) { it.hot = hot; it.el.classList.toggle('hot', hot) }
-            it.slow += ((hot ? 0.12 : 1) - it.slow) * Math.min(1, dt * 4)
-            it.x -= it.v * dt * it.slow
-            it.el.style.transform = `translate(${it.x.toFixed(1)}px, ${it.y}px)`
-            if (it.x < -it.w - 40) { it.el.remove(); return false }
-            return true
-          })
-          raf = items.length ? requestAnimationFrame(tick) : 0
-        }
-        const pickY = H => {
-          // 在页面上方七成里随机挑高度，和已有的弹幕至少隔开 44px
-          for (let n = 0; n < 8; n++) {
-            const y = Math.round(H * (0.07 + Math.random() * 0.66))
-            if (items.every(it => Math.abs(it.y - y) > 44)) return y
-          }
-          return null
-        }
-        const spawn = () => {
-          if (!document.hidden && items.length < 3) {
-            const W = layer.clientWidth, H = layer.clientHeight
-            const y = pickY(H)
-            if (y !== null) {
-              const q = qs[idx++ % qs.length]
-              const depth = Math.random()
-              const el = document.createElement('div')
-              el.className = 'mel-drift-q'
-              el.style.fontSize = `${(13.5 + depth * 3).toFixed(1)}px`
-              el.style.setProperty('--q-op', (0.24 + depth * 0.16).toFixed(2))
-              el.textContent = q.text
-              const sm = document.createElement('small')
-              sm.textContent = `— ${q.from}`
-              el.appendChild(sm)
-              layer.appendChild(el)
-              const it = { el, x: W + 20, y, w: el.offsetWidth, hot: false, slow: 1 }
-              it.v = (W + it.w + 40) / (44 - depth * 14)
-              el.style.transform = `translate(${it.x}px, ${it.y}px)`
-              items.push(it)
-              if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick) }
-            }
-          }
-          // 下一条的间隔忽长忽短：屏上少时来得快些，多时慢些
-          const base = items.length === 0 ? 4000 : items.length === 1 ? 7000 : 12000
-          timer = setTimeout(spawn, base + Math.random() * 9000)
-        }
-        const move = e => { mouse.x = e.clientX; mouse.y = e.clientY }
-        const leave = () => { mouse.x = -9999; mouse.y = -9999 }
-        window.addEventListener('mousemove', move, { passive: true })
-        document.addEventListener('mouseleave', leave)
-        timer = setTimeout(spawn, 2500)
-        return () => {
-          clearTimeout(timer)
-          cancelAnimationFrame(raf)
-          items.forEach(it => it.el.remove())
-          window.removeEventListener('mousemove', move)
-          document.removeEventListener('mouseleave', leave)
-        }
-      }, [style, lang])
-
-      return h('div', { className: 'mel-backdrop', 'aria-hidden': true },
+      return h('div', { className: 'mel-backdrop' + (timeWarp ? ' is-timewarp' : ''), 'aria-hidden': true },
         h('div', { className: 'mel-backdrop-in', ref },
           h('svg', { className: 'env', viewBox: '0 0 1200 800', preserveAspectRatio: 'xMidYMax slice', dangerouslySetInnerHTML: { __html: html } }),
           showArch ? h('svg', { className: 'bld', viewBox: '200 110 800 690', preserveAspectRatio: 'xMidYMax meet', dangerouslySetInnerHTML: { __html: html } }) : null,
-          h('svg', { className: 'life', viewBox: '0 0 1200 800', preserveAspectRatio: 'xMidYMax slice', dangerouslySetInnerHTML: { __html: life } }),
-          h('div', { className: 'mel-drift' })))
+          h('svg', { className: 'life', viewBox: '0 0 1200 800', preserveAspectRatio: 'xMidYMax slice', dangerouslySetInnerHTML: { __html: life } })))
     }
 
     // 页面底部的流线：古希腊是起伏的海浪，中国古代是层叠的远山。
@@ -9575,7 +9330,6 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
         saveOne: '仅存当前页',
         saving: (i, n) => '正在保存 ' + i + '/' + n + '…',
         savedAll: n => '已保存 ' + n + ' 张图片到本机分享目录',
-        includeSelf: '包含「自我观察」页（默认关闭，含私密内容请谨慎分享）',
         selfConfirm: '「自我观察」可能包含情绪或健康相关自述，确认加入本次导出预览吗？',
         healthDisclaimer: 'AI 的判断并不准确，涉及健康与心理请以专业医生诊断为准。',
         cardsPicker: '本页展示卡片',
@@ -9613,7 +9367,6 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
         saveOne: 'Current page',
         saving: (i, n) => 'Saving ' + i + '/' + n + '…',
         savedAll: n => 'Saved ' + n + ' images to local shares folder',
-        includeSelf: 'Include Self-observation page (off by default; private content)',
         selfConfirm: 'Self-observation may contain personal mood or health notes. Include it in export preview?',
         healthDisclaimer: 'AI observations are not medical advice. Please consult a qualified clinician for health concerns.',
         cardsPicker: 'Cards on this page',
@@ -9651,7 +9404,6 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
         saveOne: 'このページのみ',
         saving: (i, n) => '保存中 ' + i + '/' + n + '…',
         savedAll: n => n + ' 枚の画像をローカルに保存しました',
-        includeSelf: '「自己観察」を含める（既定オフ・私的内容あり）',
         selfConfirm: '自己観察には感情や健康に関する記述が含まれる場合があります。出力プレビューに追加しますか？',
         healthDisclaimer: 'AI の推測は診断ではありません。健康面は必ず医師の診断を優先してください。',
         cardsPicker: 'このページのカード',
@@ -9689,7 +9441,6 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
         saveOne: 'Solo esta página',
         saving: (i, n) => 'Guardando ' + i + '/' + n + '…',
         savedAll: n => 'Se guardaron ' + n + ' imágenes localmente',
-        includeSelf: 'Incluir Autoobservación (desactivado por defecto; privado)',
         selfConfirm: 'Autoobservación puede incluir notas personales o de salud. ¿Incluir en la vista previa?',
         healthDisclaimer: 'Las notas de IA no son diagnóstico médico. Consulta siempre a un profesional.',
         cardsPicker: 'Tarjetas en esta página',
@@ -9727,7 +9478,6 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
         saveOne: 'Page actuelle',
         saving: (i, n) => 'Enregistrement ' + i + '/' + n + '…',
         savedAll: n => n + ' images enregistrées localement',
-        includeSelf: 'Inclure Observation de soi (désactivé par défaut ; privé)',
         selfConfirm: 'Cette section peut contenir des notes personnelles ou de santé. L’inclure ?',
         healthDisclaimer: 'Les observations de l’IA ne remplacent pas un avis médical.',
         cardsPicker: 'Cartes de cette page',
@@ -9765,7 +9515,6 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
         saveOne: 'Aktuelle Seite',
         saving: (i, n) => 'Speichere ' + i + '/' + n + '…',
         savedAll: n => n + ' Bilder lokal gespeichert',
-        includeSelf: 'Selbstbeobachtung einschließen (standardmäßig aus; privat)',
         selfConfirm: 'Kann persönliche Stimmungs- oder Gesundheitshinweise enthalten. Wirklich einblenden?',
         healthDisclaimer: 'KI-Hinweise ersetzen keine ärztliche Diagnose.',
         cardsPicker: 'Karten auf dieser Seite',
@@ -9803,7 +9552,6 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
         saveOne: 'Текущую страницу',
         saving: (i, n) => 'Сохранение ' + i + '/' + n + '…',
         savedAll: n => 'Сохранено изображений: ' + n,
-        includeSelf: 'Включить Самонаблюдение (выкл. по умолчанию; личное)',
         selfConfirm: 'Раздел может содержать личные заметки о состоянии или здоровье. Добавить в экспорт?',
         healthDisclaimer: 'Наблюдения ИИ не являются диагнозом. Обратитесь к врачу.',
         cardsPicker: 'Карточки на странице',
@@ -9841,7 +9589,6 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
         saveOne: 'Página atual',
         saving: (i, n) => 'Salvando ' + i + '/' + n + '…',
         savedAll: n => n + ' imagens salvas localmente',
-        includeSelf: 'Incluir Auto-observação (desligado por padrão; privado)',
         selfConfirm: 'Pode conter notas pessoais ou de saúde. Incluir na pré-visualização?',
         healthDisclaimer: 'Observações da IA não substituem diagnóstico médico.',
         cardsPicker: 'Cartões nesta página',
@@ -10329,7 +10076,7 @@ ${markup}
     }
     function escapeAttr(s) { return String(s).replace(/[&"<>]/g, c => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' })[c]) }
 
-    function ShareDrawer({ review, t, style, lang, hideProjects = false, onToggleHideProjects, onClose }) {
+    function ShareDrawer({ review, t, style, lang, platform = '', hideProjects = false, onToggleHideProjects, onClose }) {
       const dark = document.body.hasAttribute('data-ds-dark-theme') || document.body.getAttribute('data-theme') === 'dark'
       const [shareStyle, setShareStyle] = useState(STYLE_IDS.includes(style) ? style : 'greek')
       const [theme, setTheme] = useState(dark ? 'dark' : 'light')
@@ -10468,16 +10215,30 @@ ${markup}
         } finally { setBusy(false) }
       }
 
+      const revealBtnLabel = () => {
+        if (platform === 'darwin') return t('shareRevealFinder')
+        if (platform === 'win32') return isZh ? '在资源管理器中显示' : 'Show in Explorer'
+        return isZh ? '打开所在文件夹' : 'Open folder'
+      }
+
       const saveHtml = async () => {
         if (busy) return
-        const targets = pageSpecs.filter(p => !hiddenBlocks.has('page:' + p.id)).map(p => pageRefs.current[p.id]).filter(Boolean)
-        if (!targets.length) return
         setBusy(true)
         try {
-          const html = generatePostcardHtml(targets, lang)
-          const filename = buildShareFilename({ review, lang, toolName, stamp: stampNow(), ext: 'html' })
-          await api('/share/save', { filename, data: html, isBase64: false })
-          showToast(savedText('shareSavedHtmlToast'), filename)
+          const res = await api('/export/review', {
+            id: review?.meta?.id,
+            hideProjects: hideProj,
+            showVerifiedSources,
+            includeSelf,
+            style: shareStyle,
+          })
+          const filename = res?.filename || `Melete-Review-${review?.meta?.id || ''}.html`
+          const selfTip = includeSelf && data.hasSelfAvailable
+            ? (isZh
+              ? '（含自我观察信封，公开分享前请留意隐私，健康内容以医生诊断为准）'
+              : ' (Includes sealed Self-observation; mind privacy before sharing and consult a doctor for health matters)')
+            : ''
+          showToast(savedText('shareExportedToast') + selfTip, filename)
         } catch (err) {
           showToast(err.message || String(err))
         } finally { setBusy(false) }
@@ -10833,7 +10594,7 @@ ${markup}
                 h('button', { type: 'button', className: 'mel-btn', disabled: busy, onClick: saveHtml }, t('shareSaveHtml')))),
             h('div', { className: 'mel-share-toast-box' },
               h('span', null, toast),
-              toast && revealFilename ? h('button', { type: 'button', className: 'mel-btn mel-btn-subtle mel-share-reveal-btn', onClick: () => api('/share/reveal', { filename: revealFilename }) }, t('shareRevealFinder')) : null))))
+              toast && revealFilename ? h('button', { type: 'button', className: 'mel-btn mel-btn-subtle mel-share-reveal-btn', onClick: () => api('/share/reveal', { filename: revealFilename }) }, revealBtnLabel()) : null))))
     }
 
     // 工具与环境：本机算出的事实，折叠显示；旧复盘没有这份数据时不渲染
@@ -10862,7 +10623,7 @@ ${markup}
 
     function sourceLabel(source) { return ({ dsh: 'DSH', codex: 'Codex' })[source] || source }
 
-    function ReviewCards({ review, t, style, lang, onDelete, tabs, history }) {
+    function ReviewCards({ review, t, style, lang, platform = '', onDelete, tabs, history }) {
       if (!review) return null
       const meta = review.meta || {}
       const copy = reviewCopy(lang)
@@ -10911,21 +10672,6 @@ ${markup}
       const [confirmDel, setConfirmDel] = useState(false)
       const [shareOpen, setShareOpen] = useState(false)
       const [hideProjects, setHideProjects] = useState(false)
-      const [showVerifiedSources, setShowVerifiedSources] = useState(false)
-      useEffect(() => setShowVerifiedSources(false), [meta.id])
-      const [exportToast, setExportToast] = useState('')
-
-      const handleExportReview = async () => {
-        try {
-          const res = await api('/export/review', { id: meta.id, hideProjects, showVerifiedSources })
-          if (res?.ok) {
-            setExportToast(t('shareExportedToast'))
-            setTimeout(() => setExportToast(''), 4000)
-          }
-        } catch (err) {
-          alert(err.message || String(err))
-        }
-      }
 
       const pick = d => {
         const dir = DOMAINS.indexOf(d) >= DOMAINS.indexOf(tab) ? "r" : "l"
@@ -11121,15 +10867,7 @@ ${markup}
       return h(React.Fragment, null,
         h('header', { className: 'mel-review-top' }, tabs,
           h('div', { className: 'mel-review-actions' }, history,
-            h('label', { className: 'mel-proj-toggle' },
-              h('input', { type: 'checkbox', checked: hideProjects, onChange: e => setHideProjects(e.target.checked) }),
-              h('span', null, privacyText(lang).hideProjects)),
-            h('label', { className: 'mel-proj-toggle' },
-              h('input', { type: 'checkbox', checked: showVerifiedSources, onChange: e => setShowVerifiedSources(e.target.checked) }),
-              h('span', null, lang === 'zh' ? '报告导出显示已核实来源' : 'Include verified sources in report export')),
-            h('button', { type: 'button', className: 'mel-btn mel-btn-subtle', onClick: handleExportReview }, t('exportReviewBtn')),
-            h('button', { type: 'button', className: 'mel-btn mel-share-quiet', onClick: () => { setSealed(true); setEvidenceCard(null); setShareOpen(true) } }, '✦ ' + t('sharePostcardBtn')))),
-        exportToast ? h('p', { role: 'status', className: 'mel-sub' }, exportToast) : null,
+            h('button', { type: 'button', className: 'mel-btn mel-share-quiet', onClick: () => { setSealed(true); setEvidenceCard(null); setShareOpen(true) } }, '✦ ' + (lang === 'zh' ? '分享与导出' : t('sharePostcardBtn'))))),
         h('section', { className: 'mel-card mel-cover mel-cover-v2' },
           h(Emblem, { style, term: t('__term') }),
           h('div', { className: 'mel-kicker' }, coverRange),
@@ -11161,7 +10899,7 @@ ${markup}
           meta.summaryProviderUnavailable ? h('p', null, lang === 'zh' ? '所选汇总供应商暂不可用，已保留来源 Agent 生成的复盘。' : 'The selected summary provider was unavailable. This review retains the source-agent findings.') : null) : null,
         h('div', { className: 'mel-foot' }, deleteControl),
         evidenceCard ? h(EvidenceDrawer, { m: evidenceCard, t, copy, lang, reportId: meta.id, onClose: () => setEvidenceCard(null) }) : null,
-        shareOpen ? h(ShareDrawer, { review, t, style, lang, hideProjects, onToggleHideProjects: setHideProjects, onClose: () => setShareOpen(false) }) : null)
+        shareOpen ? h(ShareDrawer, { review, t, style, lang, platform, hideProjects, onToggleHideProjects: setHideProjects, onClose: () => setShareOpen(false) }) : null)
     }
 
     // 复制：先用 clipboard，失败退回隐藏 textarea；都失败就返回 false，不提示成功
@@ -11682,24 +11420,211 @@ ${markup}
             controls))
       }
 
-      function DocPage({ kind, t, version, edition, onBack }) {
-        const back = h('button', { type: 'button', className: 'mel-btn', onClick: onBack }, '← ' + t('back'))
-        if (kind === 'changelog') {
-          const groups = []
-          for (const x of t('changelogItems').split('|').filter(Boolean)) {
-            if (x.startsWith('## ')) groups.push({ title: x.slice(3), items: [] })
-            else {
-              if (!groups.length) groups.push({ title: '', items: [] })
-              groups[groups.length - 1].items.push(x)
+      function civilizationDialSvg(style) {
+        const ring = (r, dash = '') => `<circle cx="0" cy="0" r="${r}" fill="none" stroke="var(--ac)" stroke-width="1"${dash ? ` stroke-dasharray="${dash}"` : ''} opacity="0.34"/>`
+        const ticks12 = (r1, r2) => Array.from({ length: 12 }, (_, i) => {
+          const a = (i * 30 - 90) * Math.PI / 180
+          return `<line x1="${(Math.cos(a) * r1).toFixed(1)}" y1="${(Math.sin(a) * r1).toFixed(1)}" x2="${(Math.cos(a) * r2).toFixed(1)}" y2="${(Math.sin(a) * r2).toFixed(1)}" stroke="var(--ac)" stroke-width="1" opacity="0.48"/>`
+        }).join('')
+        const labels12 = (arr, r, size = 10) => arr.map((txt, i) => {
+          const a = (i * 30 - 90) * Math.PI / 180
+          return `<text x="${(Math.cos(a) * r).toFixed(1)}" y="${(Math.sin(a) * r).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${size}" fill="var(--ac)" opacity="0.72" font-family="var(--font-display)">${txt}</text>`
+        }).join('')
+
+        if (style === 'chinese') {
+          const zhi = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥']
+          const clouds = [0, 90, 180, 270].map(deg => `<path d="M-12,-116 Q-6,-124 0,-116 Q6,-124 12,-116" fill="none" stroke="var(--ac)" stroke-width="1.1" opacity="0.45" transform="rotate(${deg})"/>`).join('')
+          return ring(118) + ring(96, '3 4') + ring(70) + ticks12(96, 104) + labels12(zhi, 83, 10.5) + clouds
+        }
+        if (style === 'greek') {
+          const gr = ['Αʹ','Βʹ','Γʹ','Δʹ','Εʹ','Ϛʹ','Ζʹ','Ηʹ','Θʹ','Ιʹ','ΙΑʹ','ΙΒʹ']
+          return ring(118) + ring(92) + `<circle cx="0" cy="-14" r="68" fill="none" stroke="var(--ac)" stroke-width="1" stroke-dasharray="2 3" opacity="0.42"/>` +
+            `<line x1="-112" y1="0" x2="112" y2="0" stroke="var(--ac)" stroke-width="0.8" opacity="0.24"/>` +
+            `<line x1="0" y1="-112" x2="0" y2="112" stroke="var(--ac)" stroke-width="0.8" opacity="0.24"/>` +
+            ticks12(92, 100) + labels12(gr, 107, 8.5)
+        }
+        if (style === 'babylonian') {
+          const rays = Array.from({ length: 8 }, (_, i) => {
+            const a = i * 45 * Math.PI / 180
+            return `<line x1="${(Math.cos(a) * 58).toFixed(1)}" y1="${(Math.sin(a) * 58).toFixed(1)}" x2="${(Math.cos(a) * 116).toFixed(1)}" y2="${(Math.sin(a) * 116).toFixed(1)}" stroke="var(--ac)" stroke-width="1.1" opacity="0.34"/>`
+          }).join('')
+          const marks = ['▾','▾▾','▾▾▾','▾','▾▾','▾▾▾','▾','▾▾','▾▾▾','▾','▾▾','▾▾▾']
+          return ring(118, '6 3') + ring(88) + ring(58) + rays + labels12(marks, 103, 9)
+        }
+        if (style === 'indian') {
+          const petals = Array.from({ length: 12 }, (_, i) => `<path d="M0,-92 Q12,-108 0,-120 Q-12,-108 0,-92" fill="none" stroke="var(--ac)" stroke-width="1" opacity="0.42" transform="rotate(${i * 30})"/>`).join('')
+          const dev = ['१','२','३','४','५','६','७','८','९','१०','११','१२']
+          return ring(92) + ring(66) + petals + ticks12(66, 92) + labels12(dev, 79, 9.5)
+        }
+        if (style === 'egyptian') {
+          const wings = `<path d="M-92,-24 Q-52,-54 0,-48 Q52,-54 92,-24" fill="none" stroke="var(--ac)" stroke-width="1.2" opacity="0.45"/><path d="M-86,28 Q-44,58 0,50 Q44,58 86,28" fill="none" stroke="var(--ac)" stroke-width="1" stroke-dasharray="4 3" opacity="0.32"/>`
+          const bars = ['❘','❘❘','❘❘❘','❘','❘❘','❘❘❘','❘','❘❘','❘❘❘','❘','❘❘','❘❘❘']
+          return ring(118) + ring(94) + ring(64) + wings + ticks12(94, 102) + labels12(bars, 107, 9)
+        }
+        if (style === 'roman') {
+          const rom = ['Ⅻ','Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ','Ⅸ','Ⅹ','Ⅺ']
+          const gnomon = `<line x1="0" y1="0" x2="54" y2="-72" stroke="var(--ac)" stroke-width="1.4" opacity="0.5"/>`
+          return ring(118) + ring(92) + ring(66, '2 4') + ticks12(92, 98) + labels12(rom, 105, 9.5) + gnomon
+        }
+        if (style === 'maya') {
+          const glyphs = ['•','••','•••','••••','—','•—','••—','•••—','••••—','═','•═','••═']
+          const steps = Array.from({ length: 12 }, (_, i) => `<path d="M-10,-116 H-4 V-122 H4 V-116 H10" fill="none" stroke="var(--ac)" stroke-width="1" opacity="0.4" transform="rotate(${i * 30})"/>`).join('')
+          return ring(116) + ring(88) + ring(64) + steps + labels12(glyphs, 101, 8.5)
+        }
+        // inca: 因蒂太阳金盘与奇普结绳圆点
+        const sunRays = Array.from({ length: 16 }, (_, i) => {
+          const a = i * 22.5 * Math.PI / 180
+          const r2 = i % 2 === 0 ? 120 : 108
+          return `<line x1="${(Math.cos(a) * 90).toFixed(1)}" y1="${(Math.sin(a) * 90).toFixed(1)}" x2="${(Math.cos(a) * r2).toFixed(1)}" y2="${(Math.sin(a) * r2).toFixed(1)}" stroke="var(--ac)" stroke-width="${i % 2 === 0 ? 1.2 : 0.8}" opacity="0.45"/>`
+        }).join('')
+        const knots = Array.from({ length: 12 }, (_, i) => {
+          const a = (i * 30 - 90) * Math.PI / 180
+          return `<circle cx="${(Math.cos(a) * 78).toFixed(1)}" cy="${(Math.sin(a) * 78).toFixed(1)}" r="2.2" fill="var(--ac)" opacity="0.6"/>`
+        }).join('')
+        return ring(90) + ring(66) + sunRays + knots
+      }
+
+      function TimeSpaceStage({ job, style, lang, model, rangeSummary, nums, t, error, errorText, handleRetry, resolvePartial }) {
+        const js = job?.state || 'reading'
+        const order = ['reading', 'writing', 'saving']
+        const at = Math.max(0, order.indexOf(js))
+        const isZh = String(lang || '').startsWith('zh')
+        const [displayYear, setDisplayYear] = useState(() => new Date().getFullYear())
+        const targetYearMatch = String(rangeSummary || '').match(/\b(20\d{2})\b/)
+        const targetYear = targetYearMatch ? Number(targetYearMatch[1]) : new Date().getFullYear()
+
+        useEffect(() => {
+          const curY = new Date().getFullYear()
+          if (js !== 'reading' || curY === targetYear) { setDisplayYear(targetYear); return undefined }
+          let y = curY
+          setDisplayYear(y)
+          const step = curY > targetYear ? -1 : 1
+          const id = setInterval(() => {
+            y += step
+            setDisplayYear(y)
+            if (y === targetYear) clearInterval(id)
+          }, 260)
+          return () => clearInterval(id)
+        }, [js, targetYear])
+
+        const dialMarkup = useMemo(() => civilizationDialSvg(style), [style])
+        const stars = useMemo(() => {
+          const raw = job?.stats?.rhythmDetail?.monthly_intensity
+          if (!Array.isArray(raw) || !raw.length) return []
+          const max = Math.max(1, ...raw.map(n => Number(n) || 0))
+          const pts = []
+          raw.slice(0, 12).forEach((val, m) => {
+            const ratio = Math.max(0, Number(val) || 0) / max
+            const count = Math.round(ratio * 10)
+            for (let k = 0; k < count; k++) {
+              const baseAngle = ((m * 30) - 90 + ((k * 7) % 24) - 12) * Math.PI / 180
+              const radius = 56 + ((m * 17 + k * 29) % 62)
+              pts.push({
+                x: +(Math.cos(baseAngle) * radius).toFixed(1),
+                y: +(Math.sin(baseAngle) * radius).toFixed(1),
+                r: +(1.2 + ratio * 1.4).toFixed(1),
+                op: +(0.35 + ratio * 0.55).toFixed(2),
+              })
             }
+          })
+          return pts.slice(0, 144)
+        }, [job?.stats])
+
+        const ratio = js === 'saving' ? 1
+          : js === 'writing' && job?.progress?.total ? Math.min(1, (job.progress.done || 0) / job.progress.total)
+          : js === 'writing' ? 0.25 : 0.08
+        const litArcs = Math.max(js === 'reading' ? 0 : 1, Math.round(ratio * 4))
+        const arcColors = ['var(--dH)', 'var(--dA)', 'var(--dS)', 'var(--dI)']
+        const arcRadius = 132
+        const arcCirc = 2 * Math.PI * arcRadius
+        const segLen = arcCirc / 4 - 14
+
+        const phaseLabel = js === 'reading' ? t('run1')
+          : js === 'writing' ? t('run2', { model: model || '' })
+          : t('run3')
+        const sealGlyph = style === 'chinese' ? '复盘' : (EMBLEM_GLYPH[style] || 'Μ')
+        const statsLine = job?.stats?.withUserInput
+          ? (isZh
+            ? `${job.stats.withUserInput} 段对话 · ${job.stats.userMessages || 0} 句你的话`
+            : `${job.stats.withUserInput} sessions · ${job.stats.userMessages || 0} messages`)
+          : ''
+
+        return h('div', { className: 'mel-timespace' },
+          h('div', { className: 'mel-ts-stage', 'aria-hidden': true },
+            h('svg', { className: 'mel-ts-svg', viewBox: '-150 -150 300 300' },
+              ...arcColors.map((col, idx) => h('circle', {
+                key: 'arc-' + idx,
+                cx: 0, cy: 0, r: arcRadius,
+                className: 'mel-ts-arc' + (idx < litArcs ? ' is-lit' : ''),
+                stroke: col,
+                strokeDasharray: `${segLen.toFixed(1)} ${(arcCirc - segLen).toFixed(1)}`,
+                transform: `rotate(${idx * 90 - 86})`,
+              })),
+              h('g', { className: 'mel-ts-rot', dangerouslySetInnerHTML: { __html: dialMarkup } }),
+              stars.length ? h('g', { className: 'mel-ts-stars' },
+                ...stars.map((pt, i) => h('circle', { key: i, cx: pt.x, cy: pt.y, r: pt.r, fill: 'var(--ac)', opacity: pt.op }))) : null),
+            h('div', { className: 'mel-ts-center' },
+              js === 'saving'
+                ? h('div', { className: 'mel-ts-seal' }, sealGlyph)
+                : h('div', { className: 'mel-ts-date' },
+                    js === 'reading' ? String(displayYear) : (job?.progress?.total ? `${job.progress.done || 0} / ${job.progress.total}` : String(targetYear))))),
+          h('p', { className: 'mel-ts-phase', role: 'status' }, phaseLabel),
+          statsLine ? h('p', { className: 'mel-ts-stats' }, statsLine) : null,
+          h('ul', { className: 'mel-ts-steps' }, ...[t('run1'), t('run2', { model: model || '' }), t('run3')].map((label, i) =>
+            h('li', { key: i, 'data-s': i < at ? 'done' : i === at ? 'now' : 'todo' }, (i < at ? '✓ ' : (nums[i] || (i + 1)) + ' ') + label))),
+          error ? h('div', { className: 'mel-err', style: { marginTop: 14 } }, errorText(error), h('button', { type: 'button', className: 'mel-btn', onClick: handleRetry }, t('retry'))) : null,
+          js === 'partial_failed' ? h('div', { className: 'mel-sub', role: 'status', style: { marginTop: 14 } },
+            h('p', null, (isZh ? '本次未能读取 · ' : 'Unavailable for this review · ') + (job.failedSources || []).map(item => sourceLabel(item.source)).join(' / ')),
+            h('div', { className: 'mel-btns', style: { justifyContent: 'center' } },
+              h('button', { type: 'button', className: 'mel-btn', onClick: () => resolvePartial('continue_single') }, isZh ? '保留已完成的复盘' : 'Keep the completed review'),
+              h('button', { type: 'button', className: 'mel-btn', onClick: () => resolvePartial('abort') }, isZh ? '结束本次复盘' : 'End this review'))) : null)
+      }
+
+      function parseChangelogMarkdown(md, maxReleases = 10) {
+        if (typeof md !== 'string' || !md.trim()) return []
+        const sections = []
+        let current = null
+        for (const rawLine of md.split(/\r?\n/)) {
+          const line = rawLine.trim()
+          if (!line || /^#\s+/.test(line)) continue
+          if (/^##\s+/.test(line)) {
+            if (current && current.items.length) sections.push(current)
+            current = { title: line.replace(/^##\s+/, '').trim(), items: [] }
+          } else if (/^[-*]\s+/.test(line)) {
+            if (!current) current = { title: '', items: [] }
+            current.items.push(line.replace(/^[-*]\s+/, '').trim())
           }
+        }
+        if (current && current.items.length) sections.push(current)
+        return sections.slice(0, maxReleases)
+      }
+
+      function DocPage({ kind, t, version, edition, release, changelog, lang, repoUrl, onBack }) {
+        const back = h('button', { type: 'button', className: 'mel-btn', onClick: onBack }, '← ' + t('back'))
+        const isZh = String(lang || '').startsWith('zh')
+        if (kind === 'changelog') {
+          const parsed = parseChangelogMarkdown(changelog, 10)
+          const groups = parsed.length ? parsed : (() => {
+            const out = []
+            for (const x of t('changelogItems').split('|').filter(Boolean)) {
+              if (x.startsWith('## ')) out.push({ title: x.slice(3), items: [] })
+              else {
+                if (!out.length) out.push({ title: '', items: [] })
+                out[out.length - 1].items.push(x)
+              }
+            }
+            return out
+          })()
           return h('div', { className: 'mel-card mel-doc-card' }, back,
             h('h2', { style: { marginTop: 16 } }, t('changelogTitle')),
-            h('p', { className: 'mel-sub' }, t('changelogSub')),
-            h('div', { className: 'mel-ver' }, h('b', null, version), ' ', h('span', null, edition)),
+            h('p', { className: 'mel-sub' }, isZh ? '展示近期最多 10 条版本记录，完整历史可在 GitHub 查看。' : 'Showing up to 10 recent releases. View the full history on GitHub.'),
+            h('div', { className: 'mel-ver' }, h('b', null, release || ('Melete ' + version)), ' ', h('span', null, version ? `v${version}` : edition)),
             h('div', { className: 'mel-changelog' }, ...groups.map((g, gi) => h('section', { key: gi, className: 'mel-log-section' },
               g.title ? h('h3', { className: 'mel-log-group' }, g.title) : null,
-              h('ul', { className: 'mel-log' }, ...g.items.map((x, i) => h('li', { key: i }, x)))))))
+              h('ul', { className: 'mel-log' }, ...g.items.map((x, i) => h('li', { key: i }, x)))))),
+            h('p', { style: { marginTop: 18 } },
+              h('a', { className: 'mel-ultra-link', href: repoUrl + '/releases', target: '_blank', rel: 'noopener noreferrer' },
+                isZh ? '在 GitHub 查看完整发布记录 ↗' : 'View full release history on GitHub ↗')))
         }
         const letterParagraphs = (t('makerLetterBody') || t('letterPlaceholder') || '').split('|').filter(Boolean)
         return h('div', { className: 'mel-card mel-doc-card' }, back,
@@ -11744,7 +11669,11 @@ ${markup}
         const [view, setView] = useState('loading')
         const [review, setReview] = useState(null)
         const reviewRequest = useRef(0)
-        const [showHighlightsInfo, setShowHighlightsInfo] = useState(false)
+        const [showRangePop, setShowRangePop] = useState(false)
+        const [showModelPop, setShowModelPop] = useState(false)
+        const [showYearHelp, setShowYearHelp] = useState(false)
+        const [showRandomTip, setShowRandomTip] = useState(false)
+        const [selectedModel, setSelectedModel] = useState(null)
         const [error, setError] = useState('')
         const [errorAction, setErrorAction] = useState('load')
         const [pollRetry, setPollRetry] = useState(0)
@@ -11793,11 +11722,12 @@ ${markup}
           return () => ro.disconnect()
         }, [])
         const [confirmDelAll, setConfirmDelAll] = useState(false)
-        const occasionalOther = useRef(null)
-        if (occasionalOther.current === null) {
+        const randomStyleRef = useRef(null)
+        if (randomStyleRef.current === null) {
           const home = regionStyle()
           const others = STYLE_IDS.filter(id => id !== home)
-          occasionalOther.current = Math.random() < 0.5 ? others[Math.floor(Math.random() * others.length)] : home
+          // 75% 其余七文明等概率随机，25% 匹配本机语言与时区对应的相近文明（与独立 Skill 四端对齐）
+          randomStyleRef.current = Math.random() < 0.25 ? home : others[Math.floor(Math.random() * others.length)]
         }
 
         const settingsWrites = useRef(Promise.resolve())
@@ -11840,9 +11770,7 @@ ${markup}
           : state?.updateChannel === 'local' ? localRelease : ''
         const baseT = makeT(lang)
         const t = (key, vars) => (key === '__term' ? (TERMS[lang] || TERMS.en) : baseT(key, vars))
-        let style = settings.style === 'auto'
-          ? (settings.occasionalSwitch ? occasionalOther.current : regionStyle())
-          : settings.style
+        let style = settings.style === 'auto' ? randomStyleRef.current : settings.style
 
         const refresh = async () => {
           const s = await api('/state')
@@ -11918,9 +11846,12 @@ ${markup}
           setError('')
           setNotice('')
           try {
-            await api('/review', { range: rangeBody, days: range.kind === 'days' ? range.n : 30, intention: intention.trim(), lang, region: regionCulture(), highlightsAndMaxims: settings.highlightsAndMaxims !== false,
+            await api('/review', { range: rangeBody, days: range.kind === 'days' ? range.n : 30, intention: intention.trim(), lang, region: regionCulture(), highlightsAndMaxims: true,
+              ...(selectedModel ? { model: selectedModel } : {}),
               ...(state?.edition === 'Magpie' ? { sources: settings.agents, provider: settings.provider } : {}) })
-            setState(s => (s ? { ...s, job: { ...s.job, state: 'reading' } } : s))
+            setState(s => (s ? { ...s, job: { state: 'reading' } } : s))
+            setShowRangePop(false)
+            setShowModelPop(false)
             setView('running')
           } catch (err) {
             setError(err.code || err.message)
@@ -11982,7 +11913,7 @@ ${markup}
         const providerModel = state?.providers?.find(provider => provider.id === settings.provider)
         const model = isMagpie
           ? providerModel?.name || settings.provider || selectedSources.map(sourceLabel).join(' + ')
-          : state && state.model
+          : (selectedModel?.model || (state && state.model))
         const resolvePartial = async action => {
           try {
             const job = await api('/job/resolve', { action })
@@ -12011,23 +11942,26 @@ ${markup}
           h('div', null, h('h1', null, 'Melete', h('span', null, t('__term'))), h('p', null, t('tagline'))))
 
         const nums = NUMERALS[style]
+        const curYear = new Date().getFullYear()
+        const rangeSummary = range.kind === 'year'
+          ? (range.includeRecentYtd && isJanFebNow && range.year === curYear - 1
+            ? (lang === 'zh'
+              ? `${range.year} 年度 · 附 ${curYear} 年近况`
+              : `${range.year} full year · + ${curYear} YTD`)
+            : t('rangeYearFmt', { y: range.year, a: `${range.year}-01-01`, b: range.year === curYear ? todayText() : `${range.year}-12-31` }))
+          : range.kind === 'custom'
+          ? t('rangeSpanFmt', { a: from || '—', b: to || '—' })
+          : range.kind === 'all'
+          ? t('rangeAllText')
+          : t('rangeDaysText', { n: range.n })
+        const repoUrl = state?.edition === 'Magpie' ? 'https://github.com/yancanny/magpie-plugin-melete' : REPO_URL
         let body
         if (view === 'loading') {
           body = h('p', { className: 'mel-sub' }, t('loading'))
         } else if (view === 'running') {
-          const js = (state && state.job && state.job.state) || 'reading'
-          const order = ['reading', 'writing', 'saving']
-          const at = Math.max(0, order.indexOf(js))
-          body = h('div', { className: 'mel-card' },
-            h('ul', { className: 'mel-run' }, ...[t('run1'), t('run2', { model: model || '' }), t('run3')].map((label, i) =>
-              h('li', { key: i, 'data-s': i < at ? 'done' : i === at ? 'now' : 'todo' }, h('span', { className: 'mel-dot' }, i < at ? '✓' : nums[i]), label))),
-            error ? h('div', { className: 'mel-err' }, errorText(error), h('button', { type: 'button', className: 'mel-btn', onClick: handleRetry }, t('retry'))) : null,
-            state?.job?.state === 'partial_failed' ? h('div', { className: 'mel-sub', role: 'status' },
-              h('p', null, (lang === 'zh' ? '本次未能读取 · ' : 'Unavailable for this review · ') + state.job.failedSources.map(item => sourceLabel(item.source)).join(' / ')),
-              h('button', { type: 'button', className: 'mel-btn', onClick: () => resolvePartial('continue_single') }, lang === 'zh' ? '保留已完成的复盘' : 'Keep the completed review'),
-              h('button', { type: 'button', className: 'mel-btn', onClick: () => resolvePartial('abort') }, lang === 'zh' ? '结束本次复盘' : 'End this review')) : null,
-            state?.job?.progress ? h('p', { className: 'mel-sub', role: 'status' }, state.job.progress.done + ' / ' + state.job.progress.total) : null,
-            h('p', { className: 'mel-note' }, t('runHint')))
+          body = h(TimeSpaceStage, {
+            job: state?.job, style, lang, model, rangeSummary, nums, t, error, errorText, handleRetry, resolvePartial,
+          })
         } else if (view === 'cards') {
           const history = review && state?.reviews?.length ? h('select', {
             className: 'mel-history-select', value: review.meta?.id, 'aria-label': t('navReviews'), onChange: e => openReview(e.target.value),
@@ -12050,16 +11984,25 @@ ${markup}
                     ]
                   })(),
                   h('button', { type: 'button', className: 'mel-btn', onClick: () => { if (window.confirm(t('deleteThisPrompt'))) removeCurrent() } }, t('deleteThis'))))
-            : h(ReviewCards, { review, t, style, lang, onDelete: removeCurrent, tabs, history, key: review.meta?.id })
+            : h(ReviewCards, { review, t, style, lang, platform: state?.platform || '', onDelete: removeCurrent, tabs, history, key: review.meta?.id })
           : h('div', { className: 'mel-card mel-empty' },
               h('p', { className: 'mel-sub', style: { margin: '8px 0 16px' } }, t('emptyReviewsHint')),
               h('button', { type: 'button', className: 'mel-btn', onClick: () => setView('home') }, t('navNew')))
         } else if (view === 'settings' && state) {
+          const isZh = String(lang || '').startsWith('zh')
           const sel = (value, options, onChange) => h('select', { value, onChange: e => onChange(e.target.value) }, ...options.map(([v, l]) => h('option', { key: v, value: v }, l)))
           const swatch = (value, label, colors) => h('button', {
-            type: 'button', className: 'mel-sw', 'aria-pressed': settings.style === value, onClick: () => saveSetting({ style: value }),
+            type: 'button', className: 'mel-sw', 'aria-pressed': settings.style === value,
+            onClick: () => {
+              saveSetting({ style: value })
+              setShowRandomTip(value === 'auto')
+            },
             title: STYLE_ENDONYM[value] || label,
           }, h('div', { style: { background: colors } }), h('span', null, label, STYLE_ENDONYM[value] ? h('small', { className: 'mel-sw-endo' }, STYLE_ENDONYM[value]) : null))
+          const fw = state.framework || {}
+          const fwName = typeof fw.name === 'object' ? (isZh ? fw.name.zh : fw.name.en) : (fw.name || (isZh ? '照见图谱' : 'Lens'))
+          const fwVer = fw.version || state.lensVersion || (isZh ? '图谱版本未核实' : 'unverified')
+          const pkgName = state.packageName || (state.edition === 'Antigravity' ? 'agy-plugin-melete' : state.edition === 'Magpie' ? 'magpie-plugin-melete' : 'dsh-plugin-melete')
           body = h('div', { className: 'mel-card' },
             h('div', { className: 'mel-set' },
               h('label', null, t('settingsLanguage')),
@@ -12075,19 +12018,12 @@ ${markup}
                 swatch('roman', t('roman'), 'linear-gradient(135deg,#efdcd2,#8b2135)'),
                 swatch('maya', t('maya'), 'linear-gradient(135deg,#e5efe8,#1b7a5a)'),
                 swatch('inca', t('inca'), 'linear-gradient(135deg,#fbeee6,#9c2e28)')),
+              showRandomTip ? h('p', { className: 'mel-random-tip', role: 'status' },
+                isZh
+                  ? '随机：每次打开有 75% 概率在八大文明中随机切换，25% 匹配与你相近的文明（仅按本机语言与时区判断，不联网）。'
+                  : 'Random: 75% chance of picking among all eight civilizations and 25% matching your nearby civilization (determined locally by language and timezone, offline).') : null,
               settingsHint ? h('span', null) : null,
               settingsHint ? h('p', { className: 'mel-err', style: { margin: 0 } }, settingsHint) : null,
-              h('span', null),
-              h('label', { className: 'mel-sub', style: { display: 'flex', gap: '8px', alignItems: 'center' } },
-                h('input', { type: 'checkbox', checked: !!settings.occasionalSwitch, onChange: e => saveSetting({ occasionalSwitch: e.target.checked }) }), t('occasional')),
-              h('label', null, t('settingsDays')),
-              h('div', { className: 'mel-seg' }, ...RANGE_OPTIONS.filter(o => o.id !== 'custom').map(o => {
-                const n = o.id === 'all' ? 0 : Number(o.id)
-                const current = state ? initialRange(state) : rangeFromDefault(settings.defaultDays)
-                return h('button', {
-                  key: o.id, type: 'button', 'aria-pressed': rangeId(current) === o.id, onClick: () => { saveSetting({ defaultDays: n }); setRange(rangeFromDefault(n)) },
-                }, t(o.label))
-              })),
               h('div', { className: 'mel-hr' }),
               h('label', null, t('settingsPrivacy')), h('p', { className: 'mel-sub', style: { margin: 0 } }, t('privacyText')),
               h('label', null, t('settingsData')),
@@ -12112,7 +12048,11 @@ ${markup}
                     type: 'button', className: 'mel-btn mel-btn-subtle',
                     onClick: () => setConfirmDelAll(true),
                   }, t('deleteAll'))),
-              h('label', null, t('settingsAbout')), h('p', { className: 'mel-sub', style: { margin: 0 } }, t('aboutText', { v: state.version, ed: state.edition || '', lv: state.lensVersion || (lang === 'zh' ? '图谱版本未核实' : 'unverified') })),
+              h('label', null, t('settingsAbout')),
+              h('div', { className: 'mel-about-stack' },
+                h('div', { className: 'mel-about-release' }, `Melete ${state.release || '2026.12.09 · Kairos Pro'}`),
+                h('p', { className: 'mel-about-sub' }, `${pkgName} ${state.version}`),
+                h('p', { className: 'mel-about-sub' }, `${fwName} ${fwVer} · Apache-2.0`)),
               updateKey ? h('label', null, checkUpdate) : null,
               updateKey ? h('div', { className: 'mel-btns', style: { flexWrap: 'wrap', gap: 8 } },
                 h('button', { type: 'button', className: 'mel-btn', disabled: updateBusy || state.updateChannel === 'local',
@@ -12124,13 +12064,20 @@ ${markup}
                 releaseLink ? h('a', { className: 'mel-ultra-link', href: releaseLink, target: '_blank', rel: 'noopener noreferrer' }, updateNotes) : null) : null,
               h('label', null, t('projectRepo')),
               h('div', { style: { wordBreak: 'break-all', minWidth: 0 } },
-                h('a', { className: 'mel-ultra-link', style: { wordBreak: 'break-all' }, href: REPO_URL, target: '_blank', rel: 'noopener noreferrer' }, REPO_URL)),
+                h('a', { className: 'mel-ultra-link', style: { wordBreak: 'break-all' }, href: repoUrl, target: '_blank', rel: 'noopener noreferrer' }, repoUrl)),
               h('label', null, t('settingsMore')),
               h('div', { className: 'mel-btns' },
                 ...[['changelog', 'changelogBtn'], ['letter', 'letterBtn']].map(([k, l]) =>
                   h('button', { key: k, type: 'button', className: 'mel-btn', onClick: () => { setDoc(k); setView('doc') } }, t(l))))))
         } else if (view === 'doc') {
-          body = h(DocPage, { kind: doc, t, version: (state && state.version) || '', edition: (state && state.edition) || '', onBack: () => setView('settings') })
+          body = h(DocPage, {
+            kind: doc, t, lang, repoUrl,
+            version: (state && state.version) || '',
+            edition: (state && state.edition) || '',
+            release: (state && state.release) || '',
+            changelog: (state && state.changelog) || '',
+            onBack: () => setView('settings'),
+          })
         } else if (view === 'ultra') {
           body = h(UltraView, { t, lang, lastReview: review })
         } else {
@@ -12188,24 +12135,23 @@ ${markup}
               h('span', null, v.date || '2026.11.08'),
               h('span', { className: 'mel-voice-read' }, t('voicesRead'))))
 
-          const curYear = new Date().getFullYear()
           const yearsList = []
-          for (let y = curYear; y >= 2020; y--) yearsList.push(y)
-
-          const rangeSummary = range.kind === 'year'
-            ? (range.includeRecentYtd && isJanFebNow && range.year === curYear - 1
-              ? (lang === 'zh'
-                ? `${range.year} 年度（另附 ${curYear} 年截至今天近况）`
-                : `${range.year} full year (+ ${curYear} YTD update)`)
-              : t('rangeYearFmt', { y: range.year, a: `${range.year}-01-01`, b: range.year === curYear ? todayText() : `${range.year}-12-31` }))
-            : range.kind === 'custom'
-            ? t('rangeSpanFmt', { a: from || '—', b: to || '—' })
-            : range.kind === 'all'
-            ? t('rangeAllText')
-            : t('rangeDaysText', { n: range.n })
+          for (let y = 2020; y <= curYear; y++) yearsList.push(y)
+          const isZh = String(lang || '').startsWith('zh')
+          const isAgy = state?.edition === 'Antigravity'
           const availableSourceLabel = isMagpie
-            ? ((state?.agents || []).filter(a => a.available && selectedSources.includes(a.id)).map(a => a.name).join(' / ') || (lang === 'zh' ? '未选择可用来源' : 'No available source'))
-            : (state?.edition === 'Antigravity' ? 'Antigravity' : 'DSH')
+            ? ((state?.agents || []).filter(a => a.available && selectedSources.includes(a.id)).map(a => a.name).join(' / ') || (isZh ? '未选择可用来源' : 'No available source'))
+            : (isAgy ? 'Antigravity' : 'DSH')
+          const modelTipText = isZh
+            ? '复盘以整理和写作为主，选响应快、价格低的轻量模型就足够，更省花费。'
+            : 'Reviews focus on summarizing and writing — a fast, low-cost lightweight model is plenty and saves cost.'
+          const triggerAgyModelSelector = () => {
+            try {
+              const btn = document.querySelector('[data-testid="model-selector-trigger"]')
+              if (btn && typeof btn.click === 'function') { btn.click(); return true }
+            } catch {}
+            return false
+          }
 
           const leftPanel = h('div', { className: 'mel-home-left' },
             h('header', { className: 'mel-hero mel-home-brand' },
@@ -12221,48 +12167,22 @@ ${markup}
                 onClick: start,
               },
                 h('span', null, t('start') + '　↗')),
-              h('div', { className: 'mel-cta-submeta' },
-                t('homeRange', { r: rangeSummary }),
-                h('br'),
-                (t('homeSource', { s: availableSourceLabel }) !== 'homeSource'
-                  ? t('homeSource', { s: availableSourceLabel })
-                  : (lang === 'zh' ? `可用来源：${availableSourceLabel}` : `Source: ${availableSourceLabel}`)),
-                h('br'),
-                t('homeModel', { m: model || t('homeNoModel') })),
-              isMagpie && !hasSelectedSource ? h('p', { className: 'mel-sub' }, lang === 'zh' ? '请在「更多」中选择可用的 Agent。' : 'Select an available agent in More.') :
-                !model && state ? h('div', { className: 'mel-err' }, t('noModel')) : null,
-              error ? h('div', { className: 'mel-err' }, errorText(error), h('button', { type: 'button', className: 'mel-btn', onClick: handleRetry }, t('retry'))) : null,
-              notice ? h('p', { className: 'mel-sub', style: { margin: 0, textAlign: 'center' } }, notice) : null),
-            h('div', { className: 'mel-adv-box' },
-              h('button', { type: 'button', className: 'mel-adv-head', 'aria-expanded': showAdv, style: { width: '100%', border: 0, background: 'transparent', color: 'inherit', font: 'inherit' }, onClick: () => setShowAdv(v => !v) },
-                h('span', null, t('homeAdv')),
-                h('span', { style: { fontSize: 11, color: 'var(--t3)' } }, showAdv ? t('homeCollapse') : t('homeExpand'))),
-              showAdv ? h('div', { className: 'mel-adv-body' },
-                isMagpie ? h('fieldset', { className: 'mel-stage-setting' },
-                  h('legend', null, lang === 'zh' ? '记录来源' : 'History sources'),
-                  ...(state.agents || []).map(agent => h('label', { key: agent.id },
-                    h('input', { type: 'checkbox', checked: selectedSources.includes(agent.id), onChange: e => saveSetting({
-                      agents: e.target.checked ? [...selectedSources, agent.id] : selectedSources.filter(id => id !== agent.id),
-                    }) }), agent.name + (agent.available ? '' : lang === 'zh' ? '（暂不可用）' : ' (unavailable)')))) : null,
-                isMagpie ? h('label', null, lang === 'zh' ? '总评供应商' : 'Summary provider',
-                  h('select', { value: settings.provider || '', onChange: e => saveSetting({ provider: e.target.value }) },
-                    h('option', { value: '' }, lang === 'zh' ? '使用来源 Agent' : 'Use a source agent'),
-                    ...(settings.provider && !providerModel ? [h('option', { key: settings.provider, value: settings.provider }, settings.provider + (lang === 'zh' ? '（暂不可用）' : ' (unavailable)'))] : []),
-                    ...(state.providers || []).map(provider => h('option', { key: provider.id, value: provider.id }, provider.name)))) : null,
-                h('div', { className: 'mel-stage-setting' },
-                  h('label', null, h('input', { type: 'checkbox', checked: settings.highlightsAndMaxims !== false,
-                    onChange: e => saveSetting({ highlightsAndMaxims: e.target.checked }) }), reviewCopy(lang).highlights),
-                  h('button', { type: 'button', className: 'mel-btn mel-stage-info', 'aria-expanded': showHighlightsInfo,
-                    'aria-controls': 'mel-stage-explanation', 'aria-label': reviewCopy(lang).highlights, onClick: () => setShowHighlightsInfo(value => !value) }, 'i')),
-                showHighlightsInfo ? h('p', { className: 'mel-sub', id: 'mel-stage-explanation' }, reviewCopy(lang).explanation) : null,
-                settingsHint ? h('p', { className: 'mel-err', role: 'alert' }, settingsHint) : null,
-                h('div', { style: { display: 'flex', flexDirection: 'column', gap: 6 } },
-                  h('label', { style: { fontSize: 12, fontWeight: 500, color: 'var(--t2)' } }, t('homeRangeLabel')),
+              h('div', { className: 'mel-capsules' },
+                h('button', {
+                  type: 'button',
+                  className: 'mel-capsule-btn',
+                  'aria-expanded': showRangePop,
+                  onClick: () => { setShowRangePop(v => !v); setShowModelPop(false) },
+                },
+                  h('span', { className: 'mel-cap-dot', 'aria-hidden': true }),
+                  h('span', null, rangeSummary),
+                  h('span', { className: 'mel-cap-caret', 'aria-hidden': true }, showRangePop ? '▴' : '▾')),
+                showRangePop ? h('div', { className: 'mel-capsule-pop' },
                   h('div', { className: 'mel-range-seg' },
                     h('button', {
                       type: 'button',
                       'aria-pressed': range.kind === 'year',
-                      onClick: () => { setRange({ kind: 'year', year: selectedYear }) },
+                      onClick: () => { setRange({ kind: 'year', year: selectedYear, includeRecentYtd: isJanFebNow && selectedYear === curYear - 1 }) },
                     }, t('homeByYear')),
                     h('button', {
                       type: 'button',
@@ -12274,21 +12194,90 @@ ${markup}
                       'aria-pressed': range.kind === 'all',
                       onClick: () => setRange({ kind: 'all' }),
                     }, t('homeAll'))),
-                  range.kind === 'year' ? h('div', { style: { marginTop: 6 } },
+                  range.kind === 'year' ? h('div', { style: { display: 'flex', flexDirection: 'column', gap: 6 } },
+                    h('div', { className: 'mel-scale-head' },
+                      h('div', { className: 'mel-scale-ruler', role: 'group', 'aria-label': t('homeRangeLabel') },
+                        ...yearsList.map(y => h('button', {
+                          key: y,
+                          type: 'button',
+                          className: 'mel-scale-yr' + (y === defaultYear ? ' is-def' : ''),
+                          'aria-pressed': selectedYear === y,
+                          onClick: () => {
+                            setSelectedYear(y)
+                            setRange({ kind: 'year', year: y, includeRecentYtd: isJanFebNow && y === curYear - 1 })
+                          },
+                        }, String(y))),
+                        isJanFebNow && selectedYear === curYear - 1 ? h('span', { className: 'mel-scale-ytd' }, isZh ? `${curYear} 近况` : `${curYear} YTD`) : null),
+                      h('button', {
+                        type: 'button',
+                        className: 'mel-help-q',
+                        'aria-expanded': showYearHelp,
+                        'aria-label': t('homeYearHint'),
+                        title: t('homeYearHint'),
+                        onClick: () => setShowYearHelp(v => !v),
+                      }, '?')),
+                    showYearHelp ? h('p', { className: 'mel-scale-hint' }, t('homeYearHint')) : null) : null,
+                  range.kind === 'custom' ? h('div', { className: 'mel-dates-line' },
+                    h('label', null, t('rFrom'), ' ', h('input', { type: 'date', value: from, max: to || todayText(), onChange: e => setFrom(e.target.value) })),
+                    h('span', { className: 'mel-dates-sep', 'aria-hidden': true }),
+                    h('label', null, t('rTo'), ' ', h('input', { type: 'date', value: to, min: from || undefined, max: todayText(), onChange: e => setTo(e.target.value) }))) : null,
+                  range.kind === 'all' ? h('p', { className: 'mel-sub', style: { margin: 0, fontSize: 11.5 } }, t('rangeAllHint')) : null) : null,
+                h('button', {
+                  type: 'button',
+                  className: 'mel-capsule-btn is-model',
+                  'aria-expanded': showModelPop,
+                  onClick: () => {
+                    if (isAgy) triggerAgyModelSelector()
+                    setShowModelPop(v => !v)
+                    setShowRangePop(false)
+                  },
+                },
+                  h('span', null, `${availableSourceLabel} · ${model || t('homeNoModel')}`),
+                  h('span', { className: 'mel-cap-action' }, isZh ? '换模型' : 'Switch'),
+                  h('span', { className: 'mel-cap-caret', 'aria-hidden': true }, showModelPop ? '▴' : '▾')),
+                showModelPop ? h('div', { className: 'mel-capsule-pop' },
+                  isMagpie ? h('label', { style: { display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12, color: 'var(--t2)' } },
+                    isZh ? '总评供应商' : 'Summary provider',
+                    h('select', { value: settings.provider || '', onChange: e => saveSetting({ provider: e.target.value }) },
+                      h('option', { value: '' }, isZh ? '使用来源 Agent' : 'Use a source agent'),
+                      ...(settings.provider && !providerModel ? [h('option', { key: settings.provider, value: settings.provider }, settings.provider + (isZh ? '（暂不可用）' : ' (unavailable)'))] : []),
+                      ...(state.providers || []).map(provider => h('option', { key: provider.id, value: provider.id }, provider.name))))
+                  : !isAgy && Array.isArray(state?.models) && state.models.length ? h('label', { style: { display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12, color: 'var(--t2)' } },
+                    isZh ? '本次复盘模型' : 'Model for this review',
                     h('select', {
-                      className: 'mel-year-select',
-                      value: selectedYear,
+                      value: selectedModel ? `${selectedModel.provider}/${selectedModel.model}` : '',
                       onChange: e => {
-                        const y = Number(e.target.value)
-                        setSelectedYear(y)
-                        setRange({ kind: 'year', year: y })
+                        const val = e.target.value
+                        if (!val) { setSelectedModel(null); return }
+                        const found = state.models.find(m => `${m.provider}/${m.model}` === val)
+                        setSelectedModel(found ? { provider: found.provider, model: found.model } : null)
                       },
-                    }, ...yearsList.map(y => h('option', { key: y, value: y }, `${t('homeYearOpt', { y })}${y === defaultYear ? t('homeDefault') : ''}`))),
-                    h('p', { className: 'mel-sub', style: { margin: '6px 0 0', fontSize: 11 } }, t('homeYearHint'))) : null,
-                  range.kind === 'custom' ? h('div', { className: 'mel-dates', style: { marginTop: 6 } },
-                    h('label', null, t('rFrom'), h('input', { type: 'date', value: from, max: to || todayText(), onChange: e => setFrom(e.target.value) })),
-                    h('label', null, t('rTo'), h('input', { type: 'date', value: to, min: from || undefined, max: todayText(), onChange: e => setTo(e.target.value) }))) : null,
-                  range.kind === 'all' ? h('p', { className: 'mel-sub', style: { margin: '6px 0 0', fontSize: 11 } }, t('rangeAllHint')) : null),
+                    },
+                      h('option', { value: '' }, isZh ? `跟随当前默认（${state.model || '—'}）` : `Use current default (${state.model || '—'})`),
+                      ...state.models.map(m => h('option', { key: `${m.provider}/${m.model}`, value: `${m.provider}/${m.model}` }, m.label))))
+                  : h('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' } },
+                    h('span', { className: 'mel-sub', style: { margin: 0, fontSize: 12 } },
+                      isAgy
+                        ? (isZh ? '可在 Antigravity 顶栏切换当前云模型，复盘会自动使用所选模型。' : 'Switch the cloud model in Antigravity’s model selector; reviews use the active model.')
+                        : (isZh ? '可在 DSH 模型栏切换当前模型，复盘会自动使用你选中的模型。' : 'Switch the active model in DSH; reviews use the selected model.')),
+                    isAgy ? h('button', { type: 'button', className: 'mel-btn', onClick: () => triggerAgyModelSelector() }, isZh ? '打开模型选择器' : 'Open model selector') : null),
+                  h('p', { className: 'mel-model-tip' }, modelTipText)) : null),
+              isMagpie && !hasSelectedSource ? h('p', { className: 'mel-sub' }, isZh ? '请在「更多」中选择可用的 Agent。' : 'Select an available agent in More.') :
+                !model && state ? h('div', { className: 'mel-err' }, t('noModel')) : null,
+              error ? h('div', { className: 'mel-err' }, errorText(error), h('button', { type: 'button', className: 'mel-btn', onClick: handleRetry }, t('retry'))) : null,
+              notice ? h('p', { className: 'mel-sub', style: { margin: 0, textAlign: 'center' } }, notice) : null),
+            h('div', { className: 'mel-adv-box' },
+              h('button', { type: 'button', className: 'mel-adv-head', 'aria-expanded': showAdv, style: { width: '100%', border: 0, background: 'transparent', color: 'inherit', font: 'inherit' }, onClick: () => setShowAdv(v => !v) },
+                h('span', null, t('homeAdv')),
+                h('span', { style: { fontSize: 11, color: 'var(--t3)' } }, showAdv ? t('homeCollapse') : t('homeExpand'))),
+              showAdv ? h('div', { className: 'mel-adv-body' },
+                isMagpie ? h('fieldset', { className: 'mel-stage-setting' },
+                  h('legend', null, isZh ? '记录来源' : 'History sources'),
+                  ...(state.agents || []).map(agent => h('label', { key: agent.id },
+                    h('input', { type: 'checkbox', checked: selectedSources.includes(agent.id), onChange: e => saveSetting({
+                      agents: e.target.checked ? [...selectedSources, agent.id] : selectedSources.filter(id => id !== agent.id),
+                    }) }), agent.name + (agent.available ? '' : isZh ? '（暂不可用）' : ' (unavailable)')))) : null,
+                settingsHint ? h('p', { className: 'mel-err', role: 'alert' }, settingsHint) : null,
                 h('div', { style: { display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4 } },
                   h('label', { style: { fontSize: 12, fontWeight: 500, color: 'var(--t2)' } }, t('homeIntentLabel')),
                   h('div', { className: 'mel-chips' }, ...chips.map(c => h('button', {
@@ -12425,7 +12414,7 @@ ${markup}
               }, t('voicesSave'))))) : null
 
         return h('div', { className: 'mel', 'data-style': style, 'data-w': wcls, ref: rootRef, lang },
-          view === 'ultra' ? null : h(QuietBoundary, null, h(Backdrop, { style, grow: view === 'cards', lang, showArch: view !== 'home' })),
+          view === 'ultra' ? null : h(QuietBoundary, null, h(Backdrop, { style, grow: view === 'cards', lang, showArch: true, timeWarp: view === 'running' })),
           view === 'cards' && review && review.format !== 'markdown' ? null : h('div', { className: 'mel-navbar' }, tabs),
           h('div', { className: view === 'home' ? 'mel-wrap mel-wrap-home' : view === 'cards' ? 'mel-wrap mel-wrap-review' : 'mel-wrap' },
             view === 'cards' || view === 'home' ? null : hero,

@@ -57,11 +57,17 @@
   }
 
   function toSharedJob(job) {
+    const reading = job?.stage === 'connecting' || (job?.stage === 'stage1' &&
+      Object.values(job.sourcesStatus || {}).every(source => source.stage === 'discovering'));
     const state = {
-      running: 'writing', completed: 'done', partial_failed: 'partial_failed',
+      running: job?.stage === 'saving' ? 'saving' : reading ? 'reading' : 'writing',
+      completed: 'done', partial_failed: 'partial_failed',
       failed: 'error', cancelled: 'error', interrupted: 'error',
     }[job?.state] || 'idle';
-    return { state, error: job?.error || '', reviewId: job?.reviewId || '', failedSources: job?.failedSources || [] };
+    return {
+      state, error: job?.error || '', reviewId: job?.reviewId || '',
+      failedSources: job?.failedSources || [], stats: job?.stats || null, progress: job?.progress || null,
+    };
   }
 
   function toSharedState(s) {
@@ -74,10 +80,15 @@
     if (s.job?.id) activeJobId = s.job.id;
     return {
       version: s.version || '',
+      release: s.release || '2026.12.09 · Kairos Pro',
+      packageName: s.packageName || 'magpie-plugin-melete',
+      platform: s.platform || '',
       updateKey: s.updateKey,
       updateChannel: s.updateChannel,
       edition: 'Magpie',
       lensVersion: s.lensVersion || '',
+      framework: s.framework || { id: 'melete-lens', name: { zh: '照见图谱', en: 'Lens' }, version: s.lensVersion || '' },
+      changelog: s.changelog || '',
       models: models.map(m => m.id),
       model: currentModel,
       agents: s.agents || [],
@@ -201,8 +212,10 @@
         return jsonResp(await magpieApi('share/reveal', { method: 'POST', body: { filename } }));
       }
       if (sub === 'export/review' && method === 'POST') {
-        const res = await magpieApi(`export?id=${encodeURIComponent(bodyObj.id || '')}&hideProjects=${bodyObj.hideProjects ? '1' : '0'}&showVerifiedSources=${bodyObj.showVerifiedSources ? '1' : '0'}`);
-        return jsonResp({ ok: true, filename: res.filename });
+        const includeSelf = bodyObj.includeSelf === false ? '0' : '1';
+        const style = encodeURIComponent(bodyObj.style || '');
+        const res = await magpieApi(`export?id=${encodeURIComponent(bodyObj.id || '')}&hideProjects=${bodyObj.hideProjects ? '1' : '0'}&showVerifiedSources=${bodyObj.showVerifiedSources ? '1' : '0'}&includeSelf=${includeSelf}&style=${style}`);
+        return jsonResp({ ok: true, filename: res.filename, includeSelf: bodyObj.includeSelf !== false });
       }
       return jsonResp({ error: 'not-found' }, 404);
     } catch (err) {

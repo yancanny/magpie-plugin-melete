@@ -77,7 +77,9 @@ test('authenticated API, idempotent single jobs, highlights toggle, export and i
     const ex = await (await call('export?id=' + j.reviewId)).json();
     assert(ex.html.includes('Melete'));
     assert(!ex.html.includes('dsh-fixture-1'));
-    assert(!ex.html.includes('你在意信息是否站得住'));
+    assert(ex.html.includes('你在意信息是否站得住'));
+    const exNoSelf = await (await call(`export?id=${j.reviewId}&includeSelf=0`)).json();
+    assert(!exNoSelf.html.includes('你在意信息是否站得住'));
     assert.equal((await call('context', 'POST', { id: j.reviewId, sessionId: 'another', seq: 1 })).status, 403);
 
     // Verify dual JSON + MD files exist on disk, and export supports hideProjects=1
@@ -349,6 +351,10 @@ test('shared panel preserves the selected range and source through an offline su
     assert.equal(new Date(calls[0].since).getMonth(), 0);
     assert.equal(new Date(calls[0].since).getDate(), 1);
     assert.deepEqual(job.failedSources.map(item => item.source), ['codex']);
+    assert.deepEqual(job.progress, { done: 2, total: 2 });
+    assert.equal(job.stats.withUserInput, 2);
+    assert.ok(job.stats.userMessages > 0);
+    assert.ok(job.stats.rhythmDetail.monthly_intensity[11] > 0);
     const finished = await request('job/resolve', { action: 'continue_single' });
     assert.equal(finished.state, 'done');
     const review = await request('review?id=' + finished.reviewId);

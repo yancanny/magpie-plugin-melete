@@ -1,6 +1,6 @@
 # Melete for Magpie
 
-[简体中文](README.zh-CN.md) · English · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
+[简体中文](README.zh-CN.md) · English · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 Reflect on how you work with AI. After installing, open Melete Debrief in the Magpie sidebar.
 
@@ -40,6 +40,17 @@ Magpie and the chosen agent must be installed. DSH uses its headless profile's m
 
 Node.js 24+ is required; Magpie's plugin host runs Bun. Tested on macOS with Magpie 0.1.3812 and 0.1.3838 and Codex CLI 0.167.0-alpha.3.2. Other platforms, remote Magpie and mobile access have not been verified.
 
+## Compare Melete versions
+
+All four versions share the same four-mirror framework (how you use AI, how AI performed, social interaction, and self-observation). They mainly differ in **where they run and which histories they read**:
+
+| Version | How to use it | What history it reads | Interface & highlights | Best for |
+|---|---|---|---|---|
+| [Melete Skill](https://github.com/yancanny/melete-skill) | Drop it into any AI tool that supports Skills (or upload the guide to web chat) and ask for a review | Records from multiple AI tools (DSH, Claude Code, Codex, WorkBuddy), uploaded export files, or current chat memory | No separate UI — delivers the review in chat with local PNGs where supported, then offers interactive HTML | People who use several AI tools or want to try Melete right inside chat |
+| [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) | Enable it in DSH Plugins and open **Debrief** in the sidebar | DSH local history only | **Full-featured reference**: shared 8-civilization UI, Time Capsule, Voices stream, method library, 8 languages, unified PNG & interactive HTML export, plus **tool & plugin usage stats** | Daily DSH users who want the richest visual experience and tool-usage insights |
+| [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) | Type `/melete` in Antigravity (or add the optional local helper for a fixed sidebar button) | Antigravity local history only | Same shared 8-civilization UI as DSH; **runs an on-device model offline by default**, and only sends redacted summaries to a cloud model (with file tools locked) if you explicitly turn cloud mode on | Antigravity users who want the full UI while keeping strict control over offline vs. cloud processing |
+| [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) | Install in Magpie and open **Melete Debrief** in the sidebar | DSH and Codex (**can select both for a joint review**) | Same shared 8-civilization UI and 8 languages; **each AI reads only its own history in isolation**, and source badges are re-verified when combined | People who use both DSH and Codex and want a combined cross-agent review |
+
 ## Data and model processing
 
 - Its interface service listens only on local `127.0.0.1` (default port 3497) with no external account; reviews and settings are stored under `~/.melete/magpie/`.
@@ -57,19 +68,8 @@ Export a complete offline HTML card or an image from the review page. Exports om
 
 ## Interface, development and license
 
-The lightweight narrow-column interface supports light and dark themes and Simplified Chinese and English. It covers four domains (**How you use AI**, **How AI performed**, **Social interaction**, and private **Self-observation**), direction method cards, dedicated advice per domain, AI behavior signal extraction, an optional **Highlights & maxims** switch, and isolated multi-agent synthesis. Self-observation is gated in the UI and excluded from cover summaries and all exports.
+Shares the full 8-civilization Melete interface with DSH and Antigravity, supporting light and dark themes, 8 languages, Time Capsule range selection, Voices, Your New World methods, four domains (**How you use AI**, **How AI performed**, **Social interaction**, and **Self-observation**), dedicated advice per domain, AI behavior signals, and isolated multi-agent synthesis. Self-observation is sealed by default in the UI and in exported interactive HTML, and can be toggled in the unified Share & Export panel.
 
 Run `npm test` for automated tests. `node test/real-runtime.mjs dsh` and `node test/real-runtime.mjs codex` use synthetic histories but call real agents and models and consume quota.
 
 Code: Apache-2.0. The bundled Melete Lens: CC BY 4.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). This is an early version; community listing is pending.
-
-## Compare Melete versions
-
-All four versions use the same four-mirror review framework (how you use AI, how AI performed, social interaction, and private self-observation), with self-observation excluded from exports by default. They mainly differ in **where they run, which histories they read, and how rich the interface is**:
-
-| Version | How to use it | What history it reads | Interface & highlights | Best for |
-|---|---|---|---|---|
-| [Melete Skill](https://github.com/yancanny/melete-skill) | Drop it into any AI tool that supports Skills (or upload the guide to web chat) and ask for a review | Records from multiple AI tools (DSH, Claude Code, Codex, WorkBuddy), uploaded export files, or current chat memory | No separate UI — writes the review right in chat, with optional local scripts to turn it into a long image or HTML | People who use several AI tools or want to try Melete right inside chat |
-| [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) | Enable it in DSH Plugins and open **Debrief** in the sidebar | DSH local history only | **Full-featured reference**: 8 ancient cultural themes, Voices stream, method library, 8 languages, editable postcards, plus **stats on the tools and plugins you used** | Daily DSH users who want the richest visual experience and tool-usage insights |
-| [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) | Type `/melete` in Antigravity (or add the optional local helper for a fixed sidebar button) | Antigravity local history only | Same full interface and 8 cultural themes as DSH; **runs an on-device model offline by default**, and only sends redacted summaries to a cloud model (with file tools locked) if you explicitly turn cloud mode on | Antigravity users who want the full UI while keeping strict control over offline vs. cloud processing |
-| [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) | Install in Magpie and open **Melete Debrief** in the sidebar | DSH and Codex (**can select both for a joint review**) | Lightweight single-column view built for narrow sidebars (no cultural themes, Voices, or method library; English & Simplified Chinese); **each AI reads only its own history in isolation**, and source badges are re-verified when combined | People who use both DSH and Codex and want a clean, combined review across both |

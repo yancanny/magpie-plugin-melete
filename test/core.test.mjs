@@ -129,8 +129,11 @@ test('verification enforces read evidence, user-only self domain, no intention =
     const html = exportHtml(r);
     assert(!html.includes('dsh-fixture-1'));
     assert(!html.includes('/tmp/fictitious'));
-    assert(!html.includes('你在意信息是否站得住')); // Domain I excluded from export
-    assert(!html.includes('AI 判断并不准确'));
+    assert(html.includes('<details class="envelope">'));
+    assert(html.includes('你在意信息是否站得住')); // Domain I included by default in sealed envelope
+    const publicOnlyHtml = exportHtml(r, { includeSelf: false });
+    assert(!publicOnlyHtml.includes('你在意信息是否站得住'));
+    assert(!publicOnlyHtml.includes('AI 判断并不准确'));
 
     raw.mirrors[0].evidence[0].quote = '根本没有出现的句子';
     raw.ai_side.mirrors = [];
@@ -338,9 +341,9 @@ test('model changes are linked to individual replies and conflicting turn metada
       dimension: 'A1.1', title: 'Synthetic observation', body: 'FixtureAlpha verified. FixtureUnknown had missing data.',
       evidence: [{ source: 'codex', identity: parsed.events[0].identity }, { identity: { model: 'FixtureUnknown' } }],
     }] }, chapterQuestions: { I: 'Private fixture marker' } };
-    assert.doesNotMatch(exportHtml(review), /FixtureAlpha|FixtureUnknown|Private fixture marker/);
-    assert.match(exportHtml(review, { showVerifiedSources: true }), /Codex · FixtureAlpha/);
-    assert.doesNotMatch(exportHtml(review, { showVerifiedSources: true }), /FixtureUnknown|Private fixture marker/);
+    assert.doesNotMatch(exportHtml(review, { includeSelf: false }), /FixtureAlpha|FixtureUnknown|Private fixture marker/);
+    assert.match(exportHtml(review, { showVerifiedSources: true, includeSelf: false }), /Codex · FixtureAlpha/);
+    assert.doesNotMatch(exportHtml(review, { showVerifiedSources: true, includeSelf: false }), /FixtureUnknown|Private fixture marker/);
   } finally {
     await fs.rm(root, { recursive: true, force: true });
   }
