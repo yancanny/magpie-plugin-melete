@@ -1,6 +1,7 @@
 # Historial de cambios
 ## [Unreleased]
 
+- Ahora puedes interrumpir un análisis en curso sin guardar un borrador parcial y volver a iniciarlo de inmediato. Si un análisis falla, se muestran detalles seguros de diagnóstico (etapa, estado HTTP o código de error) debajo del mensaje.
 - En la página de inicio, las figuras se giran y siguen huyendo si las persigues con el puntero. Al alejarlo, regresan despacio.
 
 ## 0.3.1 — 2026.12.10

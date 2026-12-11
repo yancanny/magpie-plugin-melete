@@ -62,10 +62,10 @@
     const state = {
       running: job?.stage === 'saving' ? 'saving' : reading ? 'reading' : 'writing',
       completed: 'done', partial_failed: 'partial_failed',
-      failed: 'error', cancelled: 'error', interrupted: 'error',
+      failed: 'error', cancelled: 'cancelled', interrupted: 'error',
     }[job?.state] || 'idle';
     return {
-      state, error: job?.error || '', reviewId: job?.reviewId || '',
+      state, error: job?.error || '', detail: job?.detail || '', reviewId: job?.reviewId || '',
       failedSources: job?.failedSources || [], stats: job?.stats || null, progress: job?.progress || null,
     };
   }
@@ -158,6 +158,10 @@
       if (sub === 'job' && method === 'GET') {
         const job = activeJobId ? await magpieApi('job?id=' + encodeURIComponent(activeJobId)) : null;
         return jsonResp(toSharedJob(job));
+      }
+      if (sub === 'cancel' && method === 'POST') {
+        await magpieApi('cancel', { method: 'POST', body: { id: activeJobId } });
+        return jsonResp({ ok: true });
       }
       if (sub === 'job/resolve' && method === 'POST') {
         const job = await magpieApi('job/resolve', { method: 'POST', body: { id: activeJobId, action: bodyObj.action } });

@@ -41,6 +41,7 @@ window.__ModuleLoader__.load({
   makerLetterBody: '你好，欢迎来到 Melete。|世界上有两种镜子：一种是游乐场里的哈哈镜，把你照得又高又体面，专门逗人开心；另一种是清晨梳洗时的普通水银镜，冷冰冰的，连你昨夜没睡好的黑眼圈都照得一清二楚。|社交网络上的年终盘点大抵是前一种。但当我看到有人开始用冷静的眼光，去复盘一个人在 AI 面前展现出的思考习惯与工具素养时，我感到了一种久违的痛快——这才是尊重一个有智识的人该有的样子。|Melete 就诞生于这种不服气。我们不打算做任何装模作样的包装，只想把前沿的技能、清晰的方法，以及最重要的——你自己的思维痕迹，干干净净地摊在你面前。|我从不相信什么救世主似的技术狂潮，我只相信具体的、活生生的人。希望在这里，你能通过那些曾经敲下的字符，把自己的形状摸得更清楚一些；也希望这点微小的努力，能帮你在喧嚣的浪潮里，守住属于自己的自由与清醒。',
   makerLetterSign: 'Yan Canny · 2026 年 11 月 8 日',
   start: '开始复盘',
+  interrupt: '中断复盘', interrupted: '已中断本次复盘，未生成新记录。',
   privacyNote: "在本机从所选记录摘取你的发言、AI 回复和必要的工具线索，替换邮箱、电话和密钥后，由 DSH 当前模型（{model}）处理。",
   noModel: 'DSH 里还没有可用的模型，先在 DSH 里选一个模型。',
   run1: '翻开本机的记录', run2: '{model} 正在读，正在写', run3: '装订成册',
@@ -48,6 +49,7 @@ window.__ModuleLoader__.load({
   'error.no-model': 'DSH 里还没有可用的模型，先在 DSH 里选一个模型。',
   'error.empty-review': '模型这次没有写出镜子，可以再试一次。',
   'error.bad-output': '模型这次的回答没能整理成卡片，可以再试一次。',
+  errorCause: '原因：',
   'error.busy': '已经有一次复盘在进行。',
   'error.generic': '这次复盘没有完成：{msg}',
   retry: '再试一次',
@@ -299,6 +301,7 @@ window.__ModuleLoader__.load({
   makerLetterBody: 'Hello, and welcome to Melete.|There are two kinds of mirrors in this world: one is the funhouse mirror in an amusement park, making you look tall and grand just to amuse the crowd; the other is the plain mercury mirror at your morning sink, cold and unflinching, reflecting even the dark circles under your eyes from last night’s sleeplessness.|Year-end recaps on social media are almost always the former. But when I saw people beginning to look with sober clarity at a person’s thinking habits and intellectual tools before AI, I felt a rare sense of exhilaration—this is what respecting an intelligent person ought to look like.|Melete was born out of that defiance. We have no intention of dressing things up. We simply want to lay out the cutting-edge skills, clear methods, and above all—the footprints of your own thinking, cleanly and honestly before you.|I have never believed in savior-like tech frenzies; I believe only in concrete, living individuals. I hope that through the characters you once typed, you can trace your own contours a little more clearly, and hold on to your own freedom and sober clarity amidst the clamor of the tides.',
   makerLetterSign: 'Yan Canny · November 8, 2026',
   start: 'Start debrief',
+  interrupt: 'Interrupt debrief', interrupted: 'Debrief interrupted; no new review was saved.',
   privacyNote: "Melete samples your messages, AI replies and relevant tool events on this device. Emails, phone numbers and keys are masked before the current DSH model ({model}) receives the excerpts.",
   noModel: 'No model is available in DSH yet. Choose one in DSH first.',
   run1: 'Opening the records on this machine', run2: '{model} is reading and writing', run3: 'Binding it into a volume',
@@ -306,6 +309,7 @@ window.__ModuleLoader__.load({
   'error.no-model': 'No model is available in DSH yet. Choose one in DSH first.',
   'error.empty-review': 'The model did not produce any mirrors this time. Try again.',
   'error.bad-output': 'The answer could not be turned into cards this time. Try again.',
+  errorCause: 'Cause: ',
   'error.busy': 'A debrief is already running.',
   'error.generic': 'The debrief did not finish: {msg}',
   retry: 'Try again',
@@ -557,6 +561,7 @@ window.__ModuleLoader__.load({
   makerLetterBody: 'こんにちは、Meleteへようこそ。|世の中には二種類の鏡があります。ひとつは遊園地のびっくり鏡。人を引き伸ばして立派に見せ、笑わせるためのもの。もうひとつは朝の洗面台にある普通の水銀鏡。冷徹で、昨夜の寝不足の隈までありのままに映し出します。|SNSの年末振り返りは、たいてい前者の鏡です。しかし、AIの前で見せたその人の思考の癖や道具の扱い方を、冷静な眼差しで振り返る試みを目にしたとき、私は久しぶりに胸のすく思いがしました——知性ある人を尊重するとは、まさにこういうことだと。|Meleteは、そんな意地から生まれました。飾り立てる気は毛頭ありません。最先端のスキル、明快な方法、そして何より——あなた自身の思考の痕跡を、曇りなく目の前に広げることだけを目指しています。|私は救世主のような技術の狂騒を信じません。信じるのは具体的で、今を生きる血の通った人間だけです。あなたが打ち込んできた文字を通して、自分自身の輪郭をより鮮明に確かめられるように。そしてこのささやかな試みが、喧騒の波の中で、あなた自身の自由と覚醒を守る支えとなることを願っています。',
   makerLetterSign: 'Yan Canny · 2026年11月8日',
   start: '感想戦をはじめる',
+  interrupt: '感想戦を中断', interrupted: '感想戦を中断しました。新しい記録は保存されていません。',
   privacyNote: "選んだ記録から発言、AIの応答、必要なツールの手がかりを端末内で抽出します。メールアドレス、電話番号、鍵を伏せてから、現在のDSHモデル（{model}）に渡します。",
   noModel: 'DSHでモデルが選択されていません。先にDSHでモデルを選んでください。',
   run1: 'この端末の記録をひらいています', run2: '{model} が読み、書いています', run3: '一冊に綴じています',
@@ -564,6 +569,7 @@ window.__ModuleLoader__.load({
   'error.no-model': 'DSHでモデルが選択されていません。先にDSHでモデルを選んでください。',
   'error.empty-review': 'モデルから鏡が出力されませんでした。もう一度お試しください。',
   'error.bad-output': 'モデルの回答をカードに変換できませんでした。もう一度お試しください。',
+  errorCause: '原因：',
   'error.busy': 'すでに感想戦が実行中です。',
   'error.generic': '感想戦が完了しませんでした：{msg}',
   retry: 'もう一度試す',
@@ -803,6 +809,7 @@ window.__ModuleLoader__.load({
   makerLetterBody: 'Hola, bienvenido a Melete.|Hay dos tipos de espejos en este mundo: uno es el espejo de la risa de un parque de atracciones, que te hace lucir alto y elegante solo para divertir a la multitud; el otro es el espejo de mercurio corriente del lavabo por la mañana, frío e implacable, que refleja con nitidez hasta las ojeras de una mala noche.|Los balances de fin de año en las redes sociales son casi siempre lo primero. Pero cuando vi que alguien empezaba a examinar con ojos serenos los hábitos de pensamiento y el dominio de herramientas de una persona frente a la IA, sentí un regocijo largamente esperado: así es como se respeta a una persona inteligente.|Melete nació de esa rebeldía. No pretendemos disfrazar nada; solo queremos poner ante ti, con total nitidez, las habilidades de vanguardia, los métodos claros y, sobre todo, las huellas de tu propio pensamiento.|Nunca he creído en fiebres tecnológicas mesiánicas; solo creo en las personas concretas y vivas. Ojalá aquí, a través de los caracteres que tecleaste, puedas palpar los contornos de tu propia forma con mayor claridad; y que este modesto esfuerzo te ayude a guardar tu libertad y lucidez en medio del rumor del oleaje.',
   makerLetterSign: 'Yan Canny · 8 de noviembre de 2026',
   start: 'Iniciar análisis',
+  interrupt: 'Interrumpir el análisis', interrupted: 'Análisis interrumpido; no se guardó ninguna revisión nueva.',
   privacyNote: "Melete selecciona en este dispositivo tus mensajes, las respuestas de la IA y los eventos pertinentes de herramientas. Oculta correos, teléfonos y claves antes de entregar los extractos al modelo actual de DSH ({model}).",
   noModel: 'No hay modelos disponibles en DSH. Selecciona uno en DSH primero.',
   run1: 'Abriendo los registros de este equipo', run2: '{model} está leyendo y escribiendo', run3: 'Encuadernando el volumen',
@@ -810,6 +817,7 @@ window.__ModuleLoader__.load({
   'error.no-model': 'No hay modelos disponibles en DSH. Selecciona uno en DSH primero.',
   'error.empty-review': 'El modelo no generó espejos en esta ocasión. Vuelve a intentarlo.',
   'error.bad-output': 'La respuesta no pudo estructurarse en tarjetas esta vez. Vuelve a intentarlo.',
+  errorCause: 'Causa: ',
   'error.busy': 'Ya hay un análisis en curso.',
   'error.generic': 'El análisis no pudo completarse: {msg}',
   retry: 'Reintentar',
@@ -1049,6 +1057,7 @@ window.__ModuleLoader__.load({
   makerLetterBody: 'Bonjour et bienvenue sur Melete.|Il existe deux sortes de miroirs en ce monde : le premier est le miroir déformant des fêtes foraines, qui vous grandit et vous donne belle allure pour amuser la galerie ; le second est le miroir ordinaire au réveil, froid et impitoyable, qui révèle sans fard jusqu’aux cernes d’une nuit sans sommeil.|Les rétrospectives de fin d’année sur les réseaux sociaux relèvent presque toujours du premier. Mais en voyant des regards sereins se poser enfin sur les habitudes de réflexion et la maîtrise des outils d’un être face à l’IA, j’ai éprouvé un soulagement rare : voilà enfin ce que signifie respecter l’intelligence d’une personne.|Melete est né de ce refus du faux-semblant. Nous n’avons nulle intention de travestir quoi que ce soit : nous voulons simplement poser sous vos yeux les compétences de pointe, les méthodes limpides et, avant tout, les empreintes de votre propre pensée.|Je n’ai jamais cru aux déferlantes technologiques providentielles ; je ne crois qu’aux êtres concrets et vivants. J’espère qu’à travers ces mots que vous avez frappés, vous discernerez un peu plus nettement vos propres contours, et que ce modeste effort vous aidera à préserver votre liberté et votre lucidité au cœur du tumulte.',
   makerLetterSign: 'Yan Canny · 8 novembre 2026',
   start: 'Démarrer le débrief',
+  interrupt: 'Interrompre le débrief', interrupted: 'Débrief interrompu ; aucune nouvelle révision n’a été enregistrée.',
   privacyNote: "Melete extrait sur cet appareil vos messages, les réponses de l’IA et les événements utiles liés aux outils. Les adresses courriel, les numéros et les clés sont masqués avant transmission au modèle DSH actuel ({model}).",
   noModel: 'Aucun modèle disponible dans DSH. Choisissez-en un d’abord dans DSH.',
   run1: 'Ouverture des traces de cet appareil', run2: '{model} lit et écrit', run3: 'Mise en volume',
@@ -1056,6 +1065,7 @@ window.__ModuleLoader__.load({
   'error.no-model': 'Aucun modèle disponible dans DSH. Choisissez-en un d’abord dans DSH.',
   'error.empty-review': 'Le modèle n’a pas produit de miroirs cette fois-ci. Réessayez.',
   'error.bad-output': 'La réponse n’a pas pu être convertie en cartes cette fois-ci. Réessayez.',
+  errorCause: 'Cause : ',
   'error.busy': 'Un débrief est déjà en cours.',
   'error.generic': 'Le débrief n’a pas pu aboutir : {msg}',
   retry: 'Réessayer',
@@ -1295,6 +1305,7 @@ window.__ModuleLoader__.load({
   makerLetterBody: 'Hallo und willkommen bei Melete.|Es gibt zwei Arten von Spiegeln auf dieser Welt: Der eine ist das Zerrspiegelkabinett auf dem Jahrmarkt, das einen groß und stattlich wirken lässt, nur um das Publikum zu belustigen; der andere ist der schlichte Spiegel am morgendlichen Waschbecken – kalt, unbestechlich, und er zeigt selbst die Augenringe einer durchwachten Nacht schonungslos.|Jahresrückblicke in den sozialen Medien gehören fast ausnahmslos zur ersten Kategorie. Als ich jedoch sah, wie Menschen begannen, mit nüchternem Blick die Denkgewohnheiten und Werkzeugkompetenzen eines Menschen im Angesicht der KI zu reflektieren, empfand ich eine lang ersehnte Genugtuung: Genau so begegnet man denkenden Menschen mit echtem Respekt.|Aus diesem Widerspruchsgeist heraus entstand Melete. Wir haben nicht vor, irgendetwas zu beschönigen. Wir wollen Ihnen einfach die fortschrittlichsten Fähigkeiten, klare Methoden und vor allem die Spuren Ihres eigenen Denkens sauber und unverstellt vor Augen führen.|Ich habe nie an heilsbringende Technik-Räusche geglaubt; ich glaube allein an konkrete, lebendige Menschen. Ich hoffe, dass Sie anhand der Zeichen, die Sie einst getippt haben, Ihre eigenen Konturen ein Stück klarer ertasten können – und dass dieser kleine Beitrag Ihnen hilft, inmitten des tosenden Zeitgeists Ihre eigene Freiheit und Wachheit zu bewahren.',
   makerLetterSign: 'Yan Canny · 8. November 2026',
   start: 'Nachlese starten',
+  interrupt: 'Nachlese unterbrechen', interrupted: 'Nachlese unterbrochen; es wurde keine neue Aufzeichnung gespeichert.',
   privacyNote: "Melete wählt auf diesem Gerät Ausschnitte deiner Nachrichten, KI-Antworten und relevanter Werkzeugereignisse aus. E-Mail-Adressen, Telefonnummern und Schlüssel werden vor der Übergabe an das aktuelle DSH-Modell ({model}) maskiert.",
   noModel: 'In DSH ist noch kein Modell gewählt. Bitte zuerst ein Modell in DSH auswählen.',
   run1: 'Die lokalen Aufzeichnungen aufschlagen', run2: '{model} liest und schreibt', run3: 'Zum Band binden',
@@ -1302,6 +1313,7 @@ window.__ModuleLoader__.load({
   'error.no-model': 'In DSH ist noch kein Modell gewählt. Bitte zuerst ein Modell in DSH auswählen.',
   'error.empty-review': 'Das Modell hat diesmal keine Spiegelbilder formuliert. Bitte erneut versuchen.',
   'error.bad-output': 'Die Antwort konnte diesmal nicht in Karten umgewandelt werden. Bitte erneut versuchen.',
+  errorCause: 'Ursache: ',
   'error.busy': 'Eine Nachlese läuft bereits.',
   'error.generic': 'Die Nachlese konnte nicht abgeschlossen werden: {msg}',
   retry: 'Erneut versuchen',
@@ -1541,6 +1553,7 @@ window.__ModuleLoader__.load({
   makerLetterBody: 'Здравствуйте и добро пожаловать в Melete.|В этом мире есть два рода зеркал: одно — кривое зеркало в парке аттракционов, делающее вас выше и краше лишь ради всеобщей забавы; другое — простое зеркало утреннего умывальника, холодное и неумолимое, в котором до мельчайших деталей видны даже круги под глазами после бессонной ночи.|Итоги года в социальных сетях почти всегда принадлежат к первому роду. Но когда я увидел, как люди начинают трезвым взглядом оценивать привычки мышления и владение инструментами человека перед лицом ИИ, я ощутил редкое чувство радости: именно так выглядит подлинное уважение к мыслящему существу.|Melete родился из этого внутреннего несогласия. Мы не намерены ничего приукрашивать. Мы хотим лишь положить перед вами передовые навыки, ясные методы и главное — следы вашей собственной мысли, в чистом и первозданном виде.|Я никогда не верил в мессианские волны технологий; я верю только в конкретных, живых людей. Надеюсь, что через набранные когда-то строки вы сможете отчетливее нащупать собственные очертания, а этот скромный труд поможет вам сохранить свободу и ясность ума среди шумных приливов времени.',
   makerLetterSign: 'Yan Canny · 8 ноября 2026 г.',
   start: 'Начать разбор',
+  interrupt: 'Прервать разбор', interrupted: 'Разбор прерван; новая запись не сохранена.',
   privacyNote: "Melete отбирает на этом устройстве ваши сообщения, ответы ИИ и важные события инструментов. Адреса электронной почты, телефоны и ключи скрываются до передачи фрагментов текущей модели DSH ({model}).",
   noModel: 'В DSH пока не выбрана модель. Сначала укажите модель в DSH.',
   run1: 'Открываю записи на этом устройстве', run2: '{model} читает и пишет', run3: 'Переплетаю в книгу',
@@ -1548,6 +1561,7 @@ window.__ModuleLoader__.load({
   'error.no-model': 'В DSH пока не выбрана модель. Сначала укажите модель в DSH.',
   'error.empty-review': 'Модель не выделила граней в этот раз. Попробуйте ещё раз.',
   'error.bad-output': 'Не удалось превратить ответ модели в карточки. Попробуйте ещё раз.',
+  errorCause: 'Причина: ',
   'error.busy': 'Разбор уже выполняется.',
   'error.generic': 'Разбор не удалось завершить: {msg}',
   retry: 'Повторить попытку',
@@ -1787,6 +1801,7 @@ window.__ModuleLoader__.load({
   makerLetterBody: 'Olá, boas-vindas ao Melete.|Existem dois tipos de espelhos neste mundo: um é o espelho de parque de diversões, que faz você parecer alto e imponente só para divertir os outros; o outro é o espelho de mercúrio da pia pela manhã, frio e implacável, que reflete até as olheiras de uma noite mal dormida.|As retrospectivas de fim de ano nas redes sociais quase sempre pertencem ao primeiro tipo. Mas quando vi alguém começar a olhar com serenidade para os hábitos de pensamento e a destreza com ferramentas de uma pessoa diante da IA, senti uma satisfação há muito esperada: é assim que se respeita um ser inteligente.|O Melete nasceu dessa inconformidade. Não temos a intenção de enfeitar nada; queremos apenas colocar diante de você, com total clareza, habilidades de ponta, métodos transparentes e, acima de tudo, as pegadas do seu próprio pensamento.|Nunca acreditei em euforias tecnológicas milagrosas; acredito apenas em pessoas concretas e vivas. Espero que, através dos caracteres que você digitou, possa sentir os contornos da sua própria forma com mais clareza; e que este pequeno esforço ajude você a preservar sua liberdade e sobriedade em meio ao rumor das marés.',
   makerLetterSign: 'Yan Canny · 8 de novembro de 2026',
   start: 'Iniciar análise',
+  interrupt: 'Interromper a análise', interrupted: 'Análise interrompida; nenhum novo registro foi salvo.',
   privacyNote: "O Melete seleciona neste dispositivo suas mensagens, as respostas da IA e eventos pertinentes das ferramentas. E-mails, telefones e chaves são ocultados antes do envio dos trechos ao modelo atual do DSH ({model}).",
   noModel: 'Nenhum modelo disponível no DSH. Escolha um modelo no DSH primeiro.',
   run1: 'Abrindo os registros desta máquina', run2: '{model} está lendo e escrevendo', run3: 'Encadernando o volume',
@@ -1794,6 +1809,7 @@ window.__ModuleLoader__.load({
   'error.no-model': 'Nenhum modelo disponível no DSH. Escolha um modelo no DSH primeiro.',
   'error.empty-review': 'O modelo não gerou espelhos desta vez. Tente novamente.',
   'error.bad-output': 'A resposta não pôde ser convertida em cartões desta vez. Tente novamente.',
+  errorCause: 'Causa: ',
   'error.busy': 'Já existe uma análise em andamento.',
   'error.generic': 'A análise não pôde ser concluída: {msg}',
   retry: 'Tentar novamente',
@@ -2040,6 +2056,7 @@ window.__ModuleLoader__.load({
   "makerLetterBody": "안녕하세요, Melete에 오신 것을 환영합니다.|세상에는 두 가지 거울이 있습니다. 하나는 놀이공원의 요술 거울로, 사람을 키 크고 근사하게 비춰 기분을 띄워 줍니다. 다른 하나는 아침 세면대 앞의 평범한 수은 거울로, 차갑고 솔직하게 간밤에 잠 못 잔 눈 밑 그늘까지 그대로 비춥니다.|SNS의 연말 결산은 대개 전자에 가깝습니다. 하지만 누군가가 차분한 시선으로 AI 앞에서 드러나는 한 사람의 사고 습관과 도구 소양을 복기하기 시작했을 때, 오랜만에 통쾌함을 느꼈습니다. 지적인 한 사람을 존중하는 방식이란 본래 그래야 한다고 생각합니다.|Melete는 그런 마음에서 태어났습니다. 겉치레 포장은 하지 않고, 앞서가는 기술과 분명한 방법, 그리고 무엇보다 당신 자신의 생각의 흔적을 꾸밈없이 눈앞에 펼쳐 놓고자 합니다.|저는 구원자 같은 기술 열풍은 믿지 않습니다. 오직 구체적이고 살아 숨 쉬는 한 사람 한 사람을 믿습니다. 이곳에서 당신이 직접 써 내려간 글자들을 통해 자신의 윤곽을 조금 더 또렷이 만져 보고, 소란한 물결 속에서도 자기만의 자유와 맑은 정신을 지켜 가길 바랍니다.",
   "makerLetterSign": "Yan Canny · 2026년 11월 8일",
   "start": "복기 시작",
+  "interrupt": "복기 중단", "interrupted": "복기를 중단했습니다. 새 기록은 저장되지 않았습니다.",
   "privacyNote": "이 기기에서 선택한 기록의 사용자 발언, AI 답변과 필요한 도구 단서를 발췌하고 이메일·전화번호·비밀 키를 가린 뒤, 현재 DSH 모델({model})로 처리합니다.",
   "noModel": "DSH에 아직 사용할 수 있는 모델이 없습니다. 먼저 DSH에서 모델을 선택해 주세요.",
   "run1": "이 기기의 기록을 펼치는 중",
@@ -2049,6 +2066,7 @@ window.__ModuleLoader__.load({
   "error.no-model": "DSH에 아직 사용할 수 있는 모델이 없습니다. 먼저 DSH에서 모델을 선택해 주세요.",
   "error.empty-review": "이번에는 모델이 관찰 카드를 만들어 내지 못했습니다. 다시 시도해 주세요.",
   "error.bad-output": "모델의 응답을 카드로 정리하지 못했습니다. 다시 시도해 주세요.",
+  "errorCause": "원인: ",
   "error.busy": "이미 복기가 진행 중입니다.",
   "error.generic": "복기를 마치지 못했습니다: {msg}",
   "retry": "다시 시도",
@@ -12166,7 +12184,7 @@ ${markup}
         return ring(90) + ring(66) + sunRays + knots
       }
 
-      function TimeSpaceStage({ job, style, lang, model, rangeSummary, nums, t, error, errorText, handleRetry, resolvePartial }) {
+      function TimeSpaceStage({ job, style, lang, model, rangeSummary, nums, t, error, errorDetail, errorText, handleRetry, resolvePartial, interrupt, cancelling }) {
         const js = job?.state || 'reading'
         const order = ['reading', 'writing', 'saving']
         const at = Math.max(0, order.indexOf(js))
@@ -12254,7 +12272,13 @@ ${markup}
           statsLine ? h('p', { className: 'mel-ts-stats' }, statsLine) : null,
           h('ul', { className: 'mel-ts-steps' }, ...[t('run1'), t('run2', { model: model || '' }), t('run3')].map((label, i) =>
             h('li', { key: i, 'data-s': i < at ? 'done' : i === at ? 'now' : 'todo' }, (i < at ? '✓ ' : (nums[i] || (i + 1)) + ' ') + label))),
-          error ? h('div', { className: 'mel-err', style: { marginTop: 14 } }, errorText(error), h('button', { type: 'button', className: 'mel-btn', onClick: handleRetry }, t('retry'))) : null,
+          (js === 'reading' || js === 'writing' || js === 'saving')
+            ? h('div', { className: 'mel-btns', style: { justifyContent: 'center', marginTop: 16 } },
+                h('button', { type: 'button', className: 'mel-btn', disabled: cancelling, onClick: interrupt }, t('interrupt')))
+            : null,
+          error ? h('div', { className: 'mel-err', style: { marginTop: 14 } }, errorText(error),
+            errorDetail ? h('div', { style: { marginTop: 6, fontSize: 11.5, opacity: 0.8, wordBreak: 'break-word' } }, t('errorCause') + errorDetail) : null,
+            h('button', { type: 'button', className: 'mel-btn', onClick: handleRetry }, t('retry'))) : null,
           js === 'partial_failed' ? h('div', { className: 'mel-sub', role: 'status', style: { marginTop: 14 } },
             h('p', null, (isZh ? '本次未能读取 · ' : 'Unavailable for this review · ') + (job.failedSources || []).map(item => sourceLabel(item.source)).join(' / ')),
             h('div', { className: 'mel-btns', style: { justifyContent: 'center' } },
@@ -12374,6 +12398,8 @@ ${markup}
         const [error, setError] = useState('')
         const [errorAction, setErrorAction] = useState('load')
         const [pollRetry, setPollRetry] = useState(0)
+        const [cancelling, setCancelling] = useState(false)
+        const [errorDetail, setErrorDetail] = useState('')
         const [intention, setIntention] = useState('')
         const defaultYear = getDefaultReviewYear()
         const isJanFebNow = new Date().getMonth() < 2
@@ -12507,13 +12533,24 @@ ${markup}
               setState(s => (s ? { ...s, job } : s))
               if (job.state === 'done') {
                 clearInterval(timer)
+                setCancelling(false)
                 await refresh()
                 await openReview(job.reviewId)
+              } else if (job.state === 'cancelled') {
+                clearInterval(timer)
+                setCancelling(false)
+                setError('')
+                setErrorDetail('')
+                setNotice(t('interrupted'))
+                setView('home')
               } else if (job.state === 'partial_failed') {
                 clearInterval(timer)
+                setCancelling(false)
               } else if (job.state === 'error') {
                 clearInterval(timer)
+                setCancelling(false)
                 setError(job.error || 'bad-output')
+                setErrorDetail(job.detail || '')
                 setErrorAction('start')
                 setView('home')
               }
@@ -12541,7 +12578,9 @@ ${markup}
           if (savingSettings) return
           if (!customOk) { setError('bad-range'); setErrorAction('start'); return }
           setError('')
+          setErrorDetail('')
           setNotice('')
+          setCancelling(false)
           try {
             await api('/review', { range: rangeBody, days: range.kind === 'days' ? range.n : 30, intention: intention.trim(), lang, region: regionCulture(), highlightsAndMaxims: true,
               ...(selectedModel ? { model: selectedModel } : {}),
@@ -12555,9 +12594,27 @@ ${markup}
             setErrorAction('start')
           }
         }
+        const interrupt = async () => {
+          if (cancelling) return
+          setCancelling(true)
+          try {
+            await api('/cancel', {})
+          } catch (err) {
+            setCancelling(false)
+            if (err.code === 'not-running') {
+              await refresh().catch(() => {})
+              return
+            }
+            setError(err.code || err.message)
+            setErrorDetail('')
+            setErrorAction('poll')
+            setView('home')
+          }
+        }
         const handleRetry = async () => {
           const act = errorAction
           setError('')
+          setErrorDetail('')
           if (act === 'load') {
             try {
               const s = await refresh()
@@ -12657,7 +12714,7 @@ ${markup}
           body = h('p', { className: 'mel-sub' }, t('loading'))
         } else if (view === 'running') {
           body = h(TimeSpaceStage, {
-            job: state?.job, style, lang, model, rangeSummary, nums, t, error, errorText, handleRetry, resolvePartial,
+            job: state?.job, style, lang, model, rangeSummary, nums, t, error, errorDetail, errorText, handleRetry, resolvePartial, interrupt, cancelling,
           })
         } else if (view === 'cards') {
           const history = review && state?.reviews?.length ? h('select', {
@@ -12851,6 +12908,7 @@ ${markup}
             return false
           }
 
+          const jobRunning = ['reading', 'writing', 'saving'].includes(state?.job?.state)
           const leftPanel = h('div', { className: 'mel-home-left' },
             h('header', { className: 'mel-hero mel-home-brand' },
               h(Emblem, { style, term: t('__term') }),
@@ -12861,10 +12919,10 @@ ${markup}
               h('button', {
                 type: 'button',
                 className: 'mel-btn-start-hero',
-                disabled: (isMagpie ? !hasSelectedSource : !model) || savingSettings,
-                onClick: start,
+                disabled: jobRunning ? cancelling : ((isMagpie ? !hasSelectedSource : !model) || savingSettings),
+                onClick: jobRunning ? interrupt : start,
               },
-                h('span', null, t('start') + '　↗')),
+                h('span', null, (jobRunning ? t('interrupt') : t('start')) + '　↗')),
               h('div', { className: 'mel-capsules' },
                 h('button', {
                   type: 'button',
@@ -12962,7 +13020,9 @@ ${markup}
                   h('p', { className: 'mel-model-tip' }, modelTipText)) : null),
               isMagpie && !hasSelectedSource ? h('p', { className: 'mel-sub' }, isZh ? '请在「更多」中选择可用的 Agent。' : 'Select an available agent in More.') :
                 !model && state ? h('div', { className: 'mel-err' }, t('noModel')) : null,
-              error ? h('div', { className: 'mel-err' }, errorText(error), h('button', { type: 'button', className: 'mel-btn', onClick: handleRetry }, t('retry'))) : null,
+              error ? h('div', { className: 'mel-err' }, errorText(error),
+                errorDetail ? h('div', { style: { marginTop: 6, fontSize: 11.5, opacity: 0.8, wordBreak: 'break-word' } }, t('errorCause') + errorDetail) : null,
+                h('button', { type: 'button', className: 'mel-btn', onClick: handleRetry }, t('retry'))) : null,
               notice ? h('p', { className: 'mel-sub', style: { margin: 0, textAlign: 'center' } }, notice) : null),
             h('div', { className: 'mel-adv-box' },
               h('button', { type: 'button', className: 'mel-adv-head', 'aria-expanded': showAdv, style: { width: '100%', border: 0, background: 'transparent', color: 'inherit', font: 'inherit' }, onClick: () => setShowAdv(v => !v) },
