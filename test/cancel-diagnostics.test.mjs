@@ -49,6 +49,9 @@ test('Magpie cancel handles late replies, save races, restart, and safe failure 
           await new Promise(resolve => { releaseLate = resolve; });
           return { text: JSON.stringify(rawResult(scope)), runtime: 'dsh', sessionId: 'run-1', model: 'smoke-model' };
         }
+        if (mode === 'fail-code') {
+          throw Object.assign(new Error('synthetic_private_message'), { status: 502, code: 'synthetic_private_code' });
+        }
         if (mode === 'fail-secret') {
           throw Object.assign(new Error('token sk-magpie-secret at /Users/carol/config.json'), { status: 502, code: 'NETWORK_ERROR' });
         }
@@ -117,6 +120,11 @@ test('Magpie cancel handles late replies, save races, restart, and safe failure 
     assert.match(j3Final.detail, /NETWORK_ERROR/);
     assert.doesNotMatch(j3Final.detail, /sk-magpie-secret/);
     assert.doesNotMatch(j3Final.detail, /\/Users\/carol/);
+
+    mode = 'fail-code';
+    const rejectedCode = (await call('jobs', { sources: ['dsh'], ...range, language: 'zh', highlightsAndMaxims: false })).body;
+    await waitFor(async () => (await call(`job?id=${rejectedCode.id}`)).body.state === 'failed');
+    assert.equal((await call(`job?id=${rejectedCode.id}`)).body.detail, 'stage: source:dsh · HTTP 502');
 
     // 4. 中断与失败后重新开始可正常完成并落盘
     mode = 'valid';
