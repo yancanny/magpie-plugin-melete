@@ -12525,17 +12525,29 @@ ${markup}
 
         useEffect(() => {
           if (view !== 'running') return undefined
+          let alive = true
+          let inFlight = false
           let failCount = 0
           const timer = setInterval(async () => {
+            if (!alive || inFlight) return
+            inFlight = true
             try {
               const job = await api('/job')
-              failCount = 0
+              if (!alive) return
               setState(s => (s ? { ...s, job } : s))
               if (job.state === 'done') {
+                const state = await api('/state')
+                if (!alive) return
+                const sequence = ++reviewRequest.current
+                const next = await api(`/review?id=${encodeURIComponent(job.reviewId)}`)
+                if (!alive) return
                 clearInterval(timer)
                 setCancelling(false)
-                await refresh()
-                await openReview(job.reviewId)
+                if (sequence === reviewRequest.current) {
+                  setState(state)
+                  setReview(next)
+                  setView('cards')
+                }
               } else if (job.state === 'cancelled') {
                 clearInterval(timer)
                 setCancelling(false)
@@ -12554,16 +12566,23 @@ ${markup}
                 setErrorAction('start')
                 setView('home')
               }
+              failCount = 0
             } catch {
+              if (!alive) return
               failCount++
               if (failCount >= 3) {
                 clearInterval(timer)
                 setError('network-error')
                 setErrorAction('poll')
               }
+            } finally {
+              inFlight = false
             }
           }, 2000)
-          return () => clearInterval(timer)
+          return () => {
+            alive = false
+            clearInterval(timer)
+          }
         }, [view, pollRetry])
 
         const customOk = range.kind !== 'custom' || (from && to && from <= to)

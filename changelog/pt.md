@@ -1,6 +1,7 @@
 # Histórico de alterações
 ## [Unreleased]
 
+- Depois de interromper uma revisão, o painel acompanha corretamente o progresso da próxima revisão iniciada.
 - Agora é possível interromper uma análise em andamento sem salvar resultados parciais e reiniciar imediatamente. Em caso de falha, detalhes seguros de diagnóstico (etapa, status HTTP ou código de erro) aparecem sob a mensagem.
 - Na página inicial, as figuras viram-se e continuam a fugir quando o ponteiro as segue. Depois regressam devagar ao lugar.
 

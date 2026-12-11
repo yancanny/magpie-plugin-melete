@@ -33,6 +33,7 @@ test('Magpie cancel handles late replies, save races, restart, and safe failure 
     port: 0,
     dataDir,
     writeBootstrap: false,
+    jobTimeoutMs: 1000,
     agents: () => [{ id: 'dsh', name: 'DSH', available: true, applied: true }],
     providers: () => ({ providers: [], gateway: null }),
     scopeFactory: opts => new HistoryScope({ ...opts, root: histRoot }),
@@ -100,6 +101,7 @@ test('Magpie cancel handles late replies, save races, restart, and safe failure 
       return false;
     });
     assert.equal((await call('cancel', { id: j2.id })).status, 200);
+    await new Promise(resolve => setTimeout(resolve, 1050));
     releaseSave();
     await new Promise(resolve => setTimeout(resolve, 80));
     const j2Final = (await call(`job?id=${j2.id}`)).body;

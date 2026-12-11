@@ -1,6 +1,7 @@
 # Notes de version
 ## [Unreleased]
 
+- Après une interruption, le panneau affiche correctement la progression du prochain débrief lancé.
 - Vous pouvez désormais interrompre un débrief en cours sans enregistrer de brouillon partiel et le relancer immédiatement. En cas d’échec, des détails sûrs de diagnostic (étape, code HTTP ou code d’erreur) s’affichent sous le message.
 - Sur la page d’accueil, les silhouettes se retournent et continuent de fuir quand le pointeur les suit, puis reviennent doucement à leur place.
 
