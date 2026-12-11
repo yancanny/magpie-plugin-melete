@@ -1,9 +1,10 @@
 # Historial de cambios
-## [Unreleased]
+## 0.3.2 — 2026.12.12
 
 - Al interrumpir un análisis, el panel sigue correctamente el progreso del siguiente que inicies.
 - Ahora puedes interrumpir un análisis en curso sin guardar un borrador parcial y volver a iniciarlo de inmediato. Si un análisis falla, se muestran detalles seguros de diagnóstico (etapa, estado HTTP o código de error) debajo del mensaje.
 - En la página de inicio, las figuras se giran y siguen huyendo si las persigues con el puntero. Al alejarlo, regresan despacio.
+- Gracias a @Clever530 por la implementación original y las pruebas de interrupción y diagnóstico.
 
 ## 0.3.1 — 2026.12.10
 

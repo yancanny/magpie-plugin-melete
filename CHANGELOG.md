@@ -1,9 +1,10 @@
 # Changelog
-## [Unreleased]
+## 0.3.2 — 2026.12.12
 
 - After interrupting a debrief, the panel reliably follows the next review you start.
 - You can now interrupt a running debrief without saving a partial review and start again right away. When a debrief fails, safe diagnostic details (failing stage, HTTP status, or error code) appear under the friendly error message.
 - On the home page, figures turn and flee as you follow them, then ease back when the pointer moves away.
+- Thanks to @Clever530 for the original debrief cancellation and diagnostics implementation and tests.
 
 ## 0.3.1 — 2026.12.10
 
