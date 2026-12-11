@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- On the home page, figures turn and flee as you follow them, then ease back when the pointer moves away.
+
 ## 0.3.1 — 2026.12.10
 
 - Review references are checked against their source text before saving. The in-app changelog uses English if the selected translation is unavailable.

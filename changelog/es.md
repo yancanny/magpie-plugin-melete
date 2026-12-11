@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## [Unreleased]
+
+- En la página de inicio, las figuras se giran y siguen huyendo si las persigues con el puntero. Al alejarlo, regresan despacio.
+
 ## 0.3.1 — 2026.12.10
 
 - Las referencias se cotejan con el texto original antes de guardar. Si no hay un registro de cambios en el idioma elegido, se muestra en inglés.

@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## [Unreleased]
+
+- Na página inicial, as figuras viram-se e continuam a fugir quando o ponteiro as segue. Depois regressam devagar ao lugar.
+
 ## 0.3.1 — 2026.12.10
 
 - As referências são conferidas com o texto original antes de salvar. Se o registro de alterações não estiver disponível no idioma escolhido, ele aparece em inglês.

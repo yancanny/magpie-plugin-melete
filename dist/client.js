@@ -6613,7 +6613,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       render() { return this.state.failed ? null : this.props.children }
     }
 
-    function Backdrop({ style, grow, lang, showArch = true, timeWarp = false }) {
+    function Backdrop({ style, grow, lang, interactiveLife = false, showArch = true, timeWarp = false }) {
       const ref = useRef(null)
       const html = useMemo(() => archSvgInner(style), [style])
       const life = useMemo(() => lifeSvgInner(style), [style])
@@ -6662,7 +6662,123 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         }
       }, [html, grow, showArch])
 
-      // 静谧天色层：动物与人物保持静止剪影；日月按本机时间定位，点击弹出文明典故；进入时空过场时日月沿弧线倒退
+      useEffect(() => {
+        if (!interactiveLife) return
+        const svg = ref.current.querySelector('svg.life')
+        const panel = svg.closest('.mel')
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+        const cast = LIFE_CAST[style] || LIFE_CAST.greek
+        const figures = Array.from(svg.querySelectorAll('.crit[data-i]'), el => {
+          const [kind, , x, y, scale] = cast[Number(el.dataset.i)]
+          return { el, kind, originalX: x, x, y, scale, dx: 0, dy: 0, vx: 0, vy: 0, phase: 0, face: 1 }
+        })
+        let mouse = null, raf = 0, last = 0
+        const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value))
+        const home = f => {
+          Object.assign(f, { dx: 0, dy: 0, vx: 0, vy: 0, phase: 0, face: 1 })
+          f.el.setAttribute('transform', `translate(${f.x} ${f.y})`)
+          f.el.firstElementChild.setAttribute('transform', `scale(${f.scale})`)
+        }
+        // Magpie 竖侧栏的 slice 视口会裁去两翼；沿可见宽度重新铺开主页剪影。
+        const fitFigures = () => {
+          const bounds = svg.getBoundingClientRect()
+          const matrix = svg.getScreenCTM()
+          if (!matrix || !bounds.width || !bounds.height) return
+          const inverse = matrix.inverse()
+          const left = new DOMPoint(bounds.left, bounds.top).matrixTransform(inverse).x
+          const right = new DOMPoint(bounds.right, bounds.top).matrixTransform(inverse).x
+          figures.forEach(home)
+          for (const figure of figures) {
+            figure.x = bounds.width < 640 && right - left < 1200
+              ? left + figure.originalX / 1200 * (right - left)
+              : figure.originalX
+            figure.el.setAttribute('transform', `translate(${figure.x} ${figure.y})`)
+          }
+        }
+        fitFigures()
+        let observer = null
+        if (typeof ResizeObserver === 'undefined') window.addEventListener('resize', fitFigures)
+        else {
+          observer = new ResizeObserver(fitFigures)
+          observer.observe(svg)
+        }
+        const step = now => {
+          raf = 0
+          const dt = Math.min(2, (now - last) / (1000 / 60))
+          last = now
+          let moving = false
+          for (const f of figures) {
+            const radius = f.kind === 'fly' ? 130 : f.kind === 'swim' ? 110 : 120
+            const away = mouse ? f.x + f.dx - mouse.x : 0
+            const distance = mouse ? Math.hypot(away, f.y + f.dy - 20 - mouse.y) : Infinity
+            const push = Math.max(0, 1 - distance / radius) ** 2
+            if (!push && !f.dx && !f.dy && !f.vx && !f.vy) continue
+            const speed = push ? (f.kind === 'run' ? 1.3 : 1) : 0.65
+            const ax = (Math.sign(away) || f.face) * push * (f.kind === 'swim' ? 0.12 : 0.2)
+            const ay = f.kind === 'fly' ? -0.16 * push : 0
+            const damping = 0.955 ** dt
+            f.vx = clamp((f.vx + (ax - 0.001 * f.dx) * dt) * damping, speed)
+            f.vy = clamp((f.vy + (ay - 0.001 * f.dy) * dt) * damping, speed)
+            f.dx = clamp(f.dx + f.vx * dt, 280)
+            f.dy = clamp(f.dy + f.vy * dt, 200)
+            if (!push && Math.hypot(f.dx, f.dy) < 0.3 && Math.hypot(f.vx, f.vy) < 0.02) {
+              home(f)
+              continue
+            }
+            if (Math.abs(f.vx) > 0.35) f.face = Math.sign(f.vx)
+            f.phase += Math.abs(f.vx) * 0.32 * dt
+            const stride = f.kind === 'run' ? -Math.abs(Math.sin(f.phase)) : f.kind === 'swim' ? Math.sin(f.phase) : 0
+            const bob = stride * Math.min(4, 2 * Math.abs(f.vx))
+            f.el.setAttribute('transform', `translate(${(f.x + f.dx).toFixed(2)} ${(f.y + f.dy + bob).toFixed(2)})`)
+            f.el.firstElementChild.setAttribute('transform', `scale(${f.scale * f.face} ${f.scale})`)
+            moving ||= !push || Math.hypot(f.vx, f.vy) > 0.004 || Math.hypot(ax - 0.001 * f.dx, ay - 0.001 * f.dy) > 0.004
+          }
+          if (moving) raf = requestAnimationFrame(step)
+        }
+        const wake = () => {
+          if (raf) return
+          last = performance.now()
+          raf = requestAnimationFrame(step)
+        }
+        const leave = () => {
+          if (!mouse) return
+          mouse = null
+          wake()
+        }
+        const reset = () => {
+          mouse = null
+          cancelAnimationFrame(raf)
+          raf = 0
+          figures.forEach(home)
+        }
+        const move = event => {
+          if (event.pointerType !== 'mouse' || motion.matches || document.hidden) return
+          const bounds = panel.getBoundingClientRect()
+          if (event.clientX < bounds.left || event.clientX > bounds.right ||
+              event.clientY < bounds.top || event.clientY > bounds.bottom) return leave()
+          const matrix = svg.getScreenCTM()
+          if (!matrix) return
+          mouse = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse())
+          wake()
+        }
+        window.addEventListener('pointermove', move, { passive: true })
+        document.documentElement.addEventListener('pointerleave', leave)
+        window.addEventListener('blur', reset)
+        document.addEventListener('visibilitychange', reset)
+        motion.addEventListener('change', reset)
+        return () => {
+          window.removeEventListener('pointermove', move)
+          document.documentElement.removeEventListener('pointerleave', leave)
+          window.removeEventListener('blur', reset)
+          document.removeEventListener('visibilitychange', reset)
+          motion.removeEventListener('change', reset)
+          if (observer) observer.disconnect()
+          else window.removeEventListener('resize', fitFigures)
+          reset()
+        }
+      }, [interactiveLife, style])
+
+      // 天色层：日月按本机时间定位，点击弹出文明典故；进入时空过场时日月沿弧线倒退
       useEffect(() => {
         const box = ref.current
         const scroller = box && box.closest('.mel')
@@ -6781,7 +6897,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         }
       }, [life, style, lang, timeWarp])
 
-      return h('div', { className: 'mel-backdrop' + (timeWarp ? ' is-timewarp' : ''), 'aria-hidden': true },
+      return h('div', { className: 'mel-backdrop' + (interactiveLife ? ' is-interactive' : '') + (timeWarp ? ' is-timewarp' : ''), 'aria-hidden': true },
         h('div', { className: 'mel-backdrop-in', ref },
           h('svg', { className: 'env', viewBox: '0 0 1200 800', preserveAspectRatio: 'xMidYMax slice', dangerouslySetInnerHTML: { __html: html } }),
           showArch ? h('svg', { className: 'bld', viewBox: '200 110 800 690', preserveAspectRatio: 'xMidYMax meet', dangerouslySetInnerHTML: { __html: html } }) : null,
@@ -12996,7 +13112,7 @@ ${markup}
               }, t('voicesSave'))))) : null
 
         return h('div', { className: 'mel', 'data-style': style, 'data-w': wcls, ref: rootRef, lang },
-          view === 'ultra' ? null : h(QuietBoundary, null, h(Backdrop, { style, grow: view === 'cards', lang, showArch: true, timeWarp: view === 'running' })),
+          view === 'ultra' ? null : h(QuietBoundary, null, h(Backdrop, { style, interactiveLife: view === 'home', grow: view === 'cards', lang, showArch: true, timeWarp: view === 'running' })),
           view === 'cards' && review && review.format !== 'markdown' ? null : h('div', { className: 'mel-navbar' }, tabs),
           h('div', { className: view === 'home' ? 'mel-wrap mel-wrap-home' : view === 'cards' ? 'mel-wrap mel-wrap-review' : 'mel-wrap' },
             view === 'cards' || view === 'home' ? null : hero,

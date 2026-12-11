@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## [Unreleased]
+
+- Auf der Startseite drehen sich die Figuren um und fliehen weiter, wenn der Mauszeiger ihnen folgt. Danach kehren sie langsam zurück.
+
 ## 0.3.1 — 2026.12.10
 
 - Belege werden vor dem Speichern mit dem Originaltext abgeglichen. Fehlt das Änderungsprotokoll in der gewählten Sprache, erscheint die englische Fassung.

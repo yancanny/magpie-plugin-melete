@@ -1,5 +1,9 @@
 # Notes de version
 
+## [Unreleased]
+
+- Sur la page d’accueil, les silhouettes se retournent et continuent de fuir quand le pointeur les suit, puis reviennent doucement à leur place.
+
 ## 0.3.1 — 2026.12.10
 
 - Les références sont vérifiées dans le texte source avant l’enregistrement. Si la traduction du journal manque, la version anglaise s’affiche.
