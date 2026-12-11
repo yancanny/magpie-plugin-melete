@@ -1,5 +1,4 @@
 # Changelog
-
 ## [Unreleased]
 
 - On the home page, figures turn and flee as you follow them, then ease back when the pointer moves away.

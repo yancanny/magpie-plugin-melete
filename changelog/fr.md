@@ -1,5 +1,4 @@
 # Notes de version
-
 ## [Unreleased]
 
 - Sur la page d’accueil, les silhouettes se retournent et continuent de fuir quand le pointeur les suit, puis reviennent doucement à leur place.

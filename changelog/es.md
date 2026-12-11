@@ -1,5 +1,4 @@
 # Historial de cambios
-
 ## [Unreleased]
 
 - En la página de inicio, las figuras se giran y siguen huyendo si las persigues con el puntero. Al alejarlo, regresan despacio.

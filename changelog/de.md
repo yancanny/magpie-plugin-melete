@@ -1,5 +1,4 @@
 # Änderungsprotokoll
-
 ## [Unreleased]
 
 - Auf der Startseite drehen sich die Figuren um und fliehen weiter, wenn der Mauszeiger ihnen folgt. Danach kehren sie langsam zurück.

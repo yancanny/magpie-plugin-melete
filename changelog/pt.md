@@ -1,5 +1,4 @@
 # Histórico de alterações
-
 ## [Unreleased]
 
 - Na página inicial, as figuras viram-se e continuam a fugir quando o ponteiro as segue. Depois regressam devagar ao lugar.
