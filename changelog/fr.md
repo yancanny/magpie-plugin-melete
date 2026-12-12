@@ -1,4 +1,8 @@
 # Notes de version
+## [Unreleased]
+
+- Les fournisseurs de plugins connectés issus de `plugin-providers.json` de Magpie sont désormais fusionnés avec `providers.json` dans la liste des fournisseurs de synthèse.
+
 ## 0.3.2 — 2026.12.12
 
 - Après une interruption, le panneau affiche correctement la progression du prochain débrief lancé.

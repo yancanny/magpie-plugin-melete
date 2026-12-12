@@ -1,4 +1,8 @@
 # Änderungsprotokoll
+## [Unreleased]
+
+- Angemeldete Plugin-Anbieter aus Magpies `plugin-providers.json` werden nun zusammen mit `providers.json` in der Liste der Zusammenfassungsanbieter angezeigt.
+
 ## 0.3.2 — 2026.12.12
 
 - Nach dem Abbruch einer Nachlese zeigt das Panel zuverlässig den Fortschritt der nächsten Nachlese an.

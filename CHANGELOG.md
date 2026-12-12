@@ -1,4 +1,8 @@
 # Changelog
+## [Unreleased]
+
+- Merge signed-in plugin providers from Magpie’s `plugin-providers.json` into the summary provider list alongside `providers.json`.
+
 ## 0.3.2 — 2026.12.12
 
 - After interrupting a debrief, the panel reliably follows the next review you start.

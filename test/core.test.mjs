@@ -437,3 +437,29 @@ test('Magpie supports Korean settings, 9-language changelogs, and short-ref [E01
   assert.equal(joint.mirrors[0].evidence[0].quote, 'Please write a clear specification first');
   assert.equal('id' in joint.mirrors[0].evidence[0], false);
 });
+
+test('readMagpieConfig merges signed-in plugin-providers.json entries with providers.json safely', async () => {
+  const { readMagpieConfig } = await import('../lib/runtime.mjs');
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'melete-magpie-cfg-'));
+  try {
+    await fs.writeFile(path.join(dir, 'providers.json'), JSON.stringify({
+      providers: [
+        { id: 'deepseek', name: 'DeepSeek', models: [] },
+        { id: 'disabled-api', name: 'Disabled', off: true, models: ['m1'] },
+      ],
+    }));
+    await fs.writeFile(path.join(dir, 'plugin-providers.json'), JSON.stringify([
+      { id: 'deepseek', name: 'DeepSeek Plugin', signedIn: true, models: [{ id: 'deepseek-chat' }] },
+      { id: 'trae-cn', name: 'Trae CN', signedIn: true, models: [{ id: 'Doubao-Seed-2.1-Turbo' }, { id: 'sk-secret123456789012' }] },
+      { id: 'unsigned-prov', name: 'Unsigned', signedIn: false, models: [{ id: 'm2' }] },
+      { id: 'off-plugin', name: 'Off Plugin', signedIn: true, off: true, models: [{ id: 'm3' }] },
+    ]));
+    const cfg = readMagpieConfig(dir);
+    assert.deepEqual(cfg.providers, [
+      { id: 'deepseek', name: 'DeepSeek', models: ['deepseek-chat'] },
+      { id: 'trae-cn', name: 'Trae CN', models: ['Doubao-Seed-2.1-Turbo'] },
+    ]);
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});

@@ -1,4 +1,8 @@
 # Histórico de alterações
+## [Unreleased]
+
+- Os provedores de plugin autenticados do `plugin-providers.json` do Magpie agora são mesclados com `providers.json` na lista de provedores de resumo.
+
 ## 0.3.2 — 2026.12.12
 
 - Depois de interromper uma revisão, o painel acompanha corretamente o progresso da próxima revisão iniciada.

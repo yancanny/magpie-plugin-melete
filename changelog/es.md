@@ -1,4 +1,8 @@
 # Historial de cambios
+## [Unreleased]
+
+- Ahora se combinan los proveedores de complementos con sesión iniciada de `plugin-providers.json` de Magpie en la lista de proveedores de resumen junto con `providers.json`.
+
 ## 0.3.2 — 2026.12.12
 
 - Al interrumpir un análisis, el panel sigue correctamente el progreso del siguiente que inicies.
