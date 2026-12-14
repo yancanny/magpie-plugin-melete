@@ -1,4 +1,8 @@
 # Notes de version
+## 0.3.4 — 2026.12.15
+
+- Corrige le bouton « Voir le dialogue original et le contexte » des preuves d’une carte pour qu’il ouvre le passage correspondant, et rétablit les styles manquants des liens de citation et du pagineur dans les versions publiques.
+
 ## 0.3.3 — 2026.12.15
 
 - Les cartes de bilan commencent maintenant par un jugement clair, pas par le résumé de l’événement ; l’événement concret devient la première phrase du corps. La carte s’ouvre sur place pour montrer la raison, les preuves et le détail. Le tiroir latéral, le nombre de sources, « À vérifier » et l’ornement latéral en croissant disparaissent.

@@ -1,4 +1,8 @@
 # Changelog
+## 0.3.4 — 2026.12.15
+
+- Fix the "view original context" button on a card evidence so it opens the matching passage, and restore the missing citation-link and page-turner styling in the public plugin builds.
+
 ## 0.3.3 — 2026.12.15
 
 - Review cards now open with a clear judgment instead of repeating the event; the concrete event becomes the first sentence of the body. A card expands in place to show why it happens, the evidence, and the full detail; the side drawer, footer citations/marks, and the crescent side accent are gone.
