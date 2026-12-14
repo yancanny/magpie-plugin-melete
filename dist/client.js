@@ -5628,6 +5628,11 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
 .mel-verdict-counter { border-style: dashed; background: transparent; }
 .mel-observation-close { position: absolute; top: 10px; right: 12px; width: 30px; height: 30px; min-height: 0; padding: 0; border-radius: 999px; font-size: 18px; line-height: 1; }
 .mel-observation-more h3 { font-size: .92rem; margin: 16px 0 5px; }
+.mel-cite-link { font:inherit; color:var(--dc,var(--ac)); background:transparent; padding:0; border:0; cursor:pointer; text-decoration:underline dotted; text-underline-offset:4px; overflow-wrap:anywhere; }
+.mel-cite-link:hover, .mel-cite-link:focus-visible { text-decoration-style:solid; }
+.mel-evidence-pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; padding: 8px 16px; border-bottom: 1px solid var(--line); color: var(--t2); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.mel-evidence-pager .mel-btn { min-height: 40px; padding: 6px 10px; }
+.mel-evidence-pager button:disabled { opacity: .42; cursor: default; }
 .mel-observation-more .mel-evidence-pager { padding: 0 36px 10px 0; border-bottom: 0; }
 .mel-observation-more > .mel-mechanism { margin-top: 0; }
 .mel-detail-block { margin: 0 0 14px; }
@@ -7572,7 +7577,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           /^A[1-5]/.test(m.dimension || '') ? h(SourceIdentity, { evidence: e, lang }) : null,
           e.where ? h('div', { className: 'mel-evidence-ref' }, h('small', null, e.where),
             h('button', { type: 'button', className: 'mel-context-btn', 'aria-expanded': activeWhere === e.where,
-              onClick: e => { e.stopPropagation(); setActiveWhere(activeWhere === e.where ? null : e.where) } },
+              onClick: ev => { ev.stopPropagation(); setActiveWhere(activeWhere === e.where ? null : e.where) } },
               activeWhere === e.where ? t('contextClose') : t('viewContextBtn'))) : null,
           activeWhere === e.where ? h(ContextBox, { targetWhere: e.where, reportId, t, key: e.where }) : null)),
         ...reads.flatMap((read, i) => [h('h3', { key: 'r' + i }, t(({ you: 'byYou', ai: 'byAi', thing: 'byThing' })[read.by] || 'readings')),

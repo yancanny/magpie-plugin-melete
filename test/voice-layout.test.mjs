@@ -18,6 +18,12 @@ runInNewContext(source.replace(marker, '    return { balanceVoiceKinds };\n' + m
 })
 const { balanceVoiceKinds } = module.factory(() => React)
 
+test('released citation links, pager styles, and context clicks stay intact', () => {
+  assert.match(source, /\.mel-cite-link \{/)
+  assert.match(source, /^\.mel-evidence-pager \{/m)
+  assert.match(source, /onClick: ev => \{ ev\.stopPropagation\(\); setActiveWhere\(activeWhere === e\.where/)
+})
+
 test('voice pool balances AI and friend cards without removing any voice', () => {
   const ai = Array.from({ length: 52 }, (_, i) => ({ id: 'ai-' + i, kind: 'AI' }))
   const friends = Array.from({ length: 10 }, (_, i) => ({ id: 'friend-' + i, kind: '朋友的回答' }))
