@@ -1,6 +1,13 @@
 # Änderungsprotokoll
-## [Unreleased]
+## 0.3.3 — 2026.12.15
 
+- Die Review-Karten beginnen jetzt mit einem klaren Urteil statt mit einer Ereigniszusammenfassung; der konkrete Vorfall wird der erste Satz des Textes. Eine Karte öffnet sich an Ort und Stelle und zeigt Grund, Belege und Details. Seiten-Schublade, Quellenzahl, „Prüfen“ und die sichelförmige Seitenzier sind entfernt.
+- Die Startseite lässt die Überschrift „Stimmen“ weg, sodass die Karten oben beginnen; „Werkzeuge und Umgebung“ steht jetzt direkt vor dem Umfang.
+- Die Bezeichnungen und Richtungskriterien sind in klarer Sprache geschrieben („Was das Urteil stützt“ / „Andere Erklärung“). Die Vorgaben verlangen eine unparteiische Haltung, aber ein klares Urteil, wenn die Belege reichen; KI wird mit dem üblichen Wort der Ausgabesprache benannt, nicht mit „es“.
+- Die Warteseite aktualisiert sich alle 0,4 Sekunden, unterscheidet Erfassen und Lesen, zeigt die aktuelle Phase des Quell-Agenten und den Status jeder Quelle und kennzeichnet Ordnen, Zusammenführen, Ausfeilen und Speichern.
+- Im Stimmen-Bereich der Startseite sind KI- und Freundeskarten jetzt etwa gleich stark vertreten. Untertitel und Hinzufügen-Formular sind entfernt; auf breiten Bildschirmen füllen die Karten die verfügbare Höhe.
+- Zeit- und Modellkapseln sind jetzt gleich breit, die Kompasse der acht Zivilisationen sind feiner gestaltet, und in DSH lässt sich das Fenster wieder über den oberen Titelbereich ziehen.
+- Zeigt beim Lesen lokaler Aufzeichnungen den aktuellen Lesefortschritt. Die Zählung läuft lokal und verursacht keine zusätzlichen Modellaufrufe.
 - Angemeldete Plugin-Anbieter aus Magpies `plugin-providers.json` werden nun zusammen mit `providers.json` in der Liste der Zusammenfassungsanbieter angezeigt.
 
 ## 0.3.2 — 2026.12.12

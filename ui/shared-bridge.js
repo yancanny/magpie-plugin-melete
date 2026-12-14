@@ -67,6 +67,8 @@
     return {
       state, error: job?.error || '', detail: job?.detail || '', reviewId: job?.reviewId || '',
       failedSources: job?.failedSources || [], stats: job?.stats || null, progress: job?.progress || null,
+      reading: job?.reading || null,
+      stage: job?.stage || '', sourcesStatus: job?.sourcesStatus || null,
     };
   }
 

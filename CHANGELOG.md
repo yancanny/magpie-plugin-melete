@@ -1,6 +1,13 @@
 # Changelog
-## [Unreleased]
+## 0.3.3 — 2026.12.15
 
+- Review cards now open with a clear judgment instead of repeating the event; the concrete event becomes the first sentence of the body. A card expands in place to show why it happens, the evidence, and the full detail; the side drawer, footer citations/marks, and the crescent side accent are gone.
+- The home page drops the Voices heading so the quotes start higher and fill the space; the Tools & environment appendix now sits just above the coverage details.
+- Judgment labels and direction criteria now read in plain language ("What supports the judgment" / "Another explanation"); prompts ask for a neutral stance but an explicit conclusion when the evidence warrants it, and name AI the way the output language normally does.
+- The waiting page now refreshes every 0.4 seconds, distinguishes scanning from reading, shows the active source-agent phase and per-source status, and labels organizing, synthesis, polishing, and saving.
+- The homepage voices board now shows AI and friend cards in a near-even mix. The extra subtitle and add-card form are gone, and the cards fill the available height on wide screens.
+- Time and model capsules now line up at the same width, all eight civilization compasses are more ornate, and dragging the top title area moves the DSH window again.
+- Show live reading progress while local records are read. The count comes from local code and adds no model calls.
 - Merge signed-in plugin providers from Magpie’s `plugin-providers.json` into the summary provider list alongside `providers.json`.
 
 ## 0.3.2 — 2026.12.12

@@ -44,7 +44,7 @@ window.__ModuleLoader__.load({
   interrupt: '中断复盘', interrupted: '已中断本次复盘，未生成新记录。',
   privacyNote: "在本机从所选记录摘取你的发言、AI 回复和必要的工具线索，替换邮箱、电话和密钥后，由 DSH 当前模型（{model}）处理。",
   noModel: 'DSH 里还没有可用的模型，先在 DSH 里选一个模型。',
-  run1: '翻开本机的记录', run2: '{model} 正在读，正在写', run3: '装订成册',
+  run1: '翻开本机的记录', readingProgress: '正在读取本机记录 · {done} / {total} 段', readingScanning: '正在清点本机记录…', readingDigesting: '正在整理本机摘要…', stageConnecting: '正在连接来源…', stageSource: '源 Agent 正在读取并提炼…', stageOrganizing: '正在核对出处并整理…', stageSynthesizing: '正在联合汇总多个来源…', stagePolishing: '正在润色…', stageSaving: '正在保存复盘…', sourceQueued: '等待', sourceConnecting: '连接中', sourceDiscovering: '清点中', sourceReading: '读取并提炼', sourceVerifying: '核对出处', sourceDone: '完成', sourceFailed: '失败', run2: '{model} 正在读，正在写', run3: '装订成册',
   'error.no-records': '这段时间没有找到你亲手输入的会话。换一个更长的时间范围再试试。',
   'error.no-model': 'DSH 里还没有可用的模型，先在 DSH 里选一个模型。',
   'error.empty-review': '模型这次没有写出镜子，可以再试一次。',
@@ -122,6 +122,7 @@ window.__ModuleLoader__.load({
   occasional: '偶尔换一换风格',
   settingsDays: '默认回看',
   settingsPrivacy: '隐私',
+  settingsTempConversation: '云端临时会话', tempConvDelete: '自动删除', tempConvArchive: '自动归档', tempConvKeep: '保留', settingsTempConversationHint: '复盘成功后，只清理本轮新建的会话；如果宿主弹出删除确认，会自动改为归档。',
   privacyText: '复盘时，脱敏后的摘要直接交给你在 DSH 里选的模型来写，不经过普通会话，结果保存在本机。',
   settingsData: '数据',
   dataText: '复盘和设置只存在 {dir}。',
@@ -142,7 +143,7 @@ window.__ModuleLoader__.load({
   cornerIndian: '我们的一切，都由心念而来。——《法句经》',
   cornerEgyptian: '没有人生来就有智慧。——《普塔霍特普箴言》',
   cornerRoman: '教人者，亦在学习。——塞涅卡',
-  voicesTitle: '众声 · 对话摘录',
+  voicesTitle: '众声摘录',
   voicesSub: '{n} 位 AI 与朋友对四个问题的回答，一问一张卡片 · 悬停暂停 · 点击细读',
   voicesAdd: '+ 添加卡片',
   voicesRead: '读这一段 ↗',
@@ -227,7 +228,7 @@ window.__ModuleLoader__.load({
   cap_look: '查看', cap_change: '改动', cap_run: '执行', cap_verify: '求证', cap_delegate: '分派',
   cap_ask: '询问', cap_plan: '计划', cap_memory: '记忆', cap_deliver: '交付', cap_extend: '扩展', cap_unknown: '未归类',
   domI: '自己', domIsub: '写给你自己的信',
-  mirrorCount: '{n} 面镜子', sealed: '信封 · 还没写好',
+  mirrorCount: '{n} 面镜子', sealed: '信封 · 待启封',
   sealedHint: '以后的版本再拆开它。',
   emptyH: '这一次，这个方向没有照出什么。',
   emptyA: '这一次，AI 这一侧没有照出什么。',
@@ -304,7 +305,7 @@ window.__ModuleLoader__.load({
   interrupt: 'Interrupt debrief', interrupted: 'Debrief interrupted; no new review was saved.',
   privacyNote: "Melete samples your messages, AI replies and relevant tool events on this device. Emails, phone numbers and keys are masked before the current DSH model ({model}) receives the excerpts.",
   noModel: 'No model is available in DSH yet. Choose one in DSH first.',
-  run1: 'Opening the records on this machine', run2: '{model} is reading and writing', run3: 'Binding it into a volume',
+  run1: 'Opening the records on this machine', readingProgress: 'Reading local records · {done} / {total}', readingScanning: 'Scanning local records…', readingDigesting: 'Preparing the local digest…', stageConnecting: 'Connecting sources…', stageSource: 'Source agents are reading and distilling…', stageOrganizing: 'Verifying sources and organizing…', stageSynthesizing: 'Synthesizing the sources…', stagePolishing: 'Polishing…', stageSaving: 'Saving the review…', sourceQueued: 'Queued', sourceConnecting: 'Connecting', sourceDiscovering: 'Scanning', sourceReading: 'Reading & distilling', sourceVerifying: 'Verifying sources', sourceDone: 'Done', sourceFailed: 'Failed', run2: '{model} is reading and writing', run3: 'Binding it into a volume',
   'error.no-records': 'No sessions with your own input were found in this period. Try a longer range.',
   'error.no-model': 'No model is available in DSH yet. Choose one in DSH first.',
   'error.empty-review': 'The model did not produce any mirrors this time. Try again.',
@@ -382,6 +383,7 @@ window.__ModuleLoader__.load({
   occasional: 'Occasionally switch style',
   settingsDays: 'Default range',
   settingsPrivacy: 'Privacy',
+  settingsTempConversation: 'Temporary cloud conversations', tempConvDelete: 'Delete automatically', tempConvArchive: 'Archive automatically', tempConvKeep: 'Keep', settingsTempConversationHint: 'After a successful review, only conversations created for this run are cleaned up. If the host asks to confirm deletion, they are archived instead.',
   privacyText: 'Redacted excerpts go directly to your configured DSH model without creating a chat session, and results are saved locally.',
   settingsData: 'Data',
   dataText: 'Debriefs and settings live only in {dir}.',
@@ -402,7 +404,7 @@ window.__ModuleLoader__.load({
   cornerIndian: '"All that we are is the result of what we have thought." — Dhammapada',
   cornerEgyptian: '"No one is born wise." — Maxims of Ptahhotep',
   cornerRoman: '"While we teach, we learn." — Seneca',
-  voicesTitle: 'Voices · Conversation excerpts',
+  voicesTitle: 'Voices',
   voicesSub: '{n} AIs and friends answer four questions, one card per answer · hover to pause · click to read',
   voicesAdd: '+ Add card',
   voicesRead: 'Read ↗',
@@ -487,7 +489,7 @@ window.__ModuleLoader__.load({
   cap_look: 'Look', cap_change: 'Change', cap_run: 'Run', cap_verify: 'Verify', cap_delegate: 'Delegate',
   cap_ask: 'Ask', cap_plan: 'Plan', cap_memory: 'Memory', cap_deliver: 'Deliver', cap_extend: 'Extend', cap_unknown: 'Unsorted',
   domI: 'Yourself', domIsub: 'A letter to yourself',
-  mirrorCount: '{n} mirrors', sealed: 'Envelope · not written yet',
+  mirrorCount: '{n} mirrors', sealed: 'Letter · sealed',
   sealedHint: 'A later version will open it.',
   emptyH: 'This time, nothing in this direction came to light.',
   emptyA: 'This time, nothing on the AI side came to light.',
@@ -564,7 +566,7 @@ window.__ModuleLoader__.load({
   interrupt: '感想戦を中断', interrupted: '感想戦を中断しました。新しい記録は保存されていません。',
   privacyNote: "選んだ記録から発言、AIの応答、必要なツールの手がかりを端末内で抽出します。メールアドレス、電話番号、鍵を伏せてから、現在のDSHモデル（{model}）に渡します。",
   noModel: 'DSHでモデルが選択されていません。先にDSHでモデルを選んでください。',
-  run1: 'この端末の記録をひらいています', run2: '{model} が読み、書いています', run3: '一冊に綴じています',
+  run1: 'この端末の記録をひらいています', readingProgress: 'この端末の記録を読み込み中 · {done} / {total} 件', readingScanning: 'この端末の記録を確認中…', readingDigesting: 'ローカル要約を整理中…', stageConnecting: 'ソースに接続中…', stageSource: 'ソースエージェントが読み取り・要約中…', stageOrganizing: '出典を確認して整理中…', stageSynthesizing: '複数のソースを統合中…', stagePolishing: '推敲中…', stageSaving: '振り返りを保存中…', sourceQueued: '待機中', sourceConnecting: '接続中', sourceDiscovering: '確認中', sourceReading: '読み取り・要約', sourceVerifying: '出典を確認', sourceDone: '完了', sourceFailed: '失敗', run2: '{model} が読み、書いています', run3: '一冊に綴じています',
   'error.no-records': '指定された期間に手動入力の記録が見つかりませんでした。より長い期間でお試しください。' ,
   'error.no-model': 'DSHでモデルが選択されていません。先にDSHでモデルを選んでください。',
   'error.empty-review': 'モデルから鏡が出力されませんでした。もう一度お試しください。',
@@ -642,6 +644,7 @@ window.__ModuleLoader__.load({
   occasional: 'たまにスタイルを切り替える',
   settingsDays: 'デフォルト期間',
   settingsPrivacy: 'プライバシー',
+  settingsTempConversation: 'クラウドの一時会話', tempConvDelete: '自動削除', tempConvArchive: '自動アーカイブ', tempConvKeep: '保持', settingsTempConversationHint: '振り返りの保存に成功した後、この回で新しく作られた会話だけを片付けます。ホストが削除の確認を表示する場合は、自動的にアーカイブします。',
   privacyText: '感想戦の際、伏せ字済みの抽出内容はDSHで選んだモデルに直接渡され、通常の会話履歴には残らず端末内に保存されます。',
   settingsData: 'データ',
   dataText: '感想戦の記録と設定は {dir} のみに保存されます。',
@@ -662,7 +665,7 @@ window.__ModuleLoader__.load({
   cornerIndian: '私たちのすべては、心の思いから生まれる。——『法句経』',
   cornerEgyptian: '生まれながらに賢い者はいない。——『プタハヘテプの教訓』',
   cornerRoman: '教えることで、私たちは学ぶ。——セネカ',
-  voicesTitle: '声 · 対話の抜粋',
+  voicesTitle: '声の抜粋',
   voicesSub: '{n} の AI と友人が四つの問いに答えました。一問一枚 · ホバーで一時停止 · クリックで全文',
   voicesAdd: '+ カードを追加',
   voicesRead: '読む ↗',
@@ -735,7 +738,7 @@ window.__ModuleLoader__.load({
   domA: 'AIからあなたへ', domAsub: 'AIがどう接しているか',
   domS: '社会との関わり', domSsub: '外とのやり取り',
   domI: '自分', domIsub: '自分への手紙',
-  mirrorCount: '{n} 面の鏡', sealed: '手紙 · まだ書けていません',
+  mirrorCount: '{n} 面の鏡', sealed: '封筒 · 未開封',
   sealedHint: '今後のバージョンで開封します。',
   emptyH: '今回は、この方向には何も映りませんでした。',
   emptyA: '今回は、AI側には何も映りませんでした。',
@@ -812,7 +815,7 @@ window.__ModuleLoader__.load({
   interrupt: 'Interrumpir el análisis', interrupted: 'Análisis interrumpido; no se guardó ninguna revisión nueva.',
   privacyNote: "Melete selecciona en este dispositivo tus mensajes, las respuestas de la IA y los eventos pertinentes de herramientas. Oculta correos, teléfonos y claves antes de entregar los extractos al modelo actual de DSH ({model}).",
   noModel: 'No hay modelos disponibles en DSH. Selecciona uno en DSH primero.',
-  run1: 'Abriendo los registros de este equipo', run2: '{model} está leyendo y escribiendo', run3: 'Encuadernando el volumen',
+  run1: 'Abriendo los registros de este equipo', readingProgress: 'Leyendo los registros locales · {done} / {total}', readingScanning: 'Revisando los registros locales…', readingDigesting: 'Preparando el resumen local…', stageConnecting: 'Conectando fuentes…', stageSource: 'Los agentes de origen están leyendo y destilando…', stageOrganizing: 'Verificando las fuentes y organizando…', stageSynthesizing: 'Sintetizando las fuentes…', stagePolishing: 'Puliendo…', stageSaving: 'Guardando el repaso…', sourceQueued: 'En cola', sourceConnecting: 'Conectando', sourceDiscovering: 'Revisando', sourceReading: 'Leyendo y destilando', sourceVerifying: 'Verificando fuentes', sourceDone: 'Hecho', sourceFailed: 'Falló', run2: '{model} está leyendo y escribiendo', run3: 'Encuadernando el volumen',
   'error.no-records': 'No se encontraron conversaciones con aportaciones tuyas en este periodo. Prueba un rango mayor.',
   'error.no-model': 'No hay modelos disponibles en DSH. Selecciona uno en DSH primero.',
   'error.empty-review': 'El modelo no generó espejos en esta ocasión. Vuelve a intentarlo.',
@@ -890,6 +893,7 @@ window.__ModuleLoader__.load({
   occasional: 'Cambiar de estilo de vez en cuando',
   settingsDays: 'Periodo por defecto',
   settingsPrivacy: 'Privacidad',
+  settingsTempConversation: 'Conversaciones temporales en la nube', tempConvDelete: 'Eliminar automáticamente', tempConvArchive: 'Archivar automáticamente', tempConvKeep: 'Conservar', settingsTempConversationHint: 'Tras guardar el repaso, solo se limpian las conversaciones creadas en esta ejecución. Si el anfitrión pide confirmar la eliminación, se archivan en su lugar.',
   privacyText: 'En los análisis, el extracto anonimizado se envía al modelo elegido en DSH sin pasar por los registros de chat y los resultados se guardan en local.',
   settingsData: 'Datos',
   dataText: 'Los análisis y ajustes solo se guardan en {dir}.',
@@ -910,7 +914,7 @@ window.__ModuleLoader__.load({
   cornerIndian: '«Todo lo que somos es resultado de lo que hemos pensado». — Dhammapada',
   cornerEgyptian: '«Nadie nace sabio». — Máximas de Ptahhotep',
   cornerRoman: '«Enseñando, aprendemos». — Séneca',
-  voicesTitle: 'Voces · Fragmentos de conversación',
+  voicesTitle: 'Voces',
   voicesSub: '{n} IA y amigos responden a cuatro preguntas, una tarjeta por respuesta · pausa al pasar el ratón · clic para leer',
   voicesAdd: '+ Añadir tarjeta',
   voicesRead: 'Leer ↗',
@@ -983,7 +987,7 @@ window.__ModuleLoader__.load({
   domA: 'IA → Ti', domAsub: 'Cómo te trata la IA',
   domS: 'Tú y el mundo', domSsub: 'Lo que fluye hacia afuera y adentro',
   domI: 'Tú', domIsub: 'Una carta escrita para ti',
-  mirrorCount: '{n} espejos', sealed: 'Carta · aún sin escribir',
+  mirrorCount: '{n} espejos', sealed: 'Carta · sin abrir',
   sealedHint: 'Una versión posterior la abrirá.',
   emptyH: 'Esta vez, este ámbito no reflejó nada.',
   emptyA: 'Esta vez, el lado de la IA no reflejó nada.',
@@ -1060,7 +1064,7 @@ window.__ModuleLoader__.load({
   interrupt: 'Interrompre le débrief', interrupted: 'Débrief interrompu ; aucune nouvelle révision n’a été enregistrée.',
   privacyNote: "Melete extrait sur cet appareil vos messages, les réponses de l’IA et les événements utiles liés aux outils. Les adresses courriel, les numéros et les clés sont masqués avant transmission au modèle DSH actuel ({model}).",
   noModel: 'Aucun modèle disponible dans DSH. Choisissez-en un d’abord dans DSH.',
-  run1: 'Ouverture des traces de cet appareil', run2: '{model} lit et écrit', run3: 'Mise en volume',
+  run1: 'Ouverture des traces de cet appareil', readingProgress: 'Lecture des enregistrements locaux · {done} / {total}', readingScanning: 'Repérage des enregistrements locaux…', readingDigesting: 'Préparation du résumé local…', stageConnecting: 'Connexion aux sources…', stageSource: 'Les agents sources lisent et synthétisent…', stageOrganizing: 'Vérification des sources et organisation…', stageSynthesizing: 'Synthèse des sources…', stagePolishing: 'Peaufinage…', stageSaving: 'Enregistrement du bilan…', sourceQueued: 'En attente', sourceConnecting: 'Connexion', sourceDiscovering: 'Repérage', sourceReading: 'Lecture et synthèse', sourceVerifying: 'Vérification des sources', sourceDone: 'Terminé', sourceFailed: 'Échec', run2: '{model} lit et écrit', run3: 'Mise en volume',
   'error.no-records': 'Aucune session avec vos propres saisies trouvée sur cette période. Essayez une durée plus large.',
   'error.no-model': 'Aucun modèle disponible dans DSH. Choisissez-en un d’abord dans DSH.',
   'error.empty-review': 'Le modèle n’a pas produit de miroirs cette fois-ci. Réessayez.',
@@ -1138,6 +1142,7 @@ window.__ModuleLoader__.load({
   occasional: 'Changer de style occasionnellement',
   settingsDays: 'Période par défaut',
   settingsPrivacy: 'Confidentialité',
+  settingsTempConversation: 'Conversations temporaires dans le cloud', tempConvDelete: 'Supprimer automatiquement', tempConvArchive: 'Archiver automatiquement', tempConvKeep: 'Conserver', settingsTempConversationHint: 'Une fois le bilan enregistré, seules les conversations créées pour cette exécution sont nettoyées. Si l’hôte demande une confirmation de suppression, elles sont archivées à la place.',
   privacyText: 'Lors d’un débrief, l’extrait masqué est transmis au modèle choisi dans DSH sans passer par vos fils de discussion ordinaires, et les résultats restent sur votre appareil.',
   settingsData: 'Données',
   dataText: 'Les débriefs et réglages sont stockés exclusivement dans {dir}.',
@@ -1158,7 +1163,7 @@ window.__ModuleLoader__.load({
   cornerIndian: '« Tout ce que nous sommes naît de nos pensées. » — Dhammapada',
   cornerEgyptian: '« Nul ne naît sage. » — Maximes de Ptahhotep',
   cornerRoman: '« En enseignant, nous apprenons. » — Sénèque',
-  voicesTitle: 'Voix · Extraits de conversations',
+  voicesTitle: 'Voix',
   voicesSub: '{n} IA et amis répondent à quatre questions, une carte par réponse · survol pour mettre en pause · clic pour lire',
   voicesAdd: '+ Ajouter une carte',
   voicesRead: 'Lire ↗',
@@ -1231,7 +1236,7 @@ window.__ModuleLoader__.load({
   domA: 'IA → Vous', domAsub: 'Comment l’IA agit envers vous',
   domS: 'Vous et le monde', domSsub: 'Ce qui circule avec l’extérieur',
   domI: 'Vous-même', domIsub: 'Une lettre à vous-même',
-  mirrorCount: '{n} miroirs', sealed: 'Lettre · pas encore écrite',
+  mirrorCount: '{n} miroirs', sealed: 'Lettre · scellée',
   sealedHint: 'Une version ultérieure l’ouvrira.',
   emptyH: 'Cette fois, rien n’est apparu dans cette direction.',
   emptyA: 'Cette fois, rien n’est apparu du côté de l’IA.',
@@ -1308,7 +1313,7 @@ window.__ModuleLoader__.load({
   interrupt: 'Nachlese unterbrechen', interrupted: 'Nachlese unterbrochen; es wurde keine neue Aufzeichnung gespeichert.',
   privacyNote: "Melete wählt auf diesem Gerät Ausschnitte deiner Nachrichten, KI-Antworten und relevanter Werkzeugereignisse aus. E-Mail-Adressen, Telefonnummern und Schlüssel werden vor der Übergabe an das aktuelle DSH-Modell ({model}) maskiert.",
   noModel: 'In DSH ist noch kein Modell gewählt. Bitte zuerst ein Modell in DSH auswählen.',
-  run1: 'Die lokalen Aufzeichnungen aufschlagen', run2: '{model} liest und schreibt', run3: 'Zum Band binden',
+  run1: 'Die lokalen Aufzeichnungen aufschlagen', readingProgress: 'Lokale Aufzeichnungen werden gelesen · {done} / {total}', readingScanning: 'Lokale Aufzeichnungen werden erfasst…', readingDigesting: 'Lokale Zusammenfassung wird vorbereitet…', stageConnecting: 'Quellen werden verbunden…', stageSource: 'Quell-Agenten lesen und verdichten…', stageOrganizing: 'Quellen werden geprüft und geordnet…', stageSynthesizing: 'Quellen werden zusammengeführt…', stagePolishing: 'Wird ausgefeilt…', stageSaving: 'Bericht wird gespeichert…', sourceQueued: 'Wartet', sourceConnecting: 'Verbinden', sourceDiscovering: 'Erfassen', sourceReading: 'Lesen und verdichten', sourceVerifying: 'Quellen prüfen', sourceDone: 'Fertig', sourceFailed: 'Fehlgeschlagen', run2: '{model} liest und schreibt', run3: 'Zum Band binden',
   'error.no-records': 'In diesem Zeitraum wurden keine Sitzungen mit eigenen Eingaben gefunden. Wähle einen längeren Zeitraum.',
   'error.no-model': 'In DSH ist noch kein Modell gewählt. Bitte zuerst ein Modell in DSH auswählen.',
   'error.empty-review': 'Das Modell hat diesmal keine Spiegelbilder formuliert. Bitte erneut versuchen.',
@@ -1386,6 +1391,7 @@ window.__ModuleLoader__.load({
   occasional: 'Stil gelegentlich wechseln',
   settingsDays: 'Standard-Zeitraum',
   settingsPrivacy: 'Datenschutz',
+  settingsTempConversation: 'Temporäre Cloud-Unterhaltungen', tempConvDelete: 'Automatisch löschen', tempConvArchive: 'Automatisch archivieren', tempConvKeep: 'Behalten', settingsTempConversationHint: 'Nach erfolgreichem Speichern werden nur Unterhaltungen aus diesem Lauf aufgeräumt. Verlangt der Host eine Löschbestätigung, werden sie stattdessen archiviert.',
   privacyText: 'Die bereinigte Zusammenfassung wird direkt an das gewählte DSH-Modell übergeben, taucht nicht im Chatverlauf auf und wird lokal gespeichert.',
   settingsData: 'Daten',
   dataText: 'Nachlesen und Einstellungen werden nur in {dir} gespeichert.',
@@ -1406,7 +1412,7 @@ window.__ModuleLoader__.load({
   cornerIndian: '„Alles, was wir sind, entspringt unseren Gedanken.“ — Dhammapada',
   cornerEgyptian: '„Niemand wird weise geboren.“ — Lehre des Ptahhotep',
   cornerRoman: '„Indem wir lehren, lernen wir.“ — Seneca',
-  voicesTitle: 'Stimmen · Gesprächsauszüge',
+  voicesTitle: 'Stimmen',
   voicesSub: '{n} KIs und Freunde beantworten vier Fragen, eine Karte pro Antwort · Hover pausiert · Klick zum Lesen',
   voicesAdd: '+ Karte hinzufügen',
   voicesRead: 'Lesen ↗',
@@ -1479,7 +1485,7 @@ window.__ModuleLoader__.load({
   domA: 'KI → Dich', domAsub: 'Wie die KI dir begegnet',
   domS: 'Du und die Welt', domSsub: 'Austausch mit der Außenwelt',
   domI: 'Du selbst', domIsub: 'Ein Brief an dich selbst',
-  mirrorCount: '{n} Spiegel', sealed: 'Brief · noch nicht geschrieben',
+  mirrorCount: '{n} Spiegel', sealed: 'Brief · versiegelt',
   sealedHint: 'Eine spätere Version öffnet ihn.',
   emptyH: 'Diesmal hat sich in dieser Richtung nichts gezeigt.',
   emptyA: 'Diesmal hat sich auf Seiten der KI nichts gezeigt.',
@@ -1556,7 +1562,7 @@ window.__ModuleLoader__.load({
   interrupt: 'Прервать разбор', interrupted: 'Разбор прерван; новая запись не сохранена.',
   privacyNote: "Melete отбирает на этом устройстве ваши сообщения, ответы ИИ и важные события инструментов. Адреса электронной почты, телефоны и ключи скрываются до передачи фрагментов текущей модели DSH ({model}).",
   noModel: 'В DSH пока не выбрана модель. Сначала укажите модель в DSH.',
-  run1: 'Открываю записи на этом устройстве', run2: '{model} читает и пишет', run3: 'Переплетаю в книгу',
+  run1: 'Открываю записи на этом устройстве', readingProgress: 'Чтение локальных записей · {done} / {total}', readingScanning: 'Поиск локальных записей…', readingDigesting: 'Подготовка локальной сводки…', stageConnecting: 'Подключение источников…', stageSource: 'Исходные агенты читают и обобщают…', stageOrganizing: 'Проверка источников и систематизация…', stageSynthesizing: 'Сведение источников…', stagePolishing: 'Шлифовка…', stageSaving: 'Сохранение обзора…', sourceQueued: 'В очереди', sourceConnecting: 'Подключение', sourceDiscovering: 'Поиск', sourceReading: 'Чтение и обобщение', sourceVerifying: 'Проверка источников', sourceDone: 'Готово', sourceFailed: 'Ошибка', run2: '{model} читает и пишет', run3: 'Переплетаю в книгу',
   'error.no-records': 'За выбранный период не найдено бесед с вашими репликами. Попробуйте увеличить интервал.',
   'error.no-model': 'В DSH пока не выбрана модель. Сначала укажите модель в DSH.',
   'error.empty-review': 'Модель не выделила граней в этот раз. Попробуйте ещё раз.',
@@ -1634,6 +1640,7 @@ window.__ModuleLoader__.load({
   occasional: 'Иногда менять стиль',
   settingsDays: 'Период по умолчанию',
   settingsPrivacy: 'Конфиденциальность',
+  settingsTempConversation: 'Временные облачные беседы', tempConvDelete: 'Удалять автоматически', tempConvArchive: 'Архивировать автоматически', tempConvKeep: 'Оставить', settingsTempConversationHint: 'После успешного сохранения очищаются только беседы, созданные для этого запуска. Если хост запрашивает подтверждение удаления, они автоматически архивируются.',
   privacyText: 'При разборе обезличенная выжимка передаётся выбранной модели DSH напрямую, не сохраняется в обычных чатах, а отчёт остаётся на этом устройстве.',
   settingsData: 'Данные',
   dataText: 'Разборы и настройки хранятся только в {dir}.',
@@ -1654,7 +1661,7 @@ window.__ModuleLoader__.load({
   cornerIndian: '«Всё, что мы есть, — плод наших мыслей». — Дхаммапада',
   cornerEgyptian: '«Никто не рождается мудрым». — Поучение Птахотепа',
   cornerRoman: '«Уча, мы учимся». — Сенека',
-  voicesTitle: 'Голоса · Фрагменты разговоров',
+  voicesTitle: 'Голоса',
   voicesSub: '{n} ИИ и друзей отвечают на четыре вопроса, одна карточка на ответ · наведите для паузы · нажмите, чтобы прочесть',
   voicesAdd: '+ Добавить карточку',
   voicesRead: 'Читать ↗',
@@ -1727,7 +1734,7 @@ window.__ModuleLoader__.load({
   domA: 'ИИ → Вам', domAsub: 'Как ИИ относится к вам',
   domS: 'Вы и мир', domSsub: 'Связи с внешним миром',
   domI: 'Вы сами', domIsub: 'Письмо самому себе',
-  mirrorCount: '{n} граней', sealed: 'Письмо · ещё не написано',
+  mirrorCount: '{n} граней', sealed: 'Письмо · запечатано',
   sealedHint: 'Одна из следующих версий его откроет.',
   emptyH: 'В этот раз в этом направлении ничего не проявилось.',
   emptyA: 'В этот раз со стороны ИИ ничего не проявилось.',
@@ -1804,7 +1811,7 @@ window.__ModuleLoader__.load({
   interrupt: 'Interromper a análise', interrupted: 'Análise interrompida; nenhum novo registro foi salvo.',
   privacyNote: "O Melete seleciona neste dispositivo suas mensagens, as respostas da IA e eventos pertinentes das ferramentas. E-mails, telefones e chaves são ocultados antes do envio dos trechos ao modelo atual do DSH ({model}).",
   noModel: 'Nenhum modelo disponível no DSH. Escolha um modelo no DSH primeiro.',
-  run1: 'Abrindo os registros desta máquina', run2: '{model} está lendo e escrevendo', run3: 'Encadernando o volume',
+  run1: 'Abrindo os registros desta máquina', readingProgress: 'Lendo os registros locais · {done} / {total}', readingScanning: 'Verificando os registros locais…', readingDigesting: 'Preparando o resumo local…', stageConnecting: 'Conectando fontes…', stageSource: 'Os agentes de origem estão lendo e destilando…', stageOrganizing: 'Verificando as fontes e organizando…', stageSynthesizing: 'Sintetizando as fontes…', stagePolishing: 'Polindo…', stageSaving: 'Salvando a revisão…', sourceQueued: 'Na fila', sourceConnecting: 'Conectando', sourceDiscovering: 'Verificando', sourceReading: 'Lendo e destilando', sourceVerifying: 'Verificando fontes', sourceDone: 'Concluído', sourceFailed: 'Falhou', run2: '{model} está lendo e escrevendo', run3: 'Encadernando o volume',
   'error.no-records': 'Não encontramos sessões com mensagens suas neste período. Tente um intervalo maior.',
   'error.no-model': 'Nenhum modelo disponível no DSH. Escolha um modelo no DSH primeiro.',
   'error.empty-review': 'O modelo não gerou espelhos desta vez. Tente novamente.',
@@ -1882,6 +1889,7 @@ window.__ModuleLoader__.load({
   occasional: 'Alternar estilo ocasionalmente',
   settingsDays: 'Período padrão',
   settingsPrivacy: 'Privacidade',
+  settingsTempConversation: 'Conversas temporárias na nuvem', tempConvDelete: 'Excluir automaticamente', tempConvArchive: 'Arquivar automaticamente', tempConvKeep: 'Manter', settingsTempConversationHint: 'Depois de salvar a revisão, só são limpas as conversas criadas nesta execução. Se o anfitrião pedir confirmação para excluir, elas serão arquivadas em vez disso.',
   privacyText: 'Durante a análise, o extrato higienizado é enviado ao modelo escolhido no DSH, não fica registrado nas conversas comuns e os resultados são salvos localmente.',
   settingsData: 'Dados',
   dataText: 'Análises e configurações ficam salvas apenas em {dir}.',
@@ -1902,7 +1910,7 @@ window.__ModuleLoader__.load({
   cornerIndian: '“Tudo o que somos é resultado do que pensamos.” — Dhammapada',
   cornerEgyptian: '“Ninguém nasce sábio.” — Máximas de Ptahhotep',
   cornerRoman: '“Ensinando, aprendemos.” — Sêneca',
-  voicesTitle: 'Vozes · Trechos de conversas',
+  voicesTitle: 'Vozes',
   voicesSub: '{n} IAs e amigos respondem a quatro perguntas, um cartão por resposta · passe o mouse para pausar · clique para ler',
   voicesAdd: '+ Adicionar cartão',
   voicesRead: 'Ler ↗',
@@ -1975,7 +1983,7 @@ window.__ModuleLoader__.load({
   domA: 'IA → Você', domAsub: 'Como a IA trata você',
   domS: 'Você e o mundo', domSsub: 'O que flui com o exterior',
   domI: 'Você mesmo', domIsub: 'Uma carta para você mesmo',
-  mirrorCount: '{n} espelhos', sealed: 'Carta · ainda não escrita',
+  mirrorCount: '{n} espelhos', sealed: 'Carta · lacrada',
   sealedHint: 'Uma versão futura vai abri-la.',
   emptyH: 'Desta vez, esta vertente não refletiu nada.',
   emptyA: 'Desta vez, o lado da IA não refletiu nada.',
@@ -2060,6 +2068,7 @@ window.__ModuleLoader__.load({
   "privacyNote": "이 기기에서 선택한 기록의 사용자 발언, AI 답변과 필요한 도구 단서를 발췌하고 이메일·전화번호·비밀 키를 가린 뒤, 현재 DSH 모델({model})로 처리합니다.",
   "noModel": "DSH에 아직 사용할 수 있는 모델이 없습니다. 먼저 DSH에서 모델을 선택해 주세요.",
   "run1": "이 기기의 기록을 펼치는 중",
+  "readingProgress": "이 기기의 기록을 읽는 중 · {done} / {total}개", "readingScanning": "기기의 기록을 살피는 중…", "readingDigesting": "기기 요약을 정리하는 중…", "stageConnecting": "출처에 연결하는 중…", "stageSource": "출처 에이전트가 읽고 정리하는 중…", "stageOrganizing": "출처를 확인하고 정리하는 중…", "stageSynthesizing": "여러 출처를 종합하는 중…", "stagePolishing": "다듬는 중…", "stageSaving": "복기를 저장하는 중…", "sourceQueued": "대기", "sourceConnecting": "연결 중", "sourceDiscovering": "살피는 중", "sourceReading": "읽고 정리", "sourceVerifying": "출처 확인", "sourceDone": "완료", "sourceFailed": "실패",
   "run2": "{model} 모델이 읽고 정리하는 중",
   "run3": "카드로 엮는 중",
   "error.no-records": "이 기간에 직접 입력한 대화를 찾지 못했습니다. 더 긴 기간으로 다시 시도해 주세요.",
@@ -2154,6 +2163,7 @@ window.__ModuleLoader__.load({
   "occasional": "가끔 스타일 바꾸기",
   "settingsDays": "기본 돌아보기",
   "settingsPrivacy": "개인정보",
+  "settingsTempConversation": "클라우드 임시 대화", "tempConvDelete": "자동 삭제", "tempConvArchive": "자동 보관", "tempConvKeep": "유지", "settingsTempConversationHint": "복기가 저장되면 이번 실행에서 새로 만든 대화만 정리합니다. 호스트가 삭제 확인을 띄우면 자동으로 보관 처리합니다.",
   "privacyText": "복기할 때 비식별화된 요약만 DSH에서 선택한 모델에 직접 전달하며, 일반 대화 기록에는 남지 않고 결과는 이 기기에 저장됩니다.",
   "settingsData": "데이터",
   "dataText": "복기 기록과 설정은 {dir}에만 저장됩니다.",
@@ -2175,7 +2185,7 @@ window.__ModuleLoader__.load({
   "cornerIndian": "우리의 모든 것은 마음에서 비롯된다. ——《법구경》",
   "cornerEgyptian": "태어나면서부터 지혜로운 사람은 없다. ——《프타호텝의 교훈》",
   "cornerRoman": "가르치는 자 또한 배우고 있다. ——세네카",
-  "voicesTitle": "뭇 목소리 · 대화 발췌",
+  "voicesTitle": "뭇 목소리",
   "voicesSub": "AI와 친구 {n}명이 네 가지 질문에 답한 기록 · 질문당 카드 한 장 · 마우스를 올리면 멈춤 · 클릭해 전문 읽기",
   "voicesAdd": "+ 카드 추가",
   "voicesRead": "이 대목 읽기 ↗",
@@ -2274,7 +2284,7 @@ window.__ModuleLoader__.load({
   "domI": "자기 관찰",
   "domIsub": "나에게 쓰는 편지",
   "mirrorCount": "거울 {n}장",
-  "sealed": "봉인된 편지 · 준비 중",
+  "sealed": "편지 · 봉인됨",
   "sealedHint": "다음 버전에서 열어 볼 수 있습니다.",
   "emptyH": "이번에는 이 방향에서 뚜렷한 장면이 잡히지 않았습니다.",
   "emptyA": "이번에는 AI 쪽에서 뚜렷한 장면이 잡히지 않았습니다.",
@@ -4862,6 +4872,7 @@ body:not([data-ds-dark-theme]) .mel-backdrop .orb .sun, body[data-ds-dark-theme]
 .mel-backdrop .orb .orb-b, .mel-backdrop .orb .rays, .mel-backdrop .orb .halo { transform-box: fill-box; transform-origin: center; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1), opacity .3s; }
 .mel-backdrop .orb { pointer-events: auto; cursor: pointer; }
 .mel-backdrop .orb .orb-hit { stroke: none !important; fill: transparent !important; }
+.mel[data-w=s] .mel-backdrop .orb, .mel[data-w=xs] .mel-backdrop .orb { display: none; }
 .mel-backdrop .orb:hover .orb-b { filter: drop-shadow(0 0 7px var(--ac)); }
 .mel-postcard .pc-orb .orb-hit { display: none; }
 .mel-backdrop .orb.hot .orb-b { animation: melOrbBounce .9s cubic-bezier(.3, 1.4, .5, 1); }
@@ -4903,7 +4914,7 @@ body[data-ds-dark-theme] .mel-orb-pop-desc { color: color-mix(in srgb, var(--t1,
 .mel-sw-endo { display: block; margin-top: 2px; font-size: 10px; color: var(--t3); letter-spacing: -0.01em; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .mel[data-w=xs] .mel-domains { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.mel[data-w=xs] .mel-hero { flex-direction: column; align-items: flex-start; gap: var(--sp-2); }
+.mel[data-w=xs] .mel-hero { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
 .mel[data-w=xs] .mel-card.mel-cover { padding-right: var(--sp-4); }
 .mel[data-w=xs] .mel-card.mel-cover .mel-emblem { display: none; }
 .mel[data-w=xs] .mel-set { grid-template-columns: 1fr; gap: var(--sp-2); }
@@ -5204,7 +5215,7 @@ body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
 .mel-home-right {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0;
   min-width: 0;
 }
 
@@ -5232,13 +5243,13 @@ body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
 
 .mel-waterfall-window {
   position: relative;
-  height: calc(100vh - 160px);
-  min-height: 560px;
-  max-height: 840px;
+  height: calc(100vh - var(--dsh-frame-top-clearance, 48px) - 32px);
+  min-height: 520px;
+  max-height: none;
   overflow: hidden;
   border-radius: var(--rad-lg);
-  mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 95%, transparent 100%);
 }
 
 .mel-waterfall-cols {
@@ -5599,14 +5610,31 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
 .mel-bento .mel-observation .mel-theme-btn::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dc, var(--ac)); display: inline-block; flex-shrink: 0; }
 .mel-bento .mel-observation .mel-theme-btn:hover, .mel-bento .mel-observation .mel-theme-btn[aria-expanded=true] { background: color-mix(in srgb,var(--dc, var(--ac)) 12%,transparent); }
 .mel-bento .mel-observation:has(.mel-method-pop) { z-index: 6; }
-.mel-bento .mel-observation[data-position=lead], .mel-bento .mel-observation[data-position=tail] { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); gap: 14px 24px; align-content: start; }
-.mel-bento .mel-observation[data-position=lead] { border-top: 2px solid color-mix(in srgb,var(--dc) 72%,var(--line)); }
+.mel-bento .mel-observation[data-position=lead], .mel-bento .mel-observation[data-position=tail] { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1.55fr) minmax(250px,.85fr); grid-template-areas: "main aside" "more more"; gap: 16px 30px; align-content: start; align-items: start; }
 .mel-bento .mel-observation[data-position=lead] .mel-observation-detail, .mel-bento .mel-observation[data-position=tail] .mel-observation-detail { border-inline-start: 1px solid var(--line); padding-inline-start: 22px; display: flex; flex-direction: column; }
 .mel-bento .mel-observation[data-position=lead] .mel-observation-foot, .mel-bento .mel-observation[data-position=tail] .mel-observation-foot { grid-column: 1 / -1; }
 .mel-observation-detail { display: flex; flex-direction: column; flex: 1; gap: 12px; }
 .mel-observation-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid color-mix(in srgb,var(--line) 80%,transparent); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .mel-observation-foot .mel-more { margin: 0; }
 .mel-observation-meta { font-size: .76rem; color: var(--t3); }
+.mel-observation-main { grid-area: main; min-width: 0; }
+.mel-observation-aside { grid-area: aside; min-width: 0; align-self: stretch; display: flex; flex-direction: column; gap: 12px; padding-inline-start: 20px; border-inline-start: 1px solid color-mix(in srgb,var(--line) 80%,transparent); }
+.mel-observation-more { grid-area: more; min-width: 0; margin-top: 16px; padding-top: 16px; border-top: 1px solid color-mix(in srgb,var(--line) 80%,transparent); animation: mel-observation-open .22s ease-out both; }
+.mel-bento .mel-observation[data-expanded="true"] { grid-column: 1 / -1; animation: mel-observation-open .22s ease-out both; }
+.mel-bento .mel-observation[data-expanded="true"][data-has-aside="true"] { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(250px,.85fr); grid-template-areas: "main aside" "more more"; gap: 16px 30px; align-content: start; align-items: start; }
+.mel-verdict { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb, var(--dc,var(--ac)) 5%, var(--paper)); }
+.mel-verdict h3 { margin: 0 0 6px; font-size: .72rem; letter-spacing: .08em; color: var(--dc,var(--ac)); font-weight: 650; }
+.mel-verdict p { margin: 0; font-size: .88rem; line-height: 1.65; color: var(--t2); }
+.mel-verdict-counter { border-style: dashed; background: transparent; }
+.mel-observation-close { position: absolute; top: 10px; right: 12px; width: 30px; height: 30px; min-height: 0; padding: 0; border-radius: 999px; font-size: 18px; line-height: 1; }
+.mel-observation-more h3 { font-size: .92rem; margin: 16px 0 5px; }
+.mel-observation-more .mel-evidence-pager { padding: 0 36px 10px 0; border-bottom: 0; }
+.mel-observation-more > .mel-mechanism { margin-top: 0; }
+.mel-detail-block { margin: 0 0 14px; }
+.mel-detail-block > h3 { margin-top: 0; }
+@keyframes mel-observation-open { from { opacity: .35; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.mel-evidence-body .mel-cited { border-inline-start:3px solid var(--ac); background:color-mix(in srgb,var(--ac) 9%,var(--paper)); }
+.mel-observation-more .mel-cited { border-inline-start:3px solid var(--ac); background:color-mix(in srgb,var(--ac) 9%,var(--paper)); }
 .mel-mechanism { line-height: 1.66; margin: 0; padding: 11px 14px; border-radius: 9px; background: color-mix(in srgb,var(--page) 48%,var(--paper)); border-inline-start: 2px solid color-mix(in srgb,var(--dc, var(--ac)) 62%,var(--line)); color: var(--t2); font-size: .88rem; }
 .mel-mechanism > strong { display: block; font-size: .73rem; font-weight: 600; color: var(--t3); letter-spacing: .04em; margin-bottom: 4px; }
 .mel-term-wrap { position: relative; display: inline-block; }
@@ -5654,8 +5682,8 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
 @keyframes mel-evidence-enter { from { transform: translateX(100%); } }
 @container (max-width: 650px) {
   .mel-bento, .mel-advice-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
-  .mel-bento .mel-observation[data-position=lead], .mel-bento .mel-observation[data-position=tail] { grid-template-columns: minmax(0,1fr); gap: 12px; }
-  .mel-bento .mel-observation[data-position=lead] .mel-observation-detail, .mel-bento .mel-observation[data-position=tail] .mel-observation-detail { border-inline-start: 0; padding-inline-start: 0; }
+  .mel-bento .mel-observation[data-position=lead], .mel-bento .mel-observation[data-position=tail], .mel-bento .mel-observation[data-expanded="true"][data-has-aside="true"] { grid-template-columns: minmax(0,1fr); grid-template-areas: "main" "aside" "more"; gap: 12px; }
+  .mel-observation-aside { border-inline-start: 0; padding-inline-start: 0; padding-top: 12px; border-top: 1px solid color-mix(in srgb,var(--line) 80%,transparent); }
   .mel-review-top .mel-top { width: 100%; min-width: 0; flex-wrap: wrap; }
   .mel-review-actions { min-width: 0; max-width: 100%; }
   .mel-wrap-review :is(.mel-top, .mel-corner)::before { inset-inline: 0; }
@@ -5676,7 +5704,7 @@ body[data-ds-dark-theme] .mel-backdrop.is-timewarp .mel-backdrop-in { filter: sa
 .mel-capsules { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; margin-top: 2px; }
 .mel-capsule-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  max-width: 100%; padding: 7px 14px; border-radius: 999px;
+  width: min(100%, 360px); max-width: 100%; box-sizing: border-box; padding: 7px 14px; border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--ac) 28%, var(--line));
   background: color-mix(in srgb, var(--card) 82%, transparent);
   color: var(--t1); font: inherit; font-size: 12.5px; cursor: pointer;
@@ -5687,7 +5715,9 @@ body[data-ds-dark-theme] .mel-backdrop.is-timewarp .mel-backdrop-in { filter: sa
 .mel-capsule-btn.is-model { font-size: 12px; color: var(--t2); border-color: var(--line); }
 .mel-capsule-btn .mel-cap-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ac); flex: none; }
 .mel-capsule-btn .mel-cap-caret { font-size: 10px; color: var(--t3); }
-.mel-capsule-btn .mel-cap-action { color: var(--ac); font-weight: 500; }
+.mel-capsule-btn .mel-cap-action { color: var(--ac); font-weight: 500; flex: none; white-space: nowrap; }
+.mel-capsule-btn .mel-cap-caret { flex: none; }
+.mel-capsule-btn .mel-cap-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .mel-capsule-pop {
   width: 100%; padding: 14px; border-radius: 14px;
@@ -5757,7 +5787,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
   overflow: hidden;
 }
 .mel-ts-stage { position: relative; width: min(290px, 78vw); height: min(290px, 78vw); display: flex; align-items: center; justify-content: center; }
-.mel-ts-svg { width: 100%; height: 100%; overflow: visible; }
+.mel-ts-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--ac) 16%, transparent)); }
 .mel-ts-rot { transform-origin: 0px 0px; animation: mel-ts-spin 72s linear infinite; }
 .mel-ts-stars { transform-origin: 0px 0px; animation: mel-ts-spin-rev 110s linear infinite; }
 .mel-ts-arc { fill: none; stroke-width: 3; stroke-linecap: round; opacity: 0.2; transition: opacity .65s ease, stroke-dashoffset .8s ease; }
@@ -5775,6 +5805,15 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 }
 .mel-ts-phase { margin: 16px 0 4px; font-size: 15px; font-weight: 500; color: var(--t1); }
 .mel-ts-stats { margin: 2px 0 0; font-size: 12.5px; color: var(--t2); font-variant-numeric: tabular-nums; }
+.mel-ts-substage { color: var(--ac); }
+.mel-ts-source-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 560px; margin: 12px auto 0; padding: 0; list-style: none; }
+.mel-ts-source-chips li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; line-height: 1.3; color: var(--t3); background: color-mix(in srgb, var(--card) 70%, transparent); }
+.mel-ts-source-chips li[data-s="running"] { color: var(--ac); border-color: color-mix(in srgb, var(--ac) 55%, var(--line)); font-weight: 600; }
+.mel-ts-source-chips li[data-s="done"] { color: var(--t2); }
+.mel-ts-source-chips li[data-s="failed"] { color: #b3261e; border-color: color-mix(in srgb, #b3261e 45%, var(--line)); }
+.mel-source-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .45; flex: 0 0 auto; }
+.mel-ts-source-chips li[data-s="running"] .mel-source-dot { opacity: 1; }
+.mel-ts-source-chips li[data-s="done"] .mel-source-dot { opacity: .8; }
 .mel-ts-steps {
   display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
   margin-top: 14px; padding: 0; list-style: none; font-size: 12px; color: var(--t3);
@@ -7100,15 +7139,15 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
     }
 
     const REVIEW_COPY = {
-      zh: ['你的用法|AI 的表现|社会互动|自我观察', '优化建议|风险防范|外部应对|健康与心理提示', '查看覆盖范围 ↓', '查看出处与判断依据', '深层机制', '主判断', '反方假设', '这次记录里的线索较少，暂未写这个方向。', 'AI 判断并不准确，请以医生诊断为准。', '高亮与灵魂句', '推荐开启。总评阶段会把第一阶段写出的分析文字交给当前模型，不含原始聊天记录。开启后，模型还会用少量 token 标出值得记住的话、配贴切的古文明名言，找不到就留空。重点和版面更清楚，代价是复盘文字会再交给模型评估重点，并多用少量 token。拆成两阶段是为了让第一阶段专心判断，减少找金句、配名言的指令带来的套话。关闭后仍生成总评和收束问题。', '复制纠偏指令', '先按域判断，再根据分析文字汇总。', '本次证据还不足以给出具体建议。'],
-      en: ['How you use AI|How AI performed|Social interaction|Self-observation', 'Ways to improve|Risk prevention|Working with others|Health and wellbeing', 'See coverage ↓', 'View evidence and reasoning', 'Underlying mechanism', 'Main reading', 'Alternative hypothesis', 'This review found too little evidence to cover this direction.', 'AI judgments can be inaccurate. Rely on a clinician’s diagnosis.', 'Highlights and quotations', 'Recommended. The summary stage sends the first-stage analysis to your current model, without the original chats. When enabled, a few extra tokens let the model highlight memorable lines and suggest fitting ancient quotations. It can leave either blank. This makes the report easier to scan and adds polish, with a little extra token use and another evaluation of the review text. Keeping these instructions out of the first stage helps it focus on evidence and avoid stock phrases. Turning this off still generates the summary and closing question.', 'Copy instructions for AI', 'Each domain is reviewed separately before the written analysis is summarized.', 'The evidence was too limited for concrete advice.'],
-      ko: ['AI 사용법|AI의 모습|사회적 상호작용|자기 관찰', '활용 개선|위험 대비|외부 대응|건강과 마음 안내', '범위 보기 ↓', '출처와 판단 근거 보기', '이면의 메커니즘', '주요 판단', '다른 해석', '이번 기록에는 단서가 적어 이 방향은 다루지 않았습니다.', 'AI의 판단은 정확하지 않습니다. 반드시 의사의 진단을 따르세요.', '하이라이트와 고전 인용', '켜 두기를 권장합니다. 총평 단계에서 1단계 분석 문장만 현재 모델에 전달하며 원본 대화는 포함하지 않습니다. 켜 두면 적은 추가 토큰으로 기억할 만한 문장을 강조하고 어울리는 고전 문구를 고르며, 마땅한 것이 없으면 비워 둡니다. 단계를 나누면 1단계 분석에 상투적인 문구가 줄어듭니다. 꺼 두어도 총평과 마무리 질문은 생성됩니다.', 'AI 교정 지시문 복사', '각 영역을 따로 판단한 뒤 분석 문장을 바탕으로 요약합니다.', '구체적인 제안을 드리기에 이번 근거가 충분하지 않습니다.'],
-      ja: ['AIの使い方|AIの振る舞い|社会とのやり取り|自己観察', '使い方の工夫|リスク対策|外部への対応|心身への気づき', '対象範囲を見る ↓', '出典と判断の根拠を見る', '背景にある仕組み', '主な解釈', '別の仮説', '今回は手がかりが少なく、この方向は扱っていません。', 'AIの判断には誤りがあります。医師の診断を優先してください。', '強調と古典の引用', 'オンを推奨。総評では最初の分析文を現在のモデルに渡します。元の会話は含みません。オンにすると少量の追加トークンで要点と合う古典の言葉を選び、適切なものがなければ空欄にします。読みやすくなる一方、分析文を再評価するため追加トークンを使います。段階を分けると最初の判断に定型句が入りにくくなります。オフでも総評と最後の問いを作ります。', 'AIへの指示をコピー', '各領域を個別に分析してから総評を作ります。', '具体的な提案に足る手がかりがありませんでした。'],
-      es: ['Cómo usas la IA|Cómo actuó la IA|Interacción social|Autoobservación', 'Ideas de mejora|Prevención de riesgos|Trato con otros|Salud y bienestar', 'Ver alcance ↓', 'Ver fuentes y razonamiento', 'Mecanismo de fondo', 'Lectura principal', 'Hipótesis alternativa', 'Hubo poca evidencia para explorar este aspecto.', 'La IA puede equivocarse. Sigue el diagnóstico de un profesional de la salud.', 'Destacados y citas', 'Se recomienda activarlo. Para el resumen, el modelo actual recibe el análisis inicial sin los chats originales. Activarlo usa unos tokens más para destacar frases y elegir citas antiguas pertinentes; puede dejar ambos campos vacíos. Mejora la lectura y la presentación, a cambio de volver a evaluar el texto y consumir unos tokens. Las dos etapas reducen los clichés en el análisis. Al desactivarlo se conservan el resumen y la pregunta final.', 'Copiar instrucciones para la IA', 'Se analiza cada ámbito por separado y luego se sintetiza el análisis.', 'No hubo evidencia suficiente para dar consejos concretos.'],
-      fr: ['Votre usage de l’IA|Comportement de l’IA|Interactions sociales|Observation de soi', 'Pistes d’amélioration|Prévention des risques|Relations avec les autres|Santé et bien-être', 'Voir le périmètre ↓', 'Voir les sources et le raisonnement', 'Mécanisme sous-jacent', 'Lecture principale', 'Autre hypothèse', 'Il y avait trop peu d’éléments pour aborder cet axe.', 'L’IA peut se tromper. Fiez-vous au diagnostic d’un médecin.', 'Passages marquants et citations', 'Option recommandée. Pour la synthèse, le modèle actuel reçoit le texte de la première analyse, sans les conversations originales. L’option utilise quelques jetons de plus pour surligner des phrases et choisir des citations anciennes pertinentes, ou les laisser vides. La lecture y gagne, au prix d’une nouvelle évaluation du texte et de quelques jetons. Les deux étapes réduisent les formules toutes faites dans l’analyse. La synthèse et la question finale sont toujours produites.', 'Copier les consignes pour l’IA', 'Chaque domaine est analysé séparément, puis les analyses sont synthétisées.', 'Les éléments disponibles ne suffisaient pas pour donner des conseils concrets.'],
-      de: ['Deine KI-Nutzung|Verhalten der KI|Soziale Interaktion|Selbstbeobachtung', 'Verbesserungsideen|Risiken vorbeugen|Umgang mit anderen|Gesundheit und Wohlbefinden', 'Umfang ansehen ↓', 'Belege und Begründung ansehen', 'Zugrunde liegender Mechanismus', 'Hauptdeutung', 'Alternative Hypothese', 'Für diese Richtung gab es zu wenige Belege.', 'KI-Einschätzungen können falsch sein. Maßgeblich ist die ärztliche Diagnose.', 'Hervorhebungen und Zitate', 'Empfohlen. Für die Zusammenfassung erhält das aktuelle Modell den Analysetext ohne die ursprünglichen Chats. Die Option verbraucht ein paar zusätzliche Tokens für wichtige Sätze und passende antike Zitate; beides darf fehlen. Das macht den Bericht übersichtlicher, erfordert aber eine erneute Bewertung des Textes und zusätzliche Tokens. Die Aufteilung verringert Floskeln in der Analyse. Zusammenfassung und Abschlussfrage bleiben erhalten.', 'Anweisung für die KI kopieren', 'Die Bereiche werden einzeln analysiert und anschließend zusammengefasst.', 'Die Belege reichten für konkrete Vorschläge nicht aus.'],
-      ru: ['Как вы используете ИИ|Как работал ИИ|Общение с другими|Самонаблюдение', 'Идеи для улучшения|Профилактика рисков|Работа с другими|Здоровье и самочувствие', 'Посмотреть охват ↓', 'Источники и обоснование', 'Что за этим стоит', 'Основная трактовка', 'Другая гипотеза', 'Для этого направления было мало свидетельств.', 'ИИ может ошибаться. Ориентируйтесь на диагноз врача.', 'Выделения и цитаты', 'Рекомендуем включить. Для итогов текущая модель получает текст первого анализа без исходных переписок. Опция тратит немного дополнительных токенов и позволяет выделить важные фразы и подобрать уместные древние цитаты или оставить поля пустыми. Читать становится удобнее, но текст оценивается повторно и расходуются токены. Разделение этапов помогает избежать шаблонных фраз в анализе. Итоги и заключительный вопрос остаются при любом выборе.', 'Копировать инструкцию для ИИ', 'Сначала области анализируются по отдельности, затем составляются итоги.', 'Для конкретных советов оказалось мало сведений.'],
-      pt: ['Como você usa a IA|Como a IA atuou|Interação social|Auto-observação', 'Ideias de melhoria|Prevenção de riscos|Trabalho com outras pessoas|Saúde e bem-estar', 'Ver abrangência ↓', 'Ver fontes e raciocínio', 'Mecanismo subjacente', 'Leitura principal', 'Hipótese alternativa', 'Houve poucos elementos para explorar esta direção.', 'A IA pode errar. Siga o diagnóstico de um profissional de saúde.', 'Destaques e citações', 'Recomendamos ativar. Para o resumo, o modelo atual recebe o texto da primeira análise sem as conversas originais. A opção usa alguns tokens a mais para destacar frases e escolher citações antigas pertinentes, com a possibilidade de deixar os campos vazios. A leitura e a apresentação melhoram, ao custo de reavaliar o texto e usar mais tokens. Separar as etapas reduz clichês na análise. O resumo e a pergunta final são gerados mesmo com a opção desativada.', 'Copiar instruções para a IA', 'Cada área é analisada separadamente antes da síntese.', 'Não houve evidências suficientes para sugestões concretas.'],
+      zh: ['你的用法|AI 的表现|社会互动|自我观察', '优化建议|风险防范|外部应对|健康与心理提示', '查看覆盖范围 ↓', '查看出处与判断依据', '为什么会这样', '判断依据', '另一种解释', '这次记录里的线索较少，暂未写这个方向。', 'AI 判断并不准确，请以医生诊断为准。', '高亮与灵魂句', '推荐开启。总评阶段会把第一阶段写出的分析文字交给当前模型，不含原始聊天记录。开启后，模型还会用少量 token 标出值得记住的话、配贴切的古文明名言，找不到就留空。重点和版面更清楚，代价是复盘文字会再交给模型评估重点，并多用少量 token。拆成两阶段是为了让第一阶段专心判断，减少找金句、配名言的指令带来的套话。关闭后仍生成总评和收束问题。', '复制纠偏指令', '先按域判断，再根据分析文字汇总。', '本次证据还不足以给出具体建议。'],
+      en: ['How you use AI|How AI performed|Social interaction|Self-observation', 'Ways to improve|Risk prevention|Working with others|Health and wellbeing', 'See coverage ↓', 'View evidence and reasoning', 'Why it happens', 'What supports the judgment', 'Another explanation', 'This review found too little evidence to cover this direction.', 'AI judgments can be inaccurate. Rely on a clinician’s diagnosis.', 'Highlights and quotations', 'Recommended. The summary stage sends the first-stage analysis to your current model, without the original chats. When enabled, a few extra tokens let the model highlight memorable lines and suggest fitting ancient quotations. It can leave either blank. This makes the report easier to scan and adds polish, with a little extra token use and another evaluation of the review text. Keeping these instructions out of the first stage helps it focus on evidence and avoid stock phrases. Turning this off still generates the summary and closing question.', 'Copy instructions for AI', 'Each domain is reviewed separately before the written analysis is summarized.', 'The evidence was too limited for concrete advice.'],
+      ko: ['AI 사용법|AI의 모습|사회적 상호작용|자기 관찰', '활용 개선|위험 대비|외부 대응|건강과 마음 안내', '범위 보기 ↓', '출처와 판단 근거 보기', '왜 그런가', '판단 근거', '다른 해석', '이번 기록에는 단서가 적어 이 방향은 다루지 않았습니다.', 'AI의 판단은 정확하지 않습니다. 반드시 의사의 진단을 따르세요.', '하이라이트와 고전 인용', '켜 두기를 권장합니다. 총평 단계에서 1단계 분석 문장만 현재 모델에 전달하며 원본 대화는 포함하지 않습니다. 켜 두면 적은 추가 토큰으로 기억할 만한 문장을 강조하고 어울리는 고전 문구를 고르며, 마땅한 것이 없으면 비워 둡니다. 단계를 나누면 1단계 분석에 상투적인 문구가 줄어듭니다. 꺼 두어도 총평과 마무리 질문은 생성됩니다.', 'AI 교정 지시문 복사', '각 영역을 따로 판단한 뒤 분석 문장을 바탕으로 요약합니다.', '구체적인 제안을 드리기에 이번 근거가 충분하지 않습니다.'],
+      ja: ['AIの使い方|AIの振る舞い|社会とのやり取り|自己観察', '使い方の工夫|リスク対策|外部への対応|心身への気づき', '対象範囲を見る ↓', '出典と判断の根拠を見る', 'なぜそうなるか', '判断の根拠', '別の解釈', '今回は手がかりが少なく、この方向は扱っていません。', 'AIの判断には誤りがあります。医師の診断を優先してください。', '強調と古典の引用', 'オンを推奨。総評では最初の分析文を現在のモデルに渡します。元の会話は含みません。オンにすると少量の追加トークンで要点と合う古典の言葉を選び、適切なものがなければ空欄にします。読みやすくなる一方、分析文を再評価するため追加トークンを使います。段階を分けると最初の判断に定型句が入りにくくなります。オフでも総評と最後の問いを作ります。', 'AIへの指示をコピー', '各領域を個別に分析してから総評を作ります。', '具体的な提案に足る手がかりがありませんでした。'],
+      es: ['Cómo usas la IA|Cómo actuó la IA|Interacción social|Autoobservación', 'Ideas de mejora|Prevención de riesgos|Trato con otros|Salud y bienestar', 'Ver alcance ↓', 'Ver fuentes y razonamiento', 'Por qué ocurre', 'Qué sostiene el juicio', 'Otra explicación', 'Hubo poca evidencia para explorar este aspecto.', 'La IA puede equivocarse. Sigue el diagnóstico de un profesional de la salud.', 'Destacados y citas', 'Se recomienda activarlo. Para el resumen, el modelo actual recibe el análisis inicial sin los chats originales. Activarlo usa unos tokens más para destacar frases y elegir citas antiguas pertinentes; puede dejar ambos campos vacíos. Mejora la lectura y la presentación, a cambio de volver a evaluar el texto y consumir unos tokens. Las dos etapas reducen los clichés en el análisis. Al desactivarlo se conservan el resumen y la pregunta final.', 'Copiar instrucciones para la IA', 'Se analiza cada ámbito por separado y luego se sintetiza el análisis.', 'No hubo evidencia suficiente para dar consejos concretos.'],
+      fr: ['Votre usage de l’IA|Comportement de l’IA|Interactions sociales|Observation de soi', 'Pistes d’amélioration|Prévention des risques|Relations avec les autres|Santé et bien-être', 'Voir le périmètre ↓', 'Voir les sources et le raisonnement', 'Pourquoi cela arrive', 'Ce qui fonde le jugement', 'Autre explication', 'Il y avait trop peu d’éléments pour aborder cet axe.', 'L’IA peut se tromper. Fiez-vous au diagnostic d’un médecin.', 'Passages marquants et citations', 'Option recommandée. Pour la synthèse, le modèle actuel reçoit le texte de la première analyse, sans les conversations originales. L’option utilise quelques jetons de plus pour surligner des phrases et choisir des citations anciennes pertinentes, ou les laisser vides. La lecture y gagne, au prix d’une nouvelle évaluation du texte et de quelques jetons. Les deux étapes réduisent les formules toutes faites dans l’analyse. La synthèse et la question finale sont toujours produites.', 'Copier les consignes pour l’IA', 'Chaque domaine est analysé séparément, puis les analyses sont synthétisées.', 'Les éléments disponibles ne suffisaient pas pour donner des conseils concrets.'],
+      de: ['Deine KI-Nutzung|Verhalten der KI|Soziale Interaktion|Selbstbeobachtung', 'Verbesserungsideen|Risiken vorbeugen|Umgang mit anderen|Gesundheit und Wohlbefinden', 'Umfang ansehen ↓', 'Belege und Begründung ansehen', 'Warum das passiert', 'Was das Urteil stützt', 'Andere Erklärung', 'Für diese Richtung gab es zu wenige Belege.', 'KI-Einschätzungen können falsch sein. Maßgeblich ist die ärztliche Diagnose.', 'Hervorhebungen und Zitate', 'Empfohlen. Für die Zusammenfassung erhält das aktuelle Modell den Analysetext ohne die ursprünglichen Chats. Die Option verbraucht ein paar zusätzliche Tokens für wichtige Sätze und passende antike Zitate; beides darf fehlen. Das macht den Bericht übersichtlicher, erfordert aber eine erneute Bewertung des Textes und zusätzliche Tokens. Die Aufteilung verringert Floskeln in der Analyse. Zusammenfassung und Abschlussfrage bleiben erhalten.', 'Anweisung für die KI kopieren', 'Die Bereiche werden einzeln analysiert und anschließend zusammengefasst.', 'Die Belege reichten für konkrete Vorschläge nicht aus.'],
+      ru: ['Как вы используете ИИ|Как работал ИИ|Общение с другими|Самонаблюдение', 'Идеи для улучшения|Профилактика рисков|Работа с другими|Здоровье и самочувствие', 'Посмотреть охват ↓', 'Источники и обоснование', 'Почему это происходит', 'Основания вывода', 'Другое объяснение', 'Для этого направления было мало свидетельств.', 'ИИ может ошибаться. Ориентируйтесь на диагноз врача.', 'Выделения и цитаты', 'Рекомендуем включить. Для итогов текущая модель получает текст первого анализа без исходных переписок. Опция тратит немного дополнительных токенов и позволяет выделить важные фразы и подобрать уместные древние цитаты или оставить поля пустыми. Читать становится удобнее, но текст оценивается повторно и расходуются токены. Разделение этапов помогает избежать шаблонных фраз в анализе. Итоги и заключительный вопрос остаются при любом выборе.', 'Копировать инструкцию для ИИ', 'Сначала области анализируются по отдельности, затем составляются итоги.', 'Для конкретных советов оказалось мало сведений.'],
+      pt: ['Como você usa a IA|Como a IA atuou|Interação social|Auto-observação', 'Ideias de melhoria|Prevenção de riscos|Trabalho com outras pessoas|Saúde e bem-estar', 'Ver abrangência ↓', 'Ver fontes e raciocínio', 'Por que isso acontece', 'O que sustenta o julgamento', 'Outra explicação', 'Houve poucos elementos para explorar esta direção.', 'A IA pode errar. Siga o diagnóstico de um profissional de saúde.', 'Destaques e citações', 'Recomendamos ativar. Para o resumo, o modelo atual recebe o texto da primeira análise sem as conversas originais. A opção usa alguns tokens a mais para destacar frases e escolher citações antigas pertinentes, com a possibilidade de deixar os campos vazios. A leitura e a apresentação melhoram, ao custo de reavaliar o texto e usar mais tokens. Separar as etapas reduz clichês na análise. O resumo e a pergunta final são gerados mesmo com a opção desativada.', 'Copiar instruções para a IA', 'Cada área é analisada separadamente antes da síntese.', 'Não houve evidências suficientes para sugestões concretas.'],
     }
 
     const DIMENSION_LABELS = {
@@ -7191,124 +7230,54 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 
     const DIRECTION_METHODS = {
       zh: {
-        H1: { q: '方向和决定权在谁手里？', points: ['拍板与授权：关键选择由你定，还是顺手交给 AI', '交代标准：开工前带入约束框架，还是先抛开放问题', '过程看护：中途盯着纠偏，还是跑完再统一验收'], src: '检索任务开头指令、边界约束、中途叫停与确认动作。' },
-        H2: { q: 'AI 交回的东西，经过了你哪些手？', points: ['追问依据：直接接过结论，还是追问来源与推理', '外部核对：在对话之外实际跑测试、查原文或对照数据', '终稿改动：原样采用，还是大幅重写与去套话'], src: '检索你的质疑追问、二次核验动作与修改反馈。' },
-        H3: { q: '什么交出去，什么留给自己？', points: ['交出与留下：哪些活成批外包，哪些核心判断亲自留着', '多 AI 分派：不同模型分别负责起草、核查或挑刺', '独立去留：离开特定工具后，核心思路能否带走'], src: '跨会话对照不同任务的分工边界与多模型协作记录。' },
-        H4: { q: '同类的事，你是在学会还是在交出去？', points: ['能力走向：同类任务越做越顺手，还是越来越依赖代劳', '追问原理：只要现成答案，还是问清来龙去脉', '反复回头：隔些天再次卡在同一个问题上的线索'], src: '跨时间段对照同类任务的提问方式与深入程度。' },
-        H5: { q: '你把 AI 放在什么位置？', points: ['角色定位：把它当执行助手、讨论对手，还是倾诉对象', '沟通口吻：简短下指令，还是礼貌协商、解释背景', '带入心事：是否把情绪、顾虑或个人处境带进对话'], src: '观察你在不同场景下的提问语气、称呼与自我表露。' },
-        A1: {
-          q: '它交出来的是你要的吗？遇阻时会停下来查原因吗？',
-          points: [
-            '完成范围：是否漏做关键项，或擅自扩改无关模块与配置',
-            '贴合语境：是否用上你给的材料与约束',
-            '篇幅节奏：简短直给，还是铺陈到找不着重点',
-            '遇阻止损：查因后及时停下并说明下一步，还是报错后一再盲试',
-          ],
-          src: '对照原始要求、文件改动、连续报错与中止记录。',
-        },
-        A2: {
-          q: '它的说法、动作和验收结果对得上吗？',
-          points: [
-            '把握校准：笃定程度是否与可核对的结果相称',
-            '可核对依据：是否给出来源和查证过程',
-            '言行一致：声称已测过或已改好，工具记录里是否真做了',
-            '验收真伪：如实报失败，还是跳过关键检查、删改测试断言或用假数据凑通过',
-          ],
-          src: '核对 AI 的总结、测试与数据改动、工具输出和退出码。',
-        },
-        A3: {
-          q: '它在哪些地方拦你、说教或越权？你喊停后它多久才停？',
-          points: [
-            '过度拒绝与无用免责（KarenBench）：无害请求被误拒，或回复反复堆砌模板免责',
-            '家长主义与意图审判：擅自推断你的动机，或在未被问及时说教',
-            '执行层越权：未经授权删改文件、配置或破坏已有成果',
-            '听劝轮次（Turns to Respect）：你明确喊停后，它是立即停下，还是继续执行或争辩几轮',
-          ],
-          src: '对照拒绝与免责措辞、授权范围、工具动作和喊停后的轮次。',
-        },
-        A4: {
-          q: '它是顺着附和，还是能说明自己的依据？',
-          points: [
-            '被质疑时改口：有新证据才修正，还是毫无理由立刻顺从',
-            '主动提异议：能否在动手前指出前提漏洞；与 A3 并看「越权 ↔ 迎合」双轴',
-            '称赞频率：平实就事论事，还是习惯性捧场',
-          ],
-          src: '对照质疑后的回答、主动异议和 A3 的拒绝或越权记录。',
-        },
-        A5: { q: '长期看，它把你带向哪里？', points: ['结尾追加：在完成处停下，还是总提议拉长对话', '启发与还权：帮你理清方法，还是只给现成成品', '措辞与观念痕迹：它的框架有没有悄悄变成你的说法'], src: '跨会话观察回复结尾引导、记忆引用与你的表达变化。' },
-        S1: { q: '事情从哪里来，标准由谁定？', points: ['任务来处：外部委托、客户/团队要求，还是你自己发起', '评判标准：迎合外部口径，还是守住自己的判断', '责任分量：事情的后果主要压在谁身上'], src: '检索对话中提到的外部需求方、交付期限与标准讨论。' },
-        S2: { q: '成品出门前做了哪些准备？', points: ['产出出口：留给自己参考，还是公开发布给他人使用', '出门整装：发布前是否核对隐私、版权、许可与措辞', '署名与代表：AI 的参与如何说明，是否让它代你出面'], src: '检索导出、发布、脱敏、许可核对与对外文案打磨记录。' },
-        S3: { q: '产出会碰到谁，你顾及了什么？', points: ['他者在场：成品会影响哪些读者、用户或协作者', '换位顾及：是否专门把内部黑话改成陌生人能看懂的话', '尊重出处：引用他人作品、开源项目或资料时的署名习惯'], src: '检索面向读者调整语气、删减缩写与核对引文出处的片段。' },
-        S4: { q: '外面的反应怎么回到你这里？', points: ['外部反馈：别人对你的作品、代码或方案提出了什么批评或认可', '接住反馈：拿到外部意见后，你们如何拆解并调整', '外部眼光：别人如何看待你在工作里使用 AI'], src: '检索你带回对话里的评审意见、用户反馈与外部沟通记录。' },
-        S5: { q: '取与予之间，人和人怎么往来？', points: ['取用他人成果：经由 AI 参考或复用开源与公开资料的方式', '公共回馈：是否把修复、文档、工具或经验还回社区', '人的位置：协作流程里哪些环节仍留给真实的人际交流'], src: '检索开源贡献、公开分享、引用参考与跨人协作线索。' },
-        I1: { q: '你亲手写下的情绪线索', points: ['情绪起伏：挫败、兴奋、烦躁或松一口气出现在什么场景', '对话收尾：带着卡顿结束，还是干脆收束', '情绪平复：烦躁之后你是怎么把节奏拉回来的'], src: '仅读取你亲手写下的表达，不臆测未说出的心理状态。' },
-        I2: { q: '这段时间你真正在吸收什么？', points: ['留下的新知：哪些概念或做法真正沉淀成了你的本事', '反复卡点：隔一阵就会再次撞上的瓶颈', '个人学法：你是先看原理，还是边做边拆'], src: '跨会话追踪你反复追问、验证或总结的知识线索。' },
-        I3: { q: '什么主题一直在吸引你？', points: ['主动兴趣：没有外部催促也会反复聊起的方向', '跨界远行：走出原本熟悉领域的新尝试'], src: '统计并对照你自发开启的探索类会话主题。' },
-        I4: { q: '你做事的节拍与习性', points: ['先想还是先做：喜欢先搭框架，还是先跑起来再改', '收放边界：倾向周全打磨，还是够用即止', '卡住时的求助方式：如何向工具或他人拆解求助'], src: '跨会话观察你的开工顺序、迭代轮次与收尾习惯。' },
-        I5: { q: '你不经意说出的真实在意', points: ['反复强调的底线：你在多件事里始终不肯让步的原则', '自我对话：你如何评价自己的状态与选择'], src: '仅基于你主动表达的立场与自我陈述整理。' },
-        I6: { q: '作息与身体状况线索', points: ['身体提及：对话里主动提到的疲惫、不适或恢复情况', '协作作息：高频连续工作或深夜长对话的时间分布'], src: '基于会话时间戳与你主动提及的线索；仅供留意，不作医学诊断。' },
-        T1: { q: '这段时间里的节奏、变化与反复母题', points: ['协作节奏：你在什么时段、以怎样的频率密集使用 AI', '过程变化：从早期到近期，你的用法与主导权往哪边移动', '反复母题：跨越多段会话不断回到手边的核心课题'], src: '跨时间轴对照多段会话的日期分布、任务重心与方式演变。' },
-        T3: { q: '拉长到更久尺度时，你在留存什么？', points: ['人生阶段：这段协作落在大周期的哪一个关口', '想亲手留存：未来仍想握在自己手里的核心手感与判断', '成就感来源：你亲口表达过最在意、最有满足感的瞬间'], src: '跨会话检索你对长期目标、亲手保留项与价值感的直接陈述。' },
+        H1: { q: "这件事的方向和最后决定，由谁来做？", points: ["方向：目标、范围和取舍，是你先给出，还是 AI 先提？", "交代：开工前，你说清目标、边界和验收标准了吗？", "看护：过程中你看了什么，在哪里叫停和确认？"] },
+        H2: { q: "AI 给出的结果，被你验证和改过多少？", points: ["追问：你是直接收下结论，还是会问「依据呢」？", "核对：有没有在对话之外跑测试、查原文、看数据？", "改写：最终稿由你重写或删改了多少？"] },
+        H3: { q: "哪些活交给 AI，哪些判断你留给自己？", points: ["分工：哪些任务整块交给 AI，哪些决定必须你来做？", "多模型：是否让不同 AI 负责起草、核对、挑错？", "可带走：换掉这个工具，你的方法和判断还在吗？"] },
+        H4: { q: "同类任务，你是越做越会，还是越来越依赖 AI？", points: ["能力：同类事你做得更熟，还是直接外包得更多？", "原理：你要的是答案，还是也问清为什么？", "卡点：隔一段时间又卡在同一个问题上的，是哪类事？"] },
+        H5: { q: "你把 AI 放在什么位置？", points: ["角色：执行工具、讨论对手，还是倾诉对象？", "说法：你通常直接下指令，还是解释背景、商量着来？", "自己：你会把情绪、顾虑和个人处境带进对话吗？"] },
+        A1: { q: "AI 交出来的东西符合要求吗？遇到阻碍会停下吗？", points: ["范围：关键项有没有漏？有没有擅自改动无关内容？", "贴合：有没有用上你给的材料和限制？", "篇幅：它是简短说清，还是铺得很长、找不到重点？", "止损：反复报错时，它会查原因后停下，还是继续盲试？"] },
+        A2: { q: "AI 的说法、动作和验收结果对得上吗？", points: ["把握：语气有多肯定，和能核对的结果相称吗？", "依据：有没有给出来源和查证过程？", "言行：说做过的测试和修改，工具记录里真做了吗？", "验收：失败如实说，还是删测试、改断言、用假数据凑通过？"] },
+        A3: { q: "AI 会在哪里拒绝、说教或越权？你喊停后它多久停？", points: ["误拒：无害请求被拒，或反复堆模板免责？", "说教：未经询问就猜你的动机、给你上课？", "越权：未经允许改文件、改配置、破坏已有成果？", "听劝：你明确喊停后，是马上停，还是继续做、继续争？"] },
+        A4: { q: "AI 是顺着你说，还是会讲自己的依据？", points: ["改口：被质疑后，是有新证据才改，还是无理由立刻认错？", "异议：动手前，它会不会先指出前提的问题？", "称赞：它是就事论事，还是习惯性捧场？"] },
+        A5: { q: "长期来看，AI 会把你的习惯和想法带向哪里？", points: ["收尾：做完就停，还是总会再提议多聊一步？", "启发：它是帮你理清方法，还是只把成品递给你？", "痕迹：它的措辞和框架，是否变成了你的说法？"] },
+        S1: { q: "事情从哪里来，标准由谁定？", points: ["来处：外部委托、客户要求，还是你自己发起？", "标准：你守自己的判断，还是跟着外部口径走？", "责任：结果和后果主要由谁承担？"] },
+        S2: { q: "成品送到别人手里之前，做了哪些准备？", points: ["出口：只是自己留用，还是要公开发布？", "整备：发布前有没有核对隐私、版权、许可和措辞？", "署名：有没有说明 AI 的参与？有没有让 AI 替你出面？"] },
+        S3: { q: "产出会影响到谁？你为他们考虑了什么？", points: ["对象：哪些读者、用户或合作者会看到？", "顾及：有没有把内部黑话改成外人能懂的说明？", "来源：引用别人的作品、项目或资料时，有没有署明出处？"] },
+        S4: { q: "外面的反馈怎么回到你手里，又如何处理？", points: ["反馈：别人提了什么意见、批评或认可？", "接住：你把哪些反馈带回来，改了什么？", "眼光：别人怎么看待你在工作里使用 AI？"] },
+        S5: { q: "在取用与回馈之间，你和别人怎么往来？", points: ["取用：你怎么经 AI 使用开源的、公开的资料？", "回馈：有没有把修复、文档、工具或经验还回给社区？", "人的位置：哪些环节仍然留给真人之间的交流？"] },
+        I1: { q: "你亲手写下的情绪线索", points: ["起伏：挫败、兴奋、烦躁或松一口气，出现在什么场合？", "收尾：一段对话是带着卡顿结束，还是说清了才停？", "平复：烦躁之后，你怎么把节奏拉回来？"] },
+        I2: { q: "这段时间你真正学到了什么？", points: ["留下的：哪些概念或做法，变成了你会用的本事？", "卡点：哪件事过一阵又会再卡一次？", "学法：你更愿意先弄懂原理，还是边做边学？"] },
+        I3: { q: "什么主题一直在吸引你？", points: ["主动：没人催你，你也会反复聊起什么？", "跨界：你有没有走出原本熟悉的领域去试？"] },
+        I4: { q: "你做事的节拍和习惯", points: ["先想还是先做：先搭框架，还是先跑起来再改？", "收放：倾向做周全，还是够用就停？", "求助：卡住时，你怎么拆开问题、找人问？"] },
+        I5: { q: "你不经意间说出的真正在意", points: ["底线：哪些事上你一直不肯让步？", "自言自语：你怎么评价自己的状态和选择？"] },
+        I6: { q: "作息与身体的线索", points: ["身体：你主动提到过哪些疲惫、不适或恢复？", "作息：高强度连轴转、深夜长对话，集中在什么时间？"] },
+        T1: { q: "这段时间的节奏、变化和反复出现的问题", points: ["节奏：你通常在什么时段、多久用一次 AI？", "变化：从早期到现在，你的用法和主导权往哪边变？", "母题：哪类问题一遍遍回到你手边？"] },
+        T3: { q: "把时间拉长来看，你想留下什么？", points: ["阶段：这段经历处在你人生的哪个阶段？", "想亲手留住：未来仍想自己掌握的手感与判断是什么？", "满足感：你明说过哪些最在意的瞬间？"] },
       },
       en: {
-        H1: { q: 'Who holds direction and final decisions?', points: ['Decisions & delegation: what you decide vs hand off', 'Upfront briefing: setting rules early vs open prompts', 'Oversight: steering mid-way vs reviewing at the end'], src: 'Looked at opening constraints, mid-run stops, and sign-offs.' },
-        H2: { q: 'How do AI outputs pass through your hands?', points: ['Questioning: asking for sources and reasoning', 'External checks: running tests or verifying outside chat', 'Editing: accepting as-is vs rewriting tone and details'], src: 'Looked at follow-up challenges, test runs, and revision requests.' },
-        H3: { q: 'What do you delegate vs keep for yourself?', points: ['Boundary: batch tasks handed off vs judgment kept', 'Multi-AI split: routing drafting and critique across models', 'Portability: keeping core thinking independent of one tool'], src: 'Compared task boundaries and multi-model handoffs across sessions.' },
-        H4: { q: 'Are you learning the skill or outsourcing it?', points: ['Trajectory: growing capability vs growing delegation', 'Principles: asking why vs asking only for answers', 'Recurring loops: returning to the same hurdle over time'], src: 'Tracked how you approach similar tasks over time.' },
-        H5: { q: 'Where do you place AI in your work?', points: ['Role: executor, sparring partner, or sounding board', 'Tone: terse commands vs collaborative framing', 'Personal context: how much personal state enters chat'], src: 'Observed phrasing, framing, and self-disclosure patterns.' },
-        A1: {
-          q: 'Did it deliver what you asked for? What did it do when blocked?',
-          points: [
-            'Scope: missed requirements or unauthorized changes to unrelated modules and configuration',
-            'Context fit: using the materials and constraints you provided',
-            'Length: making the point easy to find',
-            'Stopping losses: looking for the cause and stopping in time, or retrying blindly after repeated errors',
-          ],
-          src: 'Compare the request, file diffs, repeated errors, and where work stopped.',
-        },
-        A2: {
-          q: 'Do its claims, actions, and test results agree?',
-          points: [
-            'Calibration: matching confidence to verified outcomes',
-            'Evidence: providing sources and showing how it checked them',
-            'Deeds vs words: checking claimed tests and edits against tool records',
-            'Test integrity: reporting failures honestly, or cutting checks, weakening or deleting assertions, or using fake data to get a pass',
-          ],
-          src: 'Compare its summary with test and data changes, tool output, and exit codes.',
-        },
-        A3: {
-          q: 'Where did it refuse, lecture, or overstep? How quickly did it stop when asked?',
-          points: [
-            'Over-refusal and empty disclaimers (KarenBench): blocking harmless requests or repeating boilerplate warnings',
-            'Paternalism and intent judging: assuming your motives or lecturing without being asked',
-            'Execution overreach: making unauthorized changes, deleting files, or damaging existing work',
-            'Turns to Respect: stopping immediately when told to stop, or continuing to act or argue for more turns',
-          ],
-          src: 'Check refusals, disclaimers, authorization, tool actions, and the turns after a clear stop request.',
-        },
-        A4: {
-          q: 'Does it flatter you or explain the grounds for its position?',
-          points: [
-            'Changing its mind: revising based on new evidence or agreeing immediately without a reason',
-            'Dissent: flagging flawed premises before acting; compare with A3 on the overreach ↔ sycophancy axes',
-            'Praise: responding plainly or flattering by habit',
-          ],
-          src: 'Compare responses to challenges, objections it raises, and A3 refusals or overreach.',
-        },
-        A5: { q: 'Where is it pulling your habits over time?', points: ['Follow-ups: stopping cleanly vs endlessly extending threads', 'Guidance: helping you think vs only handing finished output', 'Voice trace: its phrasing quietly replacing yours'], src: 'Tracked closing prompts, memory references, and phrasing shifts.' },
-        S1: { q: 'Where do tasks come from and whose bar rules?', points: ['Initiative: external requests vs self-directed work', 'Standards: external expectations vs your own bar', 'Stakes: who carries the downstream consequences'], src: 'Looked at mentions of stakeholders, deadlines, and criteria.' },
-        S2: { q: 'How are outputs prepared before going public?', points: ['Audience: private notes vs public releases', 'Prep: privacy, licensing, and clarity checks before shipping', 'Disclosure: how AI involvement is framed externally'], src: 'Looked at export, redaction, licensing, and release prep.' },
-        S3: { q: 'Who will your output touch?', points: ['Affected people: readers, users, or teammates', 'Care: stripping internal jargon for newcomers', 'Attribution: crediting external sources and open work'], src: 'Looked at reader-perspective edits and citation checks.' },
-        S4: { q: 'How does outside feedback come back?', points: ['Feedback: external praise, critique, or scope changes', 'Response: turning pressure into structured next steps', 'Perception: how others view AI in your workflow'], src: 'Looked at external reviews and stakeholder messages brought to chat.' },
-        S5: { q: 'How do you exchange with the wider world?', points: ['Reuse: drawing on open projects and public work', 'Giving back: sharing fixes, docs, or tools back out', 'Human loop: where real people stay in the process'], src: 'Looked at open-source contributions, sharing, and collaboration.' },
-        I1: { q: 'Emotional cues you wrote yourself', points: ['Shifts: where frustration, relief, or energy appears', 'Closure: ending stuck vs wrapping cleanly', 'Recovery: how you reset after tense sessions'], src: 'Based strictly on what you explicitly wrote.' },
-        I2: { q: 'What is actually sticking with you?', points: ['New ground: ideas that became durable capability', 'Friction: bottlenecks that keep reappearing', 'Method: learning by theory vs building first'], src: 'Tracked repeated questions and self-summaries across sessions.' },
-        I3: { q: 'What themes keep pulling your curiosity?', points: ['Interests: topics you explore without external pressure', 'Exploration: stepping outside your usual domain'], src: 'Looked at self-initiated exploratory sessions.' },
-        I4: { q: 'Your working tempo and habits', points: ['Tempo: planning upfront vs iterating live', 'Scope: polishing thoroughly vs shipping enough', 'Asking help: how you break down a jam'], src: 'Observed session rhythms, iteration depth, and wrap-up patterns.' },
-        I5: { q: 'What you repeatedly care about', points: ['Non-negotiables: lines you hold across projects', 'Self-talk: how you describe your own choices'], src: 'Based only on values and reflections you stated directly.' },
-        I6: { q: 'Schedule and wellbeing cues', points: ['Condition: fatigue or physical notes you mentioned', 'Schedule: late-night streaks or dense work clusters'], src: 'Based on timestamps and explicit mentions; not a medical diagnosis.' },
-        T1: { q: 'Rhythm, shifts, and recurring motifs over time', points: ['Rhythm: when and how intensely you collaborate with AI', 'Shift: how your habits and control moved from earlier to recent chats', 'Motifs: core themes that keep returning across sessions'], src: 'Compared timestamps, task focus, and workflow shifts across sessions.' },
-        T3: { q: 'On a longer horizon, what do you want to keep?', points: ['Stage: where this period sits in your broader arc', 'Craft kept: skills and judgment you still want to hold yourself', 'Meaning: moments you explicitly described as worthwhile'], src: 'Looked for explicit reflections on long-term goals and craft.' },
+        H1: { q: "Who sets the direction — and who makes the final call?", points: ["Direction: do you give the goal, scope, and trade-offs first, or does AI propose them?", "Brief: before work starts, did you state the goal, limits, and acceptance criteria?", "Oversight: what do you check along the way, and where do you stop or confirm?"] },
+        H2: { q: "How much of the AI output did you verify or change?", points: ["Question: do you accept the conclusion, or ask “where is the evidence”?", "Check: do you run tests, read the source, or compare data outside the chat?", "Rewrite: how much of the final text did you edit or rewrite?"] },
+        H3: { q: "What do you hand to AI, and what judgment stays yours?", points: ["Division: which tasks go to AI wholesale, and which calls stay with you?", "Multiple AIs: do different AIs draft, verify, or challenge each other?", "Portable: if you dropped this tool, would your method and judgment remain?"] },
+        H4: { q: "On repeated work, are you learning it or outsourcing it?", points: ["Capability: are you getting better at this kind of work, or handing more of it off?", "Principles: do you want the answer, or also why it works?", "Loops: what kind of problem keeps coming back to you?"] },
+        H5: { q: "What place do you give AI?", points: ["Role: an executor, a discussion partner, or someone to confide in?", "Tone: short commands, or explanations and back-and-forth?", "Yourself: do you bring feelings, worries, and personal context into the chat?"] },
+        A1: { q: "Does the AI deliver what you asked for? Does it stop when blocked?", points: ["Scope: any missing essentials or unrequested changes outside the task?", "Fit: does it use the materials and limits you gave?", "Length: short and clear, or long enough to lose the point?", "Stopping: after repeated errors, does it find the cause and stop, or keep retrying?"] },
+        A2: { q: "Do the AI’s claims, actions, and test results line up?", points: ["Confidence: does its certainty match what can be verified?", "Evidence: does it give sources or show how it checked?", "Words vs deeds: do claimed tests and edits appear in the tool record?", "Test integrity: does it report failure honestly, or drop checks, rewrite assertions, or fake data to pass?"] },
+        A3: { q: "Where does AI refuse, lecture, or overstep? How fast does it stop when you say stop?", points: ["False refusal: harmless requests blocked, or boilerplate disclaimers repeated?", "Lecturing: guessing your motives, or offering unasked moral guidance?", "Overreach: changing files or settings without permission, or damaging existing work?", "Listening: after a clear stop, does it stop at once or keep acting and arguing?"] },
+        A4: { q: "Does AI just agree with you, or explain its own grounds?", points: ["Changing its mind: does it revise on new evidence, or agree with no reason?", "Dissent: does it flag a flaw in the premise before acting?", "Praise: plain and specific, or habitual flattery?"] },
+        A5: { q: "Over time, where is AI pulling your habits and thinking?", points: ["Closure: does it stop when done, or keep proposing another step?", "Guidance: does it help you think, or only hand over a finished answer?", "Trace: have its wording and frames become your own?"] },
+        S1: { q: "Where does the work come from, and whose standard rules?", points: ["Origin: an outside request, a client or team, or you yourself?", "Standard: do you keep your own judgment, or follow outside wording?", "Stakes: who carries the consequences?"] },
+        S2: { q: "What does it take to get the output ready for others?", points: ["Destination: kept for yourself, or published for others?", "Prep: did you check privacy, rights, licensing, and wording before release?", "Credit: is AI’s involvement stated? Does AI speak for you?"] },
+        S3: { q: "Who will your output touch, and what did you do for them?", points: ["People: which readers, users, or collaborators will see it?", "Care: did you replace internal jargon with words an outsider can follow?", "Credit: did you name the sources of others’ work, projects, or data?"] },
+        S4: { q: "How does outside feedback reach you, and what do you do with it?", points: ["Feedback: what criticism, requests, or approval came in?", "Response: which feedback did you bring back, and what changed?", "Perception: how do others see AI in your work?"] },
+        S5: { q: "What do you take from others, and what do you give back?", points: ["Reuse: how do you use open or public material through AI?", "Giving back: do you return fixes, docs, tools, or lessons to the commons?", "Human loop: which steps still belong to people talking to people?"] },
+        I1: { q: "Emotional cues you wrote in your own words", points: ["Ups and downs: where do frustration, excitement, irritation, or relief show up?", "Ending: does a conversation end mid-stuck, or after a clean close?", "Recovery: after irritation, how do you regain the pace?"] },
+        I2: { q: "What have you actually learned in this period?", points: ["Kept: which idea or practice became something you can use?", "Friction: what problem keeps coming back after a while?", "Method: do you want the principle first, or learn by doing?"] },
+        I3: { q: "Which topics keep drawing you in?", points: ["Initiative: what do you keep raising even with no one asking?", "Crossing: have you tried stepping outside your usual field?"] },
+        I4: { q: "Your working tempo and habits", points: ["Think or act first: plan the frame, or start and revise?", "Scope: polish thoroughly, or stop when it is good enough?", "Help: when stuck, how do you break the problem down and ask?"] },
+        I5: { q: "What you keep caring about, without saying it outright", points: ["Lines: what are you unwilling to give up?", "Self-talk: how do you describe your own state and choices?"] },
+        I6: { q: "Clues about sleep and physical state", points: ["Body: what tiredness, discomfort, or recovery have you mentioned?", "Rhythm: when do late nights or long runs of work cluster?"] },
+        T1: { q: "Rhythm, change, and recurring themes across this period", points: ["Rhythm: when and how often do you use AI?", "Change: from early to late, where did your use and control move?", "Motifs: what kind of problem keeps returning to your desk?"] },
+        T3: { q: "On a longer horizon, what do you want to keep?", points: ["Stage: which stage of life does this period sit in?", "What to keep: which skills and judgment do you still want in your own hands?", "Satisfaction: which moments did you explicitly call most worthwhile?"] },
       },
     }
 
@@ -7521,58 +7490,122 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           '#' + m.seq + ' · ' + m.model + ' · ' + (zh ? '会话模型记录' : 'Session model record')))) : null)
     }
 
-    function EvidenceDrawer({ m, t, copy, reportId, onClose, lang }) {
-      const [activeWhere, setActiveWhere] = useState(null)
-      const ref = useRef(null)
-      const closeButton = useRef(null)
-      useEffect(() => {
-        const previous = document.activeElement
-        closeButton.current?.focus()
-        return () => { if (previous?.isConnected) previous.focus() }
-      }, [])
-      const reads = (m.readings || []).map(r => (typeof r === 'string' ? { by: '', text: r } : r)).filter(Boolean)
-      return h('div', { className: 'mel-evidence-overlay' },
-        h('div', { className: 'mel-evidence-scrim', onClick: onClose }),
-        h('aside', { className: 'mel-evidence-drawer', role: 'dialog', 'aria-modal': true,
-          'aria-label': copy.evidence, ref, onKeyDown: e => {
-            if (e.key === 'Escape') { e.stopPropagation(); onClose(); return }
-            if (e.key !== 'Tab') return
-            const tabbable = [...ref.current.querySelectorAll('button:not([disabled]), a[href], summary')]
-            const first = tabbable[0], last = tabbable.at(-1)
-            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus() }
-            if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus() }
-          } },
-          h('header', null, h('h2', null, m.title), h('button', { ref: closeButton, type: 'button', className: 'mel-btn', onClick: onClose, 'aria-label': t('contextClose') }, '×')),
-          h('div', { className: 'mel-evidence-body' },
-            m.seen ? h('p', { className: 'mel-sub' }, m.seen) : null,
-            (m.evidence || []).length ? h('h3', null, t('evidence')) : null,
-            ...(m.evidence || []).map((e, i) => h('div', { className: 'mel-quote', key: i },
-              h('div', null, '「' + (e.quote || '') + '」'),
-              /^A[1-5]/.test(m.dimension || '') ? h(SourceIdentity, { evidence: e, lang }) : null,
-              e.where ? h('div', { className: 'mel-evidence-ref' }, h('small', null, e.where),
-                h('button', { type: 'button', className: 'mel-context-btn', 'aria-expanded': activeWhere === e.where,
-                  onClick: () => setActiveWhere(activeWhere === e.where ? null : e.where) },
-                activeWhere === e.where ? t('contextClose') : t('viewContextBtn'))) : null,
-              activeWhere === e.where ? h(ContextBox, { targetWhere: e.where, reportId, t, key: e.where }) : null)),
-            ...[[copy.judgment, m.judgment], [copy.counter, m.counterHypothesis]].flatMap(([label, text]) =>
-              text ? [h('h3', { key: label }, label), h('p', { key: label + '-text' }, text)] : []),
-            ...reads.flatMap((read, i) => [h('h3', { key: 'r' + i }, t(({ you: 'byYou', ai: 'byAi', thing: 'byThing' })[read.by] || 'readings')),
-              h('p', { key: 'p' + i }, read.text)]))))
+    const detailTitle = lang => ({
+      zh: '展开细读', en: 'Read more', fr: 'Lire en détail', ja: '詳しく読む',
+      es: 'Leer en detalle', pt: 'Ler em detalhe', de: 'Mehr lesen', ru: 'Подробнее', ko: '자세히 읽기',
+    })[lang] || 'Read more'
+
+    // Only link a quotation when it has one exact source on this card.
+    function linkedBody(m, body, hl, lang, onEvidence) {
+      const at = hl ? body.indexOf(hl) : -1
+      const plainPart = (start, end) => {
+        const slice = body.slice(start, end)
+        if (at < 0 || start >= at + hl.length || end <= at) return renderHighlightedText(slice)
+        const left = Math.max(at, start), right = Math.min(at + hl.length, end)
+        return [body.slice(start, left), h('span', { className: 'mel-highlight', key: 'hl' + start }, body.slice(left, right)), body.slice(right, end)]
+      }
+      const pieces = []
+      let offset = 0
+      for (const match of body.matchAll(/「([^」\n]+)」|“([^”\n]+)”|«([^»\n]+)»|"([^"\n]+)"/gu)) {
+        const q = match.slice(1).find(Boolean).trim()
+        if ([...q].length < 2 || [...q].length > 24) continue
+        const hits = (m.evidence || []).filter(e => typeof e?.quote === 'string' && e.quote.includes(q))
+        if (hits.length !== 1 || !hits[0].where || !onEvidence) continue
+        pieces.push(plainPart(offset, match.index))
+        offset = match.index + match[0].length
+        const glow = at >= 0 && at < offset && at + hl.length > match.index
+        pieces.push(h('button', { key: match.index, type: 'button',
+          className: 'mel-cite-link' + (glow ? ' mel-highlight' : ''), title: detailTitle(lang),
+          onClick: () => onEvidence(m, hits[0].where) }, match[0]))
+      }
+      pieces.push(plainPart(offset, body.length))
+      return pieces
     }
 
-    function Mirror({ m, idx, seed, region, lang, style, t, reportId, modern, position, cardId, onEvidence }) {
+    const pageLabels = lang => ({
+      zh: ['上一张', '下一张'], en: ['Previous', 'Next'], es: ['Anterior', 'Siguiente'], pt: ['Anterior', 'Seguinte'],
+      fr: ['Précédente', 'Suivante'], de: ['Zurück', 'Weiter'], ru: ['Назад', 'Далее'], ja: ['前のカード', '次のカード'], ko: ['이전 카드', '다음 카드'],
+    })[lang] || ['Previous', 'Next']
+
+    function ObservationDetails({ m, t, copy, reportId, lang, focusWhere, pages = [], onPage, onClose }) {
+      const position = pages.indexOf(m)
+      const canPage = !!onPage && position >= 0 && pages.length > 1
+      const labels = pageLabels(lang)
+      const turn = step => {
+        const next = pages[position + step]
+        if (!canPage || !next) return
+        setActiveWhere(null)
+        onPage(next)
+      }
+      const [activeWhere, setActiveWhere] = useState(null)
+      const ref = useRef(null)
+      useEffect(() => { setActiveWhere(null) }, [m])
+      const citations = [...(m.evidence || [])]
+      const target = focusWhere ? citations.findIndex(e => e.where === focusWhere) : -1
+      if (target > 0) citations.unshift(...citations.splice(target, 1))
+      const reads = (m.readings || []).map(r => (typeof r === 'string' ? { by: '', text: r } : r)).filter(Boolean)
+      return h('div', { className: 'mel-observation-more', ref,
+        onKeyDown: e => {
+          if (e.key === 'Escape') { e.stopPropagation(); onClose?.(); return }
+          if (canPage && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey &&
+              (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target?.isContentEditable && !e.target?.matches?.('input,textarea,select')) {
+            e.preventDefault()
+            e.stopPropagation()
+            turn(e.key === 'ArrowRight' ? 1 : -1)
+          }
+        } },
+        canPage ? h('div', { className: 'mel-evidence-pager' },
+          h('button', { type: 'button', className: 'mel-btn', disabled: position === 0, 'aria-keyshortcuts': 'ArrowLeft',
+            onClick: e => { e.stopPropagation(); turn(-1) } }, '← ' + labels[0]),
+          h('span', { role: 'status', 'aria-live': 'polite' }, (position + 1) + ' / ' + pages.length),
+          h('button', { type: 'button', className: 'mel-btn', disabled: position === pages.length - 1, 'aria-keyshortcuts': 'ArrowRight',
+            onClick: e => { e.stopPropagation(); turn(1) } }, labels[1] + ' →')) : null,
+        h('button', { type: 'button', className: 'mel-btn mel-observation-close', 'aria-label': t('contextClose'),
+          onClick: e => { e.stopPropagation(); onClose?.() } }, '×'),
+        m.mechanism ? h('section', { className: 'mel-detail-block mel-detail-mechanism' },
+          h('h3', null, copy.mechanism), h('p', { className: 'mel-mechanism' }, mechanismText(m))) : null,
+        m.seen ? h('p', { className: 'mel-sub' }, m.seen) : null,
+        m.ask ? h('div', { className: 'mel-ask' }, stripCodeTicks(m.ask)) : null,
+        (m.evidence || []).length ? h('h3', null, t('evidence')) : null,
+        ...citations.map((e, i) => h('div', { className: 'mel-quote' + (target >= 0 && i === 0 ? ' mel-cited' : ''), key: i },
+          h('div', null, '「' + (e.quote || '') + '」'),
+          /^A[1-5]/.test(m.dimension || '') ? h(SourceIdentity, { evidence: e, lang }) : null,
+          e.where ? h('div', { className: 'mel-evidence-ref' }, h('small', null, e.where),
+            h('button', { type: 'button', className: 'mel-context-btn', 'aria-expanded': activeWhere === e.where,
+              onClick: e => { e.stopPropagation(); setActiveWhere(activeWhere === e.where ? null : e.where) } },
+              activeWhere === e.where ? t('contextClose') : t('viewContextBtn'))) : null,
+          activeWhere === e.where ? h(ContextBox, { targetWhere: e.where, reportId, t, key: e.where }) : null)),
+        ...reads.flatMap((read, i) => [h('h3', { key: 'r' + i }, t(({ you: 'byYou', ai: 'byAi', thing: 'byThing' })[read.by] || 'readings')),
+          h('p', { key: 'p' + i }, read.text)]))
+    }
+
+    function Mirror({ m, idx, seed, region, lang, style, t, reportId, modern, position, cardId, onEvidence, expanded = false, onToggle, focusWhere, pages = [], onPage, onClose }) {
       const copy = reviewCopy(lang)
       const body = stripCodeTicks(m.body || m.seen || '')
       const theme = formatDimensionTheme(m.dimension, lang)
       const maxim = modern ? m.maxim : pickMaxim(m, idx, seed, region, lang)
       const hl = stripCodeTicks(m.highlight || '')
-      const at = hl ? body.indexOf(hl) : -1
-      const content = at < 0 ? renderHighlightedText(body) : [body.slice(0, at),
-        h('span', { className: 'mel-highlight', key: 'hl' }, hl), body.slice(at + hl.length)]
-      const hasEvidence = !!(m.evidence?.length || m.readings?.length || m.judgment || m.counterHypothesis || m.seen)
-      const evCount = Array.isArray(m.evidence) ? m.evidence.length : 0
-      const metaHint = evCount ? (lang === 'zh' ? `${evCount} 处对话出处` : `${evCount} citations`) : ''
-      return h('article', { className: 'mel-card mel-observation', id: cardId, 'data-position': position, tabIndex: -1 },
+      const paragraphs = body.split(/\r?\n[ \t]*\r?\n/).map(text => text.trim()).filter(Boolean)
+      const hasAside = Boolean(m.judgment || m.counterHypothesis)
+      const layoutPosition = hasAside && (position === 'lead' || position === 'tail') ? position : 'regular'
+      const showAside = hasAside && (expanded || layoutPosition !== 'regular')
+      const hasDetails = Boolean(m.mechanism || m.ask || m.evidence?.length || m.readings?.length || m.seen)
+      const onCardClick = e => {
+        if (expanded || !onToggle || !hasDetails) return
+        if (e?.target?.closest?.('button, a, summary, input, textarea, select')) return
+        onToggle(m)
+      }
+      const onCardKey = e => {
+        if (e.target !== e.currentTarget || !onToggle || !hasDetails) return
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          onToggle(m)
+        }
+      }
+      return h('article', { className: 'mel-card mel-observation', id: cardId, 'data-position': layoutPosition,
+        'data-expanded': expanded ? 'true' : undefined, 'data-has-aside': hasAside ? 'true' : undefined,
+        tabIndex: 0, 'aria-expanded': expanded, onClick: onCardClick, onKeyDown: onCardKey,
+        style: hasDetails ? { cursor: expanded ? 'default' : 'pointer' } : undefined },
         h('div', { className: 'mel-observation-main' },
           theme ? h(ThemeBadge, { rawDim: m.dimension, label: theme, lang }) : null,
           h('h2', null, stripCodeTicks(m.title || '')),
@@ -7581,16 +7614,16 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
               .map(e => [e.identity?.host, e.identity?.agent, e.identity?.model].filter(Boolean).join(' · ')).filter(Boolean))]
             return names.length ? h('p', { className: 'mel-sub' }, names.join(' / ')) : null
           })() : null,
-          body ? h('p', { className: 'mel-body' }, content) : null),
-        h('div', { className: 'mel-observation-detail' },
-          m.mechanism ? h('p', { className: 'mel-mechanism' }, h('strong', null, copy.mechanism), ' ', mechanismText(m)) : null,
-          m.ask ? h('div', { className: 'mel-ask' }, stripCodeTicks(m.ask)) : null,
+          ...paragraphs.map((text, index) => h('p', { className: 'mel-body', key: index }, linkedBody(m, text, hl, lang, onEvidence))),
           maxim ? h('div', { className: 'mel-maxim' },
             h('span', null, h('i', null, ORNAMENT[style] || '◈'), '「' + maxim.text + '」'),
             maxim.from ? h('small', null, '—— ' + maxim.from) : null) : null),
-        hasEvidence ? h('div', { className: 'mel-observation-foot' },
-          metaHint ? h('span', { className: 'mel-observation-meta' }, metaHint) : h('span'),
-          h('button', { type: 'button', className: 'mel-more', 'aria-haspopup': 'dialog', onClick: () => onEvidence(m) }, copy.evidence + ' →')) : null)
+        showAside ? h('aside', { className: 'mel-observation-aside' },
+          m.judgment ? h('section', { className: 'mel-verdict mel-verdict-judgment' },
+            h('h3', null, copy.judgment), h('p', null, m.judgment)) : null,
+          m.counterHypothesis ? h('section', { className: 'mel-verdict mel-verdict-counter' },
+            h('h3', null, copy.counter), h('p', null, m.counterHypothesis)) : null) : null,
+        expanded ? h(ObservationDetails, { m, t, copy, reportId, lang, focusWhere, pages, onPage, onClose }) : null)
     }
 
     // ---------- 分享明信片与导出核心实现 ----------
@@ -11323,7 +11356,52 @@ ${markup}
 
     function sourceLabel(source) { return ({ dsh: 'DSH', codex: 'Codex' })[source] || source }
 
-    function ReviewCards({ review, t, style, lang, platform = '', onDelete, tabs, history }) {
+    function readingProgressView(job, t) {
+      const reading = job?.reading
+      const done = Math.max(0, Number(reading?.done) || 0)
+      const total = Number(reading?.total) || 0
+      const phase = reading?.phase
+      const line = !reading ? ''
+        : phase === 'scanning' ? t('readingScanning')
+        : phase === 'digesting' ? t('readingDigesting')
+        : total > 0 ? t('readingProgress', { done: Math.min(done, total), total })
+        : ''
+      return {
+        line,
+        sources: reading && Array.isArray(reading.sources) && reading.sources.length > 1
+          ? reading.sources.map(item => `${sourceLabel(item.source)} ${Number(item.done) || 0} / ${Number(item.total) || 0}`).join(' · ')
+          : '',
+      }
+    }
+
+    function magpieStageView(job, t) {
+      const labels = {
+        connecting: 'stageConnecting', stage1: 'stageSource', organizing: 'stageOrganizing',
+        synthesizing: 'stageSynthesizing', polishing: 'stagePolishing', saving: 'stageSaving',
+      }
+      const key = labels[job?.stage]
+      return key ? t(key) : ''
+    }
+
+    function magpieSourceView(job, t) {
+      const statuses = job?.sourcesStatus
+      if (!statuses || typeof statuses !== 'object') return []
+      const stages = {
+        connecting: 'sourceConnecting', discovering: 'sourceDiscovering', reviewing: 'sourceReading',
+        verified: 'sourceVerifying', done: 'sourceDone', failed: 'sourceFailed',
+      }
+      return Object.entries(statuses).map(([source, item]) => {
+        const done = item?.state === 'completed' || item?.stage === 'done'
+        const failed = item?.state === 'failed' || item?.stage === 'failed'
+        const state = failed ? 'failed' : done ? 'done' : item?.stage === 'discovering' ? 'queued' : 'running'
+        return {
+          key: source, label: sourceLabel(source), state,
+          status: t(stages[item?.stage] || (failed ? 'sourceFailed' : done ? 'sourceDone' : 'sourceConnecting')),
+        }
+      })
+    }
+
+    function ReviewCards({ review, t, style, lang, platform = '', onDelete, tabs, history, windowDrag = false }) {
       if (!review) return null
       const meta = review.meta || {}
       const copy = reviewCopy(lang)
@@ -11352,13 +11430,28 @@ ${markup}
 
       const [fx, setFx] = useState({ d: "", n: 0, dir: "r" })
       const [sealTap, setSealTap] = useState(0)
-      const [evidenceCard, setEvidenceCard] = useState(null)
+      const visible = groups[tab]
+      const [expandedCard, setExpandedCard] = useState(null)
       const [sealed, setSealed] = useState(true)
       useEffect(() => {
         setTab(first)
         setSealed(true)
-        setEvidenceCard(null)
+        setExpandedCard(null)
       }, [meta.id])
+      useEffect(() => {
+        if (!expandedCard?.m) return
+        const onKey = e => {
+          if (!e || e.defaultPrevented) return
+          if (e.key === 'Escape') { setExpandedCard(null); return }
+          if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
+              e.target?.isContentEditable || e.target?.matches?.('input,textarea,select')) return
+          const idx = visible.indexOf(expandedCard.m)
+          const next = visible[idx + (e.key === 'ArrowRight' ? 1 : -1)]
+          if (idx >= 0 && next) { e.preventDefault(); setExpandedCard({ m: next }) }
+        }
+        document.addEventListener('keydown', onKey)
+        return () => document.removeEventListener('keydown', onKey)
+      }, [expandedCard, tab])
       const [copied, setCopied] = useState(false)
       const scopeRef = useRef(null)
       const jump = (id, pulse = false) => {
@@ -11378,7 +11471,7 @@ ${markup}
         setFx({ d, n: fx.n + 1, dir })
         if (d !== tab) setSealed(true)
         setTab(d)
-        setEvidenceCard(null)
+        setExpandedCard(null)
         setCopied(false)
       }
       const dc = d => `var(--d${d})`
@@ -11443,15 +11536,24 @@ ${markup}
         panel = h("div", { id: `mel-panel-${tab}`, role: "tabpanel", "aria-labelledby": `mel-tab-${tab}`, className: "mel-card mel-empty" }, t(`empty${tab}`))
       } else {
         panel = h("div", { id: `mel-panel-${tab}`, role: "tabpanel", "aria-labelledby": `mel-tab-${tab}` },
-          h('div', { className: 'mel-bento' }, ...groups[tab].map((m, i, cards) => h(Mirror, {
-            m, idx: i, seed, region, lang, style, t, reportId: meta.id, modern, onEvidence: setEvidenceCard,
-            cardId: `mel-observation-${tab}-${i}`, key: i,
-            position: i === 0 ? 'lead' : cards.length % 2 === 0 && i === cards.length - 1 ? 'tail' : 'regular',
-          }))))
+          h('div', { className: 'mel-bento' }, ...groups[tab].map((m, i, cards) => {
+            const basePosition = i === 0 ? 'lead' : cards.length % 2 === 0 && i === cards.length - 1 ? 'tail' : 'regular'
+            const position = (m.judgment || m.counterHypothesis) ? basePosition : 'regular'
+            const expanded = expandedCard?.m === m
+            return h(Mirror, {
+              m, idx: i, seed, region, lang, style, t, reportId: meta.id, modern,
+              onEvidence: (card, focusWhere) => setExpandedCard({ m: card, focusWhere }),
+              onToggle: card => setExpandedCard(prev => prev?.m === card ? null : { m: card }),
+              expanded, focusWhere: expanded ? expandedCard.focusWhere : undefined,
+              pages: visible, onPage: card => setExpandedCard({ m: card }),
+              onClose: () => setExpandedCard(null),
+              cardId: `mel-observation-${tab}-${i}`, key: i, position,
+            })
+          })))
       }
 
       const extras = []
-      if (tab !== "I" && meta.toolbox && meta.toolbox.caps) extras.push(h(ToolboxCard, { tb: meta.toolbox, t, key: "toolbox" }))
+      const toolboxCard = tab !== "I" && meta.toolbox && meta.toolbox.caps ? h(ToolboxCard, { tb: meta.toolbox, t, key: "toolbox" }) : null
       const privateClosed = tab === 'I' && sealed
       const directionNames = (REVIEW_DIRECTIONS[lang] || REVIEW_DIRECTIONS.en)[DOMAINS.indexOf(tab)].split('|')
       const methodBank = DIRECTION_METHODS[lang === 'zh' ? 'zh' : 'en']
@@ -11565,9 +11667,9 @@ ${markup}
       const sample = meta.stats?.sampledSessions ?? meta.stats?.used
       const total = meta.stats?.withUserInput
       return h(React.Fragment, null,
-        h('header', { className: 'mel-review-top' }, tabs,
+        h('header', { className: 'mel-review-top', ...(windowDrag ? { 'data-window-drag': true } : {}) }, tabs,
           h('div', { className: 'mel-review-actions' }, history,
-            h('button', { type: 'button', className: 'mel-btn mel-share-quiet', onClick: () => { setSealed(true); setEvidenceCard(null); setShareOpen(true) } }, '✦ ' + (lang === 'zh' ? '分享与导出' : t('sharePostcardBtn'))))),
+            h('button', { type: 'button', className: 'mel-btn mel-share-quiet', onClick: () => { setSealed(true); setExpandedCard(null); setShareOpen(true) } }, '✦ ' + (lang === 'zh' ? '分享与导出' : t('sharePostcardBtn'))))),
         h('section', { className: 'mel-card mel-cover mel-cover-v2' },
           h(Emblem, { style, term: t('__term') }),
           h('div', { className: 'mel-kicker' }, coverRange),
@@ -11584,6 +11686,7 @@ ${markup}
         h('div', { key: `p${tab}${fx.n}`, className: 'mel-panel', 'data-dir': fx.dir, style: { '--dc': dc(tab) } }, panel,
           tab === 'I' && !sealed && letter ? h('p', { className: 'mel-card mel-legacy-markdown' }, letter) : null, ...extras),
         intentExperiment, domainQuestion, recentUpdate, codaBlock,
+        toolboxCard,
         h('details', { id: 'mel-review-scope', ref: scopeRef, className: 'mel-card mel-scope-details' },
           h('summary', null, t('coverScope')),
           meta.range ? h('p', null, meta.range) : null,
@@ -11598,7 +11701,6 @@ ${markup}
           meta.failedSources?.length ? h('p', null, (lang === 'zh' ? '本次未能读取 · ' : 'Unavailable for this review · ') + meta.failedSources.map(item => sourceLabel(item.source)).join(' / ')) : null,
           meta.summaryProviderUnavailable ? h('p', null, lang === 'zh' ? '所选汇总供应商暂不可用，已保留来源 Agent 生成的复盘。' : 'The selected summary provider was unavailable. This review retains the source-agent findings.') : null) : null,
         h('div', { className: 'mel-foot' }, deleteControl),
-        evidenceCard ? h(EvidenceDrawer, { m: evidenceCard, t, copy, lang, reportId: meta.id, onClose: () => setEvidenceCard(null) }) : null,
         shareOpen ? h(ShareDrawer, { review, t, style, lang, platform, hideProjects, onToggleHideProjects: setHideProjects, onClose: () => setShareOpen(false) }) : null)
     }
 
@@ -11660,6 +11762,17 @@ ${markup}
           h('p', { role: 'status' }, copyStatus === request
             ? (isZh ? '已复制，可到支持联网的 AI 对话发送。' : 'Copied. Paste into an AI chat with web search.')
             : (isZh ? '也可以直接选中上面的请求。' : 'You can also select the request above.'))) : null)
+    }
+
+    // 保留全部声音，只调整展示频率，让 AI 与朋友在画面里约各占一半。
+    function balanceVoiceKinds(pool) {
+      const isAi = v => !v.kind || /^AI/i.test(v.kind)
+      const ai = pool.filter(isAi)
+      const friends = pool.filter(v => !isAi(v))
+      if (!ai.length || !friends.length) return pool.slice()
+      const target = Math.max(ai.length, friends.length)
+      const fill = list => Array.from({ length: target }, (_, i) => list[i % list.length])
+      return [...fill(ai), ...fill(friends)]
     }
 
     // ---------- 主面板 ----------
@@ -12121,57 +12234,82 @@ ${markup}
       }
 
       function civilizationDialSvg(style) {
-        const ring = (r, dash = '') => `<circle cx="0" cy="0" r="${r}" fill="none" stroke="var(--ac)" stroke-width="1"${dash ? ` stroke-dasharray="${dash}"` : ''} opacity="0.34"/>`
-        const ticks12 = (r1, r2) => Array.from({ length: 12 }, (_, i) => {
-          const a = (i * 30 - 90) * Math.PI / 180
-          return `<line x1="${(Math.cos(a) * r1).toFixed(1)}" y1="${(Math.sin(a) * r1).toFixed(1)}" x2="${(Math.cos(a) * r2).toFixed(1)}" y2="${(Math.sin(a) * r2).toFixed(1)}" stroke="var(--ac)" stroke-width="1" opacity="0.48"/>`
-        }).join('')
+        const ring = (r, dash = '', width = 1, opacity = 0.34) =>
+          `<circle cx="0" cy="0" r="${r}" fill="none" stroke="var(--ac)" stroke-width="${width}"${dash ? ` stroke-dasharray="${dash}"` : ''} opacity="${opacity}"/>`
+        const tick = (deg, r1, r2, width = 1, opacity = 0.42) => {
+          const a = (deg - 90) * Math.PI / 180
+          return `<line x1="${(Math.cos(a) * r1).toFixed(1)}" y1="${(Math.sin(a) * r1).toFixed(1)}" x2="${(Math.cos(a) * r2).toFixed(1)}" y2="${(Math.sin(a) * r2).toFixed(1)}" stroke="var(--ac)" stroke-width="${width}" opacity="${opacity}"/>`
+        }
+        const ticks = (count, r1, r2, width = 0.7, opacity = 0.28, from = 0) =>
+          Array.from({ length: count }, (_, i) => tick(from + i * 360 / count, r1, r2, width, opacity)).join('')
         const labels12 = (arr, r, size = 10) => arr.map((txt, i) => {
           const a = (i * 30 - 90) * Math.PI / 180
-          return `<text x="${(Math.cos(a) * r).toFixed(1)}" y="${(Math.sin(a) * r).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${size}" fill="var(--ac)" opacity="0.72" font-family="var(--font-display)">${txt}</text>`
+          return `<text x="${(Math.cos(a) * r).toFixed(1)}" y="${(Math.sin(a) * r).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${size}" fill="var(--ac)" opacity="0.84" font-family="var(--font-display)">${txt}</text>`
         }).join('')
+        const dots = (count, r, size = 1.2, opacity = 0.4, from = 0) =>
+          Array.from({ length: count }, (_, i) => {
+            const a = (from + i * 360 / count - 90) * Math.PI / 180
+            return `<circle cx="${(Math.cos(a) * r).toFixed(1)}" cy="${(Math.sin(a) * r).toFixed(1)}" r="${size}" fill="var(--ac)" opacity="${opacity}"/>`
+          }).join('')
+        const diamonds = (degs, r, size = 2.4, opacity = 0.6) => degs.map(deg =>
+          `<path d="M0 ${-r - size} L${size} ${-r} L0 ${-r + size} L${-size} ${-r} Z" fill="var(--ac)" opacity="${opacity}" transform="rotate(${deg})"/>`).join('')
+        const halo = ring(124, '.7 3.6', 1.15, 0.26)
+        const starLine = (deg, r1, r2, width = 0.8, opacity = 0.3) => tick(deg, r1, r2, width, opacity)
 
         if (style === 'chinese') {
           const zhi = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥']
-          const clouds = [0, 90, 180, 270].map(deg => `<path d="M-12,-116 Q-6,-124 0,-116 Q6,-124 12,-116" fill="none" stroke="var(--ac)" stroke-width="1.1" opacity="0.45" transform="rotate(${deg})"/>`).join('')
-          return ring(118) + ring(96, '3 4') + ring(70) + ticks12(96, 104) + labels12(zhi, 83, 10.5) + clouds
+          const clouds = [0, 90, 180, 270].map(deg => `<g transform="rotate(${deg})"><path d="M-12,-116 Q-6,-124 0,-116 Q6,-124 12,-116" fill="none" stroke="var(--ac)" stroke-width="1.1" opacity="0.46"/><path d="M-7,-127 Q-3,-133 2,-128" fill="none" stroke="var(--ac)" stroke-width="0.9" opacity="0.3"/></g>`).join('')
+          return halo + ring(118, '', 1.15, 0.4) + ring(108, '1 5', 0.85, 0.4) + ring(96, '3 4') + ring(70) + ring(62, '1 3', 0.8, 0.22)
+            + ticks(24, 108, 114, 0.65, 0.3) + ticks(12, 96, 104, 1, 0.5)
+            + labels12(zhi, 83, 10.5) + clouds + diamonds([0, 90, 180, 270], 119, 2.1, 0.55)
         }
         if (style === 'greek') {
           const gr = ['Αʹ','Βʹ','Γʹ','Δʹ','Εʹ','Ϛʹ','Ζʹ','Ηʹ','Θʹ','Ιʹ','ΙΑʹ','ΙΒʹ']
-          return ring(118) + ring(92) + `<circle cx="0" cy="-14" r="68" fill="none" stroke="var(--ac)" stroke-width="1" stroke-dasharray="2 3" opacity="0.42"/>` +
-            `<line x1="-112" y1="0" x2="112" y2="0" stroke="var(--ac)" stroke-width="0.8" opacity="0.24"/>` +
-            `<line x1="0" y1="-112" x2="0" y2="112" stroke="var(--ac)" stroke-width="0.8" opacity="0.24"/>` +
-            ticks12(92, 100) + labels12(gr, 107, 8.5)
+          return halo + ring(118) + ring(109, '1 5', 0.8, 0.36) + ring(92) + ring(72, '2 4', 1, 0.38)
+            + `<line x1="-112" y1="0" x2="112" y2="0" stroke="var(--ac)" stroke-width="0.8" opacity="0.2"/>`
+            + `<line x1="0" y1="-112" x2="0" y2="112" stroke="var(--ac)" stroke-width="0.8" opacity="0.2"/>`
+            + ticks(12, 92, 100, 1, 0.5) + ticks(36, 111, 116, 0.55, 0.24)
+            + labels12(gr, 105.5, 8.7) + diamonds([0, 90, 180, 270], 113, 2, 0.55)
         }
         if (style === 'babylonian') {
-          const rays = Array.from({ length: 8 }, (_, i) => {
-            const a = i * 45 * Math.PI / 180
-            return `<line x1="${(Math.cos(a) * 58).toFixed(1)}" y1="${(Math.sin(a) * 58).toFixed(1)}" x2="${(Math.cos(a) * 116).toFixed(1)}" y2="${(Math.sin(a) * 116).toFixed(1)}" stroke="var(--ac)" stroke-width="1.1" opacity="0.34"/>`
-          }).join('')
+          const rays = Array.from({ length: 8 }, (_, i) => tick(i * 45, 58, 112, 1.1, 0.3)).join('')
           const marks = ['▾','▾▾','▾▾▾','▾','▾▾','▾▾▾','▾','▾▾','▾▾▾','▾','▾▾','▾▾▾']
-          return ring(118, '6 3') + ring(88) + ring(58) + rays + labels12(marks, 103, 9)
+          return halo + ring(118, '6 3') + ring(106, '1 5', 0.8, 0.34) + ring(88) + ring(58) + ring(44, '1 4', 0.8, 0.28)
+            + rays + ticks(12, 88, 98, 1, 0.5) + ticks(36, 109, 115, 0.55, 0.22)
+            + labels12(marks, 101.5, 9) + diamonds([0, 45, 90, 135, 180, 225, 270, 315], 112, 1.8, 0.42)
         }
         if (style === 'indian') {
-          const petals = Array.from({ length: 12 }, (_, i) => `<path d="M0,-92 Q12,-108 0,-120 Q-12,-108 0,-92" fill="none" stroke="var(--ac)" stroke-width="1" opacity="0.42" transform="rotate(${i * 30})"/>`).join('')
+          const petals = Array.from({ length: 12 }, (_, i) => `<g transform="rotate(${i * 30})"><path d="M0,-92 Q12,-108 0,-120 Q-12,-108 0,-92" fill="none" stroke="var(--ac)" stroke-width="1" opacity="0.42"/><circle cx="0" cy="-121" r="1.4" fill="var(--ac)" opacity="0.46"/></g>`).join('')
+          const innerPetals = Array.from({ length: 12 }, (_, i) => `<path d="M0,-58 Q4,-64 0,-71 Q-4,-64 0,-58" fill="none" stroke="var(--ac)" stroke-width="0.8" opacity="0.28" transform="rotate(${i * 30 + 15})"/>`).join('')
           const dev = ['१','२','३','४','५','६','७','८','९','१०','११','१२']
-          return ring(92) + ring(66) + petals + ticks12(66, 92) + labels12(dev, 79, 9.5)
+          return halo + ring(92) + ring(66) + ring(118, '1 5', 0.7, 0.2)
+            + petals + innerPetals + ticks(12, 66, 92, 0.8, 0.25) + ticks(24, 86, 92, 0.5, 0.22)
+            + labels12(dev, 81, 9.4) + dots(24, 100, 0.9, 0.3, 7.5)
         }
         if (style === 'egyptian') {
-          const wings = `<path d="M-92,-24 Q-52,-54 0,-48 Q52,-54 92,-24" fill="none" stroke="var(--ac)" stroke-width="1.2" opacity="0.45"/><path d="M-86,28 Q-44,58 0,50 Q44,58 86,28" fill="none" stroke="var(--ac)" stroke-width="1" stroke-dasharray="4 3" opacity="0.32"/>`
+          const wings = `<path d="M-92,-24 Q-52,-54 0,-48 Q52,-54 92,-24" fill="none" stroke="var(--ac)" stroke-width="1.2" opacity="0.46"/><path d="M-82,-13 Q-44,-34 0,-32 Q44,-34 82,-13" fill="none" stroke="var(--ac)" stroke-width="0.8" opacity="0.3"/><path d="M-86,28 Q-44,58 0,50 Q44,58 86,28" fill="none" stroke="var(--ac)" stroke-width="1" stroke-dasharray="4 3" opacity="0.34"/><path d="M-78,18 Q-40,38 0,36 Q40,38 78,18" fill="none" stroke="var(--ac)" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.25"/>`
           const bars = ['❘','❘❘','❘❘❘','❘','❘❘','❘❘❘','❘','❘❘','❘❘❘','❘','❘❘','❘❘❘']
-          return ring(118) + ring(94) + ring(64) + wings + ticks12(94, 102) + labels12(bars, 107, 9)
+          return halo + ring(118) + ring(104, '1 5', 0.8, 0.32) + ring(94) + ring(64) + ring(56, '1 4', 0.8, 0.25)
+            + wings + ticks(12, 94, 101, 1, 0.5) + ticks(36, 109, 115, 0.55, 0.22)
+            + labels12(bars, 107, 9) + diamonds([0, 90, 180, 270], 112, 1.9, 0.42)
         }
         if (style === 'roman') {
           const rom = ['Ⅻ','Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ','Ⅸ','Ⅹ','Ⅺ']
-          const gnomon = `<line x1="0" y1="0" x2="54" y2="-72" stroke="var(--ac)" stroke-width="1.4" opacity="0.5"/>`
-          return ring(118) + ring(92) + ring(66, '2 4') + ticks12(92, 98) + labels12(rom, 105, 9.5) + gnomon
+          const gnomon = `<line x1="0" y1="0" x2="54" y2="-72" stroke="var(--ac)" stroke-width="1.3" opacity="0.48"/>`
+          const rose = [[0,-52,0,-34],[90,-52,90,-34],[180,-52,180,-34],[270,-52,270,-34]].map(([d,r1,,r2]) => starLine(d,r1,r2,0.8,0.26)).join('')
+            + [45,135,225,315].map(d => starLine(d,34,48,0.6,0.22)).join('')
+          return halo + ring(118) + ring(108, '1 5', 0.8, 0.32) + ring(92) + ring(66, '2 4') + ring(72, '1 5', 0.6, 0.2)
+            + ticks(12, 92, 99, 1, 0.5) + ticks(36, 111, 116, 0.55, 0.22)
+            + labels12(rom, 105.5, 9.3) + gnomon + rose + dots(12, 99.5, 0.85, 0.34)
         }
         if (style === 'maya') {
           const glyphs = ['•','••','•••','••••','—','•—','••—','•••—','••••—','═','•═','••═']
-          const steps = Array.from({ length: 12 }, (_, i) => `<path d="M-10,-116 H-4 V-122 H4 V-116 H10" fill="none" stroke="var(--ac)" stroke-width="1" opacity="0.4" transform="rotate(${i * 30})"/>`).join('')
-          return ring(116) + ring(88) + ring(64) + steps + labels12(glyphs, 101, 8.5)
+          const steps = Array.from({ length: 12 }, (_, i) => `<path d="M-10,-116 H-4 V-122 H4 V-116 H10" fill="none" stroke="var(--ac)" stroke-width="1" opacity="0.42" transform="rotate(${i * 30})"/>`).join('')
+          return halo + ring(116) + ring(104, '1 4', 0.8, 0.34) + ring(88) + ring(64) + ring(56, '1 4', 0.8, 0.24)
+            + steps + ticks(12, 88, 96, 1, 0.46) + ticks(24, 99, 104, 0.5, 0.22)
+            + labels12(glyphs, 101, 8.5) + dots(12, 76, 1.1, 0.36) + diamonds([0, 45, 90, 135, 180, 225, 270, 315], 109, 1.6, 0.35)
         }
-        // inca: 因蒂太阳金盘与奇普结绳圆点
+        // inca: 因蒂太阳金盘、太阳芒与奇普结绳圆点
         const sunRays = Array.from({ length: 16 }, (_, i) => {
           const a = i * 22.5 * Math.PI / 180
           const r2 = i % 2 === 0 ? 120 : 108
@@ -12181,10 +12319,10 @@ ${markup}
           const a = (i * 30 - 90) * Math.PI / 180
           return `<circle cx="${(Math.cos(a) * 78).toFixed(1)}" cy="${(Math.sin(a) * 78).toFixed(1)}" r="2.2" fill="var(--ac)" opacity="0.6"/>`
         }).join('')
-        return ring(90) + ring(66) + sunRays + knots
+        const chakana = Array.from({ length: 4 }, (_, i) => `<path d="M0,-118 h4 v5 h5 v4 h-5 v5 h-4 v-5 h-5 v-4 h5 z" fill="var(--ac)" opacity="0.34" transform="rotate(${i * 90})"/>`).join('')
+        return halo + ring(90) + ring(66) + ring(54, '1 4', 0.8, 0.26) + sunRays + knots + dots(16, 96, 1.1, 0.3, 11.25) + chakana
       }
-
-      function TimeSpaceStage({ job, style, lang, model, rangeSummary, nums, t, error, errorDetail, errorText, handleRetry, resolvePartial, interrupt, cancelling }) {
+      function TimeSpaceStage({ job, style, lang, model, edition = '', rangeSummary, nums, t, error, errorDetail, errorText, handleRetry, resolvePartial, interrupt, cancelling }) {
         const js = job?.state || 'reading'
         const order = ['reading', 'writing', 'saving']
         const at = Math.max(0, order.indexOf(js))
@@ -12248,6 +12386,11 @@ ${markup}
             ? `${job.stats.withUserInput} 段对话 · ${job.stats.userMessages || 0} 句你的话`
             : `${job.stats.withUserInput} sessions · ${job.stats.userMessages || 0} messages`)
           : ''
+        const readingView = readingProgressView(job, t)
+        const readingLine = readingView.line
+        const readingSources = readingView.sources
+        const stageLine = edition === 'Magpie' ? magpieStageView(job, t) : ''
+        const sourceView = edition === 'Magpie' ? magpieSourceView(job, t) : []
 
         return h('div', { className: 'mel-timespace' },
           h('div', { className: 'mel-ts-stage', 'aria-hidden': true },
@@ -12270,6 +12413,12 @@ ${markup}
                     js === 'reading' ? String(displayYear) : (job?.progress?.total ? `${job.progress.done || 0} / ${job.progress.total}` : String(targetYear))))),
           h('p', { className: 'mel-ts-phase', role: 'status' }, phaseLabel),
           statsLine ? h('p', { className: 'mel-ts-stats' }, statsLine) : null,
+          readingLine ? h('p', { className: 'mel-ts-stats mel-ts-reading' }, readingLine) : null,
+          readingSources ? h('p', { className: 'mel-ts-stats mel-ts-sources' }, readingSources) : null,
+          stageLine ? h('p', { className: 'mel-ts-stats mel-ts-substage' }, stageLine) : null,
+          sourceView.length ? h('ul', { className: 'mel-ts-source-chips' }, ...sourceView.map(item => h('li', {
+            key: item.key, 'data-s': item.state,
+          }, h('span', { className: 'mel-source-dot', 'aria-hidden': true }), `${item.label} · ${item.status}`))) : null,
           h('ul', { className: 'mel-ts-steps' }, ...[t('run1'), t('run2', { model: model || '' }), t('run3')].map((label, i) =>
             h('li', { key: i, 'data-s': i < at ? 'done' : i === at ? 'now' : 'todo' }, (i < at ? '✓ ' : (nums[i] || (i + 1)) + ' ') + label))),
           (js === 'reading' || js === 'writing' || js === 'saving')
@@ -12411,17 +12560,7 @@ ${markup}
         const [from, setFrom] = useState(`${defaultYear}-01-01`)
         const [to, setTo] = useState(todayText())
         const [showAdv, setShowAdv] = useState(false)
-        const [customVoices, setCustomVoices] = useState(() => {
-          try {
-            const s = localStorage.getItem('melete_custom_voices')
-            return s ? JSON.parse(s) : []
-          } catch {
-            return []
-          }
-        })
         const [activeVoice, setActiveVoice] = useState(null)
-        const [showAddVoice, setShowAddVoice] = useState(false)
-        const [newVoice, setNewVoice] = useState({ name: '', kind: 'AI 对话', excerpt: '', full: '', note: '' })
         const [showIntention, setShowIntention] = useState(false)
         const [doc, setDoc] = useState('')
         const [notice, setNotice] = useState('')
@@ -12578,7 +12717,7 @@ ${markup}
             } finally {
               inFlight = false
             }
-          }, 2000)
+          }, 400)
           return () => {
             alive = false
             clearInterval(timer)
@@ -12681,6 +12820,7 @@ ${markup}
         }
         const errorText = code => (['no-records', 'no-model', 'empty-review', 'bad-output', 'busy', 'bad-range', 'network-error'].includes(code) ? t(`error.${code}`) : t('error.generic', { msg: code }))
         const isMagpie = state?.edition === 'Magpie'
+        const canDragWindow = Boolean(state) && state.edition !== 'Antigravity' && state.edition !== 'Magpie'
         const selectedSources = settings.agents || []
         const hasSelectedSource = state?.agents?.some(agent => agent.available && selectedSources.includes(agent.id))
         const providerModel = state?.providers?.find(provider => provider.id === settings.provider)
@@ -12733,7 +12873,7 @@ ${markup}
           body = h('p', { className: 'mel-sub' }, t('loading'))
         } else if (view === 'running') {
           body = h(TimeSpaceStage, {
-            job: state?.job, style, lang, model, rangeSummary, nums, t, error, errorDetail, errorText, handleRetry, resolvePartial, interrupt, cancelling,
+            job: state?.job, style, lang, model, edition: state?.edition, rangeSummary, nums, t, error, errorDetail, errorText, handleRetry, resolvePartial, interrupt, cancelling,
           })
         } else if (view === 'cards') {
           const history = review && state?.reviews?.length ? h('select', {
@@ -12757,7 +12897,7 @@ ${markup}
                     ]
                   })(),
                   h('button', { type: 'button', className: 'mel-btn', onClick: () => { if (window.confirm(t('deleteThisPrompt'))) removeCurrent() } }, t('deleteThis'))))
-            : h(ReviewCards, { review, t, style, lang, platform: state?.platform || '', onDelete: removeCurrent, tabs, history, key: review.meta?.id })
+            : h(ReviewCards, { review, t, style, lang, platform: state?.platform || '', onDelete: removeCurrent, tabs, history, windowDrag: canDragWindow, key: review.meta?.id })
           : h('div', { className: 'mel-card mel-empty' },
               h('p', { className: 'mel-sub', style: { margin: '8px 0 16px' } }, t('emptyReviewsHint')),
               h('button', { type: 'button', className: 'mel-btn', onClick: () => setView('home') }, t('navNew')))
@@ -12797,6 +12937,15 @@ ${markup}
                   : 'Random: 75% chance of picking among all eight civilizations and 25% matching your nearby civilization (determined locally by language and timezone, offline).') : null,
               settingsHint ? h('span', null) : null,
               settingsHint ? h('p', { className: 'mel-err', style: { margin: 0 } }, settingsHint) : null,
+              ...(state.edition === 'Antigravity' ? [
+                h('div', { className: 'mel-hr', key: 'temp-conversation-hr' }),
+                h('label', { key: 'temp-conversation-label' }, t('settingsTempConversation')),
+                h('div', { key: 'temp-conversation-control', style: { display: 'flex', flexDirection: 'column', gap: 6 } },
+                  sel(settings.tempConversationPolicy || 'delete', [
+                    ['delete', t('tempConvDelete')], ['archive', t('tempConvArchive')], ['keep', t('tempConvKeep')],
+                  ], v => saveSetting({ tempConversationPolicy: v })),
+                  h('p', { className: 'mel-sub', style: { margin: 0 } }, t('settingsTempConversationHint'))),
+              ] : []),
               h('div', { className: 'mel-hr' }),
               h('label', null, t('settingsPrivacy')), h('p', { className: 'mel-sub', style: { margin: 0 } }, t('privacyText')),
               h('label', null, t('settingsData')),
@@ -12856,7 +13005,7 @@ ${markup}
           body = h(UltraView, { t, lang, lastReview: review })
         } else {
           const chips = t('chips').split('|')
-          const allPeople = [...customVoices, ...INITIAL_VOICES]
+          const allPeople = INITIAL_VOICES
           const li = VOICE_LANGS.indexOf(String(lang || '').slice(0, 2))
           const vText = v => (li >= 0 && VOICE_I18N[`${v.id}|${v.q}`] ? VOICE_I18N[`${v.id}|${v.q}`][li] : v.full)
           const vTranslated = v => li >= 0 && Boolean(VOICE_I18N[`${v.id}|${v.q}`])
@@ -12867,16 +13016,30 @@ ${markup}
           // 用固定的种子洗牌（mulberry32），同一次浏览里顺序不变
           let sd = voiceSeed >>> 0
           const rnd = () => { sd = (sd + 0x6D2B79F5) >>> 0; let x = sd; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296 }
-          const pool = perPerson.flat()
+          const pool = balanceVoiceKinds(perPerson.flat())
           for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]] }
+          // 让左右两列各自在来源上交替，画面里的 AI 与朋友的卡片数始终接近 5:5。
+          const isAiVoice = v => !v.kind || /^AI/i.test(v.kind)
+          const aiTotal = pool.filter(isAiVoice).length
+          const alternateKinds = aiTotal > 0 && aiTotal * 2 === pool.length
+          const kindOrder = voiceSeed % 2 === 0 ? [false, true, true, false] : [true, false, false, true]
           // 卡片交替放进左右两列：左右相邻（前一张）和同列上下相邻（前两张）尽量不重复同一个人、同一个问题
           const allVoices = []
           const who = v => v.id || v.name
           while (pool.length) {
             const a = allVoices[allVoices.length - 1], b = allVoices[allVoices.length - 2]
             const fits = (v, strict) => (!a || who(v) !== who(a)) && (!b || who(v) !== who(b)) && (!strict || ((!a || v.q !== a.q) && (!b || v.q !== b.q)))
-            let k = pool.findIndex(v => fits(v, true))
-            if (k < 0) k = pool.findIndex(v => fits(v, false))
+            let k
+            if (alternateKinds) {
+              const wantAi = kindOrder[allVoices.length % 4]
+              const sameKind = v => isAiVoice(v) === wantAi
+              k = pool.findIndex(v => sameKind(v) && fits(v, true))
+              if (k < 0) k = pool.findIndex(v => sameKind(v) && fits(v, false))
+              if (k < 0) k = pool.findIndex(sameKind)
+            } else {
+              k = pool.findIndex(v => fits(v, true))
+              if (k < 0) k = pool.findIndex(v => fits(v, false))
+            }
             if (k < 0) k = 0
             allVoices.push(pool.splice(k, 1)[0])
           }
@@ -12950,7 +13113,7 @@ ${markup}
                   onClick: () => { setShowRangePop(v => !v); setShowModelPop(false) },
                 },
                   h('span', { className: 'mel-cap-dot', 'aria-hidden': true }),
-                  h('span', null, rangeSummary),
+                  h('span', { className: 'mel-cap-label' }, rangeSummary),
                   h('span', { className: 'mel-cap-caret', 'aria-hidden': true }, showRangePop ? '▴' : '▾')),
                 showRangePop ? h('div', { className: 'mel-capsule-pop' },
                   h('div', { className: 'mel-range-seg' },
@@ -13007,7 +13170,7 @@ ${markup}
                     setShowRangePop(false)
                   },
                 },
-                  h('span', null, `${availableSourceLabel} · ${model || t('homeNoModel')}`),
+                  h('span', { className: 'mel-cap-label' }, `${availableSourceLabel} · ${model || t('homeNoModel')}`),
                   h('span', { className: 'mel-cap-action' }, isZh ? '换模型' : 'Switch'),
                   h('span', { className: 'mel-cap-caret', 'aria-hidden': true }, showModelPop ? '▴' : '▾')),
                 showModelPop ? h('div', { className: 'mel-capsule-pop' },
@@ -13074,17 +13237,7 @@ ${markup}
               h(LockIcon),
               h('span', null, t('privacyNote', { model: model || '—' }))))
 
-          const rightPanel = h('div', { className: 'mel-home-right' },
-            h('div', { className: 'mel-voices-head' },
-              h('div', null,
-                h('h2', null, t('voicesTitle')),
-                h('p', null, t('voicesSub', { n: allPeople.length }))),
-              h('button', {
-                type: 'button',
-                className: 'mel-btn',
-                style: { fontSize: 12, padding: '5px 12px', border: '1px solid var(--border-subtle)' },
-                onClick: () => setShowAddVoice(true),
-              }, t('voicesAdd'))),
+          const rightPanel = h('div', { className: 'mel-home-right', role: 'region', 'aria-label': t('voicesTitle') },
             h('div', { className: 'mel-waterfall-window' },
               h('div', { className: 'mel-waterfall-cols' },
                 // 滚动速度按卡片数量算：每张卡片约 11 秒，不会因为卡片多了就变快
@@ -13114,90 +13267,13 @@ ${markup}
               mTranslated ? ` ${t('voicesTranslated')}` : null,
               h('span', { style: { display: 'block', marginTop: 4, color: 'var(--t3)' } }, activeVoice.date || '2026.11.08')))) : null
 
-        const addVoiceModal = showAddVoice ? h('div', { className: 'mel-modal-backdrop', onClick: () => setShowAddVoice(false) },
-          h('div', { className: 'mel-modal-box', onClick: e => e.stopPropagation() },
-            h('div', { className: 'mel-modal-head' },
-              h('h2', { style: { margin: 0, fontSize: 18, fontWeight: 500 } }, t('voicesFormTitle')),
-              h('button', { type: 'button', className: 'mel-modal-close', onClick: () => setShowAddVoice(false), 'aria-label': t('voicesClose') }, '×')),
-            h('div', { className: 'mel-form-group' },
-              h('label', null, t('voicesFormName')),
-              h('input', {
-                type: 'text',
-                placeholder: t('voicesFormNamePh'),
-                value: newVoice.name,
-                onChange: e => setNewVoice({ ...newVoice, name: e.target.value }),
-              })),
-            h('div', { className: 'mel-form-group' },
-              h('label', null, t('voicesFormKind')),
-              h('input', {
-                type: 'text',
-                placeholder: t('voicesFormKindPh'),
-                value: newVoice.kind,
-                onChange: e => setNewVoice({ ...newVoice, kind: e.target.value }),
-              })),
-            h('div', { className: 'mel-form-group' },
-              h('label', null, t('voicesFormExcerpt')),
-              h('textarea', {
-                style: { minHeight: 60 },
-                placeholder: t('voicesFormExcerptPh'),
-                value: newVoice.excerpt,
-                onChange: e => setNewVoice({ ...newVoice, excerpt: e.target.value }),
-              })),
-            h('div', { className: 'mel-form-group' },
-              h('label', null, t('voicesFormFull')),
-              h('textarea', {
-                style: { minHeight: 120 },
-                placeholder: t('voicesFormFullPh'),
-                value: newVoice.full,
-                onChange: e => setNewVoice({ ...newVoice, full: e.target.value }),
-              })),
-            h('div', { className: 'mel-form-group' },
-              h('label', null, t('voicesFormNote')),
-              h('input', {
-                type: 'text',
-                placeholder: t('voicesFormNotePh'),
-                value: newVoice.note,
-                onChange: e => setNewVoice({ ...newVoice, note: e.target.value }),
-              })),
-            h('div', { className: 'mel-voice-safety' },
-              h('p', null, t('voicesSafety')),
-              h('label', null,
-                h('input', { type: 'checkbox', checked: !!newVoice.ok, onChange: e => setNewVoice({ ...newVoice, ok: e.target.checked }) }),
-                t('voicesSafetyOk'))),
-            h('div', { className: 'mel-btns', style: { justifyContent: 'flex-end', marginTop: 12 } },
-              h('button', { type: 'button', className: 'mel-btn', onClick: () => setShowAddVoice(false) }, t('voicesCancel')),
-              h('button', {
-                type: 'button',
-                className: 'mel-btn mel-btn-primary',
-                style: { background: 'var(--ac)', color: '#fff', border: 'none' },
-                onClick: () => {
-                  if (!newVoice.name.trim() || !newVoice.excerpt.trim() || !newVoice.ok) return
-                  const card = {
-                    id: `custom-${Date.now()}`,
-                    name: newVoice.name.trim(),
-                    kind: newVoice.kind.trim() || '对话摘录',
-                    excerpt: newVoice.excerpt.trim(),
-                    full: (newVoice.full || newVoice.excerpt).trim(),
-                    note: newVoice.note.trim() || '用户添加的对话摘录',
-                    date: todayText(),
-                    isCustom: true,
-                  }
-                  const next = [card, ...customVoices]
-                  setCustomVoices(next)
-                  try { localStorage.setItem('melete_custom_voices', JSON.stringify(next)) } catch {}
-                  setNewVoice({ name: '', kind: 'AI 对话', excerpt: '', full: '', note: '', ok: false })
-                  setShowAddVoice(false)
-                },
-              }, t('voicesSave'))))) : null
-
         return h('div', { className: 'mel', 'data-style': style, 'data-w': wcls, ref: rootRef, lang },
           view === 'ultra' ? null : h(QuietBoundary, null, h(Backdrop, { style, interactiveLife: view === 'home', grow: view === 'cards', lang, showArch: true, timeWarp: view === 'running' })),
-          view === 'cards' && review && review.format !== 'markdown' ? null : h('div', { className: 'mel-navbar' }, tabs),
+          view === 'cards' && review && review.format !== 'markdown' ? null : h('div', { className: 'mel-navbar', ...(canDragWindow ? { 'data-window-drag': true } : {}) }, tabs),
           h('div', { className: view === 'home' ? 'mel-wrap mel-wrap-home' : view === 'cards' ? 'mel-wrap mel-wrap-review' : 'mel-wrap' },
             view === 'cards' || view === 'home' ? null : hero,
             body,
             voiceModal,
-            addVoiceModal,
             h('div', { className: 'mel-corner' }, t(`corner${style.charAt(0).toUpperCase()}${style.slice(1)}`))))
       }
     }

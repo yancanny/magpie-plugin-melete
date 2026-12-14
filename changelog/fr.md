@@ -1,6 +1,13 @@
 # Notes de version
-## [Unreleased]
+## 0.3.3 — 2026.12.15
 
+- Les cartes de bilan commencent maintenant par un jugement clair, pas par le résumé de l’événement ; l’événement concret devient la première phrase du corps. La carte s’ouvre sur place pour montrer la raison, les preuves et le détail. Le tiroir latéral, le nombre de sources, « À vérifier » et l’ornement latéral en croissant disparaissent.
+- La page d’accueil retire le titre « Voix » pour que les citations commencent plus haut ; « Outils et environnement » passe juste avant la couverture.
+- Les libellés et les critères de direction sont réécrits en langage clair (« Ce qui fonde le jugement » / « Autre explication »). Les instructions demandent une position impartiale mais explicite dès que les preuves suffisent, et désignent l’IA par le terme habituel de la langue de rédaction, sans « ça / elle ».
+- L’écran d’attente s’actualise toutes les 0,4 s, distingue le repérage de la lecture, affiche la phase de l’agent source et l’état de chaque source, et indique l’organisation, la synthèse, le peaufinage et l’enregistrement.
+- La section Voix de l’accueil mélange désormais presque à égalité cartes d’IA et d’amis. Le sous-titre et le formulaire d’ajout ont disparu, et les cartes occupent toute la hauteur disponible sur grand écran.
+- Les capsules de période et de modèle ont maintenant la même largeur, les boussoles des huit civilisations sont plus ornées, et dans DSH le glissement de la zone de titre supérieure déplace de nouveau la fenêtre.
+- Affiche la progression de lecture pendant que les enregistrements locaux sont lus. Le comptage reste local et n’ajoute aucun appel au modèle.
 - Les fournisseurs de plugins connectés issus de `plugin-providers.json` de Magpie sont désormais fusionnés avec `providers.json` dans la liste des fournisseurs de synthèse.
 
 ## 0.3.2 — 2026.12.12

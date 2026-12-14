@@ -1,6 +1,13 @@
 # Histórico de alterações
-## [Unreleased]
+## 0.3.3 — 2026.12.15
 
+- Os cartões de revisão agora começam por um julgamento claro, não pelo resumo do evento; o evento concreto virou a primeira frase do texto. O cartão se abre no próprio lugar e mostra por que acontece, as evidências e os detalhes. Saem o painel lateral, a contagem de fontes, «Conferir» e o ornamento lateral em meia-lua.
+- A página inicial retira o título «Vozes» para os cartões começarem mais acima; «Ferramentas e ambiente» fica logo antes do escopo.
+- Os rótulos e critérios de direção foram reescritos em linguagem simples («O que sustenta o julgamento» / «Outra explicação»). As instruções pedem uma posição imparcial, mas uma conclusão explícita quando a evidência basta, e chamar a IA pelo termo habitual do idioma de saída, sem «isso» para se referir a ela.
+- A tela de espera atualiza a cada 0,4 s, distingue verificação de leitura, mostra a fase atual do agente de origem e o estado de cada fonte, e indica organização, síntese, polimento e salvamento.
+- A seção Vozes da página inicial agora mistura cartões de IA e de amigos quase por igual. O subtítulo e o formulário de adicionar cartão foram removidos, e em telas largas os cartões ocupam toda a altura disponível.
+- As cápsulas de período e de modelo agora têm a mesma largura, as bússolas das oito civilizações ganharam mais detalhes, e no DSH voltou a ser possível mover a janela arrastando a área superior do título.
+- Mostra o progresso de leitura enquanto os registros locais são lidos. A contagem é feita no próprio computador e não adiciona chamadas ao modelo.
 - Os provedores de plugin autenticados do `plugin-providers.json` do Magpie agora são mesclados com `providers.json` na lista de provedores de resumo.
 
 ## 0.3.2 — 2026.12.12
