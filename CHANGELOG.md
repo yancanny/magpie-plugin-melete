@@ -1,4 +1,12 @@
 # Changelog
+## 0.3.5 — 2026.12.16
+
+- Progress now uses a green check for completed sources and a writing-pen cue for the active one. The setup area matches the selectors, expanded More fills the space beside it when one-column width allows, and the cross-card pager is gone.
+- Method cards give How to try the visual priority, include an example for judging the result, and no longer show time estimates.
+
+- Observation cards now show an evidence-based judgment above the original event and its analysis. Both titles are retained in saved reviews and exports.
+- The share panel now exports one long PNG, keeps evidence in the detailed HTML, and drops the contradictory privacy promise. Review cards show a short “View basis” link; Settings exposes share defaults. Your New World can follow a chosen review, save methods, and show model-suggested GitHub/community methods from that review.
+
 ## 0.3.4 — 2026.12.15
 
 - Fix the "view original context" button on a card evidence so it opens the matching passage, and restore the missing citation-link and page-turner styling in the public plugin builds.

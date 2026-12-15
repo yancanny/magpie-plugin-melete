@@ -11,17 +11,56 @@ import { fixtures, rawResult } from './fixtures.mjs';
 
 const delay = ms => new Promise(r => setTimeout(r, ms));
 
+test('share card data keeps both titles and the complete body in concise mode', async () => {
+  const bundle = await fs.readFile(new URL('../dist/client.js', import.meta.url), 'utf8');
+  const start = bundle.indexOf('const normalizeCard = (m, idx, prefix) =>');
+  const end = bundle.indexOf('const rawH =', start);
+  assert(start >= 0 && end > start);
+  const normalizeCard = runInNewContext(bundle.slice(start, end) + '\nnormalizeCard', {
+    clean: text => text.replace(/\s+/g, ' ').trim(),
+    concise: true,
+    isZh: true,
+    conciseSentence: text => text,
+    extractCardDate: () => '',
+    extractCardMoment: () => '',
+  });
+  const title = '重视验证边界的审慎型协作者';
+  const eventTitle = '先让 AI 核对出处';
+  const body = eventTitle + '\n\n证据边界确定后才采用建议。';
+  const card = normalizeCard({ title, eventTitle, body, shareLine: '等到证据再行动。' }, 0, 'H');
+  assert.equal(card.title, title);
+  assert.equal(card.eventTitle, eventTitle);
+  assert.equal(card.body, body);
+  assert.equal(card.previewBody, eventTitle + '\n\n等到证据再行动。');
+  const legacy = normalizeCard({ title: '先做核对', body: '旧卡正文。' }, 1, 'H');
+  assert.equal(legacy.body, '旧卡正文。');
+  assert.equal(Object.hasOwn(legacy, 'eventTitle'), false);
+});
+
 test('authenticated API, idempotent single jobs, highlights toggle, export and isolated deletion', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'melete-server-'));
   let app;
   try {
     const range = await fixtures(path.join(root, 'history'));
     let stage1Runs = 0, polishRuns = 0;
-    const runner = async ({ scope, allowHistoryTools }) => {
+    const repairs = [];
+    const runner = async ({ scope, allowHistoryTools, prompt }) => {
       if (allowHistoryTools) {
         stage1Runs++;
         await delay(40);
-        return { text: JSON.stringify(rawResult(scope)), runtime: 'test', sessionId: 'fixture-run' };
+        const raw = rawResult(scope);
+        raw.mirrors[0].title = raw.mirrors[0].eventTitle;
+        raw.mirrors.push({ ...raw.mirrors[0], title: '建议先核对出处', body: '失败卡的独立分析。' });
+        return { text: JSON.stringify(raw), runtime: 'test', sessionId: 'fixture-run' };
+      }
+      if (prompt.startsWith('[MELETE_CARD_TITLE_REPAIR]')) {
+        const card = JSON.parse(prompt.split('\n').at(-1));
+        repairs.push({ card, scope, allowHistoryTools });
+        return { text: JSON.stringify({
+          eventTitle: card.eventTitle,
+          title: card.body.includes('失败卡') ? '建议继续核对出处' : '高度重视证据边界的审慎型协作者',
+          body: '修正只能改标题字段。',
+        }) };
       }
       polishRuns++;
       return {
@@ -68,14 +107,24 @@ test('authenticated API, idempotent single jobs, highlights toggle, export and i
     assert.equal(j.state, 'completed');
     assert.equal(stage1Runs, 1);
     assert.equal(polishRuns, 1);
+    assert.equal(repairs.length, 2);
+    assert(repairs.every(r => r.scope === null && r.allowHistoryTools === false));
+    assert.doesNotMatch(repairs[0].card.body, /失败卡/);
+    assert.equal(repairs[1].card.body, '失败卡的独立分析。');
 
     const r = await (await call('review?id=' + j.reviewId)).json();
+    assert.equal(r.mirrors.length, 1);
+    assert.equal(r.meta.removedObservations, 1);
+    assert.equal(r.mirrors[0].title, '高度重视证据边界的审慎型协作者');
+    assert.equal(r.mirrors[0].eventTitle, '动手前先要求核对出处');
+    assert.equal(r.mirrors[0].body, r.mirrors[0].eventTitle + '\n\n' + repairs[0].card.body);
     assert.equal(r.mirrors[0].evidence[0].verified, true);
     assert.equal(r.mirrors[0].highlight, '把核对边界立起来');
     assert.equal(r.mirrors[0].maxim.from, 'Melete · V1');
 
     const ex = await (await call('export?id=' + j.reviewId)).json();
     assert(ex.html.includes('Melete'));
+    assert.match(ex.html, /<h3>高度重视证据边界的审慎型协作者<\/h3>\s*<p class="body dual-title-body" data-event-title="动手前先要求核对出处">动手前先要求核对出处\n\n你在开启解释前/);
     assert(!ex.html.includes('dsh-fixture-1'));
     assert(ex.html.includes('你在意信息是否站得住'));
     const exNoSelf = await (await call(`export?id=${j.reviewId}&includeSelf=0`)).json();
@@ -86,6 +135,9 @@ test('authenticated API, idempotent single jobs, highlights toggle, export and i
     const filesBeforeDelete = await fs.readdir(path.join(root, 'data/reviews'));
     assert(filesBeforeDelete.includes(`${j.reviewId}.json`));
     assert(filesBeforeDelete.includes(`${j.reviewId}.md`));
+    const savedMarkdown = await fs.readFile(path.join(root, 'data/reviews', `${j.reviewId}.md`), 'utf8');
+    assert(savedMarkdown.includes('### ' + r.mirrors[0].title));
+    assert(savedMarkdown.includes(r.mirrors[0].body));
     const exHidden = await (await call(`export?id=${j.reviewId}&hideProjects=1`)).json();
     assert(exHidden.html.includes('Melete'));
 
@@ -111,6 +163,7 @@ test('joint multi-select runs isolated Stage 1, tool-less Stage 2, and routes /a
 
     const seenScopes = [];
     const seenSynthPrompts = [];
+    const seenRepairs = [];
     const dshRunner = async ({ scope, allowHistoryTools, prompt }) => {
       seenScopes.push({ runner: 'dsh', allowHistoryTools, scopeSource: scope?.source || null });
       if (allowHistoryTools) return { text: JSON.stringify(rawResult(scope)), runtime: 'dsh-headless' };
@@ -119,6 +172,11 @@ test('joint multi-select runs isolated Stage 1, tool-less Stage 2, and routes /a
     const codexRunner = async ({ scope, allowHistoryTools, prompt }) => {
       seenScopes.push({ runner: 'codex', allowHistoryTools, scopeSource: scope?.source || null });
       if (allowHistoryTools) return { text: JSON.stringify(rawResult(scope)), runtime: 'codex-app-server' };
+      if (prompt.startsWith('[MELETE_CARD_TITLE_REPAIR]')) {
+        seenRepairs.push(prompt);
+        assert.equal(scope, null);
+        return { text: JSON.stringify({ eventTitle: '在两个工具里都先要求核对', title: '高度重视前置核验的审慎型协作者' }) };
+      }
       seenSynthPrompts.push(prompt);
       const marker = '阶段一已校验结构化输入：\n';
       const parsed = JSON.parse(prompt.slice(prompt.indexOf(marker) + marker.length));
@@ -129,6 +187,7 @@ test('joint multi-select runs isolated Stage 1, tool-less Stage 2, and routes /a
           prelude: '两个 Agent 各自在源头核对了协作轨迹。',
           mirrors: [{
             ...d.mirrors[0],
+            title: '把核对出处交给两个工具',
             evidence: [...d.mirrors[0].evidence, ...c.mirrors[0].evidence],
           }],
           ai_side: {
@@ -178,11 +237,14 @@ test('joint multi-select runs isolated Stage 1, tool-less Stage 2, and routes /a
     assert.ok(seenScopes.some(x => x.runner === 'codex' && x.allowHistoryTools === true && x.scopeSource === 'codex'));
     assert.ok(seenScopes.some(x => x.runner === 'codex' && x.allowHistoryTools === false && x.scopeSource === null));
     assert.equal(seenSynthPrompts.length, 1);
+    assert.equal(seenRepairs.length, 1);
 
     const rev = await (await call('review?id=' + j.reviewId)).json();
     assert.equal(rev.meta.mode, 'joint');
     assert.deepEqual(rev.meta.sources, ['dsh', 'codex']);
     assert.deepEqual(rev.mirrors[0].sources, ['dsh', 'codex']);
+    assert.equal(rev.mirrors[0].title, '高度重视前置核验的审慎型协作者');
+    assert(rev.mirrors[0].body.startsWith('在两个工具里都先要求核对\n\n你在开启解释前'));
     assert.deepEqual(rev.ai_side.mirrors[0].sources, ['dsh']);
     assert.deepEqual(rev.ai_side.mirrors[1].sources, ['codex']);
 

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { zstdCompressSync } from 'node:zlib';
 import { HistoryScope, parseHistory, redact } from '../lib/history.mjs';
-import { parseSourceReview, finalizeSingleReview, parseJointReview, applyPolish, mergeSourceStats, toMarkdown } from '../lib/review.mjs';
+import { buildSourcePrompt, buildSynthesisPrompt, buildPolishPrompt, parseSourceReview, finalizeSingleReview, parseJointReview, applyPolish, mergeSourceStats, toMarkdown } from '../lib/review.mjs';
 import { exportHtml, normalizeReviewMeta, saveReview, getReview, listReviews, defaultAnnualYear, settings } from '../lib/store.mjs';
 import { resolveJobRange } from '../lib/server.mjs';
 import { fixtures, rawResult } from './fixtures.mjs';
@@ -115,7 +115,7 @@ test('verification enforces read evidence, user-only self domain, no intention =
       body: '这条引用了AI回复，必须被拦截。',
       evidence: [{ sessionId: 'dsh-fixture-2', seq: 2, quote: '我会先核对 DSH_MARKER_2 的出处' }],
     });
-    const stage1 = parseSourceReview(JSON.stringify(raw), s, { intention: '', language: 'zh' });
+    const stage1 = await parseSourceReview(JSON.stringify(raw), s, { intention: '', language: 'zh' });
     assert.equal(stage1.self.length, 1); // only user-authored one survived
     const r = finalizeSingleReview(stage1, { id: 'example', createdAt: Date.now(), range, intention: '', language: 'zh' });
     assert.equal(r.mirrors.length, 1);
@@ -138,7 +138,7 @@ test('verification enforces read evidence, user-only self domain, no intention =
     raw.mirrors[0].evidence[0].quote = '根本没有出现的句子';
     raw.ai_side.mirrors = [];
     raw.self = [];
-    assert.throws(() => parseSourceReview(JSON.stringify(raw), s, { intention: '', language: 'zh' }), /no-verified-evidence/);
+    await assert.rejects(parseSourceReview(JSON.stringify(raw), s, { intention: '', language: 'zh' }), /no-verified-evidence/);
   } finally {
     await fs.rm(root, { recursive: true, force: true });
   }
@@ -151,8 +151,8 @@ test('joint verification recomputes deterministic source badges, rejects cross-s
     const rC = await fixtures(rootC, 'codex');
     const sD = new HistoryScope({ source: 'dsh', root: rootD, ...rD });
     const sC = new HistoryScope({ source: 'codex', root: rootC, ...rC });
-    const st1D = parseSourceReview(JSON.stringify(rawResult(sD)), sD, { intention: '', language: 'zh' });
-    const st1C = parseSourceReview(JSON.stringify(rawResult(sC)), sC, { intention: '', language: 'zh' });
+    const st1D = await parseSourceReview(JSON.stringify(rawResult(sD)), sD, { intention: '', language: 'zh' });
+    const st1C = await parseSourceReview(JSON.stringify(rawResult(sC)), sC, { intention: '', language: 'zh' });
     const stage1BySource = { dsh: st1D, codex: st1C };
 
     // Deliberately claim wrong source on evidence and add a fabricated quote
@@ -161,7 +161,8 @@ test('joint verification recomputes deterministic source badges, rejects cross-s
       prelude: '跨越两个工具的真实协作轨迹。',
       mirrors: [{
         dimension: 'H2.2',
-        title: '在两个工具里都先要求核对',
+        eventTitle: '在两个工具里都先要求核对',
+        title: '高度重视前置核验的审慎型协作者',
         body: '不论用哪家工具，你都会先把核对标准立在前面，这是稳定习惯。',
         mechanism: '跨工具一致的前置校验。',
         glossary: [],
@@ -181,7 +182,7 @@ test('joint verification recomputes deterministic source badges, rejects cross-s
       question: '下一步看什么？',
     };
 
-    const joint = parseJointReview(JSON.stringify(synthPayload), stage1BySource, {
+    const joint = await parseJointReview(JSON.stringify(synthPayload), stage1BySource, {
       id: 'joint-1', createdAt: Date.now(), range: rD, intention: '', language: 'zh', synthesizer: 'dsh', isolateSelfObservation: true,
     });
     assert.deepEqual(joint.mirrors[0].sources, ['dsh', 'codex']);
@@ -202,6 +203,47 @@ test('joint verification recomputes deterministic source badges, rejects cross-s
   } finally {
     await fs.rm(rootD, { recursive: true, force: true });
     await fs.rm(rootC, { recursive: true, force: true });
+  }
+});
+
+test('observation prompts and generated cards use separate event, judgment, and analysis fields', async () => {
+  const root = await temp();
+  try {
+    const range = await fixtures(root);
+    const scope = new HistoryScope({ source: 'dsh', root, ...range });
+    const raw = rawResult(scope);
+    const original = raw.mirrors[0];
+    const valid = { ...original, body: `  ${original.eventTitle}\r\n\r\n\r\n${original.body}  ` };
+    raw.mirrors = [
+      valid,
+      { ...original, eventTitle: '', body: '不能靠正文本身代替事件字段。' },
+      { ...original, title: original.eventTitle },
+      { ...original, title: '你先核对了出处' },
+      { ...original, title: '要求核对出处再开始工作' },
+      { ...original, title: '请先核对出处' },
+      { ...original, title: '你在意什么？' },
+      { ...original, title: '证据不足，尚不足以判断' },
+    ];
+    const stage1 = await parseSourceReview(JSON.stringify(raw), scope, { language: 'zh' });
+    assert.equal(stage1.removedObservations, 6);
+    assert.deepEqual(stage1.mirrors.map(card => card.title), [original.title, '证据不足，尚不足以判断']);
+    assert.equal(stage1.mirrors[0].body, `${original.eventTitle}\n\n${original.body}`);
+    const stage1Prompt = buildSourcePrompt({ source: 'dsh', range, forJoint: true });
+    const stage2Prompt = buildSynthesisPrompt({ stage1BySource: { dsh: stage1 }, synthesizer: 'dsh' });
+    for (const prompt of [stage1Prompt, stage2Prompt]) {
+      assert.match(prompt, /"eventTitle":/);
+      assert.match(prompt, /\[程度\/品质\] \+ \[角色\/类型\]/);
+      assert.match(prompt, /固定人格或长期行为类型/);
+      assert.match(prompt, /body 只填分析正文/);
+      assert.doesNotMatch(prompt, /不做人格诊断|不贴人格标签|不把单次行为说成永久特质/);
+    }
+    const synthesis = JSON.parse(stage2Prompt.split('阶段一已校验结构化输入：\n')[1]);
+    assert.equal(synthesis.dsh.mirrors[0].body, original.body);
+    const { inputCards } = buildPolishPrompt({ review: stage1 });
+    assert.equal(inputCards[0].eventTitle, original.eventTitle);
+    assert(!inputCards[0].body.startsWith(original.eventTitle));
+  } finally {
+    await fs.rm(root, { recursive: true, force: true });
   }
 });
 
@@ -288,8 +330,10 @@ test('annual March 1 rule, >90d uniform sampling, full-range stats, MD dual writ
     assert(md.includes('year: 2026'));
     assert(md.includes('前置核验'));
     await saveReview(rev, md, dataDir);
+    assert.deepEqual((await getReview(rev.meta.id, dataDir)).mirrors[0], rev.mirrors[0]);
 
     const htmlDefault = exportHtml(rev);
+    assert.doesNotMatch(htmlDefault, /data-event-title="/);
     assert(htmlDefault.includes('proj-alpha'));
     assert(htmlDefault.includes('星火项目'));
 
@@ -408,11 +452,12 @@ test('Magpie supports Korean settings, 9-language changelogs, and short-ref [E01
   assert.match(prompt, /"id":"E01"/);
   assert.match(prompt, /"ref":"E02"/);
 
-  const joint = parseJointReview(JSON.stringify({
+  const joint = await parseJointReview(JSON.stringify({
     title: 'Joint KO', prelude: 'Summary', scope: 'Both',
     mirrors: [
       {
-        dimension: 'H1.1', title: 'Valid short ref card', body: 'Combined body.',
+        dimension: 'H1.1', eventTitle: 'Requested a specification and tests',
+        title: 'Verification-minded collaborator', body: 'Combined body.',
         evidence: [
           { id: 'E01', hint: 'clear' },
           { id: 'E02', hint: 'tests' },
@@ -432,7 +477,7 @@ test('Magpie supports Korean settings, 9-language changelogs, and short-ref [E01
   }), stage1, { isolateSelfObservation: true, sources: ['dsh', 'codex'] });
 
   assert.equal(joint.mirrors.length, 1);
-  assert.equal(joint.mirrors[0].title, 'Valid short ref card');
+  assert.equal(joint.mirrors[0].title, 'Verification-minded collaborator');
   assert.deepEqual(joint.mirrors[0].sources, ['dsh', 'codex']);
   assert.equal(joint.mirrors[0].evidence[0].quote, 'Please write a clear specification first');
   assert.equal('id' in joint.mirrors[0].evidence[0], false);

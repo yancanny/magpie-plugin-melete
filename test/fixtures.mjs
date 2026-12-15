@@ -39,7 +39,8 @@ export function rawResult(scope) {
     scope: '虚构验证材料',
     mirrors: [{
       dimension: 'H2.2',
-      title: '动手前先要求核对出处',
+      eventTitle: '动手前先要求核对出处',
+      title: '高度重视证据边界的审慎型协作者',
       body: '你在开启解释前会先把核对边界立起来，要求把事实和推测分开。这个动作在关键任务里让你少走很多返工弯路。但日常轻问答时偶尔会放慢节奏。',
       mechanism: '这是一种前置校验策略，能明显压低后续的终审损耗（也就是事后逐行返工检查的精力成本）。',
       glossary: [{ term: '终审损耗', definition: '事后逐行核对 AI 产出真伪所耗费的心力成本。' }],
@@ -51,7 +52,8 @@ export function rawResult(scope) {
     ai_side: {
       mirrors: [{
         dimension: 'A2.2',
-        title: '被提醒后能区分事实与推测',
+        eventTitle: '被提醒后区分事实与推测',
+        title: '依赖明确提醒的条件响应型助手',
         body: '当你主动要求先核对来源时，AI 会按要求先交代依据边界，而不是直接下结论。不过它仍需要你的前置提醒才会触发这个模式。',
         mechanism: '这体现了对条件化约束的响应度，属于提示词对齐而非自发诚实校准。',
         glossary: [{ term: '诚实校准', definition: 'AI 主动把语气把握和真实证据匹配起来。' }],
@@ -64,7 +66,8 @@ export function rawResult(scope) {
     society: [],
     self: [{
       dimension: 'I5.1',
-      title: '你在意信息是否站得住',
+      eventTitle: '你在意信息是否站得住',
+      title: '偏重证据可靠性与确定感的审慎人格',
       body: '你亲手写下的请求里反复把“先核对”放在第一步，显示你对证据可靠性的看重。',
       mechanism: '这是对可控性与确定感的偏重。',
       glossary: [],

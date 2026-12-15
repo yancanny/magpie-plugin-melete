@@ -1,4 +1,8 @@
 # Histórico de alterações
+## 0.3.5 — 2026.12.16
+
+- Os cartões de observação agora apresentam um juízo fundamentado, seguido da frase original sobre o acontecimento e da análise. As revisões guardadas e as exportações preservam os dois títulos.
+
 ## 0.3.4 — 2026.12.15
 
 - Corrige o botão «Ver diálogo original e contexto» nas evidências do cartão para abrir o trecho correspondente e restaura os estilos ausentes de links de citação e do paginador nas versões públicas.

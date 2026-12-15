@@ -1,4 +1,8 @@
 # Historial de cambios
+## 0.3.5 — 2026.12.16
+
+- Las tarjetas de observación ahora muestran un juicio fundamentado, seguido de la frase original del suceso y su análisis. Las revisiones guardadas y las exportaciones conservan ambos títulos.
+
 ## 0.3.4 — 2026.12.15
 
 - Corrige el botón «Ver el diálogo original y el contexto» de las pruebas de la tarjeta para que abra el pasaje correspondiente, y restaura los estilos de enlaces de cita y paginador que faltaban en las compilaciones públicas.

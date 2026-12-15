@@ -1,4 +1,8 @@
 # Änderungsprotokoll
+## 0.3.5 — 2026.12.16
+
+- Beobachtungskarten zeigen jetzt eine belegte Einschätzung über dem ursprünglichen Ereignissatz und der Analyse. Beide Titel bleiben in gespeicherten Rückblicken und Exporten erhalten.
+
 ## 0.3.4 — 2026.12.15
 
 - Der Button „Originaldialog und Kontext anzeigen“ bei Kartenbelegen öffnet nun die passende Stelle; fehlende Stile für Zitatlinks und den Blätterer wurden in den öffentlichen Builds ergänzt.

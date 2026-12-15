@@ -18,9 +18,9 @@ runInNewContext(source.replace(marker, '    return { balanceVoiceKinds };\n' + m
 })
 const { balanceVoiceKinds } = module.factory(() => React)
 
-test('released citation links, pager styles, and context clicks stay intact', () => {
+test('released citation links and context clicks stay intact, and no cross-card pager remains', () => {
   assert.match(source, /\.mel-cite-link \{/)
-  assert.match(source, /^\.mel-evidence-pager \{/m)
+  assert.doesNotMatch(source, /mel-evidence-pager|aria-keyshortcuts': 'Arrow(?:Left|Right)/)
   assert.match(source, /onClick: ev => \{ ev\.stopPropagation\(\); setActiveWhere\(activeWhere === e\.where/)
 })
 

@@ -1,4 +1,8 @@
 # Notes de version
+## 0.3.5 — 2026.12.16
+
+- Les cartes d’observation affichent désormais un jugement étayé, suivi de la phrase décrivant l’événement et de son analyse. Les bilans enregistrés et les exports conservent les deux titres.
+
 ## 0.3.4 — 2026.12.15
 
 - Corrige le bouton « Voir le dialogue original et le contexte » des preuves d’une carte pour qu’il ouvre le passage correspondant, et rétablit les styles manquants des liens de citation et du pagineur dans les versions publiques.
