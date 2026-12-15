@@ -5753,7 +5753,7 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
   .mel-backdrop.is-timewarp .mel-backdrop-in { transform: none !important; filter: none !important; }
 }
 
-/* ---------- 2026.12 Kairos Pro: 时间胶囊、模型胶囊、三层关于页与进入时空过场 ---------- */
+/* ---------- 2026.12 明辨 Plus: 时间胶囊、模型胶囊、三层关于页与进入时空过场 ---------- */
 .mel-backdrop .mel-backdrop-in { transition: transform 1.2s cubic-bezier(.22,1,.36,1), filter 1.2s ease; transform-origin: 50% 62%; }
 .mel-backdrop.is-timewarp .mel-backdrop-in { transform: scale(1.1); filter: saturate(0.86) brightness(0.92); }
 body[data-ds-dark-theme] .mel-backdrop.is-timewarp .mel-backdrop-in { filter: saturate(0.92) brightness(0.82); }
@@ -12985,7 +12985,7 @@ ${markup}
         h("div", { className: "mel-coda-orn", "aria-hidden": true }, ORNAMENT[style] || "◈"),
         h("p", null, codaText)) : null
 
-      // 小实验：专门针对用户写下的意图呈现；若用户写了意图且生成了小实验，则展示；不写意图不显示
+      // 试试这么做：专门针对用户写下的意图呈现；若用户写了意图且生成了它，则展示；不写意图不显示
       const intentExperiment = (review.experiments && review.experiments.length && meta.intention) ? h("div", { className: "mel-card", key: "intent-exp" },
         h("div", { className: "mel-kicker" }, t("intentExpTitle")),
         ...review.experiments.map((e, i) => h("div", { key: `x${i}`, style: { margin: "12px 0" } },
@@ -14427,7 +14427,7 @@ ${markup}
                   }, t('deleteAll'))),
               h('label', null, t('settingsAbout')),
               h('div', { className: 'mel-about-stack' },
-                h('div', { className: 'mel-about-release' }, `Melete ${state.release || '2026.12.09 · Kairos Pro'}`),
+                h('div', { className: 'mel-about-release' }, `Melete ${state.release || '2026.12.16 · 明辨 Plus'}`),
                 h('p', { className: 'mel-about-sub' }, `${pkgName} ${state.version}`),
                 h('p', { className: 'mel-about-sub' }, `${fwName} ${fwVer} · Apache-2.0`)),
               updateKey ? h('label', null, checkUpdate) : null,

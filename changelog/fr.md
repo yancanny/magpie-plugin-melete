@@ -1,4 +1,10 @@
 # Notes de version
+## 0.3.6 — 2026.12.16 · 明辨 Plus
+
+En faisant des heures supplémentaires, j’ai vu que RonnyHe allait résumer notre usage de l’IA cette année ; j’ai paniqué un instant et j’ai compris qu’il fallait accélérer la publication. Je ne peux plus continuer à peaufiner.
+
+- « 明辨 Plus » complète les titres doubles, l’état de progression, la zone de réglages, les fiches de méthode, la vérification et la règle de publication. Voir les explications complètes en chinois et en anglais dans le CHANGELOG.
+
 ## 0.3.5 — 2026.12.16
 
 - Les cartes d’observation affichent désormais un jugement étayé, suivi de la phrase décrivant l’événement et de son analyse. Les bilans enregistrés et les exports conservent les deux titres.

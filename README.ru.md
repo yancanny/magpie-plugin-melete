@@ -1,5 +1,7 @@
 # Melete for Magpie
 
+**Melete 2026.12.16 · 明辨 Plus**
+
 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · Русский · [Português](README.pt.md)
 
 Посмотрите, как вы работаете вместе с ИИ. После установки откройте раздел Melete на боковой панели Magpie.

@@ -1,5 +1,7 @@
 # Melete for Magpie
 
+**Melete 2026.12.16 · 明辨 Plus**
+
 简体中文 · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 回看你和 AI 怎么一起做事。 安装后打开 Magpie 侧栏的「Melete 复盘」。

@@ -1,4 +1,10 @@
 # Histórico de alterações
+## 0.3.6 — 2026.12.16 · 明辨 Plus
+
+Fazendo hora extra, vi que RonnyHe mencionou que resumiria o uso de IA deste ano; entrei em pânico por um instante e percebi que preciso acelerar meu lançamento. Não dá mais para continuar polindo.
+
+- O «明辨 Plus» completa títulos duplos, estado de progresso, área de configurações, cartões de método, verificação e a regra de publicação. Veja a explicação completa em chinês e inglês no CHANGELOG.
+
 ## 0.3.5 — 2026.12.16
 
 - Os cartões de observação agora apresentam um juízo fundamentado, seguido da frase original sobre o acontecimento e da análise. As revisões guardadas e as exportações preservam os dois títulos.

@@ -1,5 +1,7 @@
 # Melete for Magpie
 
+**Melete 2026.12.16 · 明辨 Plus**
+
 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · Français · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 Reviens sur ta façon de travailler avec l’IA. Après l’installation, ouvre le bilan Melete dans la barre latérale de Magpie.
