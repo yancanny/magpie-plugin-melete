@@ -82,7 +82,7 @@
     if (s.job?.id) activeJobId = s.job.id;
     return {
       version: s.version || '',
-      release: s.release || '2026.12.16 · 明辨 Plus',
+      release: s.release || '2026.12.20 · 明辨 Plus',
       packageName: s.packageName || 'magpie-plugin-melete',
       platform: s.platform || '',
       updateKey: s.updateKey,

@@ -1,4 +1,8 @@
 # Notes de version
+## 0.3.7 — 2026.12.20 · 明辨 Plus
+
+- Sur l’accueil, Démarrer et Plus restent alignés et de même largeur. Ouvrir Plus ne déplace plus le bouton. Les sélecteurs de date et de modèle tiennent dans une barre latérale étroite. Dans le rapport HTML hors ligne, les longs titres et onglets passent à la ligne sur petit écran. La navigation ne masque plus le titre de la section ciblée.
+
 ## 0.3.6 — 2026.12.16 · 明辨 Plus
 
 En faisant des heures supplémentaires, j’ai vu que RonnyHe allait résumer notre usage de l’IA cette année ; j’ai paniqué un instant et j’ai compris qu’il fallait accélérer la publication. Je ne peux plus continuer à peaufiner.

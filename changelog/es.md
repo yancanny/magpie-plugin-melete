@@ -1,4 +1,8 @@
 # Historial de cambios
+## 0.3.7 — 2026.12.20 · 明辨 Plus
+
+- En Inicio, Empezar y Más tienen el mismo ancho. Al abrir Más, el botón permanece en su sitio. Los selectores de fecha y modelo caben en barras laterales estrechas. En los informes HTML sin conexión, los títulos largos y las pestañas se ajustan en pantallas pequeñas. La navegación ya no tapa el título de la sección de destino.
+
 ## 0.3.6 — 2026.12.16 · 明辨 Plus
 
 Mientras trabajaba horas extra, vi que RonnyHe mencionó que iba a resumir el uso de IA de este año; me entró el pánico y supe que tenía que acelerar mi publicación. No puedo seguir puliéndola más.

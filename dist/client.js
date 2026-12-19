@@ -5104,12 +5104,18 @@ body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
 
 /* 主页布局按插件区域宽度（.mel 的 data-w：xs < 640 ≤ s < 980 ≤ m < 1280 ≤ l）切换，不看整个窗口 */
 .mel[data-w=s] .mel-home-split, .mel[data-w=xs] .mel-home-split {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
 }
 
 /* 单列主页：宽屏下只把操作区收成一列，避免开始按钮横跨整页像横幅。 */
-.mel[data-w=s] .mel-home-left { width: 100%; max-width: 560px; }
+.mel:is([data-w=xs], [data-w=s]) .mel-home-left { width: 100%; max-width: 398px; justify-self: center; }
+.mel-home-brand::before, .mel-navbar .mel-top::before { inset-inline: 0; }
+.mel-home-left { overflow-wrap: anywhere; }
+.mel-home-setup, .mel-home-setup * { box-sizing: border-box; min-width: 0; }
+.mel-home-setup .mel-range-seg { max-width: 100%; flex-wrap: wrap; }
+.mel-home-setup .mel-capsule-btn .mel-cap-action { white-space: normal; max-width: 48%; }
+.mel-home-left .mel-note { margin-top: 0; }
 
 .mel-home-left {
   display: flex;
@@ -5149,12 +5155,9 @@ body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
 }
 
-.mel-home-setup { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 360px; margin-inline: auto; }
+.mel-home-setup { display: flex; flex-direction: column; gap: 14px; width: 100%; }
 .mel-home-setup .mel-cta-hero-box { width: 100%; padding: 18px; gap: 10px; }
 .mel-home-setup .mel-btn-start-hero { width: 100%; padding: 11px 20px; border-radius: 999px; font-size: 15px; letter-spacing: .04em; }
-.mel[data-w=s] .mel-home-setup.is-open { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); align-items: stretch; max-width: none; margin-inline: 0; }
-.mel[data-w=s] .mel-home-setup.is-open .mel-adv-box { height: auto; }
-.mel[data-w=s] .mel-home-setup.is-open .mel-adv-body { flex: 1; }
 
 .mel-btn-start-hero {
   border: none;
@@ -14427,7 +14430,7 @@ ${markup}
                   }, t('deleteAll'))),
               h('label', null, t('settingsAbout')),
               h('div', { className: 'mel-about-stack' },
-                h('div', { className: 'mel-about-release' }, `Melete ${state.release || '2026.12.16 · 明辨 Plus'}`),
+                h('div', { className: 'mel-about-release' }, `Melete ${state.release || '2026.12.20 · 明辨 Plus'}`),
                 h('p', { className: 'mel-about-sub' }, `${pkgName} ${state.version}`),
                 h('p', { className: 'mel-about-sub' }, `${fwName} ${fwVer} · Apache-2.0`)),
               updateKey ? h('label', null, checkUpdate) : null,

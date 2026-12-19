@@ -1,4 +1,8 @@
 # Änderungsprotokoll
+## 0.3.7 — 2026.12.20 · 明辨 Plus
+
+- Auf der Startseite bleiben Start und Mehr gleich breit untereinander. Beim Aufklappen bleibt die Starttaste an Ort und Stelle. Datums- und Modellauswahl passen in schmale Seitenleisten. Offline-HTML-Berichte brechen lange Titel und Tabs auf kleinen Bildschirmen um. Die Navigation verdeckt nach einem Sprung keine Abschnittstitel mehr.
+
 ## 0.3.6 — 2026.12.16 · 明辨 Plus
 
 Bei der Überstunde sah ich, dass RonnyHe die diesjährige KI-Nutzung zusammenfassen will. Ich geriet kurz in Panik und wusste: Ich muss meine Veröffentlichung beschleunigen. Ich kann nicht weiter daran feilen.

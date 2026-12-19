@@ -1,4 +1,8 @@
 # Histórico de alterações
+## 0.3.7 — 2026.12.20 · 明辨 Plus
+
+- Na página inicial, Iniciar e Mais têm a mesma largura. Abrir Mais mantém o botão no lugar. Os seletores de data e modelo cabem em barras laterais estreitas. Nos relatórios HTML offline, títulos longos e abas quebram linhas em telas pequenas. A navegação não cobre mais o título da seção de destino.
+
 ## 0.3.6 — 2026.12.16 · 明辨 Plus
 
 Fazendo hora extra, vi que RonnyHe mencionou que resumiria o uso de IA deste ano; entrei em pânico por um instante e percebi que preciso acelerar meu lançamento. Não dá mais para continuar polindo.
