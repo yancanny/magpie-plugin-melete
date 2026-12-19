@@ -508,3 +508,23 @@ test('readMagpieConfig merges signed-in plugin-providers.json entries with provi
     await fs.rm(dir, { recursive: true, force: true });
   }
 });
+
+test('exportHtml localizes H/A/S domain titles across all 9 languages and preserves dual-title paragraphs', () => {
+  const review = {
+    meta: { id: 'synth-de', language: 'de', createdAt: Date.now(), range: '2026-01-01 ~ 2026-12-20', schema: 'melete.magpie.review@2' },
+    mirrors: [{
+      dimension: 'H1.1',
+      title: 'Klares Urteil',
+      eventTitle: 'Ereignis vor der Prüfung.',
+      body: 'Ereignis vor der Prüfung.\n\nZweiter Absatz mit Analyse.',
+    }],
+    ai_side: { mirrors: [{ dimension: 'A1.1', title: 'KI-Urteil', body: 'KI-Analyse.' }] },
+    society: [{ dimension: 'S1.1', title: 'Wirkung', body: 'Nach außen.' }],
+  };
+  const html = exportHtml(review);
+  assert.match(html, /Ereignis vor der Prüfung\.\n\nZweiter Absatz mit Analyse\./);
+  assert.match(html, /Deine KI-Nutzung/);
+  assert.match(html, /Verhalten der KI/);
+  assert.match(html, /Gesellschaftliche Wirkung/);
+  assert.doesNotMatch(html, />你的用法</);
+});

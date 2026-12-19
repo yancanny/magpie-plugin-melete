@@ -1,4 +1,9 @@
 # Notes de version
+
+## 0.3.8 — 2026.12.20
+
+- Les images longues partagées ne dupliquent plus le titre de fait sur les cartes à double titre, les numéros de page intérieurs ne chevauchent plus l’emblème solaire/lunaire et les exports très hauts sont découpés en plusieurs fichiers. Le HTML détaillé hors ligne conserve les sauts de paragraphe et traduit les titres de domaines dans les 9 langues. En anglais, les notes de version des réglages s’affichent uniquement en anglais.
+
 ## 0.3.7 — 2026.12.20 · 明辨 Plus
 
 - Sur l’accueil, Démarrer et Plus restent alignés et de même largeur. Ouvrir Plus ne déplace plus le bouton. Les sélecteurs de date et de modèle tiennent dans une barre latérale étroite. Dans le rapport HTML hors ligne, les longs titres et onglets passent à la ligne sur petit écran. La navigation ne masque plus le titre de la section ciblée.

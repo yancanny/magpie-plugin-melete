@@ -14,11 +14,11 @@ L’interface et le journal des modifications intégré sont disponibles en neuf
 Aide-moi à installer magpie-plugin-melete depuis npm pour Magpie.
 ```
 
-**Quatre versions**
+**Choisissez votre Melete**
 
-[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete)
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) · [Melete Desktop](https://github.com/yancanny/chatgpt-plugin-melete)
 
-Les quatre versions examinent les mêmes aspects : ton usage de l’IA, ce qu’elle a fait, les interactions sociales et l’observation de soi.
+Toutes les versions examinent les mêmes aspects : ton usage de l’IA, ce qu’elle a fait, les interactions sociales et l’observation de soi.
 
 ### Exemple fictif
 

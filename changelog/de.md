@@ -1,4 +1,9 @@
 # Änderungsprotokoll
+
+## 0.3.8 — 2026.12.20
+
+- Lange Teilen-Bilder wiederholen den Ereignistitel bei Doppel-Titel-Karten nicht mehr, innere Seitenzahlen überlappen nicht mehr das Sonnen-/Mond-Symbol und sehr hohe Exporte werden sicher aufgeteilt. Das ausführliche Offline-HTML erhält Absatzumbrüche und zeigt Bereichstitel in allen 9 Sprachen an. Bei englischer Oberfläche erscheinen die Versionshinweise in den Einstellungen nur auf Englisch.
+
 ## 0.3.7 — 2026.12.20 · 明辨 Plus
 
 - Auf der Startseite bleiben Start und Mehr gleich breit untereinander. Beim Aufklappen bleibt die Starttaste an Ort und Stelle. Datums- und Modellauswahl passen in schmale Seitenleisten. Offline-HTML-Berichte brechen lange Titel und Tabs auf kleinen Bildschirmen um. Die Navigation verdeckt nach einem Sprung keine Abschnittstitel mehr.

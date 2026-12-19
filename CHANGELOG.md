@@ -1,4 +1,10 @@
 # Changelog
+
+## 0.3.8 — 2026.12.20
+
+- 分享长图不再在双标题卡片中重复显示事件句，内页页码不再与右上角日月纹样重叠，超长复盘导出长图时自动分卷保存，避免画布超限空白或请求过大；详细离线 HTML 保留双标题与正文的分段空行，九种语言均完整显示各域标题。 选择英文后，设置中的更新日志只显示英文。
+- Share long images no longer repeat the event title in dual-title cards, interior page numbers no longer overlap the sun/moon emblem, and extra-tall exports split safely into parts to avoid blank canvases or oversized uploads. Detailed offline HTML now preserves paragraph breaks in dual-title cards and localizes H/A/S domain headings across all 9 languages. Settings now shows English-only release notes when English is selected.
+
 ## 0.3.7 — 2026.12.20 · 明辨 Plus
 
 - 首页「开始复盘」与「更多」上下对齐、等宽，展开选项时按钮保持原位，窄侧栏中的时间和模型面板也能完整显示。 离线 HTML 报告在小屏幕上会折行显示长标题和标签，跳转到章节后导航不再遮住标题。

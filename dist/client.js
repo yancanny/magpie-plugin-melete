@@ -2700,7 +2700,7 @@ window.__ModuleLoader__.load({
 .mel-postcard .pc-summary { margin:28px 0 0; font-size:34px; line-height:1.58; color:var(--sub); max-width:900px; overflow-wrap:anywhere; outline:none; }
 
 .mel-postcard .pc-inner-head { position:relative; padding:64px 80px 44px; background:linear-gradient(180deg,var(--sky1) 0%,var(--sky3) 100%); border-bottom:2px solid var(--line); overflow:hidden; }
-.mel-postcard .pc-inner-orb { position:absolute; right:56px; top:36px; width:132px; height:132px; opacity:.72; pointer-events:none; }
+.mel-postcard .pc-inner-orb { position:absolute; right:64px; top:120px; width:112px; height:112px; opacity:.55; pointer-events:none; }
 .mel-postcard .pc-inner-top { position:relative; display:flex; align-items:center; flex-wrap:wrap; gap:16px; font-size:24px; color:var(--sub); letter-spacing:.06em; }
 .mel-postcard .pc-page-no { margin-left:auto; font-family:var(--serif); font-size:28px; color:var(--ac); font-variant-numeric:tabular-nums; }
 .mel-postcard .pc-inner-title-row { position:relative; margin-top:34px; display:flex; align-items:baseline; flex-wrap:wrap; gap:20px; }
@@ -11885,7 +11885,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         const body = [eventTitle, analysis].filter(Boolean).join('\n\n')
         if (!title && !body) return null
         const hl = clean(m?.highlight || '')
-        const shareLine = clean(m?.shareLine || '')
+        const rawShare = clean(m?.shareLine || '')
+        const shareLine = eventTitle && rawShare.startsWith(eventTitle) ? rawShare.slice(eventTitle.length).trim() : rawShare
         const glossary = Array.isArray(m?.glossary)
           ? m.glossary.map(g => ({ term: clean(g?.term || ''), definition: clean(g?.definition || '') })).filter(g => g.term && g.definition)
           : []
@@ -12301,22 +12302,48 @@ ${markup}
           }
           if (!pages.length) throw new Error(isZh ? '没有可保存的页面' : 'Nothing to save')
           const gap = 28
-          const width = Math.max(...pages.map(page => page.width))
-          const height = pages.reduce((sum, page) => sum + page.height, 0) + gap * Math.max(0, pages.length - 1)
-          const sheet = document.createElement('canvas')
-          sheet.width = width
-          sheet.height = height
-          const ctx = sheet.getContext('2d')
-          ctx.fillStyle = theme === 'dark' ? '#0b0b0d' : '#f4efe4'
-          ctx.fillRect(0, 0, width, height)
-          let top = 0
-          for (const page of pages) {
-            ctx.drawImage(page, Math.round((width - page.width) / 2), top)
-            top += page.height + gap
+          const MAX_SHEET_H = 16000
+          const renderChunk = chunk => {
+            const width = Math.max(...chunk.map(page => page.width))
+            const height = chunk.reduce((sum, page) => sum + page.height, 0) + gap * Math.max(0, chunk.length - 1)
+            const sheet = document.createElement('canvas')
+            sheet.width = width
+            sheet.height = height
+            const ctx = sheet.getContext('2d')
+            ctx.fillStyle = theme === 'dark' ? '#0b0b0d' : '#f4efe4'
+            ctx.fillRect(0, 0, width, height)
+            let top = 0
+            for (const page of chunk) {
+              ctx.drawImage(page, Math.round((width - page.width) / 2), top)
+              top += page.height + gap
+            }
+            return sheet.toDataURL('image/png')
           }
-          const filename = buildShareFilename({ review, lang, toolName, stamp: ts, ext: 'png' })
-          await api('/share/save', { filename, data: sheet.toDataURL('image/png'), isBase64: true })
-          showToast(savedText('shareSavedImgToast'), filename)
+          const chunks = []
+          let cur = [], curH = 0
+          for (const page of pages) {
+            const add = (cur.length ? gap : 0) + page.height
+            if (cur.length && curH + add > MAX_SHEET_H) { chunks.push(cur); cur = []; curH = 0 }
+            cur.push(page); curH += (cur.length > 1 ? gap : 0) + page.height
+          }
+          if (cur.length) chunks.push(cur)
+          let lastFilename = ''
+          for (let ci = 0; ci < chunks.length; ci++) {
+            // Encoded size also matters: the smallest host accepts 10 MiB per request.
+            const part = chunks[ci]
+            const data = renderChunk(part)
+            if (!data.startsWith('data:image/png;base64,') || data.length > 10000000) {
+              if (part.length === 1) throw new Error(isZh ? '无法生成此页图片' : 'Could not render this page')
+              const mid = Math.ceil(part.length / 2)
+              chunks.splice(ci, 1, part.slice(0, mid), part.slice(mid))
+              ci--
+              continue
+            }
+            const filename = buildShareFilename({ review, lang, toolName, stamp: ts, index: chunks.length > 1 ? ci + 1 : undefined, ext: 'png' })
+            await api('/share/save', { filename, data, isBase64: true })
+            lastFilename = filename
+          }
+          showToast(savedText('shareSavedImgToast'), lastFilename)
         } catch (err) {
           showToast(err.message || String(err))
         } finally {

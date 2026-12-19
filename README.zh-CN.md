@@ -14,11 +14,11 @@
 帮我给 Magpie 安装 npm 上的 magpie-plugin-melete。
 ```
 
-**四个版本**
+**选择适合你的 Melete**
 
-[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete)
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) · [Melete Desktop](https://github.com/yancanny/chatgpt-plugin-melete)
 
-四版共用「四域镜」，回看你的用法、AI 的表现、社会互动和自我观察。
+各版共用「四域镜」，回看你的用法、AI 的表现、社会互动和自我观察。
 
 ### 虚构示例
 
@@ -46,13 +46,14 @@ magpie plugin add magpie-plugin-melete
 
 ## Melete 的其他版本与区别
 
-四个版本看的是同一套四面镜子（你的用法、AI 的表现、社会互动、自我观察）。主要区别在**装在哪、能看谁的记录**：
+各版本看的是同一套四面镜子（你的用法、AI 的表现、社会互动、自我观察）。主要区别在**装在哪、能看谁的记录**：
 
 | 版本 | 怎么用 | 能看哪些记录 | 界面与特色 | 最适合谁 |
 |---|---|---|---|---|
 | [Melete Skill](https://github.com/yancanny/melete-skill) | 放进任意支持技能的 AI 工具，或上传给网页版 AI，说一声「复盘」即可 | 多种常见 AI 工具记录（DSH、Claude Code、Codex、WorkBuddy）、上传的导出文件，纯对话也能用 | 没有独立界面，直接在聊天里写报告；支持用本地脚本生成长图或网页 | 用多种 AI 工具，或想在聊天框里零门槛试一试的人 |
 | [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) | 在 DSH 插件页启用后，点左侧栏「复盘」 | 仅 DSH 本机记录 | **完整体验基准**：共用 8 种古代文明主题、时间胶囊、众声瀑布流、方法库、9 种语言、长图与离线交互 HTML 统一导出，**还会额外统计你用过哪些工具和插件** | 主力用 DSH，想要最完整视觉体验和工具使用回顾的人 |
 | [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) | 在 Antigravity 里输入 `/melete`（装本机小助手后侧栏也有固定按钮） | 仅 Antigravity 本机记录 | 与 DSH 相同的完整共用界面和 8 种文明主题；**默认优先用电脑本地模型（完全不联网）**，只有手动开启云端后才把脱敏摘要交给云模型，并限制 AI 不能动你的文件 | 主力用 Antigravity，既想要完整界面又看重「默认不联网 / 可控上云」的人 |
+| [Melete 桌面预览版](https://github.com/yancanny/chatgpt-plugin-melete) | 在 Codex 安装后输入「打开 Melete」 | 仅限当前对话中指定的材料 | 使用宿主当前模型，公开导出仅含前三域。Work 和 Codex 桌面面板仍待实机验证 | 希望复盘一段指定对话的人 |
 | [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) | 在 Magpie 安装后，打开侧栏「Melete 复盘」 | DSH 与 Codex（**支持勾选两个一起合看**） | 与 DSH 相同的完整共用界面、8 种文明主题与 9 种语言；**两家 AI 各自看各自记录、互相保密**，汇总时自动核对每句话出自哪家 | 同时用 DSH 和 Codex、想放在一起合并对比复盘的人 |
 
 ## 本地与模型边界

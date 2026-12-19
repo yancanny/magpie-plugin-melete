@@ -1,4 +1,9 @@
 # Histórico de alterações
+
+## 0.3.8 — 2026.12.20
+
+- Imagens longas compartilhadas não repetem mais o título do evento em cards de título duplo, a numeração interna não sobrepõe o emblema do sol/lua e exportações muito altas são divididas com segurança. O HTML detalhado offline preserva quebras de parágrafo e traduz os títulos de domínio nos 9 idiomas. Ao selecionar inglês, as notas de atualização nas definições aparecem apenas em inglês.
+
 ## 0.3.7 — 2026.12.20 · 明辨 Plus
 
 - Na página inicial, Iniciar e Mais têm a mesma largura. Abrir Mais mantém o botão no lugar. Os seletores de data e modelo cabem em barras laterais estreitas. Nos relatórios HTML offline, títulos longos e abas quebram linhas em telas pequenas. A navegação não cobre mais o título da seção de destino.

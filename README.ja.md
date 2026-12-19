@@ -14,11 +14,11 @@ AI とどう協力してきたかを振り返る。 インストール後、Magp
 Magpie 用の magpie-plugin-melete を npm からインストールして。
 ```
 
-**4 つのバージョン**
+**自分に合う Melete を選ぶ**
 
-[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete)
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) · [Melete Desktop](https://github.com/yancanny/chatgpt-plugin-melete)
 
-4 つのバージョンは「AI の使い方」「AI のふるまい」「社会との関わり」「自己観察」を振り返る同じ枠組みを使います。
+各バージョンは「AI の使い方」「AI のふるまい」「社会との関わり」「自己観察」を振り返る同じ枠組みを使います。
 
 ### 架空の事例
 
