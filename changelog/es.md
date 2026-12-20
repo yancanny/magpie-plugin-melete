@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.6.0 — 2026.12.20 · Prisma Max
+
+- Cambio importante: Al retirar compatibilidad visual con formatos antiguos, la edición sube de Pro a **`Melete 2026.12.20 · Prisma Max`**. Los archivos antiguos no se borran automáticamente; al abrirlos se muestra un aviso para regenerar o eliminar. Exporta a HTML o PNG antes de actualizar si deseas conservar el diseño anterior.
+- Tarjetas compartidas en 3 capas: cuando hay `shareMoment`, se omite el `eventTitle` redundante (Título → Conclusión → Cita original).
+- Etiquetas de cita en lenguaje directo (9 idiomas): «Lo que dijiste», «Lo que hizo la IA», «Lo que salió», «Lo que escribiste».
+- Corrección del botón «Expandir» del aviso de privacidad para evitar salto vertical.
+
 ## 0.5.1 — 2026.12.20 · Prisma Pro
 
 - Sobre de autoobservación: añade el aviso sutil «Haz clic para abrir» con feedback en el sello cuando hay contenido y retira el botón redundante «New World ↗» de la barra superior.

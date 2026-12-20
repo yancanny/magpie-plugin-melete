@@ -1,5 +1,11 @@
 # Änderungsprotokoll
 
+## 0.6.0 — 2026.12.20 · Prisma Max
+
+- Wichtige Änderung: Durch das Entfernen alter Layout-Pfade steigt die Ausgabe von Pro auf **`Melete 2026.12.20 · Prisma Max`**. Ältere Dateien werden nicht automatisch gelöscht; bei Bedarf vorher als HTML oder PNG exportieren.
+- Teilen-Karten in 3 Ebenen: Ist `shareMoment` vorhanden, entfällt das doppelte `eventTitle` (Titel → Fazit → Originalzitat).
+- Alltagsnahe Zitat-Labels (9 Sprachen) sowie kein vertikaler Umbruch mehr beim „Ausklappen“-Button im Datenschutzhinweis.
+
 ## 0.5.1 — 2026.12.20 · Prisma Pro
 
 - Umschlag der Selbstbeobachtung: ergänzt den dezenten Hinweis „Zum Öffnen klicken“ samt sanfter Hover-Reaktion und entfernt die doppelte Schaltfläche „New World ↗“ oben.

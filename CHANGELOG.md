@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.6.0 — 2026.12.20 · Prisma Max
+
+> **破坏性变更 / Breaking Change**：由于本轮进行了结构瘦身、移除了早期旧格式兼容路径，对外期号由 `Prisma Pro` 升级为 **`Melete 2026.12.20 · Prisma Max`**。从本版起以 Prisma Pro 数据格式为起始基线，不再兼容早期旧版排版；历史文件不会被自动删除，列表也不会白屏，打开时会温和提示重新生成或手动删除。**如需保留早期复盘的完整排版，请先将其导出为离线详细 HTML 或长图。**
+
+### 中文
+- **版本升级说明（Pro → Max）**：本版在 Prisma Pro 精修基础上完成兼容包袱瘦身（移除早期 `!modern`、`self_letter` 等旧格式UI渲染分支，仅保留防白屏提示与删除入口），因此由 `Pro` 级升级为 **`Max` 级**（`Melete 2026.12.20 · Prisma Max`）。
+- **长图分享三层分工与去重**：有 `shareMoment` 切片时，精简长图省去重复的 `eventTitle`，只保留「标题 → 发现/代价 → 原话现场」三层；提示词明确要求 `shareLine` 不再复述 `shareMoment` 原话，并去掉「用户回复 / 你回复」等冗余前缀。
+- **原话标签口语化（九语同步）**：`当时拍板 / 当时交锋` 等改为直白人话：`当时你是这么说的`、`当时 AI 是这么做的`、`当时你是这么对外的`、`你当时这么写`、`当时原话`。
+- **隐私提醒排版修复**：修复分享栏右侧「展开」按钮被长文案挤压成竖排折行的问题（补充 `white-space: nowrap; flex-shrink: 0`）。
+
+### English
+- **Edition upgrade (Pro → Max)**: Alongside the Prisma Pro polish, this release slims down legacy pre-Prisma UI rendering branches (`!modern`, `self_letter` display fallback) while keeping a safe non-crash notice and delete action. Because of this structural cleanup, the edition moves from `Pro` to **`Max`** (`Melete 2026.12.20 · Prisma Max`).
+- **Breaking change**: Starting with Prisma Max, earlier legacy review layouts are no longer rendered. Existing files are never auto-deleted and never crash the list—opening one shows a gentle notice to regenerate or delete. **Export any older review to offline HTML or PNG before upgrading if you want to keep its legacy layout.**
+- **Share card 3-layer separation**: When `shareMoment` is present, concise long-image cards omit the redundant `eventTitle` so each card shows **Title → Takeaway → Verbatim moment** without repeating the same quote; prompts instruct `shareLine` not to re-quote `shareMoment` and trim redundant "User replied" prefixes.
+- **Plain-language moment tags (9 languages)**: Updated tags to direct everyday phrasing: "What you said", "What AI did", "What went out", "What you wrote", and "From the chat".
+- **Privacy bar fix**: Prevented the Share panel's "Expand" button from wrapping vertically next to long privacy notices (`white-space: nowrap; flex-shrink: 0`).
+
 ## 0.5.1 — 2026.12.20 · Prisma Pro
 
 ### 中文

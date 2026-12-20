@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 2026.12.20 · Prisma Max
+
+- Breaking change: Because this release slims down legacy pre-Prisma UI rendering branches (`!modern`, `self_letter` fallback), the edition moves from `Pro` to **`Melete 2026.12.20 · Prisma Max`**. Starting here, Prisma Pro is the baseline format. Existing files are never auto-deleted and never crash the list—opening one shows a gentle notice to regenerate or delete. Export any older review to offline HTML or PNG before upgrading if you want to keep its legacy layout.
+- Share card 3-layer separation: When `shareMoment` is present, concise long-image cards omit redundant `eventTitle`, keeping **Title → Takeaway → Verbatim moment** without repeating quotes; prompts instruct `shareLine` not to re-quote `shareMoment` and trim redundant "User replied" prefixes.
+- Plain-language moment tags (9 languages): Updated to "What you said", "What AI did", "What went out", "What you wrote", and "From the chat".
+- Privacy bar fix: Prevented the Share panel "Expand" button from wrapping vertically next to long privacy notices.
+
 ## 0.5.1 — 2026.12.20 · Prisma Pro
 
 - Self-observation envelope: adds a subtle "Click to open" hint with gentle wax-seal hover feedback when a letter is ready, and removes the redundant top-bar "New World ↗" shortcut.

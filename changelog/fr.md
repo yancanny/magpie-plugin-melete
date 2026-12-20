@@ -1,5 +1,11 @@
 # Notes de version
 
+## 0.6.0 — 2026.12.20 · Prisma Max
+
+- Changement majeur : suite à l’allègement des anciens rendus, l’édition passe de Pro à **`Melete 2026.12.20 · Prisma Max`**. Les anciens fichiers ne sont jamais supprimés automatiquement ; exportez-les en HTML ou PNG avant la mise à jour pour conserver leur mise en page.
+- Cartes de partage en 3 niveaux : lorsque `shareMoment` est présent, `eventTitle` redondant est omis (Titre → Constat → Citation).
+- Libellés de citation plus naturels (9 langues) et correction du retour à la ligne vertical du bouton « Déplier » dans l’avis de confidentialité.
+
 ## 0.5.1 — 2026.12.20 · Prisma Pro
 
 - Enveloppe d’auto-observation : ajoute la mention discrète « Cliquer pour ouvrir » avec réaction au survol lorsqu’une lettre est prête, et retire le bouton redondant « New World ↗ » en haut.

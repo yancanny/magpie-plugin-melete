@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.6.0 — 2026.12.20 · Prisma Max
+
+- Mudança importante: ao remover caminhos de layout antigos, a edição sobe de Pro para **`Melete 2026.12.20 · Prisma Max`**. Arquivos antigos não são apagados automaticamente; exporte para HTML ou PNG antes de atualizar se quiser preservar o layout anterior.
+- Cartões de compartilhamento em 3 camadas: quando há `shareMoment`, o `eventTitle` redundante é omitido (Título → Conclusão → Citação).
+- Rótulos diretos para citações (9 idiomas) e correção da quebra vertical do botão «Expandir» no aviso de privacidade.
+
 ## 0.5.1 — 2026.12.20 · Prisma Pro
 
 - Envelope de auto-observação: adiciona o aviso discreto «Clique para abrir» com leve reação no selo quando há carta disponível e remove o botão redundante «New World ↗» no topo.

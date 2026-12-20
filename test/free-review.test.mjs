@@ -131,7 +131,7 @@ test('Magpie HTML export and Markdown include Free Review, 9-lang promo footer l
 test('Magpie client UI places Free Review tab F after I, hides when absent/card-only, and sets share metadata', () => {
   const { ReviewCards, buildShareData, promoFooterTextClient } = loadClientExports();
   const reviewWithFree = {
-    meta: { id: 'm-ui-1', createdAt: '2026-12-20T08:00:00Z', rangeKind: 'month', month: 7, timezone: 'Asia/Shanghai' },
+    meta: { id: 'm-ui-1', generation: { stages: 2 }, createdAt: '2026-12-20T08:00:00Z', rangeKind: 'month', month: 7, timezone: 'Asia/Shanghai' },
     title: '七月复盘',
     mirrors: [{ dimension: 'H1.1', title: '公开镜子', body: '正文。', evidence: [] }],
     self: [{ dimension: 'I1.1', title: '给自己的信' }],

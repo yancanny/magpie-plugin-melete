@@ -4874,7 +4874,8 @@ textarea.mel-ultra-discovery-field { resize: vertical; }
   max-height: 34vh; overflow-y: auto;
 }
 .mel-share-privacy-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 600; }
-.mel-share-privacy-head button { font-size: 12px; padding: 2px 8px; }
+.mel-share-privacy-head > span { min-width: 0; }
+.mel-share-privacy-head button { font-size: 12px; padding: 2px 10px; white-space: nowrap; flex-shrink: 0; }
 .mel-share-privacy ul { margin: 6px 0 0; padding-left: 18px; }
 .mel-share-privacy li { margin: 2px 0; color: var(--t2, #666); }
 .mel-share-privacy-hit { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; padding: 4px 0; border-top: 1px dashed var(--border-subtle, rgba(0,0,0,0.08)); }
@@ -5753,7 +5754,7 @@ body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
 .mel-info-pop { margin-top: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb,var(--ac) 34%,var(--line)); background: color-mix(in srgb,var(--ac) 8%,var(--paper)); font-size: 12px; line-height: 1.65; color: var(--t2); }
 .mel-info-pop strong { color: var(--t1); display: block; margin-bottom: 4px; }
 .mel-info-pop ul { margin: 4px 0 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 3px; }
-/* Prisma Pro 万花筒（无外层大容器，盲盒 3 选 1 布局） */
+    /* Prisma Max 万花筒（无外层大容器，盲盒 3 选 1 布局） */
 .mel-kp-root, .mel-kp-root *, .mel-kp-root *::before, .mel-kp-root *::after { box-sizing: border-box; }
 .mel-kp-root { display: flex; flex-direction: column; gap: 15px; }
 .mel-kp-filters { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -12051,15 +12052,43 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const clipped = q.length > limit ? q.slice(0, limit - 1).trim() + '…' : q
       return isZh ? `「${clipped}」` : `“${clipped}”`
     }
-    function momentTagForDim(rawDim, isZh) {
-      const p = (String(rawDim || '').toUpperCase().match(/^[HASI]\d/) || [''])[0]
-      if (p === 'H1' || p === 'H2') return isZh ? '当时拍板' : 'Your call'
-      if (p === 'H3' || p === 'H4' || p === 'H5') return isZh ? '当时一幕' : 'Moment'
-      if (p === 'A5') return isZh ? '延伸一刻' : 'Follow-up'
-      if (p.startsWith('A')) return isZh ? '当时交锋' : 'Exchange'
-      if (p.startsWith('S')) return isZh ? '对外一刻' : 'Outward'
-      if (p.startsWith('I')) return isZh ? '你曾写下' : 'Your note'
-      return isZh ? '当时现场' : 'Moment'
+    const LEGACY_NOTICE = {
+      zh: { title: '这是一份早期格式的复盘记录', body: '从 Prisma Max 起不再兼容旧版排版。原始文件不会被自动删除；你可以重新生成一轮复盘，或删除这份旧记录。', del: '删除这份旧记录' },
+      en: { title: 'This review uses an earlier format', body: 'Starting with Prisma Max, legacy layouts are no longer rendered. Your file was not deleted; you can generate a new review or remove this older entry.', del: 'Delete this older review' },
+      ja: { title: 'この振り返りは旧形式の記録です', body: 'Prisma Max 以降、旧レイアウトとの互換表示を終了しました。元ファイルは自動削除されません。新しく生成するか、この記録を削除できます。', del: 'この記録を削除' },
+      ko: { title: '이 복기는 이전 형식의 기록입니다', body: 'Prisma Max부터는 이전 레이아웃 호환 표시를 지원하지 않습니다. 원본 파일은 자동 삭제되지 않으며, 새로 생성하거나 이 기록을 삭제할 수 있습니다.', del: '이 기록 삭제' },
+      es: { title: 'Esta revisión usa un formato anterior', body: 'Desde Prisma Max ya no se renderizan diseños antiguos. El archivo no se ha borrado; puedes generar una nueva revisión o eliminar esta entrada.', del: 'Eliminar este registro' },
+      fr: { title: 'Ce bilan utilise un ancien format', body: 'Depuis Prisma Max, les anciennes mises en page ne sont plus affichées. Le fichier n’a pas été supprimé ; vous pouvez générer un nouveau bilan ou retirer cette entrée.', del: 'Supprimer cet ancien bilan' },
+      de: { title: 'Dieser Rückblick nutzt ein älteres Format', body: 'Ab Prisma Max werden alte Layouts nicht mehr dargestellt. Die Datei wurde nicht gelöscht; du kannst einen neuen Rückblick erstellen oder diesen Eintrag entfernen.', del: 'Diesen Eintrag löschen' },
+      ru: { title: 'Этот разбор в устаревшем формате', body: 'Начиная с Prisma Max старая вёрстка больше не поддерживается. Файл не удалён: можно создать новый разбор или удалить эту запись.', del: 'Удалить старую запись' },
+      pt: { title: 'Esta revisão usa um formato anterior', body: 'A partir do Prisma Max, layouts antigos não são mais exibidos. O arquivo não foi apagado; você pode gerar uma nova revisão ou remover este registro.', del: 'Excluir este registro' },
+    }
+    const MOMENT_TAGS = {
+      zh: { H: '当时你是这么说的', A: '当时 AI 是这么做的', S: '当时你是这么对外的', I: '你当时这么写', def: '当时原话' },
+      en: { H: 'What you said', A: 'What AI did', S: 'What went out', I: 'What you wrote', def: 'From the chat' },
+      ja: { H: '当時のあなたの言葉', A: '当時の AI の動き', S: '外に出したとき', I: 'あなたが書いたこと', def: '当時の原文' },
+      ko: { H: '그때 당신이 한 말', A: '그때 AI가 한 일', S: '밖으로 보낼 때', I: '당신이 직접 쓴 말', def: '당시 원문' },
+      es: { H: 'Lo que dijiste', A: 'Lo que hizo la IA', S: 'Lo que salió', I: 'Lo que escribiste', def: 'Cita original' },
+      fr: { H: 'Ce que vous avez dit', A: 'Ce que l’IA a fait', S: 'Ce qui est sorti', I: 'Ce que vous avez écrit', def: 'Citation' },
+      de: { H: 'Was du gesagt hast', A: 'Was die KI tat', S: 'Was nach außen ging', I: 'Was du geschrieben hast', def: 'Originalzitat' },
+      ru: { H: 'Что вы сказали', A: 'Что сделал ИИ', S: 'Что ушло наружу', I: 'Что вы написали', def: 'Из диалога' },
+      pt: { H: 'O que você disse', A: 'O que a IA fez', S: 'O que foi para fora', I: 'O que você escreveu', def: 'Do diálogo' },
+    }
+    function momentTagForDim(rawDim, lang) {
+      const l = typeof lang === 'boolean' ? (lang ? 'zh' : 'en') : lang2(lang)
+      const map = MOMENT_TAGS[l] || MOMENT_TAGS.en
+      const d = (String(rawDim || '').toUpperCase().match(/^([HASI])/) || [''])[1]
+      return map[d] || map.def
+    }
+    function stripMomentPrefix(text) {
+      return String(text || '').trim().replace(/^(?:用户回复|你回复|用户说|你说|当时用户|User replied|You said|User said)\s*[：: ]*(?=[「『“"])/i, '')
+    }
+    function shareCardDisplayBody(c, showMomentLine) {
+      const body = String(c?.body || '').trim()
+      if (!body || !showMomentLine || !c?.eventTitle) return body
+      const prefix = String(c.eventTitle).trim() + '\n\n'
+      if (body.startsWith(prefix)) return body.slice(prefix.length).trim()
+      return body
     }
     function conciseSentence(text, maxChars = 72) {
       const s = String(text || '').trim()
@@ -13694,11 +13723,15 @@ ${markup}
                 h('span', null, themeLabel ? '● ' + themeLabel : ''),
                 showMoments && c.shareDate ? h('span', { className: 'pc-card-date' }, c.shareDate) : null) : null,
               h('h2', { className: 'pc-card-title' }, c.title),
-              (c.previewBody ?? c.body) ? h('p', { className: 'pc-card-body', style: c.eventTitle ? { whiteSpace: 'pre-line' } : undefined },
-                renderHighlightedBody(c.previewBody ?? c.body, c.highlight)) : null,
+(() => {
+                const showMomentLine = Boolean(showMoments && c.shareMoment)
+                const rawBody = c.previewBody ?? c.body
+                const bodyText = shareCardDisplayBody({ ...c, body: rawBody }, showMomentLine)
+                return bodyText ? h('p', { className: 'pc-card-body', style: c.eventTitle && !showMomentLine ? { whiteSpace: 'pre-line' } : undefined }, renderHighlightedBody(bodyText, c.highlight)) : null
+              })(),
               showMoments && c.shareMoment ? h('div', { className: 'pc-moment-strip' + (domainKey === 'A' ? ' ai-moment' : '') },
-                h('span', { className: 'pc-moment-tag' }, momentTagForDim(c.dimension, isZh)),
-                c.shareMoment) : null,
+                h('span', { className: 'pc-moment-tag' }, momentTagForDim(c.dimension, lang)),
+                stripMomentPrefix(c.shareMoment)) : null,
               (c.terms.length || (showVerifiedSources && c.verifiedSources.length)) ? h('div', { className: 'pc-card-meta' },
                 ...c.terms.map((tm, ti) => h('span', { key: 't' + ti, className: 'pc-term' }, tm)),
                 ...(showVerifiedSources ? c.verifiedSources.map((src, si) => h('span', { key: 's' + si, className: 'pc-src-tag' }, src)) : [])) : null)
@@ -14070,7 +14103,6 @@ ${markup}
       ;(review.society || []).forEach(m => groups.S.push(m))
       ;(Array.isArray(review.self) ? review.self : []).forEach(m => groups.I.push(m))
       ;(Array.isArray(review.inner) ? review.inner : []).forEach(m => groups.I.push(m))
-      const letter = typeof review.self_letter === 'string' ? review.self_letter.trim() : ''
       const freeReviewData = normalizeFreeReviewClient(review.freeReview)
       const activeDomains = freeReviewData ? [...DOMAINS, 'F'] : DOMAINS
       const freeLabels = freeLabelsOf(lang)
@@ -14078,7 +14110,7 @@ ${markup}
       if (tooling.human) groups.H.push(tooling.human)
       if (tooling.ai) groups.A.push(tooling.ai)
       if (tooling.society) groups.S.push(tooling.society)
-      const first = DOMAINS.find(d => groups[d].length) || (letter ? "I" : freeReviewData ? "F" : "H")
+      const first = DOMAINS.find(d => groups[d].length) || (freeReviewData ? "F" : "H")
       const [tab, setTab] = useState(first)
 
 
@@ -14134,7 +14166,7 @@ ${markup}
       // 回调上一版带动效的卡片 Tab：有自由复盘时 5 列并排在「给自己的信」之后，无内容时不留空页
       const tiles = h("div", { className: "mel-domains", "data-count": String(activeDomains.length), role: "tablist", "aria-label": t("mirrors") }, ...activeDomains.map(d => {
         const count = d === 'F' ? (freeReviewData?.cards?.length || freeReviewData?.blocks?.length || 0) : groups[d].length
-        const countText = d === 'F' ? freeLabels.attr : (d === "I" && sealed && (count || letter) ? t("sealed") : t("domainPos", { n: count }))
+        const countText = d === 'F' ? freeLabels.attr : (d === "I" && sealed && count ? t("sealed") : t("domainPos", { n: count }))
         const label = d === 'F' ? freeLabels.tab : copy.domains[DOMAINS.indexOf(d)]
         return h("button", {
           key: d,
@@ -14180,7 +14212,7 @@ ${markup}
               h('div', { className: 'mel-free-blocks' }, ...freeReviewData.blocks.map((b, bi) => renderFreeBlockReact(b, lang, 'mel-free', 'mfb-' + bi))),
               freeReviewData.profileCard ? renderFreeBlockReact({ type: 'profileCard', ...freeReviewData.profileCard }, lang, 'mel-free', 'mfb-card') : null,
               h('p', { className: 'mel-free-attr' }, freeLabels.attr))
-      } else if (tab === "I" && sealed && (groups.I.length || letter || !modern)) {
+      } else if (tab === "I" && sealed && groups.I.length) {
         panel = h("div", {
           id: "mel-panel-I",
           role: "tabpanel",
@@ -14188,23 +14220,19 @@ ${markup}
           className: "mel-card mel-envelope",
           tabIndex: 0,
           "aria-label": t("letterTitle"),
-          "aria-describedby": (groups.I.length || letter) ? "mel-envelope-hint" : undefined,
-          onClick: () => (groups.I.length || letter) ? setSealed(false) : setSealTap(n => n + 1),
+          "aria-describedby": "mel-envelope-hint",
+          onClick: () => setSealed(false),
           onKeyDown: e => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault()
-              if (groups.I.length || letter) setSealed(false)
-              else setSealTap(n => n + 1)
+              setSealed(false)
             }
           },
         },
         h("div", { key: `w${sealTap}`, className: `mel-wax${sealTap ? " mel-wobble" : ""}`, "aria-hidden": true }, WAX_GLYPH[style] || "Ψ"),
         h("h2", null, t("letterTitle")),
-        (groups.I.length || letter)
-          ? h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelopeHintFor(lang))
-          : h("p", { className: "mel-sub" }, t("letterBody")),
-        sealTap ? h("p", { key: `h${sealTap}`, className: "mel-sealhint" }, t("sealedHint")) : null)
-      } else if (!visible.length) {
+h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelopeHintFor(lang)))
+      } else if (!tabGroup.length) {
         panel = h("div", { id: `mel-panel-${tab}`, role: "tabpanel", "aria-labelledby": `mel-tab-${tab}`, className: "mel-card mel-empty" }, t(`empty${tab}`))
       } else {
         panel = h("div", { id: `mel-panel-${tab}`, role: "tabpanel", "aria-labelledby": `mel-tab-${tab}` },
@@ -14352,6 +14380,17 @@ ${markup}
       const coverRange = meta.rangeKind === 'year' ? (String(meta.range || '').match(/\d{4}/)?.[0] || '') : String(meta.range || '').slice(0, 4)
       const sample = meta.stats?.sampledSessions ?? meta.stats?.used
       const total = meta.stats?.withUserInput
+      if (!modern) {
+        const ln = LEGACY_NOTICE[lang2(lang)] || LEGACY_NOTICE.en
+        return h(React.Fragment, null,
+          h('header', { className: 'mel-review-top', ...(windowDrag ? { 'data-window-drag': true } : {}) }, tabs,
+            h('div', { className: 'mel-review-actions' }, history)),
+          h('section', { className: 'mel-card mel-empty mel-legacy-notice' },
+            h('h2', null, ln.title),
+            h('p', { className: 'mel-sub' }, ln.body),
+            onDelete ? h('div', { style: { marginTop: '14px' } },
+              h('button', { type: 'button', className: 'mel-btn', onClick: () => onDelete() }, ln.del)) : null))
+      }
       return h(React.Fragment, null,
         h('header', { className: 'mel-review-top', ...(windowDrag ? { 'data-window-drag': true } : {}) }, tabs,
           h('div', { className: 'mel-review-actions' }, history,
@@ -14371,8 +14410,7 @@ ${markup}
           } }, copy.scope)),
         tiles,
         directions,
-        h('div', { key: `p${tab}${fx.n}`, className: 'mel-panel', 'data-dir': fx.dir, style: { '--dc': dc(tab) } }, panel,
-          tab === 'I' && !sealed && letter ? h('p', { className: 'mel-card mel-legacy-markdown' }, letter) : null, ...extras),
+        h('div', { key: `p${tab}${fx.n}`, className: 'mel-panel', 'data-dir': fx.dir, style: { '--dc': dc(tab) } }, panel, ...extras),
         intentExperiment, domainQuestion, recentUpdate, codaBlock,
         toolboxCard,
         h('details', { id: 'mel-review-scope', ref: scopeRef, className: 'mel-card mel-scope-details' },
@@ -15752,7 +15790,7 @@ ${markup}
                   }, t('deleteAll'))),
               h('label', null, t('settingsAbout')),
               h('div', { className: 'mel-about-stack' },
-                h('div', { className: 'mel-about-release' }, `Melete ${state.release || '2026.12.20 · Prisma Pro'}`),
+                h('div', { className: 'mel-about-release' }, `Melete ${state.release || '2026.12.20 · Prisma Max'}`),
                 h('p', { className: 'mel-about-sub' }, `${pkgName} ${state.version}`),
                 h('p', { className: 'mel-about-sub' }, `${fwName} ${fwVer} · Apache-2.0`)),
               updateKey ? h('label', null, checkUpdate) : null,
