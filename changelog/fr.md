@@ -1,5 +1,12 @@
 # Notes de version
 
+## 0.5.1 — 2026.12.20 · Prisma Pro
+
+- Enveloppe d’auto-observation : ajoute la mention discrète « Cliquer pour ouvrir » avec réaction au survol lorsqu’une lettre est prête, et retire le bouton redondant « New World ↗ » en haut.
+- Rythme de lecture et tons par domaine : limite l’affichage initial à 4 cartes par domaine avec archive complète repliable ; les filtres de direction couvrent aussi l’archive et les badges affichent la forme de la dimension. Remplace le modèle figé de titres par des formules variées, autorise des remarques franches ponctuelles en H et après ouverture en I, rend le domaine A plus concret sans jargon (modèle relecteur dans le détail déplié) et adapte les libellés latéraux par domaine.
+- Correctifs et variété dans Réflexion libre : corrige le chevauchement vertical (`box-sizing: border-box`, retrait de `height: 100%`), équilibre la grille 12 colonnes, passe les cartes retournables en Grid pour éviter tout rognage, stabilise l’état au filtrage, cible 4–6 cartes avec menu tiré au sort et ajoute les schémas `flow` auto-agencés.
+- Nettoyage des README : indique simplement neuf langues sans mentionner une langue séparément.
+
 ## 0.5.0 — 2026.12.20 · Prisma Pro
 
 - Réflexion libre transformée en **kaléidoscope interactif Prisma Pro** : ton direct, carte de goût et critères en tête, mise en page aléatoire persistée parmi 3 styles (Éditorial / Bento / Masonry). Inclut carte mentale, jauges, avant/après, carte à retourner, spectre, grille de points, répartition, liste, frise, citation et diagrammes SVG statiques assainis.

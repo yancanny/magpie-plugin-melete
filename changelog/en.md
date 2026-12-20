@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 — 2026.12.20 · Prisma Pro
+
+- Self-observation envelope: adds a subtle "Click to open" hint with gentle wax-seal hover feedback when a letter is ready, and removes the redundant top-bar "New World ↗" shortcut.
+- Review pacing & domain voices: caps each domain view at 4 cards with a collapsible full archive below; direction pills filter across archived cards and badges show subtle lens-shape tags. Replaced the single noun-label title template with varied 4–16 CJK-char (or equivalent) pacing, allowed occasional candid notes on H cost/blind-spot cards and caring-blunt framing inside the sealed I domain, shifted domain A to plain-language evidence auditing (reviewer model shown inside expanded details), and localized per-domain side-rail headings (including "Hold the applause" on positive AI findings).
+- Free reflection (Kaleidoscope) fixes & variety: fixed vertical row overlap (`box-sizing: border-box` + removed `height: 100%`), balanced 12-column rows to eliminate orphan holes, switched flip cards to Grid stacking so tall text never clips, stabilized state keys when filtering, narrowed prompt menus to a drawn subset targeting 4–6 cards, and added auto-laid-out `flow` diagrams with centered rows and edge-label pills.
+- README cleanup: simplified language notes to simply state nine languages across all READMEs without singling out Korean.
+
 ## 0.5.0 — 2026.12.20 · Prisma Pro
 
 - Upgraded Free reflection into **Prisma Pro interactive kaleidoscope**: candid partner voice, pinned baseline card (taste, preferences, how you decide), blind-box 3-way layout persisted per review (Editorial / Bento / Masonry), plus interactive mindmap, state meters, before/after layout mock, 3D flip card, spectrum ruler, dot matrix, split bar, checklist pills, expandable timeline, quote stamp, notes, and sanitized static-SVG custom diagrams (no scripts, no external URLs, graceful fallback).

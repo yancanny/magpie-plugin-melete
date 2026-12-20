@@ -6,7 +6,7 @@
 
 Revê a forma como trabalhas com a IA. Após instalar, abre a revisão Melete na barra lateral do Magpie.
 
-A interface e o registro de alterações integrado estão disponíveis em nove idiomas, incluindo coreano (한국어).
+A interface e o registro de alterações integrado estão disponíveis em nove idiomas.
 
 **No chat do teu agente de IA, escreve**
 

@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 0.5.1 — 2026.12.20 · Prisma Pro
+
+- Umschlag der Selbstbeobachtung: ergänzt den dezenten Hinweis „Zum Öffnen klicken“ samt sanfter Hover-Reaktion und entfernt die doppelte Schaltfläche „New World ↗“ oben.
+- Lesetempo & Tonfall je Bereich: zeigt standardmäßig bis zu 4 Karten pro Bereich mit einklappbarem Vollarchiv darunter; Richtungspills filtern auch archivierte Karten und zeigen die Dimensionsform. Ersetzt die starre Titel-Schablone durch abwechslungsreiche Formulierungen, erlaubt punktuell direkte Hinweise in H sowie nach dem Öffnen in I, formuliert Bereich A alltagsnah ohne Fachjargon (Prüfmodell im aufgeklappten Detail) und passt die Randbeschriftungen je Bereich an.
+- Korrekturen & Vielfalt im Freien Rückblick: behebt vertikale Überlappungen (`box-sizing: border-box`, ohne `height: 100%`), gleicht 12-Spalten-Zeilen aus, stapelt Wendekarten per Grid gegen Abschneiden, stabilisiert Filterzustände, zielt per Auswahlmenü auf 4–6 Karten und ergänzt automatisch angeordnete `flow`-Diagramme.
+- README-Bereinigung: nennt einheitlich neun Sprachen ohne Sonderhervorhebung einzelner Sprachen.
+
 ## 0.5.0 — 2026.12.20 · Prisma Pro
 
 - Freier Rückblick als **interaktives Prisma-Pro-Kaleidoskop**: direkter Partner-Ton, Karte zu Geschmack & Entscheidungen oben, zufälliges fest gespeichertes Layout (Editorial / Bento / Masonry). Mit Mindmap, Status-Anzeigen, Vorher/Nachher-Vorschau, Flip-Karte, Spektrum, Punktmatrix, Aufteilung, Liste, Zeitachse, Zitat und bereinigten statischen SVG-Diagrammen.

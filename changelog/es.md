@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.5.1 — 2026.12.20 · Prisma Pro
+
+- Sobre de autoobservación: añade el aviso sutil «Haz clic para abrir» con feedback en el sello cuando hay contenido y retira el botón redundante «New World ↗» de la barra superior.
+- Ritmo de lectura y voces por ámbito: limita la vista inicial a 4 tarjetas por ámbito con archivo completo plegable; las etiquetas de dirección filtran también las tarjetas archivadas y muestran la forma del mapa. Sustituye la plantilla rígida de títulos por frases variadas, permite apuntes francos puntuales en H e I (tras abrir el sobre), pasa el ámbito A a un lenguaje claro de auditoría (modelo revisor al desplegar) y adapta los títulos del panel lateral por ámbito.
+- Correcciones y variedad en Reflexión libre: corrige el solapamiento vertical (`box-sizing: border-box` y sin `height: 100%`), equilibra filas de 12 columnas, apila las tarjetas giratorias con Grid para evitar recortes, estabiliza claves al filtrar, reduce el menú del prompt a 4–6 tarjetas e introduce diagramas `flow` autoalineados con etiquetas despejadas.
+- Limpieza de README: unifica la nota de idioma a nueve idiomas sin destacar uno en particular.
+
 ## 0.5.0 — 2026.12.20 · Prisma Pro
 
 - Reflexión libre renovada al **caleidoscopio interactivo Prisma Pro**: tono directo de compañero, tarjeta inicial de gusto y criterios, y diseño aleatorio fijo de 3 variantes (Editorial / Bento / Masonry). Incluye mapa mental, medidores, comparativa antes/después, tarjeta giratoria, espectro, matriz de puntos, reparto, lista, línea temporal, cita y diagramas SVG estáticos filtrados.

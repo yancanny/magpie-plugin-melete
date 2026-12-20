@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.1 — 2026.12.20 · Prisma Pro
+
+### 中文
+- 自我观察信封：有信件可打开时，标题下方新增「点击启封」提示与轻微火漆悬停反馈，移除报告顶栏冗余的「新世界 ↗」按钮。
+- 常规复盘阅读节奏与四域口气：每域默认最多展示 4 张卡，其余收进底部「展开其余 N 条观察（完整档案）」；点击方向标签可跨档案筛选高亮，卡片徽章附极简图谱形状（两端 / 分布 / 出现）。取消单一「……者」标题模具，改为 4–16 字起伏节奏；H 域个别代价/盲区卡与 I 域拆封后可直白点破；A 域改用去术语查账视角并在展开详情后显示审查模型；右栏标签按域区分（A 域正面卡显示「也别急着夸」）。
+- 自由复盘（万花筒）排版修复与去打卡感：修复 `box-sizing: border-box` 与 `height: 100%` 导致的每行上下重叠，12 列网格自动行配平消除右侧空洞，翻转牌改用 Grid 叠放避免长文裁切，筛选不再串卡；提示词改为随机抽选候选形态与 4–6 张控量，新增自动居中排布的 `flow` 关系流转图解卡并优化边标签留白。
+- README 精简：九语 README 统一表述为支持九种语言，不再单独点名韩语。
+
+### English
+- Self-observation envelope: adds a subtle "Click to open" hint with gentle wax-seal hover feedback when a letter is ready, and removes the redundant top-bar "New World ↗" shortcut.
+- Review pacing & domain voices: caps each domain view at 4 cards with a collapsible full archive below; direction pills filter across archived cards and badges show subtle lens-shape tags. Replaced the single noun-label title template with varied 4–16 CJK-char (or equivalent) pacing, allowed occasional candid notes on H cost/blind-spot cards and caring-blunt framing inside the sealed I domain, shifted domain A to plain-language evidence auditing (reviewer model shown inside expanded details), and localized per-domain side-rail headings (including "Hold the applause" on positive AI findings).
+- Free reflection (Kaleidoscope) fixes & variety: fixed vertical row overlap (`box-sizing: border-box` + removed `height: 100%`), balanced 12-column rows to eliminate orphan holes, switched flip cards to Grid stacking so tall text never clips, stabilized state keys when filtering, narrowed prompt menus to a drawn subset targeting 4–6 cards, and added auto-laid-out `flow` diagrams with centered rows and edge-label pills.
+- README cleanup: simplified language notes to simply state nine languages across all READMEs without singling out Korean.
+
 ## 0.5.0 — 2026.12.20 · Prisma Pro
 
 ### 中文

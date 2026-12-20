@@ -6,7 +6,7 @@
 
 Revisa cómo trabajas con la IA. Tras la instalación, abre Melete Debrief en la barra lateral de Magpie.
 
-La interfaz y el registro de cambios de la aplicación están disponibles en nueve idiomas, incluido el coreano (한국어).
+La interfaz y el registro de cambios de la aplicación están disponibles en nueve idiomas.
 
 **En el chat de tu agente de IA, escribe**
 
@@ -61,7 +61,7 @@ Desde la página de revisión puedes exportar tarjetas completas a HTML sin cone
 
 ## Interfaz, desarrollo y licencia
 
-La interfaz de tarjetas admite temas claro y oscuro y nueve idiomas, incluido el coreano. Presenta cómo usas la IA, cómo se comportó, la interacción social y tu observación personal, con fuentes, posibles lecturas y una pregunta abierta. «Prueba esto» requiere una intención. La observación personal va dentro de un sobre plegado por defecto y puedes decidir si incluirla al compartir.
+La interfaz de tarjetas admite temas claro y oscuro y nueve idiomas. Presenta cómo usas la IA, cómo se comportó, la interacción social y tu observación personal, con fuentes, posibles lecturas y una pregunta abierta. «Prueba esto» requiere una intención. La observación personal va dentro de un sobre plegado por defecto y puedes decidir si incluirla al compartir.
 
 Ejecuta `npm test` para las pruebas automáticas. `node test/real-runtime.mjs dsh` y `node test/real-runtime.mjs codex` usan historiales ficticios, pero llaman a agentes y modelos reales y consumen cuota.
 

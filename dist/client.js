@@ -3546,6 +3546,23 @@ body[data-ds-dark-theme] .mel-highlight {
   transform: translateY(-2px);
 }
 
+.mel-envelope:hover .mel-wax {
+  background: color-mix(in srgb, var(--dc, var(--ac)) 20%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--dc, var(--ac)) 28%, transparent);
+}
+
+.mel-envelope-open-hint {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  color: var(--t3);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.mel-envelope:hover .mel-envelope-open-hint {
+  color: var(--dc, var(--ac));
+}
+
 .mel-wax {
   width: 48px;
   height: 48px;
@@ -5737,6 +5754,7 @@ body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
 .mel-info-pop strong { color: var(--t1); display: block; margin-bottom: 4px; }
 .mel-info-pop ul { margin: 4px 0 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 3px; }
 /* Prisma Pro 万花筒（无外层大容器，盲盒 3 选 1 布局） */
+.mel-kp-root, .mel-kp-root *, .mel-kp-root *::before, .mel-kp-root *::after { box-sizing: border-box; }
 .mel-kp-root { display: flex; flex-direction: column; gap: 15px; }
 .mel-kp-filters { display: flex; flex-wrap: wrap; gap: 6px; }
 .mel-kp-filters button { border: 1px solid var(--line); background: color-mix(in srgb,var(--paper) 62%,transparent); color: var(--t2); font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 99px; cursor: pointer; transition: all 160ms ease; }
@@ -5750,8 +5768,9 @@ body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
 .mel-kp-taste-item p { margin: 0; font-size: 13.5px; font-weight: 560; line-height: 1.5; color: var(--t1); }
 .mel-kp-taste-item span { display: block; margin-top: 5px; font-size: 11.5px; line-height: 1.48; color: var(--t3); }
 .mel-kp-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
-.mel-kp-grid > .mel-kp-card { grid-column: span 6; display: flex; flex-direction: column; height: 100%; }
-.mel-kp-grid[data-layout="editorial"] > .mel-kp-wide { grid-column: span 12; }
+.mel-kp-grid > .mel-kp-card { grid-column: span 6; display: flex; flex-direction: column; min-width: 0; }
+.mel-kp-grid[data-layout="editorial"] > .mel-kp-wide, .mel-kp-grid[data-layout="bento"] > .mel-kp-full { grid-column: span 12; }
+.mel-kp-grid[data-layout="editorial"] > .mel-kp-full { grid-column: span 12; }
 .mel-kp-grid[data-layout="editorial"] > .mel-kp-third { grid-column: span 4; }
 .mel-kp-grid[data-layout="bento"] > .mel-kp-wide { grid-column: span 7; }
 .mel-kp-grid[data-layout="bento"] > .mel-kp-narrow { grid-column: span 5; }
@@ -5781,7 +5800,7 @@ body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
 .mel-kp-mm-node text { fill: var(--t2); font-size: 12px; }
 .mel-kp-mm-node.on rect { fill: rgba(var(--kt),.22); stroke: var(--kc); stroke-width: 1.8; }
 .mel-kp-mm-node.on text { fill: #fff; font-weight: 600; }
-.mel-kp-mm-bg { fill: #171722; stroke: none; }
+.mel-kp-mm-bg, .mel-kp-flow-bg { fill: #171722; stroke: none; }
 .mel-kp-mm-hub circle:last-of-type { fill: rgba(var(--kt),.18); stroke: var(--kc); stroke-width: 1.6; }
 .mel-kp-mm-hub text { fill: #fff; font-size: 13px; font-weight: 600; font-family: var(--font-display); }
 .mel-kp-detail { margin-top: auto; padding: 10px 12px; border-radius: 11px; background: color-mix(in srgb,var(--page) 54%,transparent); border: 1px solid rgba(var(--kt),.24); font-size: 12.6px; line-height: 1.56; color: var(--t2); }
@@ -5798,10 +5817,10 @@ body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
 .mel-kp-mini-qr { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 6px; border: 1.5px solid var(--kc); background: repeating-conic-gradient(rgba(var(--kt),.75) 0 25%,transparent 0 50%) 50%/9px 9px; transition: all 260ms ease; }
 .mel-kp-mini.after .mel-kp-mini-qr { opacity: 0; transform: scale(.4); }
 .mel-kp-mini-link { font-size: 11px; color: #9ad4c4; margin-top: auto; }
-.mel-kp-flip { flex: 1; perspective: 900px; min-height: 170px; cursor: pointer; }
-.mel-kp-flip-in { position: relative; width: 100%; min-height: 170px; transform-style: preserve-3d; transition: transform 460ms cubic-bezier(.22,.85,.28,1); }
+.mel-kp-flip { flex: 1; perspective: 900px; cursor: pointer; display: flex; }
+.mel-kp-flip-in { display: grid; width: 100%; min-height: 156px; transform-style: preserve-3d; transition: transform 460ms cubic-bezier(.22,.85,.28,1); }
 .mel-kp-flip.flipped .mel-kp-flip-in { transform: rotateY(180deg); }
-.mel-kp-face { position: absolute; inset: 0; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 13px 14px; border-radius: 13px; background: color-mix(in srgb,var(--page) 56%,transparent); border: 1px solid var(--line); }
+.mel-kp-face { grid-area: 1 / 1; position: relative; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 13px 14px; border-radius: 13px; background: color-mix(in srgb,var(--page) 56%,transparent); border: 1px solid var(--line); }
 .mel-kp-face.back { transform: rotateY(180deg); background: rgba(var(--kt),.15); border-color: rgba(var(--kt),.40); }
 .mel-kp-face p { margin: 4px 0; font-family: var(--font-display); font-size: 17.5px; line-height: 1.45; color: var(--t1); }
 .mel-kp-face small { font-size: 11px; color: var(--t3); }
@@ -5855,6 +5874,14 @@ body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
 .mel-dir-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; border: 0; background: transparent; color: var(--t3); font: inherit; font-size: .82rem; line-height: 1.3; cursor: pointer; transition: background .15s, color .15s; }
 .mel-dir-btn::before { content: ""; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; border: 1.3px solid var(--t3); opacity: .55; }
 .mel-dir-btn:hover, .mel-dir-btn[aria-expanded=true] { background: color-mix(in srgb,var(--dc) 11%,transparent); color: var(--t1); }
+.mel-dir-btn.is-active { background: color-mix(in srgb,var(--dc) 18%,transparent); color: var(--t1); box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--dc) 46%,transparent); }
+.mel-dir-reset { border: 1px solid var(--line); background: transparent; color: var(--t2); font: inherit; font-size: .74rem; padding: 2px 9px; border-radius: 999px; cursor: pointer; }
+.mel-dir-reset:hover { color: var(--t1); border-color: color-mix(in srgb,var(--dc,var(--ac)) 45%,var(--line)); }
+.mel-shape-tag { display: inline-flex; align-items: center; margin-inline-start: 6px; padding: 1px 6px; border-radius: 999px; font-size: .68rem; font-weight: 500; letter-spacing: .04em; color: var(--t3); border: 1px solid color-mix(in srgb,var(--line) 85%,transparent); vertical-align: middle; }
+.mel-archive-wrap { display: flex; justify-content: center; margin: 4px 0 14px; }
+.mel-archive-toggle { font: inherit; font-size: .84rem; color: var(--t2); background: color-mix(in srgb,var(--paper) 68%,transparent); border: 1px dashed color-mix(in srgb,var(--dc,var(--ac)) 34%,var(--line)); border-radius: 999px; padding: 8px 18px; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+.mel-archive-toggle:hover { color: var(--t1); border-color: color-mix(in srgb,var(--dc,var(--ac)) 60%,var(--line)); background: color-mix(in srgb,var(--dc,var(--ac)) 8%,var(--paper)); }
+.mel-reviewer-note { margin: 14px 0 0; padding-top: 10px; border-top: 1px dashed color-mix(in srgb,var(--line) 75%,transparent); font-size: .75rem; color: var(--t3); }
 .mel-dir-btn.mel-direction-covered { color: var(--t1); font-weight: 500; }
 .mel-dir-btn.mel-direction-covered::before { background: var(--dc); border-color: var(--dc); opacity: 1; }
 .mel-dir-hint { margin-inline-start: auto; font-size: .74rem; color: var(--t3); opacity: .76; }
@@ -7576,7 +7603,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       return (parent && dict[parent]) || code
     }
 
-    function DirectionChip({ code, label, method, coveredCount, onJump, copy, lang }) {
+    function DirectionChip({ code, label, method, coveredCount, active = false, onJump, copy, lang }) {
       const [hover, setHover] = useState(false)
       const [pinned, setPinned] = useState(false)
       const ref = useRef(null)
@@ -7620,14 +7647,15 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 
       const isZh = lang === 'zh'
       const footText = covered
-        ? (isZh ? `本次照见 ${coveredCount} 项 · 点击跳到对应卡片 ↓` : `${coveredCount} observed · click to jump ↓`)
+        ? (active ? (isZh ? `正在筛选 ${coveredCount} 项 · 再点显示全部` : `Filtering ${coveredCount} · click to reset`) : (isZh ? `本次照见 ${coveredCount} 项 · 点击筛选` : `${coveredCount} observed · click to filter`))
         : copy.uncovered
 
       return h('span', { className: 'mel-dir-item', ref, onMouseEnter: onEnter, onMouseLeave: onLeave },
         h('button', {
           type: 'button',
-          className: 'mel-dir-btn' + (covered ? ' mel-direction-covered' : ''),
+          className: 'mel-dir-btn' + (covered ? ' mel-direction-covered' : '') + (active ? ' is-active' : ''),
           'aria-expanded': shown,
+          'aria-pressed': covered ? active : undefined,
           onClick: () => {
             if (covered) {
               setHover(false); setPinned(false); onJump()
@@ -7680,7 +7708,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         return () => document.removeEventListener('pointerdown', close)
       }, [pinned])
 
-      if (!method) return h('div', { className: 'mel-theme' }, label)
+      const shapeTag = shapeTagFor(rawDim, lang)
+      if (!method) return h('div', { className: 'mel-theme' }, label, shapeTag ? h('span', { className: 'mel-shape-tag' }, shapeTag) : null)
 
       const onEnter = () => { clearTimeout(closeTimer.current); openTimer.current = setTimeout(() => setHover(true), 180) }
       const onLeave = () => { clearTimeout(openTimer.current); closeTimer.current = setTimeout(() => setHover(false), 120) }
@@ -7692,12 +7721,70 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           'aria-expanded': shown,
           onClick: () => { setPinned(p => !p); if (pinned) setHover(false) },
           onKeyDown: e => { if (e.key === 'Escape') { e.stopPropagation(); setPinned(false); setHover(false) } },
-        }, label),
+        }, label, shapeTag ? h('span', { className: 'mel-shape-tag' }, shapeTag) : null),
         shown ? h('div', { className: 'mel-method-pop', role: 'tooltip', ref: popup },
           h('div', { className: 'mel-mp-q' }, `${label} · ${method.q}`),
           method.points?.length ? h('ul', { className: 'mel-mp-list' }, ...method.points.map((pt, i) => h('li', { key: i }, pt))) : null,
           method.src ? h('p', { className: 'mel-mp-src' }, (isZh ? '线索来源：' : 'Signals: ') + method.src) : null) : null)
     }
+
+    const ENVELOPE_OPEN_HINT = {
+      zh: '点击启封', en: 'Click to open', ja: 'クリックして開封', ko: '클릭하여 열기',
+      es: 'Haz clic para abrir', fr: 'Cliquer pour ouvrir', de: 'Zum Öffnen klicken',
+      ru: 'Нажмите, чтобы открыть', pt: 'Clique para abrir',
+    }
+    const DOMAIN_ASIDE_LABELS = {
+      zh: { H: ['从哪看出来的', '换个角度看'], A: ['为什么这么看', '替它辩一句', '也别急着夸'], S: ['依据在哪', '另一种可能'], I: ['为什么这么说', '也可能只是'] },
+      en: { H: ['Where this shows up', 'Another angle'], A: ['Why this stands out', 'In its defense', 'Hold the applause'], S: ['What backs this up', 'Another possibility'], I: ['Why I’m saying this', 'Or maybe it’s just'] },
+      ja: { H: ['どこから見えたか', '別の見方'], A: ['なぜこう見たか', '一言かばうと', 'まだ褒め急がない'], S: ['根拠はどこか', '別の可能性'], I: ['こう言う理由', 'ただそれだけかも'] },
+      ko: { H: ['어디서 보였나', '다른 각도'], A: ['이렇게 본 이유', '한마디 변호하면', '아직 칭찬은 이르게'], S: ['근거 위치', '다른 가능성'], I: ['이렇게 말한 이유', '그냥 이럴 수도'] },
+      es: { H: ['Dónde se ve', 'Otro ángulo'], A: ['Por qué llama la atención', 'En su defensa', 'Sin aplaudir aún'], S: ['En qué se apoya', 'Otra posibilidad'], I: ['Por qué digo esto', 'O quizá solo es'] },
+      fr: { H: ['D’où cela ressort', 'Un autre angle'], A: ['Pourquoi ce constat', 'Pour sa défense', 'Prudence avant de saluer'], S: ['Ce qui l’appuie', 'Une autre piste'], I: ['Pourquoi je dis ça', 'Ou peut-être juste'] },
+      de: { H: ['Woran es sich zeigt', 'Anderer Blickwinkel'], A: ['Warum das auffällt', 'Zu seiner Verteidigung', 'Nicht vorschnell loben'], S: ['Was dafür spricht', 'Eine andere Möglichkeit'], I: ['Warum ich das sage', 'Oder vielleicht nur'] },
+      ru: { H: ['Откуда это видно', 'Другой взгляд'], A: ['Почему это бросается в глаза', 'В его защиту', 'Не спешить хвалить'], S: ['На чём основано', 'Другая версия'], I: ['Почему я так говорю', 'А может, просто'] },
+      pt: { H: ['Onde isso aparece', 'Outro ângulo'], A: ['Por que isso chama atenção', 'Em defesa dela', 'Sem aplaudir ainda'], S: ['O que sustenta isso', 'Outra possibilidade'], I: ['Por que digo isso', 'Ou talvez seja só'] },
+    }
+    const ARCHIVE_LABELS = {
+      zh: { show: n => `展开其余 ${n} 条观察（完整档案） ↓`, hide: '收起完整档案 ↑', reset: '显示全部', dirHint: '悬停看这一面在查什么 · 点击筛选', reviewer: m => `本次由 ${m} 回看历史记录` },
+      en: { show: n => `Show remaining ${n} observations (full archive) ↓`, hide: 'Collapse full archive ↑', reset: 'Show all', dirHint: 'Hover to see what this checks · Click to filter', reviewer: m => `Reviewed by ${m} from past logs` },
+      ja: { show: n => `残りの観察 ${n} 件を開く（全アーカイブ） ↓`, hide: 'アーカイブを閉じる ↑', reset: 'すべて表示', dirHint: 'ホバーで確認ポイントを表示 · クリックで絞り込み', reviewer: m => `今回は ${m} が過去の記録を確認` },
+      ko: { show: n => `나머지 관찰 ${n}개 펼치기 (전체 보관함) ↓`, hide: '전체 보관함 접기 ↑', reset: '전체 보기', dirHint: '올려서 기준 보기 · 클릭하여 필터', reviewer: m => `이번 기록은 ${m}가 다시 살펴봄` },
+      es: { show: n => `Ver ${n} observaciones más (archivo completo) ↓`, hide: 'Contraer archivo ↑', reset: 'Ver todo', dirHint: 'Pasa el cursor para ver qué revisa · Clic para filtrar', reviewer: m => `Revisado por ${m} a partir del historial` },
+      fr: { show: n => `Afficher ${n} autres observations (archive complète) ↓`, hide: 'Replier l’archive ↑', reset: 'Tout afficher', dirHint: 'Survolez pour voir le critère · Cliquez pour filtrer', reviewer: m => `Examiné par ${m} à partir de l’historique` },
+      de: { show: n => `Weitere ${n} Beobachtungen zeigen (Archiv) ↓`, hide: 'Archiv einklappen ↑', reset: 'Alle zeigen', dirHint: 'Zum Prüfpunkt hovern · Klicken zum Filtern', reviewer: m => `Von ${m} anhand des Verlaufs geprüft` },
+      ru: { show: n => `Показать ещё ${n} наблюдений (полный архив) ↓`, hide: 'Свернуть архив ↑', reset: 'Показать все', dirHint: 'Наведите, чтобы увидеть фокус · Нажмите для фильтра', reviewer: m => `Проверено моделью ${m} по прошлым записям` },
+      pt: { show: n => `Mostrar mais ${n} observações (arquivo completo) ↓`, hide: 'Recolher arquivo ↑', reset: 'Mostrar tudo', dirHint: 'Passe o mouse para ver o foco · Clique para filtrar', reviewer: m => `Revisado por ${m} a partir do histórico` },
+    }
+    const LENS_DIST_CODES = new Set(['H3.1', 'H3.3', 'H5.1', 'H5.2', 'S1.1', 'S2.1', 'S2.4', 'S3.1', 'S4.1', 'S4.2', 'S5.1', 'I1.2', 'I1.3', 'I2.3', 'I3.1', 'I6.2'])
+    const LENS_SEEN_CODES = new Set(['H3.2', 'H4.3', 'S2.2', 'S2.3', 'S3.2', 'S3.3', 'S5.2', 'I1.1', 'I2.1', 'I2.2', 'I3.2', 'I5.1', 'I5.2', 'I6.1'])
+    const SHAPE_WORDS = {
+      zh: { ends: '两端', dist: '分布', seen: '出现' },
+      en: { ends: 'Spectrum', dist: 'Mix', seen: 'Spotted' },
+      ja: { ends: '両端', dist: '分布', seen: '出現' },
+      ko: { ends: '양끝', dist: '분포', seen: '포착' },
+      es: { ends: 'Eje', dist: 'Reparto', seen: 'Visto' },
+      fr: { ends: 'Axe', dist: 'Répart.', seen: 'Noté' },
+      de: { ends: 'Pol', dist: 'Mix', seen: 'Belegt' },
+      ru: { ends: 'Ось', dist: 'Доли', seen: 'Факт' },
+      pt: { ends: 'Eixo', dist: 'Mix', seen: 'Visto' },
+    }
+    function lang2(lang) { return String(lang || 'zh').slice(0, 2).toLowerCase() }
+    function shapeTagFor(rawDim, lang) {
+      const m = String(rawDim || '').trim().toUpperCase().match(/^([HASI]\d+\.\d+)/)
+      if (!m) return ''
+      const kind = LENS_DIST_CODES.has(m[1]) ? 'dist' : LENS_SEEN_CODES.has(m[1]) ? 'seen' : 'ends'
+      return (SHAPE_WORDS[lang2(lang)] || SHAPE_WORDS.en)[kind] || ''
+    }
+    function asideLabelsFor(rawDim, polarity, lang, copy) {
+      const dom = (String(rawDim || '').trim().toUpperCase().match(/^([HASI])/) || [''])[1]
+      const bank = DOMAIN_ASIDE_LABELS[lang2(lang)] || DOMAIN_ASIDE_LABELS.en
+      const tuple = bank[dom]
+      if (!tuple) return [copy.judgment, copy.counter]
+      if (dom === 'A' && polarity === 'positive' && tuple[2]) return [tuple[0], tuple[2]]
+      return [tuple[0], tuple[1]]
+    }
+    function archiveLabelsFor(lang) { return ARCHIVE_LABELS[lang2(lang)] || ARCHIVE_LABELS.en }
+    function envelopeHintFor(lang) { return ENVELOPE_OPEN_HINT[lang2(lang)] || ENVELOPE_OPEN_HINT.en }
 
     function reviewCopy(lang) {
       const [domains, advice, scope, evidence, mechanism, judgment, counter, uncovered, medical, highlights, explanation, copy, method, noAdvice] = REVIEW_COPY[lang] || REVIEW_COPY.en
@@ -7798,7 +7885,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       return pieces
     }
 
-    function ObservationDetails({ m, t, copy, reportId, lang, focusWhere, onClose }) {
+    function ObservationDetails({ m, t, copy, reportId, lang, focusWhere, reviewerModel, onClose }) {
       const [activeWhere, setActiveWhere] = useState(null)
       const ref = useRef(null)
       useEffect(() => { setActiveWhere(null) }, [m])
@@ -7826,11 +7913,15 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
               activeWhere === e.where ? t('contextClose') : t('viewContextBtn'))) : null,
           activeWhere === e.where ? h(ContextBox, { targetWhere: e.where, reportId, t, key: e.where }) : null)),
         ...reads.flatMap((read, i) => [h('h3', { key: 'r' + i }, t(({ you: 'byYou', ai: 'byAi', thing: 'byThing' })[read.by] || 'readings')),
-          h('p', { key: 'p' + i }, read.text)]))
+          h('p', { key: 'p' + i }, read.text)]),
+        /^A[1-5]/.test(String(m.dimension || '').trim().toUpperCase()) && reviewerModel
+          ? h('p', { className: 'mel-reviewer-note' }, archiveLabelsFor(lang).reviewer(reviewerModel))
+          : null)
     }
 
-    function Mirror({ m, idx, seed, region, lang, style, t, reportId, modern, position, cardId, onEvidence, expanded = false, onToggle, focusWhere, onClose }) {
+    function Mirror({ m, idx, seed, region, lang, style, t, reportId, modern, position, cardId, onEvidence, expanded = false, onToggle, focusWhere, reviewerModel, onClose }) {
       const copy = reviewCopy(lang)
+      const [judgmentLabel, counterLabel] = asideLabelsFor(m.dimension, m.polarity, lang, copy)
       const basisLabel = ({ zh: '点击查看依据', en: 'View basis', ja: '根拠を見る', ko: '근거 보기', es: 'Ver fundamentos', fr: 'Voir les preuves', de: 'Belege ansehen', ru: 'Смотреть основания', pt: 'Ver fundamentos' }[String(lang || '').slice(0, 2)] || 'View basis')
       const hasEvent = Boolean(m.eventTitle && typeof m.body === 'string' && m.body.startsWith(m.eventTitle + '\n\n'))
       const body = hasEvent ? m.body : stripCodeTicks(m.body || m.seen || '')
@@ -7872,10 +7963,10 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
             maxim.from ? h('small', null, '—— ' + maxim.from) : null) : null),
         showAside ? h('aside', { className: 'mel-observation-aside' },
           m.judgment ? h('section', { className: 'mel-verdict mel-verdict-judgment' },
-            h('h3', null, copy.judgment), h('p', null, m.judgment)) : null,
+            h('h3', null, judgmentLabel), h('p', null, m.judgment)) : null,
           m.counterHypothesis ? h('section', { className: 'mel-verdict mel-verdict-counter' },
-            h('h3', null, copy.counter), h('p', null, m.counterHypothesis)) : null) : null,
-        expanded ? h(ObservationDetails, { m, t, copy, reportId, lang, focusWhere, onClose }) : null,
+            h('h3', null, counterLabel), h('p', null, m.counterHypothesis)) : null) : null,
+        expanded ? h(ObservationDetails, { m, t, copy, reportId, lang, focusWhere, reviewerModel, onClose }) : null,
         !expanded && hasDetails && onToggle ? h('button', {
           type: 'button', className: 'mel-evidence-link', 'aria-expanded': false,
           onClick: e => { e.stopPropagation(); onToggle(m) },
@@ -12308,6 +12399,26 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         const text = cl(raw.text || raw.quote || '').slice(0, 220)
         return text ? { type: 'stamp', ...base, text, ...(cl(raw.note || '') ? { note: cl(raw.note).slice(0, 160) } : {}), ...(cl(raw.date || raw.cite || '') ? { date: cl(raw.date || raw.cite).slice(0, 36) } : {}) } : null
       }
+      if (kind === 'flow' || kind === 'diagram' || kind === 'path') {
+        const nodes = (Array.isArray(raw.nodes) ? raw.nodes : []).map((n, ni) => {
+          if (!n || typeof n !== 'object') return null
+          const id = cl(n.id || `n${ni + 1}`).replace(/[^\w-]/g, '').slice(0, 24) || `n${ni + 1}`
+          const label = cl(n.label || n.title || '').slice(0, 24)
+          const sub = cl(n.sub || n.detail || n.text || '').slice(0, 80)
+          return label ? { id, label, ...(sub ? { sub } : {}) } : null
+        }).filter(Boolean).slice(0, 6)
+        const ids = new Set(nodes.map(n => n.id))
+        let edges = (Array.isArray(raw.edges) ? raw.edges : []).map(e => {
+          if (!e || typeof e !== 'object') return null
+          const from = cl(e.from || '').replace(/[^\w-]/g, '').slice(0, 24)
+          const to = cl(e.to || '').replace(/[^\w-]/g, '').slice(0, 24)
+          const label = cl(e.label || '').slice(0, 18)
+          return (ids.has(from) && ids.has(to) && from !== to) ? { from, to, ...(label ? { label } : {}) } : null
+        }).filter(Boolean).slice(0, 8)
+        if (!edges.length && nodes.length >= 2) edges = nodes.slice(0, -1).map((n, i) => ({ from: n.id, to: nodes[i + 1].id }))
+        const caption = cl(raw.caption || raw.text || '').slice(0, 240)
+        return nodes.length >= 2 ? { type: 'flow', ...base, nodes, edges, ...(caption ? { caption } : {}) } : noteFb(caption || nodes.map(n => n.label).join(' → '))
+      }
       if (kind === 'customdiagram' || kind === 'custom_diagram' || kind === 'svg') {
         const safeSvg = sanitizeCustomSvgClient(raw.svg || '')
         const caption = cl(raw.caption || raw.text || '').slice(0, 260)
@@ -12317,10 +12428,10 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
     }
     function kpCardTextClient(c) {
       if (!c) return ''
-      return [c.kicker, c.title, c.text, c.note, c.center, c.caption, c.front?.text, c.back?.text, ...(c.items || []).map(x => typeof x === 'string' ? x : [x.when, x.label, x.text].join(' ')), ...(c.nodes || []).map(n => n.label + ' ' + n.detail), ...(c.marks || []).map(m => m.label + ' ' + m.detail), ...(c.active || []).map(a => a.label + ' ' + a.detail)].filter(Boolean).join(' ')
+      return [c.kicker, c.title, c.text, c.note, c.center, c.caption, c.front?.text, c.back?.text, ...(c.items || []).map(x => typeof x === 'string' ? x : [x.when, x.label, x.text].join(' ')), ...(c.nodes || []).map(n => [n.label, n.sub, n.detail].filter(Boolean).join(' ')), ...(c.edges || []).map(e => e.label || ''), ...(c.marks || []).map(m => m.label + ' ' + m.detail), ...(c.active || []).map(a => a.label + ' ' + a.detail)].filter(Boolean).join(' ')
     }
     function kpCardCatClient(c) {
-      if (['mindmap', 'modeMeter', 'miniMock', 'spectrum', 'dotMatrix', 'splitBar', 'timeline', 'customDiagram'].includes(c?.type)) return 'visual'
+      if (['mindmap', 'flow', 'modeMeter', 'miniMock', 'spectrum', 'dotMatrix', 'splitBar', 'timeline', 'customDiagram'].includes(c?.type)) return 'visual'
       if (['stamp', 'flipCard'].includes(c?.type)) return 'quote'
       return 'sharp'
     }
@@ -12460,6 +12571,46 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null, h('ul', { key: 'pl', className: 'pc-kp-pills' }, ...(c.items || []).map((x, i) => h('li', { key: i }, x))))
       } else if (c.type === 'timeline') {
         kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null, h('ol', { key: 'tl', className: 'pc-kp-tl' }, ...(c.items || []).map((it, i) => h('li', { key: i }, it.when ? h('b', null, it.when) : null, it.label ? h('strong', null, it.label + ' ') : null, it.text))))
+      } else if (c.type === 'flow') {
+        const nodes = c.nodes || []
+        const cols = nodes.length <= 4 ? nodes.length : Math.ceil(nodes.length / 2)
+        const rows = Math.ceil(nodes.length / cols)
+        const W = 560, boxW = Math.min(132, Math.floor((W - 40 - (cols - 1) * 34) / Math.max(1, cols))), boxH = 44
+        const gapX = cols > 1 ? Math.floor((W - 40 - cols * boxW) / (cols - 1)) : 0
+        const rowH = 104, H = rows * rowH + 16
+        const pos = new Map()
+        nodes.forEach((n, i) => {
+          const r = Math.floor(i / cols), col = i % cols
+          const rowCount = Math.min(cols, nodes.length - r * cols)
+          const rowW = rowCount * boxW + (rowCount - 1) * gapX
+          const startX = Math.round((W - rowW) / 2)
+          const x = startX + col * (boxW + gapX), y = 18 + r * rowH
+          pos.set(n.id, { x, y, cx: x + boxW / 2, cy: y + boxH / 2, right: x + boxW, bottom: y + boxH })
+        })
+        const edgeEls = (c.edges || []).map((e, i) => {
+          const a = pos.get(e.from), b = pos.get(e.to)
+          if (!a || !b) return null
+          const sameRow = Math.abs(a.cy - b.cy) < 10
+          const d = sameRow && b.x >= a.x ? `M${a.right},${a.cy} L${b.x - 4},${b.cy}` : sameRow ? `M${a.x},${a.cy} L${b.right + 4},${b.cy}` : `M${a.cx},${a.bottom} C${a.cx},${(a.bottom + b.y) / 2} ${b.cx},${(a.bottom + b.y) / 2} ${b.cx},${b.y - 4}`
+          const lx = Math.round(sameRow ? (b.x >= a.x ? (a.right + b.x) / 2 : (a.x + b.right) / 2) : (a.cx + b.cx) / 2)
+          const ly = Math.round(sameRow ? a.cy - 12 : (a.bottom + b.y) / 2 + 4)
+          const lbl = e.label ? e.label.slice(0, 10) : ''
+          const pillW = Math.max(30, lbl.length * 11 + 12)
+          return h('g', { key: 'fe' + i },
+            h('path', { className: 'kp-mm-line', d }),
+            lbl ? h('rect', { className: 'mel-kp-flow-bg', x: lx - pillW / 2, y: ly - 11, width: pillW, height: 16, rx: 8 }) : null,
+            lbl ? h('text', { x: lx, y: ly, textAnchor: 'middle', fontSize: 10.5, fill: 'var(--t2)' }, lbl) : null)
+        }).filter(Boolean)
+        const nodeEls = nodes.map((n, i) => {
+          const p = pos.get(n.id)
+          return h('g', { key: 'fn' + i, className: 'kp-mm-node' },
+            h('rect', { x: p.x, y: p.y, width: boxW, height: boxH, rx: 11 }),
+            h('text', { x: p.cx, y: p.cy + 4, textAnchor: 'middle' }, n.label.slice(0, 10)))
+        })
+        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('svg', { key: 'fs', className: 'pc-kp-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': c.title || 'flow' }, ...edgeEls, ...nodeEls),
+          nodes.some(n => n.sub) ? h('div', { key: 'fl', className: 'pc-kp-list' }, ...nodes.filter(n => n.sub).map((n, i) => h('div', { key: i }, h('b', null, n.label + '：'), n.sub))) : null,
+          c.caption ? h('p', { key: 'cp', className: 'pc-kp-p' }, c.caption) : null)
       } else if (c.type === 'customDiagram') {
         kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null, h('div', { key: 'cs', className: 'pc-kp-svg', dangerouslySetInnerHTML: { __html: c.svg } }), c.caption ? h('p', { key: 'cp', className: 'pc-kp-p' }, c.caption) : null)
       }
@@ -12542,30 +12693,131 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'timeline' }, ...head,
           h('div', { className: 'mel-kp-tl' }, ...(c.items || []).map((it, i) => h('button', { key: i, type: 'button', onClick: () => setTlIdx(i) }, h('b', null, it.when), h('span', null, it.label || ''), i === tlIdx ? h('small', null, it.text) : null))))
       }
+      if (c.type === 'flow') {
+        const nodes = c.nodes || []
+        const activeId = nodes.some(n => n.id === mmId) ? mmId : (nodes[0]?.id || '')
+        const curNode = nodes.find(n => n.id === activeId) || nodes[0]
+        const cols = nodes.length <= 4 ? nodes.length : Math.ceil(nodes.length / 2)
+        const rows = Math.ceil(nodes.length / cols)
+        const W = 560, boxW = Math.min(132, Math.floor((W - 40 - (cols - 1) * 34) / Math.max(1, cols))), boxH = 44
+        const gapX = cols > 1 ? Math.floor((W - 40 - cols * boxW) / (cols - 1)) : 0
+        const rowH = 104, H = rows * rowH + 16
+        const pos = new Map()
+        nodes.forEach((n, i) => {
+          const r = Math.floor(i / cols), col = i % cols
+          const rowCount = Math.min(cols, nodes.length - r * cols)
+          const rowW = rowCount * boxW + (rowCount - 1) * gapX
+          const startX = Math.round((W - rowW) / 2)
+          const x = startX + col * (boxW + gapX), y = 18 + r * rowH
+          pos.set(n.id, { x, y, cx: x + boxW / 2, cy: y + boxH / 2, right: x + boxW, bottom: y + boxH })
+        })
+        const edgeEls = (c.edges || []).map((e, i) => {
+          const a = pos.get(e.from), b = pos.get(e.to)
+          if (!a || !b) return null
+          const sameRow = Math.abs(a.cy - b.cy) < 10
+          const d = sameRow && b.x >= a.x ? `M${a.right},${a.cy} L${b.x - 4},${b.cy}` : sameRow ? `M${a.x},${a.cy} L${b.right + 4},${b.cy}` : `M${a.cx},${a.bottom} C${a.cx},${(a.bottom + b.y) / 2} ${b.cx},${(a.bottom + b.y) / 2} ${b.cx},${b.y - 4}`
+          const lx = Math.round(sameRow ? (b.x >= a.x ? (a.right + b.x) / 2 : (a.x + b.right) / 2) : (a.cx + b.cx) / 2)
+          const ly = Math.round(sameRow ? a.cy - 12 : (a.bottom + b.y) / 2 + 4)
+          const lbl = e.label ? e.label.slice(0, 10) : ''
+          const pillW = Math.max(30, lbl.length * 11 + 12)
+          const on = e.from === activeId || e.to === activeId
+          return h('g', { key: 'fe' + i },
+            h('path', { className: `mel-kp-mm-line${on ? ' on' : ''}`, d }),
+            lbl ? h('rect', { className: 'mel-kp-flow-bg', x: lx - pillW / 2, y: ly - 11, width: pillW, height: 16, rx: 8 }) : null,
+            lbl ? h('text', { x: lx, y: ly, textAnchor: 'middle', fontSize: 10.5, fill: on ? 'var(--t1)' : 'var(--t3)' }, lbl) : null)
+        }).filter(Boolean)
+        const nodeEls = nodes.map(n => {
+          const p = pos.get(n.id)
+          const on = n.id === activeId
+          return h('g', { key: n.id, className: `mel-kp-mm-node${on ? ' on' : ''}`, role: 'button', tabIndex: 0, onClick: () => setMmId(n.id), onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMmId(n.id) } } },
+            h('rect', { x: p.x, y: p.y, width: boxW, height: boxH, rx: 11 }),
+            h('text', { x: p.cx, y: p.cy + 4, textAnchor: 'middle' }, n.label.slice(0, 10)))
+        })
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'flow' }, ...head,
+          h('svg', { className: 'mel-kp-mm-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': c.title || 'flow' }, ...edgeEls, ...nodeEls),
+          curNode?.sub ? h('div', { className: 'mel-kp-detail' }, h('b', null, curNode.label + '：'), curNode.sub) : null,
+          c.caption ? h('p', { className: 'mel-kp-body' }, c.caption) : null)
+      }
       if (c.type === 'customDiagram') {
         return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'customDiagram' }, ...head, h('div', { className: 'mel-kp-custom-svg', dangerouslySetInnerHTML: { __html: c.svg } }), c.caption ? h('p', { className: 'mel-kp-body' }, c.caption) : null)
       }
       return null
     }
+    function assignBalancedSpans(cards, layout) {
+      const spans = new Array(cards.length).fill('')
+      if (layout === 'masonry' || !cards.length) return spans
+      const roleOf = c => {
+        if (layout === 'editorial') {
+          if (['mindmap', 'flow', 'customDiagram'].includes(c.type)) return 'full'
+          if (['stamp', 'flipCard', 'note'].includes(c.type)) return 'third'
+          return 'half'
+        }
+        if (['mindmap', 'flow', 'spectrum', 'customDiagram'].includes(c.type)) return 'wide'
+        if (['modeMeter', 'dotMatrix'].includes(c.type)) return 'narrow'
+        if (['stamp', 'flipCard', 'note'].includes(c.type)) return 'third'
+        return 'half'
+      }
+      let i = 0
+      while (i < cards.length) {
+        const r = roleOf(cards[i])
+        const nextR = i + 1 < cards.length ? roleOf(cards[i + 1]) : null
+        if (r === 'full') {
+          spans[i] = 'mel-kp-full'
+          i += 1
+        } else if (r === 'wide') {
+          if (nextR === 'narrow' || nextR === 'half' || nextR === 'third') {
+            spans[i] = 'mel-kp-wide'
+            spans[i + 1] = 'mel-kp-narrow'
+            i += 2
+          } else {
+            spans[i] = 'mel-kp-full'
+            i += 1
+          }
+        } else if (r === 'third') {
+          let j = i
+          while (j < cards.length && roleOf(cards[j]) === 'third') j++
+          const runLen = j - i
+          let k = i
+          while (j - k >= 3) {
+            spans[k] = spans[k + 1] = spans[k + 2] = 'mel-kp-third'
+            k += 3
+          }
+          if (j - k === 2) {
+            spans[k] = spans[k + 1] = ''
+          } else if (j - k === 1) {
+            if (j < cards.length && roleOf(cards[j]) === 'half') {
+              spans[k] = spans[j] = ''
+              i = j + 1
+              continue
+            }
+            if (runLen === 1 && j < cards.length && roleOf(cards[j]) === 'narrow') {
+              spans[k] = 'mel-kp-wide'
+              spans[j] = 'mel-kp-narrow'
+              i = j + 1
+              continue
+            }
+            spans[k] = 'mel-kp-full'
+          }
+          i = j
+        } else {
+          if (nextR === 'half' || nextR === 'narrow' || nextR === 'third') {
+            spans[i] = spans[i + 1] = ''
+            i += 2
+          } else {
+            spans[i] = 'mel-kp-full'
+            i += 1
+          }
+        }
+      }
+      return spans
+    }
     function KaleidoscopeFreeReview({ data, lang }) {
       const FL = freeLabelsOf(lang)
       const [filter, setFilter] = useState('all')
       const layout = KP_LAYOUTS.includes(data.layout) ? data.layout : 'editorial'
-      const visibleCards = (data.cards || []).filter(c => filter === 'all' || kpCardCatClient(c) === filter)
-      const spanFor = c => {
-        if (layout === 'editorial') {
-          if (['mindmap', 'customDiagram'].includes(c.type)) return 'mel-kp-wide'
-          if (['stamp', 'flipCard', 'note'].includes(c.type)) return 'mel-kp-third'
-          return ''
-        }
-        if (layout === 'bento') {
-          if (['mindmap', 'spectrum', 'customDiagram'].includes(c.type)) return 'mel-kp-wide'
-          if (['modeMeter', 'dotMatrix'].includes(c.type)) return 'mel-kp-narrow'
-          if (['stamp', 'flipCard', 'note'].includes(c.type)) return 'mel-kp-third'
-          return ''
-        }
-        return ''
-      }
+      const allCards = data.cards || []
+      const visibleCards = allCards.filter(c => filter === 'all' || kpCardCatClient(c) === filter)
+      const spans = assignBalancedSpans(visibleCards, layout)
       const cols = layout === 'masonry' ? [0, 1, 2].map(ci => visibleCards.filter((_, idx) => idx % 3 === ci)) : null
       return h('section', { id: 'mel-panel-F', role: 'tabpanel', 'aria-labelledby': 'mel-tab-F', className: 'mel-kp-root' },
         h('div', { className: 'mel-kp-filters', role: 'tablist' },
@@ -12580,8 +12832,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
               h('p', null, it.text),
               it.evidence ? h('span', null, it.evidence) : null)))) : null,
         layout === 'masonry'
-          ? h('div', { className: 'mel-kp-masonry' }, ...cols.map((arr, ci) => h('div', { key: ci, className: 'mel-kp-masonry-col' }, ...arr.map((c, idx) => h(KaleidoscopeCardReact, { key: c.type + '-' + ci + '-' + idx, c })))))
-          : h('div', { className: 'mel-kp-grid', 'data-layout': layout }, ...visibleCards.map((c, idx) => h(KaleidoscopeCardReact, { key: c.type + '-' + idx, c, spanClass: spanFor(c) }))),
+          ? h('div', { className: 'mel-kp-masonry' }, ...cols.map((arr, ci) => h('div', { key: ci, className: 'mel-kp-masonry-col' }, ...arr.map(c => h(KaleidoscopeCardReact, { key: c.type + '-' + allCards.indexOf(c), c })))))
+          : h('div', { className: 'mel-kp-grid', 'data-layout': layout }, ...visibleCards.map((c, idx) => h(KaleidoscopeCardReact, { key: c.type + '-' + allCards.indexOf(c), c, spanClass: spans[idx] }))),
         h('p', { className: 'mel-free-attr' }, FL.attr + ' · ' + FL.exportNote))
     }
     function normalizeFreeReviewClient(raw, sanitize = x => x) {
@@ -12634,7 +12886,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       if (!fr) return []
       if (fr.cards?.length) {
         const taste = fr.tasteProfile?.items?.length ? { type: 'tasteProfile', ...fr.tasteProfile } : null
-        const cW = c => c.type === 'tasteProfile' ? 240 : c.type === 'mindmap' ? 320 : c.type === 'spectrum' ? 260 : c.type === 'customDiagram' ? 270 : 210
+        const cW = c => c.type === 'tasteProfile' ? 240 : c.type === 'mindmap' ? 320 : c.type === 'flow' ? 280 : c.type === 'spectrum' ? 260 : c.type === 'customDiagram' ? 270 : 210
         const pack = list => {
           const pages = []; let cur = []; let w = 0
           for (const it of list) {
@@ -13832,13 +14084,25 @@ ${markup}
 
       const [fx, setFx] = useState({ d: "", n: 0, dir: "r" })
       const [sealTap, setSealTap] = useState(0)
-      const visible = groups[tab] || []
+      const tabGroup = groups[tab] || []
+      const positions = new Map(tabGroup.map((m, i) => [m, i]))
       const [expandedCard, setExpandedCard] = useState(null)
       const [sealed, setSealed] = useState(true)
+      const [showAll, setShowAll] = useState(false)
+      const [dirFilter, setDirFilter] = useState(null)
+      const archLabels = archiveLabelsFor(lang)
+      const DEFAULT_CARD_CAP = 4
+      const filteredGroup = dirFilter
+        ? tabGroup.filter(item => new RegExp('^' + dirFilter + '(?:[^0-9]|$)', 'i').test(item.dimension || ''))
+        : tabGroup
+      const visible = (dirFilter || showAll) ? filteredGroup : filteredGroup.slice(0, DEFAULT_CARD_CAP)
+      const hiddenCount = Math.max(0, filteredGroup.length - visible.length)
       useEffect(() => {
         setTab(first)
         setSealed(true)
         setExpandedCard(null)
+        setShowAll(false)
+        setDirFilter(null)
       }, [meta.id])
       const [copied, setCopied] = useState(false)
       const scopeRef = useRef(null)
@@ -13860,6 +14124,8 @@ ${markup}
         if (d !== tab) setSealed(true)
         setTab(d)
         setExpandedCard(null)
+        setShowAll(false)
+        setDirFilter(null)
         setCopied(false)
       }
     const dc = d => d === 'F' ? 'var(--ac)' : `var(--d${d})`
@@ -13922,6 +14188,7 @@ ${markup}
           className: "mel-card mel-envelope",
           tabIndex: 0,
           "aria-label": t("letterTitle"),
+          "aria-describedby": (groups.I.length || letter) ? "mel-envelope-hint" : undefined,
           onClick: () => (groups.I.length || letter) ? setSealed(false) : setSealTap(n => n + 1),
           onKeyDown: e => {
             if (e.key === "Enter" || e.key === " ") {
@@ -13933,13 +14200,15 @@ ${markup}
         },
         h("div", { key: `w${sealTap}`, className: `mel-wax${sealTap ? " mel-wobble" : ""}`, "aria-hidden": true }, WAX_GLYPH[style] || "Ψ"),
         h("h2", null, t("letterTitle")),
-        (groups.I.length || letter) ? null : h("p", { className: "mel-sub" }, t("letterBody")),
+        (groups.I.length || letter)
+          ? h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelopeHintFor(lang))
+          : h("p", { className: "mel-sub" }, t("letterBody")),
         sealTap ? h("p", { key: `h${sealTap}`, className: "mel-sealhint" }, t("sealedHint")) : null)
       } else if (!visible.length) {
         panel = h("div", { id: `mel-panel-${tab}`, role: "tabpanel", "aria-labelledby": `mel-tab-${tab}`, className: "mel-card mel-empty" }, t(`empty${tab}`))
       } else {
         panel = h("div", { id: `mel-panel-${tab}`, role: "tabpanel", "aria-labelledby": `mel-tab-${tab}` },
-          h('div', { className: 'mel-bento' }, ...groups[tab].map((m, i, cards) => {
+          h('div', { className: 'mel-bento' }, ...visible.map((m, i, cards) => {
             const basePosition = i === 0 ? 'lead' : cards.length % 2 === 0 && i === cards.length - 1 ? 'tail' : 'regular'
             const position = (m.judgment || m.counterHypothesis) ? basePosition : 'regular'
             const expanded = expandedCard?.m === m
@@ -13949,9 +14218,20 @@ ${markup}
               onToggle: card => setExpandedCard(prev => prev?.m === card ? null : { m: card }),
               expanded, focusWhere: expanded ? expandedCard.focusWhere : undefined,
               onClose: () => setExpandedCard(null),
-              cardId: `mel-observation-${tab}-${i}`, key: i, position,
+              reviewerModel: meta.by || '',
+              cardId: `mel-observation-${tab}-${positions.get(m)}`, key: positions.get(m),
+              position,
             })
-          })))
+          })),
+          !dirFilter && tabGroup.length > DEFAULT_CARD_CAP
+            ? h('div', { className: 'mel-archive-wrap' },
+                h('button', {
+                  type: 'button',
+                  className: 'mel-archive-toggle',
+                  'aria-expanded': showAll,
+                  onClick: () => setShowAll(v => !v),
+                }, showAll ? archLabels.hide : archLabels.show(hiddenCount)))
+            : null)
       }
 
       const extras = []
@@ -13964,17 +14244,20 @@ ${markup}
         ...directionNames.map((label, i) => {
           const code = tab + (i + 1)
           const re = new RegExp('^' + code + '(?:[^0-9]|$)', 'i')
-          const firstIdx = groups[tab].findIndex(item => re.test(item.dimension || ''))
           const coveredCount = groups[tab].filter(item => re.test(item.dimension || '')).length
+          const active = dirFilter === code
           return h(DirectionChip, {
-            key: code, code, label, method: methodBank[code], coveredCount, copy, lang,
+            key: code, code, label, method: methodBank[code], coveredCount, active, copy, lang,
             onJump: () => {
-              if (firstIdx < 0) return
-              jump(`mel-observation-${tab}-${firstIdx}`, true)
+              if (!coveredCount) return
+              setExpandedCard(null)
+              setDirFilter(prev => prev === code ? null : code)
             },
           })
         }),
-        h('span', { className: 'mel-dir-hint' }, lang === 'zh' ? '悬停方向查看评判方式' : 'Hover a direction to see criteria'))
+        dirFilter
+          ? h('button', { type: 'button', className: 'mel-dir-reset', onClick: () => { setDirFilter(null); setExpandedCard(null) } }, archLabels.reset)
+          : h('span', { className: 'mel-dir-hint' }, archLabels.dirHint))
       const advice = !isFreeTab && Array.isArray(review.advice?.[tab]) ? review.advice[tab] : []
       const note = tab === 'A' && ai.note_to_ai
       if (!privateClosed && !isFreeTab && (modern || advice.length || note)) {
@@ -14072,7 +14355,6 @@ ${markup}
       return h(React.Fragment, null,
         h('header', { className: 'mel-review-top', ...(windowDrag ? { 'data-window-drag': true } : {}) }, tabs,
           h('div', { className: 'mel-review-actions' }, history,
-            onOpenWorld ? h('button', { type: 'button', className: 'mel-btn', title: lang === 'zh' ? '去你的新世界看相关方法' : 'Related methods in Your New World', onClick: () => onOpenWorld(review?.meta?.id || '') }, lang === 'zh' ? '新世界 ↗' : 'New World ↗') : null,
             h('button', { type: 'button', className: 'mel-btn mel-share-quiet', onClick: () => { setSealed(true); setExpandedCard(null); setShareOpen(true) } }, '✦ ' + (lang === 'zh' ? '分享与导出' : t('sharePostcardBtn'))))),
         h('section', { className: 'mel-card mel-cover mel-cover-v2' },
           h(Emblem, { style, term: t('__term') }),

@@ -6,7 +6,7 @@
 
 Reviens sur ta façon de travailler avec l’IA. Après l’installation, ouvre le bilan Melete dans la barre latérale de Magpie.
 
-L’interface et le journal des modifications intégré sont disponibles en neuf langues, dont le coréen (한국어).
+L’interface et le journal des modifications intégré sont disponibles en neuf langues.
 
 **Dans le chat de ton agent IA, écris**
 

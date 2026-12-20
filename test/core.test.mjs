@@ -218,24 +218,24 @@ test('observation prompts and generated cards use separate event, judgment, and 
       valid,
       { ...original, eventTitle: '', body: '不能靠正文本身代替事件字段。' },
       { ...original, title: original.eventTitle },
-      { ...original, title: '你先核对了出处' },
-      { ...original, title: '要求核对出处再开始工作' },
+      { ...original, title: '你更倾向先核对出处再动手' },
+      { ...original, title: '放手不放闸' },
       { ...original, title: '请先核对出处' },
       { ...original, title: '你在意什么？' },
-      { ...original, title: '证据不足，尚不足以判断' },
+      { ...original, title: '证据不足，暂不下结论' },
     ];
     const stage1 = await parseSourceReview(JSON.stringify(raw), scope, { language: 'zh' });
-    assert.equal(stage1.removedObservations, 6);
-    assert.deepEqual(stage1.mirrors.map(card => card.title), [original.title, '证据不足，尚不足以判断']);
+    assert.equal(stage1.removedObservations, 5);
+    assert.deepEqual(stage1.mirrors.map(card => card.title), [original.title, '放手不放闸', '证据不足，暂不下结论']);
     assert.equal(stage1.mirrors[0].body, `${original.eventTitle}\n\n${original.body}`);
     const stage1Prompt = buildSourcePrompt({ source: 'dsh', range, forJoint: true });
     const stage2Prompt = buildSynthesisPrompt({ stage1BySource: { dsh: stage1 }, synthesizer: 'dsh' });
     for (const prompt of [stage1Prompt, stage2Prompt]) {
       assert.match(prompt, /"eventTitle":/);
-      assert.match(prompt, /\[程度\/品质\] \+ \[角色\/类型\]/);
-      assert.match(prompt, /固定人格或长期行为类型/);
+      assert.match(prompt, /4–16 个汉字/);
+      assert.match(prompt, /直白查账/);
       assert.match(prompt, /body 只填分析正文/);
-      assert.doesNotMatch(prompt, /不做人格诊断|不贴人格标签|不把单次行为说成永久特质/);
+      assert.doesNotMatch(prompt, /高版本治理意识|名词性判断/);
     }
     const synthesis = JSON.parse(stage2Prompt.split('阶段一已校验结构化输入：\n')[1]);
     assert.equal(synthesis.dsh.mirrors[0].body, original.body);
