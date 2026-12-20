@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.5.0 — 2026.12.20 · Prisma Pro
+
+- Reflexión libre renovada al **caleidoscopio interactivo Prisma Pro**: tono directo de compañero, tarjeta inicial de gusto y criterios, y diseño aleatorio fijo de 3 variantes (Editorial / Bento / Masonry). Incluye mapa mental, medidores, comparativa antes/después, tarjeta giratoria, espectro, matriz de puntos, reparto, lista, línea temporal, cita y diagramas SVG estáticos filtrados.
+- Portada más limpia con 10 estructuras de foco único y resumen breve de 2–3 frases plegado por defecto.
+- Versión única con eventos y citas breves anonimizadas de los tres dominios públicos (H/A/S), sin Autoobservación; al exportar sin ella se conserva con aviso transparente.
+- El interruptor **Activar reflexión libre con IA** pasa a **Ajustes** con nota `i` de privacidad; HTML offline y PNG muestran infografías estáticas desplegadas (máx. 4 páginas). Compatible con el formato `blocks` anterior.
+
 ## 0.4.0 — 2026.12.20
 
 - Añadida la página «Reflexión libre» junto a la carta personal, generada en una sola ejecución respetando el aislamiento entre DSH y Codex, con tarjeta opcional con base real (activa por defecto, desactivable en Más → Avanzado, sin páginas vacías).

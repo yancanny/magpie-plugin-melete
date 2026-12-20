@@ -2798,6 +2798,41 @@ window.__ModuleLoader__.load({
 .mel-postcard .pc-free-profile-item { font-size:30px; line-height:1.55; color:var(--ink); overflow-wrap:anywhere; }
 .mel-postcard .pc-free-profile-item b { color:var(--ac); margin-right:12px; }
 .mel-postcard .pc-free-attr { margin:6px 0 0; font-size:23px; color:var(--faint); }
+.mel-postcard .pc-kp-wrap { display:flex; flex-direction:column; gap:20px; }
+.mel-postcard .pc-kp-taste,.mel-postcard .pc-kp-card { padding:24px 26px; border-radius:20px; border:1.5px solid color-mix(in srgb,var(--ac) 34%,var(--line)); background:color-mix(in srgb,var(--paper) 92%,transparent); display:flex; flex-direction:column; gap:10px; }
+.mel-postcard .pc-kp-stamp { border-style:dashed; border-width:2px; }
+.mel-postcard .pc-kp-kicker { font-size:19px; font-weight:700; letter-spacing:.08em; color:var(--ac); }
+.mel-postcard .pc-kp-h { margin:0; font-size:29px; font-weight:700; line-height:1.32; color:var(--ink); }
+.mel-postcard .pc-kp-p { margin:0; font-size:24px; line-height:1.58; color:var(--t2); }
+.mel-postcard .pc-kp-quote { margin:4px 0; font-size:32px; line-height:1.45; color:var(--ink); font-family:var(--font-display); }
+.mel-postcard .pc-kp-date { align-self:flex-start; padding:3px 10px; border-radius:6px; font-size:18px; background:color-mix(in srgb,var(--ink) 8%,transparent); color:var(--t2); }
+.mel-postcard .pc-kp-grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.mel-postcard .pc-kp-grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.mel-postcard .pc-kp-cell { padding:14px 16px; border-radius:12px; border:1px solid var(--line); background:color-mix(in srgb,var(--page) 60%,transparent); }
+.mel-postcard .pc-kp-cell b { display:block; font-size:18px; color:var(--ac); margin-bottom:4px; }
+.mel-postcard .pc-kp-cell p,.mel-postcard .pc-kp-cell span { margin:0; font-size:20px; line-height:1.45; color:var(--ink); }
+.mel-postcard .pc-kp-svg { display:block; width:100%; height:auto; }
+.mel-postcard .pc-kp-bar { height:9px; border-radius:99px; background:color-mix(in srgb,var(--ink) 12%,transparent); overflow:hidden; margin:4px 0 8px; }
+.mel-postcard .pc-kp-bar i { display:block; height:100%; background:var(--ac); }
+.mel-postcard .pc-kp-pills { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
+.mel-postcard .pc-kp-pills li { padding:11px 14px; border-radius:10px; background:color-mix(in srgb,var(--page) 56%,transparent); font-size:21px; color:var(--ink); }
+.mel-postcard .pc-kp-tl { margin:0; padding:0 0 0 18px; border-left:2px solid var(--ac); list-style:none; display:flex; flex-direction:column; gap:10px; font-size:21px; color:var(--t2); }
+.mel-postcard .pc-kp-tl b { color:var(--ink); margin-right:8px; }
+.mel-postcard .pc-kp-dm { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:7px; }
+.mel-postcard .pc-kp-dm i { display:block; aspect-ratio:1; border-radius:5px; background:color-mix(in srgb,var(--ink) 10%,transparent); }
+.mel-postcard .pc-kp-dm i.hot { background:var(--ac); }
+.mel-postcard .pc-kp-dm i.mid { background:color-mix(in srgb,var(--ac) 30%,transparent); }
+.mel-postcard .pc-kp-spec { position:relative; height:7px; border-radius:99px; margin:16px 10px 30px; background:linear-gradient(90deg,var(--ac),#9ad4c4); }
+.mel-postcard .pc-kp-spec span { position:absolute; top:50%; transform:translate(-50%,-50%); width:18px; height:18px; border-radius:99px; background:var(--ink); border:2px solid var(--paper); }
+.mel-postcard .pc-kp-spec em { position:absolute; top:22px; left:50%; transform:translateX(-50%); white-space:nowrap; font-style:normal; font-size:16px; color:var(--ink); }
+.mel-postcard .pc-kp-split { display:flex; height:38px; border-radius:10px; overflow:hidden; }
+.mel-postcard .pc-kp-split span { display:flex; align-items:center; justify-content:center; font-size:19px; font-weight:700; color:var(--ink); }
+.mel-postcard .pc-kp-split span:first-child { background:color-mix(in srgb,var(--ac) 38%,var(--paper)); }
+.mel-postcard .pc-kp-split span:last-child { background:color-mix(in srgb,#8ea3e8 30%,var(--paper)); }
+.mel-postcard .pc-kp-frames { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; }
+.mel-postcard .pc-kp-mini { position:relative; height:112px; border-radius:12px; border:1px solid var(--line); background:color-mix(in srgb,var(--page) 72%,transparent); padding:12px; display:flex; flex-direction:column; justify-content:center; gap:8px; }
+.mel-postcard .pc-kp-mini .l { height:7px; border-radius:4px; background:color-mix(in srgb,var(--ink) 20%,transparent); }
+.mel-postcard .pc-kp-mini .qr { position:absolute; top:10px; right:10px; width:28px; height:28px; border-radius:5px; border:2px solid var(--ac); background:repeating-conic-gradient(color-mix(in srgb,var(--ac) 75%,transparent) 0 25%,transparent 0 50%) 50%/9px 9px; }
 `
 
     const CSS = `
@@ -5692,6 +5727,120 @@ body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
 .mel-free-profile-item { font-size: .91rem; line-height: 1.6; color: var(--t1); }
 .mel-free-profile-item b { color: var(--ac); margin-inline-end: 8px; }
 .mel-free-attr { margin: 4px 0 0; font-size: .78rem; color: var(--t3); }
+.mel-prelude-details { margin: 12px 0 4px; }
+.mel-prelude-details > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; color: var(--ac); list-style: none; user-select: none; }
+.mel-prelude-details > summary::-webkit-details-marker { display: none; }
+.mel-prelude-details > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mel-prelude-details .mel-prelude { margin-top: 8px; }
+.mel-info-btn { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-inline-start: 6px; border-radius: 99px; border: 1px solid color-mix(in srgb,var(--ac) 48%,var(--line)); background: color-mix(in srgb,var(--ac) 14%,transparent); color: var(--ac); font-family: Georgia, serif; font-style: italic; font-size: 11px; line-height: 1; cursor: pointer; vertical-align: middle; }
+.mel-info-pop { margin-top: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb,var(--ac) 34%,var(--line)); background: color-mix(in srgb,var(--ac) 8%,var(--paper)); font-size: 12px; line-height: 1.65; color: var(--t2); }
+.mel-info-pop strong { color: var(--t1); display: block; margin-bottom: 4px; }
+.mel-info-pop ul { margin: 4px 0 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 3px; }
+/* Prisma Pro 万花筒（无外层大容器，盲盒 3 选 1 布局） */
+.mel-kp-root { display: flex; flex-direction: column; gap: 15px; }
+.mel-kp-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.mel-kp-filters button { border: 1px solid var(--line); background: color-mix(in srgb,var(--paper) 62%,transparent); color: var(--t2); font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 99px; cursor: pointer; transition: all 160ms ease; }
+.mel-kp-filters button[aria-pressed="true"] { border-color: color-mix(in srgb,var(--ac) 52%,var(--line)); background: color-mix(in srgb,var(--ac) 16%,transparent); color: var(--t1); }
+.mel-kp-taste { border-radius: 20px; padding: 20px 22px; border: 1px solid color-mix(in srgb,var(--ac) 38%,var(--line)); background: linear-gradient(155deg,color-mix(in srgb,var(--ac) 12%,var(--paper)),color-mix(in srgb,var(--paper) 92%,transparent)); }
+.mel-kp-taste-k { font-size: 11px; font-weight: 600; letter-spacing: .09em; color: var(--ac); }
+.mel-kp-taste-h { margin: 4px 0 12px; font-size: 18px; font-weight: 650; color: var(--t1); }
+.mel-kp-taste-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mel-kp-taste-item { padding: 12px 14px; border-radius: 13px; border: 1px solid var(--line); background: color-mix(in srgb,var(--page) 56%,transparent); }
+.mel-kp-taste-item b { display: block; font-size: 11px; color: var(--ac); margin-bottom: 4px; letter-spacing: .06em; }
+.mel-kp-taste-item p { margin: 0; font-size: 13.5px; font-weight: 560; line-height: 1.5; color: var(--t1); }
+.mel-kp-taste-item span { display: block; margin-top: 5px; font-size: 11.5px; line-height: 1.48; color: var(--t3); }
+.mel-kp-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.mel-kp-grid > .mel-kp-card { grid-column: span 6; display: flex; flex-direction: column; height: 100%; }
+.mel-kp-grid[data-layout="editorial"] > .mel-kp-wide { grid-column: span 12; }
+.mel-kp-grid[data-layout="editorial"] > .mel-kp-third { grid-column: span 4; }
+.mel-kp-grid[data-layout="bento"] > .mel-kp-wide { grid-column: span 7; }
+.mel-kp-grid[data-layout="bento"] > .mel-kp-narrow { grid-column: span 5; }
+.mel-kp-grid[data-layout="bento"] > .mel-kp-third { grid-column: span 4; }
+.mel-kp-masonry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.mel-kp-masonry-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.mel-kp-card { --kt: 217,149,170; --kc: #e6a9bc; position: relative; border-radius: 19px; padding: 18px 20px; border: 1px solid rgba(var(--kt),.26); background: linear-gradient(155deg,rgba(var(--kt),.12),color-mix(in srgb,var(--paper) 94%,transparent) 58%); box-shadow: 0 10px 28px rgba(0,0,0,.18); gap: 8px; display: flex; flex-direction: column; transition: transform 180ms ease, border-color 180ms ease; }
+.mel-kp-card:hover { transform: translateY(-2px); border-color: rgba(var(--kt),.48); }
+.mel-kp-card[data-tone="rose"] { --kt: 230,169,188; --kc: #e6a9bc; }
+.mel-kp-card[data-tone="indigo"] { --kt: 168,183,242; --kc: #a8b7f2; }
+.mel-kp-card[data-tone="amber"] { --kt: 233,194,139; --kc: #e9c28b; }
+.mel-kp-card[data-tone="jade"] { --kt: 154,212,196; --kc: #9ad4c4; }
+.mel-kp-card[data-tone="plum"] { --kt: 202,174,227; --kc: #caaee3; }
+.mel-kp-card[data-tone="sky"] { --kt: 158,200,232; --kc: #9ec8e8; }
+.mel-kp-card[data-kind="stamp"] { border-style: dashed; border-width: 1.5px; }
+.mel-kp-kicker { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .07em; color: var(--kc); }
+.mel-kp-kicker::before { content: ""; width: 6px; height: 6px; border-radius: 99px; background: currentColor; }
+.mel-kp-title { margin: 0; font-size: 16px; font-weight: 650; line-height: 1.38; color: var(--t1); }
+.mel-kp-body { margin: 0; font-size: 13.5px; line-height: 1.66; color: var(--t2); }
+.mel-kp-quote { margin: 2px 0; font-family: var(--font-display); font-size: 19.5px; line-height: 1.48; color: var(--t1); }
+.mel-kp-date { align-self: flex-start; margin-top: auto; padding: 2px 8px; border-radius: 6px; font-size: 11px; background: color-mix(in srgb,var(--t1) 8%,transparent); color: var(--t2); }
+.mel-kp-mm-svg, .mel-kp-custom-svg svg { display: block; width: 100%; max-width: 680px; height: auto; margin: 2px auto; }
+.mel-kp-mm-line { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 1.8; transition: stroke 180ms ease; }
+.mel-kp-mm-line.on { stroke: var(--kc); stroke-width: 2.6; }
+.mel-kp-mm-node { cursor: pointer; }
+.mel-kp-mm-node rect { fill: #16151f; stroke: rgba(255,255,255,.22); stroke-width: 1.2; transition: all 160ms ease; }
+.mel-kp-mm-node text { fill: var(--t2); font-size: 12px; }
+.mel-kp-mm-node.on rect { fill: rgba(var(--kt),.22); stroke: var(--kc); stroke-width: 1.8; }
+.mel-kp-mm-node.on text { fill: #fff; font-weight: 600; }
+.mel-kp-mm-bg { fill: #171722; stroke: none; }
+.mel-kp-mm-hub circle:last-of-type { fill: rgba(var(--kt),.18); stroke: var(--kc); stroke-width: 1.6; }
+.mel-kp-mm-hub text { fill: #fff; font-size: 13px; font-weight: 600; font-family: var(--font-display); }
+.mel-kp-detail { margin-top: auto; padding: 10px 12px; border-radius: 11px; background: color-mix(in srgb,var(--page) 54%,transparent); border: 1px solid rgba(var(--kt),.24); font-size: 12.6px; line-height: 1.56; color: var(--t2); }
+.mel-kp-detail b { color: var(--t1); }
+.mel-kp-seg { align-self: flex-start; display: inline-flex; padding: 2px; border-radius: 99px; background: color-mix(in srgb,var(--page) 58%,transparent); border: 1px solid var(--line); gap: 2px; }
+.mel-kp-seg button { border: 0; background: transparent; color: var(--t3); font: inherit; font-size: 11.5px; padding: 4px 10px; border-radius: 99px; cursor: pointer; }
+.mel-kp-seg button.on { background: rgba(var(--kt),.24); color: var(--t1); }
+.mel-kp-meter-t { display: flex; justify-content: space-between; font-size: 11.8px; color: var(--t2); margin-bottom: 4px; }
+.mel-kp-meter-t b { color: var(--t1); font-weight: 560; }
+.mel-kp-meter-bar { height: 6px; border-radius: 99px; background: color-mix(in srgb,var(--t1) 10%,transparent); overflow: hidden; margin-bottom: 8px; }
+.mel-kp-meter-bar i { display: block; height: 100%; border-radius: 99px; background: var(--kc); transition: width 280ms ease; }
+.mel-kp-mini { position: relative; height: 118px; border-radius: 11px; background: color-mix(in srgb,var(--page) 70%,transparent); border: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+.mel-kp-mini-l { height: 6px; border-radius: 4px; background: color-mix(in srgb,var(--t1) 16%,transparent); }
+.mel-kp-mini-qr { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 6px; border: 1.5px solid var(--kc); background: repeating-conic-gradient(rgba(var(--kt),.75) 0 25%,transparent 0 50%) 50%/9px 9px; transition: all 260ms ease; }
+.mel-kp-mini.after .mel-kp-mini-qr { opacity: 0; transform: scale(.4); }
+.mel-kp-mini-link { font-size: 11px; color: #9ad4c4; margin-top: auto; }
+.mel-kp-flip { flex: 1; perspective: 900px; min-height: 170px; cursor: pointer; }
+.mel-kp-flip-in { position: relative; width: 100%; min-height: 170px; transform-style: preserve-3d; transition: transform 460ms cubic-bezier(.22,.85,.28,1); }
+.mel-kp-flip.flipped .mel-kp-flip-in { transform: rotateY(180deg); }
+.mel-kp-face { position: absolute; inset: 0; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 13px 14px; border-radius: 13px; background: color-mix(in srgb,var(--page) 56%,transparent); border: 1px solid var(--line); }
+.mel-kp-face.back { transform: rotateY(180deg); background: rgba(var(--kt),.15); border-color: rgba(var(--kt),.40); }
+.mel-kp-face p { margin: 4px 0; font-family: var(--font-display); font-size: 17.5px; line-height: 1.45; color: var(--t1); }
+.mel-kp-face small { font-size: 11px; color: var(--t3); }
+.mel-kp-spec-ends { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--t3); }
+.mel-kp-spec-bar { position: relative; height: 6px; border-radius: 99px; margin: 14px 10px 26px; background: linear-gradient(90deg,#e6a9bc,#a8b7f2,#9ad4c4); }
+.mel-kp-bead { position: absolute; top: 50%; transform: translate(-50%,-50%); width: 16px; height: 16px; border-radius: 99px; border: 2px solid #16141a; background: #fff; cursor: pointer; padding: 0; transition: transform 160ms ease; }
+.mel-kp-bead.on { transform: translate(-50%,-50%) scale(1.28); box-shadow: 0 0 0 4px rgba(var(--kt),.34); }
+.mel-kp-bead span { position: absolute; top: 19px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10.5px; color: var(--t3); }
+.mel-kp-bead.on span { color: var(--t1); font-weight: 600; }
+.mel-kp-dm { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 6px; margin: 6px 0; }
+.mel-kp-dm button, .mel-kp-dm i { display: block; aspect-ratio: 1; border-radius: 4px; border: 0; padding: 0; background: color-mix(in srgb,var(--t1) 8%,transparent); }
+.mel-kp-dm i.mid { background: rgba(var(--kt),.24); }
+.mel-kp-dm button.hot { background: rgba(var(--kt),.58); cursor: pointer; }
+.mel-kp-dm button.hot.on { background: var(--kc); box-shadow: 0 0 10px var(--kc); }
+.mel-kp-split { display: flex; height: 32px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.mel-kp-split button { border: 0; font: inherit; font-size: 12px; font-weight: 600; color: var(--t1); cursor: pointer; }
+.mel-kp-split button:first-child { background: rgba(230,169,188,.34); }
+.mel-kp-split button:last-child { background: rgba(168,183,242,.26); }
+.mel-kp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mel-kp-chips span { padding: 3px 9px; border-radius: 99px; font-size: 11.5px; border: 1px solid var(--line); color: var(--t2); }
+.mel-kp-chips span.on { border-color: rgba(var(--kt),.52); background: rgba(var(--kt),.18); color: var(--t1); }
+.mel-kp-pills { display: flex; flex-direction: column; gap: 7px; }
+.mel-kp-pill { display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; font: inherit; font-size: 12.8px; line-height: 1.5; color: var(--t1); padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb,var(--page) 54%,transparent); cursor: pointer; }
+.mel-kp-pill.done { opacity: .62; text-decoration: line-through; }
+.mel-kp-tl { display: flex; flex-direction: column; gap: 7px; padding-inline-start: 13px; border-inline-start: 1.5px solid rgba(var(--kt),.38); }
+.mel-kp-tl button { border: 0; background: transparent; text-align: left; font: inherit; padding: 3px 5px; border-radius: 8px; cursor: pointer; color: var(--t2); }
+.mel-kp-tl button b { color: var(--t1); margin-inline-end: 6px; font-size: 12.8px; }
+.mel-kp-tl button small { display: block; margin-top: 4px; font-size: 12px; color: var(--t3); line-height: 1.52; }
+.mel[data-w="s"] .mel-kp-taste-grid, .mel[data-w="xs"] .mel-kp-taste-grid { grid-template-columns: 1fr; }
+.mel[data-w="s"] .mel-kp-masonry, .mel[data-w="xs"] .mel-kp-masonry { grid-template-columns: 1fr; }
+.mel[data-w="s"] .mel-kp-grid > .mel-kp-card, .mel[data-w="xs"] .mel-kp-grid > .mel-kp-card { grid-column: span 12 !important; }
+@media (max-width: 820px) {
+  .mel-kp-taste-grid { grid-template-columns: 1fr; }
+  .mel-kp-masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mel-kp-grid > .mel-kp-card { grid-column: span 12 !important; }
+}
+@media (max-width: 560px) {
+  .mel-kp-masonry { grid-template-columns: 1fr; }
+}
 .mel-adv-sub { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .mel-adv-sub > summary { cursor: pointer; font-size: 12px; font-weight: 500; color: var(--t2); list-style: none; display: flex; align-items: center; justify-content: space-between; }
 .mel-adv-sub > summary::-webkit-details-marker { display: none; }
@@ -11890,15 +12039,15 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 
     const MELETE_SKILL_URL = 'https://github.com/yancanny/melete-skill'
     const FREE_LABELS = {
-      zh: { tab: '自由复盘', sub: '由你选用的 AI 自由书写的回顾', cardHeading: '这一段里的你', attr: '由你选用的 AI 生成', adv: '高级', toggle: '生成自由复盘', hint: '默认开启；关闭或生成失败时不留空页、不影响常规报告。' },
-      en: { tab: 'Free reflection', sub: 'Written freely by the AI you chose', cardHeading: 'Snapshot from this period', attr: 'Generated by the AI you chose', adv: 'Advanced', toggle: 'Include free reflection', hint: 'On by default. Turning it off or a failure never blocks the standard report.' },
-      ja: { tab: '自由振り返り', sub: '選択した AI による自由記述の振り返り', cardHeading: 'この期間のあなた', attr: '選択した AI によって生成', adv: '詳細設定', toggle: '自由振り返りを生成', hint: '既定でオン。オフや生成失敗時も通常の報告はそのまま表示されます。' },
-      ko: { tab: '자유 복기', sub: '선택한 AI가 자유롭게 쓴 회고', cardHeading: '이 시기의 단면', attr: '선택한 AI가 생성함', adv: '고급', toggle: '자유 복기 포함', hint: '기본 켜짐. 끄거나 생성에 실패해도 일반 보고서에는 영향이 없습니다.' },
-      es: { tab: 'Reflexión libre', sub: 'Escrita libremente por la IA que elegiste', cardHeading: 'Instantánea de este período', attr: 'Generado por la IA que elegiste', adv: 'Avanzado', toggle: 'Incluir reflexión libre', hint: 'Activa por defecto. Desactivarla o un fallo no bloquea el informe normal.' },
-      fr: { tab: 'Réflexion libre', sub: 'Rédigée librement par l’IA que vous avez choisie', cardHeading: 'Instantané de cette période', attr: 'Généré par l’IA que vous avez choisie', adv: 'Avancé', toggle: 'Inclure la réflexion libre', hint: 'Activé par défaut. Désactivé ou en échec, le bilan standard reste intact.' },
-      de: { tab: 'Freier Rückblick', sub: 'Frei verfasst von der von dir gewählten KI', cardHeading: 'Momentaufnahme dieser Zeit', attr: 'Erstellt von der von dir gewählten KI', adv: 'Erweitert', toggle: 'Freien Rückblick einschließen', hint: 'Standardmäßig an. Ausgeschaltet oder bei Fehler bleibt der Bericht unberührt.' },
-      ru: { tab: 'Свободный разбор', sub: 'Свободный текст, созданный выбранным вами ИИ', cardHeading: 'Штрихи этого периода', attr: 'Создано выбранным вами ИИ', adv: 'Дополнительно', toggle: 'Включить свободный разбор', hint: 'Включено по умолчанию. Отключение или сбой не мешают обычному отчёту.' },
-      pt: { tab: 'Reflexão livre', sub: 'Escrita livremente pela IA que você escolheu', cardHeading: 'Retrato deste período', attr: 'Gerado pela IA que você escolheu', adv: 'Avançado', toggle: 'Incluir reflexão livre', hint: 'Ativo por padrão. Desativar ou falhar não bloqueia o relatório padrão.' },
+      zh: { tab: '自由复盘', sub: '由你选用的 AI 自由书写的回顾', cardHeading: '这一段里的你', attr: '由你选用的 AI 生成', adv: '高级', toggle: '启用 AI 自由复盘', hint: '默认开启；关闭或生成失败时不留空页、不影响常规报告。', privacyTitle: '隐私与内容说明', privacyLine1: '仅使用公开三域（你的用法 / AI 的表现 / 社会互动）的脱敏事件与精选短原话，绝不包含「自我观察」。', privacyLine2: '为了保留真实的品味与语气，卡片中可能会出现公开对话里的短原话；外发前请顺手核对。', privacyLine3: '关闭或生成失败时不会留空页，不影响常规报告。', exportNote: '自由复盘不含自我观察，但可能引用公开对话里的短原话，外发前请顺手核对。', summaryShow: '查看详细总评 ↓', summaryHide: '收起详细总评 ↑', tasteKicker: '这一段里的你 · 先说底色', tasteHeading: '品味、喜好和怎么拍板', filterAll: '全部', filterVisual: '图解与互动', filterQuote: '原话与反差', filterSharp: '直白短评' },
+      en: { tab: 'Free reflection', sub: 'Written freely by the AI you chose', cardHeading: 'Snapshot from this period', attr: 'Generated by the AI you chose', adv: 'Advanced', toggle: 'Enable AI free reflection', hint: 'On by default. Turning it off or a failure never blocks the standard report.', privacyTitle: 'Privacy & content note', privacyLine1: 'Uses only redacted events and curated short quotes from the three public domains. Never includes Self-Observation.', privacyLine2: 'Short quotes from public chats may appear to keep voice and taste concrete. Check before sharing publicly.', privacyLine3: 'Turning this off or a failure never leaves a blank tab or blocks the standard report.', exportNote: 'Free reflection excludes Self-Observation, but may quote short lines from public chats. Review before sharing.', summaryShow: 'Read full overview ↓', summaryHide: 'Hide overview ↑', tasteKicker: 'From this period · Baseline', tasteHeading: 'Taste, preferences, and how you decide', filterAll: 'All', filterVisual: 'Diagrams & interactive', filterQuote: 'Quotes & twists', filterSharp: 'Candid notes' },
+      ja: { tab: '自由振り返り', sub: '選択した AI による自由記述の振り返り', cardHeading: 'この期間のあなた', attr: '選択した AI によって生成', adv: '詳細設定', toggle: 'AI 自由振り返りを有効にする', hint: '既定でオン。オフや生成失敗時も通常の報告はそのまま表示されます。', privacyTitle: 'プライバシーと内容について', privacyLine1: '公開3領域の匿名化済み出来事と短い引用のみを使用し、「自己観察」は一切含めません。', privacyLine2: '口調と美意識を残すため公開会話の短い引用が入る場合があります。公開前にご確認ください。', privacyLine3: 'オフまたは生成失敗時も空ページは残らず、通常レポートに影響しません。', exportNote: '自己観察は含まれませんが、公開会話の短い引用が入る場合があります。', summaryShow: '詳細総評を見る ↓', summaryHide: '詳細総評を閉じる ↑', tasteKicker: 'この期間のあなた · 輪郭', tasteHeading: '好み・美意識・決め方', filterAll: 'すべて', filterVisual: '図解と操作', filterQuote: '引用と対比', filterSharp: '率直メモ' },
+      ko: { tab: '자유 복기', sub: '선택한 AI가 자유롭게 쓴 회고', cardHeading: '이 시기의 단면', attr: '선택한 AI가 생성함', adv: '고급', toggle: 'AI 자유 복기 사용', hint: '기본 켜짐. 끄거나 생성에 실패해도 일반 보고서에는 영향이 없습니다.', privacyTitle: '개인정보 및 내용 안내', privacyLine1: '공개 3개 영역의 비식별 사건과 짧은 인용만 사용하며 「자기 관찰」은 포함하지 않습니다.', privacyLine2: '취향과 말투를 살리기 위해 공개 대화의 짧은 인용이 포함될 수 있습니다. 공유 전 확인하세요.', privacyLine3: '끄거나 실패해도 빈 페이지가 남지 않고 일반 보고서는 그대로 유지됩니다.', exportNote: '자기 관찰은 제외되지만 공개 대화의 짧은 인용이 포함될 수 있습니다.', summaryShow: '상세 총평 보기 ↓', summaryHide: '상세 총평 접기 ↑', tasteKicker: '이 시기의 단면 · 바탕', tasteHeading: '취향, 선호, 결정 방식', filterAll: '전체', filterVisual: '도해와 상호작용', filterQuote: '원문과 대비', filterSharp: '직설 메모' },
+      es: { tab: 'Reflexión libre', sub: 'Escrita libremente por la IA que elegiste', cardHeading: 'Instantánea de este período', attr: 'Generado por la IA que elegiste', adv: 'Avanzado', toggle: 'Activar reflexión libre con IA', hint: 'Activa por defecto. Desactivarla o un fallo no bloquea el informe normal.', privacyTitle: 'Privacidad y contenido', privacyLine1: 'Solo usa hechos anonimizados y citas breves de los tres dominios públicos; nunca incluye Autoobservación.', privacyLine2: 'Pueden aparecer citas breves para conservar tu tono y criterio. Revisa antes de compartir.', privacyLine3: 'Desactivarla o un fallo nunca deja una página vacía ni bloquea el informe.', exportNote: 'Excluye Autoobservación, pero puede incluir citas breves de chats públicos.', summaryShow: 'Ver resumen completo ↓', summaryHide: 'Ocultar resumen ↑', tasteKicker: 'Este período · Base', tasteHeading: 'Gusto, preferencias y decisiones', filterAll: 'Todo', filterVisual: 'Diagramas', filterQuote: 'Citas y giros', filterSharp: 'Notas directas' },
+      fr: { tab: 'Réflexion libre', sub: 'Rédigée librement par l’IA que vous avez choisie', cardHeading: 'Instantané de cette période', attr: 'Généré par l’IA que vous avez choisie', adv: 'Avancé', toggle: 'Activer la réflexion libre IA', hint: 'Activé par défaut. Désactivé ou en échec, le bilan standard reste intact.', privacyTitle: 'Confidentialité et contenu', privacyLine1: 'Utilise uniquement des faits anonymisés et de courtes citations des trois domaines publics, jamais l’Auto-observation.', privacyLine2: 'De brèves citations peuvent apparaître pour garder votre ton concret. Vérifiez avant de partager.', privacyLine3: 'Désactiver ou une erreur ne laisse aucune page vide ni ne bloque le rapport.', exportNote: 'Exclut l’Auto-observation, mais peut citer de courts passages publics.', summaryShow: 'Voir la synthèse complète ↓', summaryHide: 'Masquer la synthèse ↑', tasteKicker: 'Cette période · Socle', tasteHeading: 'Goût, préférences et décisions', filterAll: 'Tout', filterVisual: 'Schémas', filterQuote: 'Citations', filterSharp: 'Notes directes' },
+      de: { tab: 'Freier Rückblick', sub: 'Frei verfasst von der von dir gewählten KI', cardHeading: 'Momentaufnahme dieser Zeit', attr: 'Erstellt von der von dir gewählten KI', adv: 'Erweitert', toggle: 'KI-Freirückblick aktivieren', hint: 'Standardmäßig an. Ausgeschaltet oder bei Fehler bleibt der Bericht unberührt.', privacyTitle: 'Datenschutz & Inhalt', privacyLine1: 'Nutzt nur bereinigte Ereignisse und kurze Zitate der drei öffentlichen Bereiche; niemals Selbstbeobachtung.', privacyLine2: 'Kurze Zitate können für konkreten Ton erscheinen. Vor dem Teilen kurz prüfen.', privacyLine3: 'Ausschalten oder Fehler erzeugen nie leere Seiten.', exportNote: 'Ohne Selbstbeobachtung, kann aber kurze Zitate aus öffentlichen Chats enthalten.', summaryShow: 'Volle Übersicht ↓', summaryHide: 'Übersicht ausblenden ↑', tasteKicker: 'Dieser Zeitraum · Grundton', tasteHeading: 'Geschmack, Vorlieben & Entscheidungen', filterAll: 'Alle', filterVisual: 'Diagramme', filterQuote: 'Zitate & Brüche', filterSharp: 'Klartext' },
+      ru: { tab: 'Свободный разбор', sub: 'Свободный текст, созданный выбранным вами ИИ', cardHeading: 'Штрихи этого периода', attr: 'Создано выбранным вами ИИ', adv: 'Дополнительно', toggle: 'Включить свободный разбор ИИ', hint: 'Включено по умолчанию. Отключение или сбой не мешают обычному отчёту.', privacyTitle: 'Приватность и содержание', privacyLine1: 'Используются только очищенные события и короткие цитаты из трёх публичных разделов — без «Самонаблюдения».', privacyLine2: 'Короткие цитаты сохраняют живой тон. Проверьте перед публикацией.', privacyLine3: 'Отключение или ошибка не оставляют пустую страницу.', exportNote: 'Без «Самонаблюдения», но возможны короткие цитаты из публичных диалогов.', summaryShow: 'Полный обзор ↓', summaryHide: 'Скрыть обзор ↑', tasteKicker: 'Этот период · Основа', tasteHeading: 'Вкус, предпочтения и решения', filterAll: 'Все', filterVisual: 'Схемы', filterQuote: 'Цитаты', filterSharp: 'Прямые заметки' },
+      pt: { tab: 'Reflexão livre', sub: 'Escrita livremente pela IA que você escolheu', cardHeading: 'Retrato deste período', attr: 'Gerado pela IA que você escolheu', adv: 'Avançado', toggle: 'Ativar reflexão livre por IA', hint: 'Ativo por padrão. Desativar ou falhar não bloqueia o relatório padrão.', privacyTitle: 'Privacidade e conteúdo', privacyLine1: 'Usa apenas eventos anonimizados e citações curtas dos três domínios públicos; nunca inclui Auto-observação.', privacyLine2: 'Citações curtas podem aparecer para preservar seu tom. Revise antes de compartilhar.', privacyLine3: 'Desativar ou falhar nunca deixa página em branco nem bloqueia o relatório.', exportNote: 'Exclui Auto-observação, mas pode citar trechos curtos públicos.', summaryShow: 'Ver resumo completo ↓', summaryHide: 'Ocultar resumo ↑', tasteKicker: 'Deste período · Base', tasteHeading: 'Gosto, preferências e decisões', filterAll: 'Tudo', filterVisual: 'Diagramas', filterQuote: 'Citações', filterSharp: 'Notas diretas' },
     }
     const freeLabelsOf = lang => FREE_LABELS[String(lang || 'zh').slice(0, 2).toLowerCase()] || FREE_LABELS.en
     const COVER_MONTHS = {
@@ -12032,8 +12181,148 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       if (!review || typeof review !== 'object') return null
       if (includeSelf) return review.freeReview ?? review.publicFreeReview ?? null
       if (review.publicFreeReview) return review.publicFreeReview
-      if (review.meta?.generation?.freeReviewSource === 'public-isolated') return review.freeReview ?? null
+      const src = review.meta?.generation?.freeReviewSource
+      if (src === 'public-isolated' || src === 'public-quotes') return review.freeReview ?? null
       return null
+    }
+    const KP_TONES = ['rose', 'indigo', 'amber', 'jade', 'plum', 'sky']
+    const KP_LAYOUTS = ['editorial', 'bento', 'masonry']
+    const KP_ALLOWED_SVG_TAGS = new Set(['svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', 'text', 'tspan'])
+    const KP_ALLOWED_SVG_ATTRS = {
+      svg: new Set(['viewBox', 'xmlns', 'role', 'aria-label']),
+      g: new Set(['transform', 'opacity']),
+      path: new Set(['d', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'opacity']),
+      circle: new Set(['cx', 'cy', 'r', 'fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'opacity']),
+      ellipse: new Set(['cx', 'cy', 'rx', 'ry', 'fill', 'stroke', 'stroke-width', 'opacity']),
+      rect: new Set(['x', 'y', 'width', 'height', 'rx', 'ry', 'fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'opacity']),
+      line: new Set(['x1', 'y1', 'x2', 'y2', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-dasharray', 'opacity']),
+      polyline: new Set(['points', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'opacity']),
+      polygon: new Set(['points', 'fill', 'stroke', 'stroke-width', 'stroke-linejoin', 'opacity']),
+      text: new Set(['x', 'y', 'dx', 'dy', 'fill', 'font-size', 'font-weight', 'text-anchor', 'dominant-baseline', 'opacity']),
+      tspan: new Set(['x', 'y', 'dx', 'dy', 'fill', 'font-size', 'font-weight']),
+    }
+    const escXmlAttr = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+    function sanitizeCustomSvgClient(rawSvg) {
+      const input = String(rawSvg ?? '').trim()
+      if (!input || input.length > 8000) return ''
+      if (/<!--|<!\[CDATA\[|<\?|<!DOCTYPE|<script|<foreignObject|<style|<iframe|<object|<embed|<image|<use|<animate|<set|<link|\son[a-z]+\s*=|javascript:|data:/i.test(input)) return ''
+      const re = /<\/?([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>|([^<]+)/g
+      const stack = []; const out = []; let rootSeen = false; let rootVb = ''; let nodes = 0; let m
+      while ((m = re.exec(input)) !== null) {
+        const [full, rawTag, rawAttrs, textNode] = m
+        if (textNode !== undefined) {
+          const p = stack[stack.length - 1]
+          if (p === 'text' || p === 'tspan') out.push(escXmlAttr(textNode.slice(0, 180)))
+          continue
+        }
+        const tag = rawTag.toLowerCase()
+        if (!KP_ALLOWED_SVG_TAGS.has(tag)) return ''
+        const isClose = full.startsWith('</')
+        const isSelf = !isClose && /\/\s*>$/.test(full)
+        if (isClose) { if (!stack.length || stack[stack.length - 1] !== tag) return ''; stack.pop(); out.push(`</${tag}>`); continue }
+        if (++nodes > 80) return ''
+        if (tag === 'svg') { if (rootSeen || stack.length) return ''; rootSeen = true } else if (!rootSeen) return ''
+        const allowed = KP_ALLOWED_SVG_ATTRS[tag]; const attrs = []
+        const ar = /([a-zA-Z_:][a-zA-Z0-9_.:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g; let am
+        while ((am = ar.exec(rawAttrs || '')) !== null) {
+          const n = am[1].toLowerCase() === 'viewbox' ? 'viewBox' : am[1].toLowerCase()
+          if (!allowed.has(n)) continue
+          const v = String(am[2] ?? am[3] ?? '').trim()
+          if (!v || v.length > 1400) return ''
+          if (/javascript:|data:|vbscript:|url\s*\(|https?:|\/\//i.test(v) && !(n === 'xmlns' && v === 'http://www.w3.org/2000/svg')) return ''
+          if (tag === 'svg' && n === 'viewBox') {
+            if (!/^-?\d+(?:\.\d+)?\s+-?\d+(?:\.\d+)?\s+\d+(?:\.\d+)?\s+\d+(?:\.\d+)?$/.test(v)) return ''
+            rootVb = v
+          }
+          if (tag === 'svg' && n === 'xmlns') continue
+          attrs.push(`${n}="${escXmlAttr(v)}"`)
+        }
+        if (tag === 'svg') { if (!rootVb) return ''; attrs.unshift('xmlns="http://www.w3.org/2000/svg"') }
+        out.push(`<${tag}${attrs.length ? ' ' + attrs.join(' ') : ''}${isSelf ? '/>' : '>'}`)
+        if (!isSelf) stack.push(tag)
+      }
+      if (!rootSeen || !rootVb || stack.length) return ''
+      return out.join('')
+    }
+    function normalizeKpCardClient(raw, cl, idx) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+      const kind = String(raw.type || raw.kind || 'note').toLowerCase().trim()
+      const tone = KP_TONES.includes(String(raw.tone || '').toLowerCase()) ? String(raw.tone).toLowerCase() : KP_TONES[idx % KP_TONES.length]
+      const prio = Number.isInteger(Number(raw.priority)) && Number(raw.priority) >= 1 && Number(raw.priority) <= 3 ? { priority: Number(raw.priority) } : {}
+      const kicker = cl(raw.kicker || '').slice(0, 36)
+      const title = cl(raw.title || raw.heading || '').slice(0, 100)
+      const base = { tone, ...(kicker ? { kicker } : {}), ...(title ? { title } : {}), ...prio }
+      const noteFb = t => { const s = cl(t || '').slice(0, 600); return s ? { type: 'note', ...base, text: s } : null }
+      if (kind === 'mindmap') {
+        const center = cl(raw.center || title || '').slice(0, 32)
+        const nodes = (Array.isArray(raw.nodes) ? raw.nodes : []).map((n, ni) => n && typeof n === 'object' ? { id: 'n' + (ni + 1), label: cl(n.label || n.title || '').slice(0, 28), detail: cl(n.detail || n.text || '').slice(0, 180) } : null).filter(x => x && x.label).slice(0, 6)
+        return center && nodes.length >= 2 ? { type: 'mindmap', ...base, center, nodes } : noteFb(raw.text || nodes.map(x => `${x.label}：${x.detail}`).join('；'))
+      }
+      if (kind === 'modemeter' || kind === 'mode_meter' || kind === 'states') {
+        const states = (Array.isArray(raw.states) ? raw.states : []).map(st => {
+          if (!st || typeof st !== 'object') return null
+          const label = cl(st.label || st.name || '').slice(0, 28)
+          const note = cl(st.note || '').slice(0, 180)
+          const meters = (Array.isArray(st.meters) ? st.meters : []).map(mt => mt && typeof mt === 'object' && cl(mt.label || '') ? { label: cl(mt.label).slice(0, 32), valueLabel: cl(mt.valueLabel || mt.value || '').slice(0, 28), percent: Math.max(8, Math.min(100, Math.round(Number(mt.percent ?? mt.pct ?? 50) || 50))) } : null).filter(Boolean).slice(0, 4)
+          return label && meters.length ? { label, meters, ...(note ? { note } : {}) } : null
+        }).filter(Boolean).slice(0, 2)
+        return states.length === 2 ? { type: 'modeMeter', ...base, states } : noteFb(raw.text || '')
+      }
+      if (kind === 'minimock' || kind === 'mini_mock' || kind === 'beforeafter') {
+        const ns = s => s && typeof s === 'object' && cl(s.label || '') ? { label: cl(s.label).slice(0, 40), ...(cl(s.note || s.caption || '') ? { note: cl(s.note || s.caption).slice(0, 120) } : {}) } : null
+        const before = ns(raw.before), after = ns(raw.after), note = cl(raw.note || raw.text || '').slice(0, 200)
+        return before && after ? { type: 'miniMock', ...base, before, after, ...(note ? { note } : {}) } : noteFb(note)
+      }
+      if (kind === 'flipcard' || kind === 'flip_card' || kind === 'flip') {
+        const nf = f => f && typeof f === 'object' && cl(f.text || '') ? { ...(cl(f.label || '') ? { label: cl(f.label).slice(0, 32) } : {}), text: cl(f.text).slice(0, 220), ...(cl(f.meta || f.date || '') ? { meta: cl(f.meta || f.date).slice(0, 32) } : {}) } : null
+        const front = nf(raw.front), back = nf(raw.back)
+        return front && back ? { type: 'flipCard', ...base, front, back } : noteFb([front?.text, back?.text].filter(Boolean).join(' / '))
+      }
+      if (kind === 'spectrum') {
+        const marks = (Array.isArray(raw.marks) ? raw.marks : []).map((mk, mi) => mk && typeof mk === 'object' && cl(mk.label || '') ? { label: cl(mk.label).slice(0, 24), pos: Math.max(6, Math.min(94, Math.round(Number(mk.pos ?? mk.position ?? (mi + 1) * 20) || 50))), detail: cl(mk.detail || mk.text || '').slice(0, 180) } : null).filter(Boolean).slice(0, 5)
+        return marks.length >= 2 ? { type: 'spectrum', ...base, leftLabel: cl(raw.leftLabel || raw.left || '').slice(0, 28), rightLabel: cl(raw.rightLabel || raw.right || '').slice(0, 28), marks } : noteFb(raw.text || '')
+      }
+      if (kind === 'dotmatrix' || kind === 'dot_matrix') {
+        const total = Number.isInteger(Number(raw.total)) && Number(raw.total) >= 20 && Number(raw.total) <= 48 ? Number(raw.total) : 40
+        const active = (Array.isArray(raw.active) ? raw.active : []).map((a, ai) => a && typeof a === 'object' && (cl(a.label || '') || cl(a.detail || a.text || '')) ? { index: Math.max(0, Math.min(total - 1, Number.isInteger(Number(a.index)) ? Number(a.index) : ai * 9 + 2)), label: cl(a.label || '').slice(0, 32), detail: cl(a.detail || a.text || '').slice(0, 180) } : null).filter(Boolean).slice(0, 6)
+        return active.length ? { type: 'dotMatrix', ...base, total, active } : noteFb(raw.text || '')
+      }
+      if (kind === 'splitbar' || kind === 'split_bar') {
+        const np = p => {
+          if (!p || typeof p !== 'object') return null
+          const items = (Array.isArray(p.items) ? p.items : []).map(x => cl(x).slice(0, 28)).filter(Boolean).slice(0, 6)
+          return cl(p.label || '') && items.length ? { label: cl(p.label).slice(0, 28), percent: Math.max(20, Math.min(80, Math.round(Number(p.percent) || 50))), items } : null
+        }
+        const left = np(raw.left), right = np(raw.right)
+        return left && right ? { type: 'splitBar', ...base, left, right } : noteFb(raw.text || '')
+      }
+      if (kind === 'pills' || kind === 'checklist') {
+        const items = (Array.isArray(raw.items) ? raw.items : []).map(x => cl(typeof x === 'string' ? x : x?.text || '').slice(0, 140)).filter(Boolean).slice(0, 5)
+        return items.length ? { type: 'pills', ...base, items } : null
+      }
+      if (kind === 'timeline') {
+        const items = (Array.isArray(raw.items) ? raw.items : []).map(it => it && typeof it === 'object' && (cl(it.text || '') || cl(it.label || '')) ? { when: cl(it.when || it.date || '').slice(0, 28), ...(cl(it.label || '') ? { label: cl(it.label).slice(0, 48) } : {}), text: cl(it.text || it.detail || '').slice(0, 200) } : null).filter(Boolean).slice(0, 5)
+        return items.length ? { type: 'timeline', ...base, items } : null
+      }
+      if (kind === 'stamp' || kind === 'quote') {
+        const text = cl(raw.text || raw.quote || '').slice(0, 220)
+        return text ? { type: 'stamp', ...base, text, ...(cl(raw.note || '') ? { note: cl(raw.note).slice(0, 160) } : {}), ...(cl(raw.date || raw.cite || '') ? { date: cl(raw.date || raw.cite).slice(0, 36) } : {}) } : null
+      }
+      if (kind === 'customdiagram' || kind === 'custom_diagram' || kind === 'svg') {
+        const safeSvg = sanitizeCustomSvgClient(raw.svg || '')
+        const caption = cl(raw.caption || raw.text || '').slice(0, 260)
+        return safeSvg ? { type: 'customDiagram', ...base, svg: safeSvg, ...(caption ? { caption } : {}) } : noteFb(caption)
+      }
+      return noteFb(raw.text || raw.body || raw.caption || '')
+    }
+    function kpCardTextClient(c) {
+      if (!c) return ''
+      return [c.kicker, c.title, c.text, c.note, c.center, c.caption, c.front?.text, c.back?.text, ...(c.items || []).map(x => typeof x === 'string' ? x : [x.when, x.label, x.text].join(' ')), ...(c.nodes || []).map(n => n.label + ' ' + n.detail), ...(c.marks || []).map(m => m.label + ' ' + m.detail), ...(c.active || []).map(a => a.label + ' ' + a.detail)].filter(Boolean).join(' ')
+    }
+    function kpCardCatClient(c) {
+      if (['mindmap', 'modeMeter', 'miniMock', 'spectrum', 'dotMatrix', 'splitBar', 'timeline', 'customDiagram'].includes(c?.type)) return 'visual'
+      if (['stamp', 'flipCard'].includes(c?.type)) return 'quote'
+      return 'sharp'
     }
     function collectUnknownFreeText(obj, out = [], depth = 0) {
       if (depth > 4 || obj == null) return out
@@ -12107,18 +12396,217 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       if (Array.isArray(rawList)) rawList.forEach(pushRaw)
       return blocks
     }
+    function renderKpStaticCardReact(c, lang, key) {
+      const FL = freeLabelsOf(lang)
+      if (!c) return null
+      if (c.type === 'tasteProfile') {
+        return h('aside', { key, className: 'pc-kp-taste' },
+          h('div', { className: 'pc-kp-kicker' }, FL.tasteKicker),
+          h('h4', { className: 'pc-kp-h' }, c.heading || FL.tasteHeading),
+          h('div', { className: 'pc-kp-grid3' }, ...(c.items || []).map((it, i) =>
+            h('div', { key: i, className: 'pc-kp-cell' },
+              it.label ? h('b', null, it.label) : null,
+              h('p', null, it.text),
+              it.evidence ? h('span', { style: { display: 'block', marginTop: 4, fontSize: 16, opacity: 0.7 } }, it.evidence) : null))))
+      }
+      const kids = [c.kicker ? h('div', { key: 'k', className: 'pc-kp-kicker' }, c.kicker) : null]
+      if (c.type === 'stamp') {
+        kids.push(h('p', { key: 'q', className: 'pc-kp-quote' }, `“${c.text}”`), c.note ? h('p', { key: 'n', className: 'pc-kp-p' }, c.note) : null, c.date ? h('span', { key: 'd', className: 'pc-kp-date' }, c.date) : null)
+      } else if (c.type === 'note') {
+        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null, h('p', { key: 'p', className: 'pc-kp-p' }, c.text))
+      } else if (c.type === 'mindmap') {
+        const nodes = c.nodes || []; const leftN = nodes.slice(0, Math.ceil(nodes.length / 2)); const rightN = nodes.slice(Math.ceil(nodes.length / 2))
+        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('svg', { key: 's', className: 'pc-kp-svg', viewBox: '0 0 520 156' },
+            ...leftN.map((n, i) => { const y = Math.round(78 + (i - (leftN.length - 1) / 2) * 48); return h('path', { key: 'pl' + i, d: `M220,78 C178,78 166,${y} 126,${y}`, fill: 'none', stroke: 'var(--ac)', strokeWidth: 2.2 }) }),
+            ...rightN.map((n, i) => { const y = Math.round(78 + (i - (rightN.length - 1) / 2) * 48); return h('path', { key: 'pr' + i, d: `M300,78 C342,78 354,${y} 394,${y}`, fill: 'none', stroke: 'var(--ac)', strokeWidth: 2.2 }) }),
+            ...leftN.map((n, i) => { const y = Math.round(78 + (i - (leftN.length - 1) / 2) * 48); return h('g', { key: 'gl' + i }, h('rect', { x: 14, y: y - 16, width: 112, height: 32, rx: 10, fill: '#181722', stroke: 'var(--ac)', strokeWidth: 1.5 }), h('text', { x: 70, y: y + 4, textAnchor: 'middle', fill: '#f4efe9', fontSize: 12 }, n.label.slice(0, 12))) }),
+            ...rightN.map((n, i) => { const y = Math.round(78 + (i - (rightN.length - 1) / 2) * 48); return h('g', { key: 'gr' + i }, h('rect', { x: 394, y: y - 16, width: 112, height: 32, rx: 10, fill: '#181722', stroke: 'var(--ac)', strokeWidth: 1.5 }), h('text', { x: 450, y: y + 4, textAnchor: 'middle', fill: '#f4efe9', fontSize: 12 }, n.label.slice(0, 12))) }),
+            h('circle', { cx: 260, cy: 78, r: 40, fill: '#181722', stroke: 'var(--ac)', strokeWidth: 2 }),
+            h('text', { x: 260, y: 83, textAnchor: 'middle', fill: '#f4efe9', fontSize: 13 }, c.center.slice(0, 8))),
+          h('div', { key: 'l', className: 'pc-kp-grid2' }, ...nodes.map((n, i) => h('div', { key: i, className: 'pc-kp-cell' }, h('b', null, n.label), h('span', null, n.detail)))))
+      } else if (c.type === 'modeMeter') {
+        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('div', { key: 'g', className: 'pc-kp-grid2' }, ...(c.states || []).map((st, i) => h('div', { key: i, className: 'pc-kp-cell' },
+            h('b', null, st.label),
+            ...(st.meters || []).map((m, j) => h('div', { key: j }, h('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: 18 } }, h('span', null, m.label), h('b', { style: { display: 'inline' } }, m.valueLabel)), h('div', { className: 'pc-kp-bar' }, h('i', { style: { width: m.percent + '%' } })))),
+            st.note ? h('p', null, st.note) : null))))
+      } else if (c.type === 'miniMock') {
+        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('div', { key: 'f', className: 'pc-kp-frames' },
+            h('div', null, h('div', { style: { textAlign: 'center', fontSize: 17, marginBottom: 6 } }, c.before.label), h('div', { className: 'pc-kp-mini' }, h('span', { className: 'qr' }), h('span', { className: 'l', style: { width: '48%' } }), h('span', { className: 'l', style: { width: '74%' } }), h('span', { className: 'l', style: { width: '62%' } }))),
+            h('span', { style: { fontSize: 24, opacity: 0.5 } }, '→'),
+            h('div', null, h('div', { style: { textAlign: 'center', fontSize: 17, marginBottom: 6 } }, c.after.label), h('div', { className: 'pc-kp-mini' }, h('span', { className: 'l', style: { width: '48%' } }), h('span', { className: 'l', style: { width: '74%' } }), c.after.note ? h('span', { style: { fontSize: 16, color: '#9ad4c4', marginTop: 'auto' } }, '↗ ' + c.after.note) : null))))
+      } else if (c.type === 'flipCard') {
+        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('div', { key: 'fp', className: 'pc-kp-cell' }, c.front.label ? h('b', null, c.front.label) : null, h('p', null, c.front.text)),
+          h('div', { key: 'fa', style: { textAlign: 'center', fontSize: 20, opacity: 0.55 } }, '↓'),
+          h('div', { key: 'bp', className: 'pc-kp-cell', style: { borderColor: 'var(--ac)' } }, c.back.label ? h('b', null, c.back.label) : null, h('p', null, c.back.text)))
+      } else if (c.type === 'spectrum') {
+        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('div', { key: 'se', style: { display: 'flex', justifyContent: 'space-between', fontSize: 17, opacity: 0.7 } }, h('span', null, c.leftLabel), h('span', null, c.rightLabel)),
+          h('div', { key: 'sb', className: 'pc-kp-spec' }, ...(c.marks || []).map((mk, i) => h('span', { key: i, style: { left: mk.pos + '%' } }, h('em', null, mk.label)))),
+          h('div', { key: 'sg', className: 'pc-kp-grid2' }, ...(c.marks || []).map((mk, i) => h('div', { key: i, className: 'pc-kp-cell' }, h('b', null, mk.label), h('span', null, mk.detail)))))
+      } else if (c.type === 'dotMatrix') {
+        const am = new Map((c.active || []).map(a => [a.index, a]))
+        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('div', { key: 'dm', className: 'pc-kp-dm' }, ...Array.from({ length: c.total || 40 }, (_, i) => h('i', { key: i, className: am.has(i) ? 'hot' : (i % 5 === 1 ? 'mid' : '') }))),
+          h('div', { key: 'sg', className: 'pc-kp-grid2' }, ...(c.active || []).map((a, i) => h('div', { key: i, className: 'pc-kp-cell' }, h('b', null, a.label), h('span', null, a.detail)))))
+      } else if (c.type === 'splitBar') {
+        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('div', { key: 'sp', className: 'pc-kp-split' }, h('span', { style: { width: c.left.percent + '%' } }, c.left.label), h('span', { style: { width: (100 - c.left.percent) + '%' } }, c.right.label)),
+          h('div', { key: 'sg', className: 'pc-kp-grid2' }, h('div', { className: 'pc-kp-cell' }, h('b', null, c.left.label), h('span', null, c.left.items.join(' · '))), h('div', { className: 'pc-kp-cell' }, h('b', null, c.right.label), h('span', null, c.right.items.join(' · ')))))
+      } else if (c.type === 'pills') {
+        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null, h('ul', { key: 'pl', className: 'pc-kp-pills' }, ...(c.items || []).map((x, i) => h('li', { key: i }, x))))
+      } else if (c.type === 'timeline') {
+        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null, h('ol', { key: 'tl', className: 'pc-kp-tl' }, ...(c.items || []).map((it, i) => h('li', { key: i }, it.when ? h('b', null, it.when) : null, it.label ? h('strong', null, it.label + ' ') : null, it.text))))
+      } else if (c.type === 'customDiagram') {
+        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null, h('div', { key: 'cs', className: 'pc-kp-svg', dangerouslySetInnerHTML: { __html: c.svg } }), c.caption ? h('p', { key: 'cp', className: 'pc-kp-p' }, c.caption) : null)
+      }
+      return h('article', { key, className: `pc-kp-card${c.type === 'stamp' ? ' pc-kp-stamp' : ''}` }, ...kids)
+    }
+    function KaleidoscopeCardReact({ c, spanClass }) {
+      const [mmId, setMmId] = useState(c.nodes?.[0]?.id || 'n1')
+      const [stIdx, setStIdx] = useState(0)
+      const [isAfter, setIsAfter] = useState(false)
+      const [flipped, setFlipped] = useState(false)
+      const [specIdx, setSpecIdx] = useState(0)
+      const [dmIdx, setDmIdx] = useState(c.active?.[0]?.index ?? 0)
+      const [side, setSide] = useState('left')
+      const [doneSet, setDoneSet] = useState(() => new Set())
+      const [tlIdx, setTlIdx] = useState(0)
+      const cls = `mel-kp-card${spanClass ? ' ' + spanClass : ''}`
+      const head = [c.kicker ? h('div', { key: 'k', className: 'mel-kp-kicker' }, c.kicker) : null, c.title && c.type !== 'stamp' ? h('h3', { key: 't', className: 'mel-kp-title' }, c.title) : null]
+      if (c.type === 'stamp') {
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'stamp' }, head[0], h('p', { className: 'mel-kp-quote' }, `“${c.text}”`), c.note ? h('p', { className: 'mel-kp-body' }, c.note) : null, c.date ? h('span', { className: 'mel-kp-date' }, c.date) : null)
+      }
+      if (c.type === 'note') {
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'note' }, ...head, h('p', { className: 'mel-kp-body' }, c.text))
+      }
+      if (c.type === 'mindmap') {
+        const nodes = c.nodes || []; const leftN = nodes.slice(0, Math.ceil(nodes.length / 2)); const rightN = nodes.slice(Math.ceil(nodes.length / 2))
+        const cur = nodes.find(n => n.id === mmId) || nodes[0]
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'mindmap' }, ...head,
+          h('svg', { className: 'mel-kp-mm-svg', viewBox: '0 0 560 220', role: 'img', 'aria-label': c.center },
+            ...leftN.map((n, i) => { const y = Math.round(110 + (i - (leftN.length - 1) / 2) * 64); return h('path', { key: 'pl' + n.id, className: `mel-kp-mm-line${cur?.id === n.id ? ' on' : ''}`, d: `M234,110 C188,110 176,${y} 128,${y}` }) }),
+            ...rightN.map((n, i) => { const y = Math.round(110 + (i - (rightN.length - 1) / 2) * 64); return h('path', { key: 'pr' + n.id, className: `mel-kp-mm-line${cur?.id === n.id ? ' on' : ''}`, d: `M326,110 C372,110 384,${y} 432,${y}` }) }),
+            ...leftN.map((n, i) => { const y = Math.round(110 + (i - (leftN.length - 1) / 2) * 64); return h('g', { key: n.id, className: `mel-kp-mm-node${cur?.id === n.id ? ' on' : ''}`, tabIndex: 0, onClick: () => setMmId(n.id), onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMmId(n.id) } } }, h('rect', { x: 12, y: y - 19, width: 116, height: 38, rx: 12 }), h('text', { x: 70, y: y + 4, textAnchor: 'middle' }, n.label.slice(0, 12))) }),
+            ...rightN.map((n, i) => { const y = Math.round(110 + (i - (rightN.length - 1) / 2) * 64); return h('g', { key: n.id, className: `mel-kp-mm-node${cur?.id === n.id ? ' on' : ''}`, tabIndex: 0, onClick: () => setMmId(n.id), onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMmId(n.id) } } }, h('rect', { x: 432, y: y - 19, width: 116, height: 38, rx: 12 }), h('text', { x: 490, y: y + 4, textAnchor: 'middle' }, n.label.slice(0, 12))) }),
+            h('g', { className: 'mel-kp-mm-hub' }, h('circle', { className: 'mel-kp-mm-bg', cx: 280, cy: 110, r: 46 }), h('circle', { cx: 280, cy: 110, r: 46 }), h('text', { x: 280, y: 115, textAnchor: 'middle' }, c.center.slice(0, 8)))),
+          cur ? h('div', { className: 'mel-kp-detail' }, h('b', null, cur.label + '：'), cur.detail) : null)
+      }
+      if (c.type === 'modeMeter') {
+        const st = c.states[stIdx] || c.states[0]
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'modeMeter' }, ...head,
+          h('div', { className: 'mel-kp-seg' }, ...c.states.map((s, i) => h('button', { key: i, type: 'button', className: i === stIdx ? 'on' : '', onClick: () => setStIdx(i) }, s.label))),
+          h('div', null, ...(st.meters || []).map((m, j) => h('div', { key: j }, h('div', { className: 'mel-kp-meter-t' }, h('span', null, m.label), h('b', null, m.valueLabel)), h('div', { className: 'mel-kp-meter-bar' }, h('i', { style: { width: m.percent + '%' } }))))),
+          st.note ? h('div', { className: 'mel-kp-detail' }, st.note) : null)
+      }
+      if (c.type === 'miniMock') {
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'miniMock' }, ...head,
+          h('div', { className: 'mel-kp-seg' }, h('button', { type: 'button', className: !isAfter ? 'on' : '', onClick: () => setIsAfter(false) }, c.before.label), h('button', { type: 'button', className: isAfter ? 'on' : '', onClick: () => setIsAfter(true) }, c.after.label)),
+          h('div', { className: `mel-kp-mini${isAfter ? ' after' : ''}` }, h('span', { className: 'mel-kp-mini-qr' }), h('span', { className: 'mel-kp-mini-l', style: { width: '46%' } }), h('span', { className: 'mel-kp-mini-l', style: { width: '74%' } }), h('span', { className: 'mel-kp-mini-l', style: { width: '62%' } }), isAfter && c.after.note ? h('span', { className: 'mel-kp-mini-link' }, '↗ ' + c.after.note) : null),
+          c.note ? h('p', { className: 'mel-kp-body' }, c.note) : null)
+      }
+      if (c.type === 'flipCard') {
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'flipCard' }, ...head,
+          h('div', { className: `mel-kp-flip${flipped ? ' flipped' : ''}`, role: 'button', tabIndex: 0, onClick: () => setFlipped(v => !v), onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlipped(v => !v) } } },
+            h('div', { className: 'mel-kp-flip-in' },
+              h('div', { className: 'mel-kp-face' }, h('small', null, c.front.label || ''), h('p', null, c.front.text), h('small', null, (c.front.meta || '') + '  ↻')),
+              h('div', { className: 'mel-kp-face back' }, h('small', null, c.back.label || ''), h('p', null, c.back.text), h('small', null, (c.back.meta || '') + '  ↺')))))
+      }
+      if (c.type === 'spectrum') {
+        const cur = c.marks[specIdx] || c.marks[0]
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'spectrum' }, ...head,
+          h('div', { className: 'mel-kp-spec-ends' }, h('span', null, c.leftLabel), h('span', null, c.rightLabel)),
+          h('div', { className: 'mel-kp-spec-bar' }, ...c.marks.map((mk, i) => h('button', { key: i, type: 'button', className: `mel-kp-bead${i === specIdx ? ' on' : ''}`, style: { left: mk.pos + '%' }, onClick: () => setSpecIdx(i) }, h('span', null, mk.label)))),
+          cur ? h('div', { className: 'mel-kp-detail' }, h('b', null, cur.label + '：'), cur.detail) : null)
+      }
+      if (c.type === 'dotMatrix') {
+        const am = new Map((c.active || []).map(a => [a.index, a]))
+        const cur = am.get(dmIdx) || c.active[0]
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'dotMatrix' }, ...head,
+          h('div', { className: 'mel-kp-dm' }, ...Array.from({ length: c.total || 40 }, (_, i) => am.has(i) ? h('button', { key: i, type: 'button', className: `hot${i === cur?.index ? ' on' : ''}`, onClick: () => setDmIdx(i), 'aria-label': am.get(i).label }) : h('i', { key: i, className: i % 5 === 1 ? 'mid' : '' }))),
+          cur ? h('div', { className: 'mel-kp-detail' }, h('b', null, cur.label + '：'), cur.detail) : null)
+      }
+      if (c.type === 'splitBar') {
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'splitBar' }, ...head,
+          h('div', { className: 'mel-kp-split' }, h('button', { type: 'button', style: { width: c.left.percent + '%' }, onClick: () => setSide('left') }, c.left.label), h('button', { type: 'button', style: { width: (100 - c.left.percent) + '%' }, onClick: () => setSide('right') }, c.right.label)),
+          h('div', { className: 'mel-kp-chips' }, ...c.left.items.map((x, i) => h('span', { key: 'l' + i, className: side === 'left' ? 'on' : '' }, x)), ...c.right.items.map((x, i) => h('span', { key: 'r' + i, className: side === 'right' ? 'on' : '' }, x))))
+      }
+      if (c.type === 'pills') {
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'pills' }, ...head,
+          h('div', { className: 'mel-kp-pills' }, ...(c.items || []).map((x, i) => h('button', { key: i, type: 'button', className: `mel-kp-pill${doneSet.has(i) ? ' done' : ''}`, onClick: () => setDoneSet(prev => { const n = new Set(prev); if (n.has(i)) n.delete(i); else n.add(i); return n }) }, doneSet.has(i) ? '✓ ' : '× ', x))))
+      }
+      if (c.type === 'timeline') {
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'timeline' }, ...head,
+          h('div', { className: 'mel-kp-tl' }, ...(c.items || []).map((it, i) => h('button', { key: i, type: 'button', onClick: () => setTlIdx(i) }, h('b', null, it.when), h('span', null, it.label || ''), i === tlIdx ? h('small', null, it.text) : null))))
+      }
+      if (c.type === 'customDiagram') {
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'customDiagram' }, ...head, h('div', { className: 'mel-kp-custom-svg', dangerouslySetInnerHTML: { __html: c.svg } }), c.caption ? h('p', { className: 'mel-kp-body' }, c.caption) : null)
+      }
+      return null
+    }
+    function KaleidoscopeFreeReview({ data, lang }) {
+      const FL = freeLabelsOf(lang)
+      const [filter, setFilter] = useState('all')
+      const layout = KP_LAYOUTS.includes(data.layout) ? data.layout : 'editorial'
+      const visibleCards = (data.cards || []).filter(c => filter === 'all' || kpCardCatClient(c) === filter)
+      const spanFor = c => {
+        if (layout === 'editorial') {
+          if (['mindmap', 'customDiagram'].includes(c.type)) return 'mel-kp-wide'
+          if (['stamp', 'flipCard', 'note'].includes(c.type)) return 'mel-kp-third'
+          return ''
+        }
+        if (layout === 'bento') {
+          if (['mindmap', 'spectrum', 'customDiagram'].includes(c.type)) return 'mel-kp-wide'
+          if (['modeMeter', 'dotMatrix'].includes(c.type)) return 'mel-kp-narrow'
+          if (['stamp', 'flipCard', 'note'].includes(c.type)) return 'mel-kp-third'
+          return ''
+        }
+        return ''
+      }
+      const cols = layout === 'masonry' ? [0, 1, 2].map(ci => visibleCards.filter((_, idx) => idx % 3 === ci)) : null
+      return h('section', { id: 'mel-panel-F', role: 'tabpanel', 'aria-labelledby': 'mel-tab-F', className: 'mel-kp-root' },
+        h('div', { className: 'mel-kp-filters', role: 'tablist' },
+          ...[['all', FL.filterAll], ['visual', FL.filterVisual], ['quote', FL.filterQuote], ['sharp', FL.filterSharp]].map(([k, lb]) =>
+            h('button', { key: k, type: 'button', 'aria-pressed': filter === k, onClick: () => setFilter(k) }, lb))),
+        data.tasteProfile?.items?.length ? h('aside', { className: 'mel-kp-taste' },
+          h('div', { className: 'mel-kp-taste-k' }, FL.tasteKicker),
+          h('h3', { className: 'mel-kp-taste-h' }, data.tasteProfile.heading || FL.tasteHeading),
+          h('div', { className: 'mel-kp-taste-grid' }, ...data.tasteProfile.items.map((it, i) =>
+            h('div', { key: i, className: 'mel-kp-taste-item' },
+              it.label ? h('b', null, it.label) : null,
+              h('p', null, it.text),
+              it.evidence ? h('span', null, it.evidence) : null)))) : null,
+        layout === 'masonry'
+          ? h('div', { className: 'mel-kp-masonry' }, ...cols.map((arr, ci) => h('div', { key: ci, className: 'mel-kp-masonry-col' }, ...arr.map((c, idx) => h(KaleidoscopeCardReact, { key: c.type + '-' + ci + '-' + idx, c })))))
+          : h('div', { className: 'mel-kp-grid', 'data-layout': layout }, ...visibleCards.map((c, idx) => h(KaleidoscopeCardReact, { key: c.type + '-' + idx, c, spanClass: spanFor(c) }))),
+        h('p', { className: 'mel-free-attr' }, FL.attr + ' · ' + FL.exportNote))
+    }
     function normalizeFreeReviewClient(raw, sanitize = x => x) {
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
       const cl = s => cleanFreeStr(sanitize(cleanFreeStr(s)))
       const title = cl(raw.title || '').slice(0, 160)
       const subtitle = cl(raw.subtitle || '').slice(0, 260)
+      const layout = KP_LAYOUTS.includes(raw.layout) ? raw.layout : 'editorial'
+      const rawTaste = raw.tasteProfile
+      const tasteProfile = rawTaste && typeof rawTaste === 'object' && !Array.isArray(rawTaste)
+        ? (() => {
+            const heading = cl(rawTaste.heading || rawTaste.title || '').slice(0, 80)
+            const items = (Array.isArray(rawTaste.items) ? rawTaste.items : []).map(it => it && typeof it === 'object' && cl(it.text || it.value || '') ? { label: cl(it.label || it.tag || '').slice(0, 32), text: cl(it.text || it.value).slice(0, 120), ...(cl(it.evidence || it.note || '') ? { evidence: cl(it.evidence || it.note).slice(0, 140) } : {}) } : null).filter(Boolean).slice(0, 4)
+            return items.length ? { ...(heading ? { heading } : {}), items } : null
+          })()
+        : null
+      const cards = Array.isArray(raw.cards) ? raw.cards.map((c, i) => normalizeKpCardClient(c, cl, i)).filter(Boolean).slice(0, 16) : []
       let blocks = normalizeFreeBlockListClient(raw.blocks, cl)
-      if (!blocks.length && (raw.body || raw.prose || raw.text)) {
+      if (!cards.length && !blocks.length && (raw.body || raw.prose || raw.text)) {
         blocks = cl(raw.body || raw.prose || raw.text).split(/\n[ \t]*\n/).map(s => s.trim()).filter(Boolean).map(text => ({ type: 'prose', text }))
       }
       const substantive = blocks.filter(b => b.type !== 'divider' && b.type !== 'heading')
       const charCount = substantive.reduce((s, b) => s + (b.text || b.left || (b.items || []).map(x => typeof x === 'string' ? x : x.text).join('')).length, 0)
-      if (!substantive.length || charCount < 12) return null
+      const cardChars = cards.reduce((s, c) => s + kpCardTextClient(c).length, 0)
+      if ((!substantive.length || charCount < 12) && (!cards.length || cardChars < 12)) return null
       let shareBlocks = null
       if (Array.isArray(raw.shareBlocks) && raw.shareBlocks.length) {
         const sb = normalizeFreeBlockListClient(raw.shareBlocks, cl)
@@ -12132,10 +12620,45 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         const items = (Array.isArray(rawCard.items) ? rawCard.items : []).map(it => typeof it === 'string' ? { label: '', text: cl(it).slice(0, 320) } : { label: cl(it?.label || it?.key || it?.title || '').slice(0, 60), text: cl(it?.text || it?.value || it?.body || '').slice(0, 320) }).filter(it => it.text).slice(0, 6)
         if (items.length) profileCard = { ...(heading ? { heading } : {}), items }
       }
-      return { ...(title ? { title } : {}), ...(subtitle ? { subtitle } : {}), blocks, ...(shareBlocks ? { shareBlocks } : {}), ...(profileCard ? { profileCard } : {}) }
+      return {
+        ...(title ? { title } : {}),
+        ...(subtitle ? { subtitle } : {}),
+        ...(cards.length ? { mode: 'kaleidoscope', layout, cards } : {}),
+        ...(tasteProfile ? { tasteProfile } : {}),
+        blocks,
+        ...(shareBlocks ? { shareBlocks } : {}),
+        ...(profileCard ? { profileCard } : {}),
+      }
     }
     function paginateFreeReviewClient(fr, { maxPages = 4, pageBudget = 820 } = {}) {
       if (!fr) return []
+      if (fr.cards?.length) {
+        const taste = fr.tasteProfile?.items?.length ? { type: 'tasteProfile', ...fr.tasteProfile } : null
+        const cW = c => c.type === 'tasteProfile' ? 240 : c.type === 'mindmap' ? 320 : c.type === 'spectrum' ? 260 : c.type === 'customDiagram' ? 270 : 210
+        const pack = list => {
+          const pages = []; let cur = []; let w = 0
+          for (const it of list) {
+            const iw = cW(it); const cap = pages.length === 0 ? 780 : 820
+            if (cur.length && (w + iw > cap || cur.length >= 3)) { pages.push(cur); cur = [it]; w = iw }
+            else { cur.push(it); w += iw }
+          }
+          if (cur.length) pages.push(cur)
+          return pages
+        }
+        let pages = pack(taste ? [taste, ...fr.cards] : [...fr.cards])
+        if (pages.length > maxPages) {
+          const ranked = fr.cards.map((c, idx) => ({ idx, p: c.priority ?? 2 })).sort((a, b) => (a.p - b.p) || (a.idx - b.idx))
+          const picked = new Set()
+          for (const r of ranked) {
+            const trial = new Set(picked); trial.add(r.idx)
+            const seq = fr.cards.filter((_, i) => trial.has(i))
+            if (pack(taste ? [taste, ...seq] : seq).length <= maxPages) picked.add(r.idx)
+          }
+          if (!picked.size && ranked.length) picked.add(ranked[0].idx)
+          pages = pack(taste ? [taste, ...fr.cards.filter((_, i) => picked.has(i))] : fr.cards.filter((_, i) => picked.has(i))).slice(0, maxPages)
+        }
+        return pages.map((cards, index) => ({ index, total: pages.length, mode: 'kaleidoscope', layout: fr.layout || 'editorial', title: index === 0 ? (fr.title || '') : '', subtitle: index === 0 ? (fr.subtitle || '') : '', cards, blocks: [] }))
+      }
       const wLen = s => { let w = 0; for (const ch of String(s || '')) w += ch === '\n' ? 26 : ch.charCodeAt(0) > 0x2e80 ? 1 : 0.56; return w }
       const bW = b => !b ? 0 : b.type === 'divider' ? 42 : b.type === 'heading' ? 72 + wLen(b.text) * 1.4 : b.type === 'prose' ? 54 + wLen(b.text) : b.type === 'quote' ? 96 + wLen(b.text) * 1.15 + wLen(b.cite || '') : b.type === 'callout' ? 110 + wLen(b.label || '') + wLen(b.text) : b.type === 'list' ? 90 + wLen(b.title || '') + (b.items || []).reduce((s, x) => s + 34 + wLen(x), 0) : b.type === 'pair' ? 120 + Math.max(wLen(b.left), wLen(b.right)) * 1.65 : b.type === 'timeline' ? 95 + wLen(b.title || '') + (b.items || []).reduce((s, x) => s + 44 + wLen(x.when || '') + wLen(x.text || ''), 0) : b.type === 'profileCard' ? 120 + (b.items || []).reduce((s, x) => s + 48 + wLen(x.label || '') + wLen(x.text || ''), 0) : 60
       const splitText = (text, maxW) => {
@@ -13012,8 +13535,10 @@ ${markup}
           content = [
             renderInnerHead(id, idx, fpTitle, fpSub),
             h('div', { key: 'body', className: 'pc-body' },
-              ...fp.blocks.map((b, bi) => renderFreeBlockReact(b, lang, 'pc-free', 'fb-' + bi)),
-              fp.index === fp.total - 1 ? h('p', { key: 'attr', className: 'pc-free-attr' }, FL.attr) : null),
+              ...(fp.mode === 'kaleidoscope' && fp.cards?.length
+                ? [h('div', { key: 'kp', className: 'pc-kp-wrap' }, ...fp.cards.map((c, ci) => renderKpStaticCardReact(c, lang, 'pc-kp-' + ci)))]
+                : fp.blocks.map((b, bi) => renderFreeBlockReact(b, lang, 'pc-free', 'fb-' + bi))),
+              fp.index === fp.total - 1 ? h('p', { key: 'attr', className: 'pc-free-attr' }, FL.attr + ' · ' + FL.exportNote) : null),
             renderFooter(id, false),
           ]
         } else if (id === 'usage') {
@@ -13337,12 +13862,12 @@ ${markup}
         setExpandedCard(null)
         setCopied(false)
       }
-      const dc = d => d === 'F' ? 'var(--ac)' : `var(--d${d})`
+    const dc = d => d === 'F' ? 'var(--ac)' : `var(--d${d})`
       const costLine = formatUsageCost(review, t)
 
       // 回调上一版带动效的卡片 Tab：有自由复盘时 5 列并排在「给自己的信」之后，无内容时不留空页
       const tiles = h("div", { className: "mel-domains", "data-count": String(activeDomains.length), role: "tablist", "aria-label": t("mirrors") }, ...activeDomains.map(d => {
-        const count = d === 'F' ? (freeReviewData?.blocks?.length || 0) : groups[d].length
+        const count = d === 'F' ? (freeReviewData?.cards?.length || freeReviewData?.blocks?.length || 0) : groups[d].length
         const countText = d === 'F' ? freeLabels.attr : (d === "I" && sealed && (count || letter) ? t("sealed") : t("domainPos", { n: count }))
         const label = d === 'F' ? freeLabels.tab : copy.domains[DOMAINS.indexOf(d)]
         return h("button", {
@@ -13376,17 +13901,19 @@ ${markup}
 
       let panel
       if (tab === 'F' && freeReviewData) {
-        panel = h('article', {
-          id: 'mel-panel-F',
-          role: 'tabpanel',
-          'aria-labelledby': 'mel-tab-F',
-          className: 'mel-card mel-free-page',
-        },
-          freeReviewData.title ? h('h2', { className: 'mel-free-title' }, freeReviewData.title) : null,
-          freeReviewData.subtitle ? h('p', { className: 'mel-free-sub' }, freeReviewData.subtitle) : null,
-          h('div', { className: 'mel-free-blocks' }, ...freeReviewData.blocks.map((b, bi) => renderFreeBlockReact(b, lang, 'mel-free', 'mfb-' + bi))),
-          freeReviewData.profileCard ? renderFreeBlockReact({ type: 'profileCard', ...freeReviewData.profileCard }, lang, 'mel-free', 'mfb-card') : null,
-          h('p', { className: 'mel-free-attr' }, freeLabels.attr))
+        panel = freeReviewData.mode === 'kaleidoscope' && freeReviewData.cards?.length
+          ? h(KaleidoscopeFreeReview, { data: freeReviewData, lang })
+          : h('article', {
+              id: 'mel-panel-F',
+              role: 'tabpanel',
+              'aria-labelledby': 'mel-tab-F',
+              className: 'mel-card mel-free-page',
+            },
+              freeReviewData.title ? h('h2', { className: 'mel-free-title' }, freeReviewData.title) : null,
+              freeReviewData.subtitle ? h('p', { className: 'mel-free-sub' }, freeReviewData.subtitle) : null,
+              h('div', { className: 'mel-free-blocks' }, ...freeReviewData.blocks.map((b, bi) => renderFreeBlockReact(b, lang, 'mel-free', 'mfb-' + bi))),
+              freeReviewData.profileCard ? renderFreeBlockReact({ type: 'profileCard', ...freeReviewData.profileCard }, lang, 'mel-free', 'mfb-card') : null,
+              h('p', { className: 'mel-free-attr' }, freeLabels.attr))
       } else if (tab === "I" && sealed && (groups.I.length || letter || !modern)) {
         panel = h("div", {
           id: "mel-panel-I",
@@ -13551,7 +14078,9 @@ ${markup}
           h(Emblem, { style, term: t('__term') }),
           h('div', { className: 'mel-kicker' }, coverRange),
           h('h2', { className: 'mel-cover-title' }, review.title),
-          preludeText ? h('p', { className: 'mel-prelude' }, preludeText) : null,
+          preludeText ? h('details', { className: 'mel-prelude-details' },
+            h('summary', null, freeLabels.summaryShow),
+            h('p', { className: 'mel-prelude' }, preludeText)) : null,
           review.question ? h('p', { className: 'mel-prelude' }, t('question') + ' · ' + review.question) : null,
           meta.intention ? h('div', { className: 'mel-intent' }, t('intentionShown') + '：' + meta.intention) : null,
           h('button', { type: 'button', className: 'mel-scope-link', onClick: () => {
@@ -14525,6 +15054,7 @@ ${markup}
 
         const settingsWrites = useRef(Promise.resolve())
         const [savingSettings, setSavingSettings] = useState(false)
+        const [freeInfoOpen, setFreeInfoOpen] = useState(false)
         const settings = (state && state.settings) || { language: 'auto', style: 'auto', occasionalSwitch: true, defaultDays: 14 }
         const lang = settings.language === 'auto' ? (TERMS[dshLang] ? dshLang : 'en') : settings.language
         const [updateTitle, updateNotes, remindLater, checkUpdate, checkOnOpen, checkingUpdate, currentRelease, updateUnavailable, localRelease] = updateLabels[lang] || updateLabels.en
@@ -14880,6 +15410,21 @@ ${markup}
               h('div', { className: 'mel-hr' }),
               h('label', null, t('settingsPrivacy')), h('p', { className: 'mel-sub', style: { margin: 0 } }, t('privacyText')),
               h('div', { className: 'mel-hr' }),
+              h('label', null, freeLabelsOf(lang).tab),
+              h('div', null,
+                h('div', { style: { display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' } },
+                  h('label', { className: 'mel-proj-toggle', style: { margin: 0 } },
+                    h('input', { type: 'checkbox', checked: settings.enableFreeReview !== false, onChange: e => saveSetting({ enableFreeReview: e.target.checked }) }),
+                    h('span', null, freeLabelsOf(lang).toggle)),
+                  h('button', { type: 'button', className: 'mel-info-btn', 'aria-expanded': freeInfoOpen, 'aria-label': freeLabelsOf(lang).privacyTitle, onClick: () => setFreeInfoOpen(v => !v) }, 'i')),
+                h('p', { className: 'mel-sub', style: { margin: '6px 0 0' } }, freeLabelsOf(lang).hint),
+                freeInfoOpen ? h('div', { className: 'mel-info-pop', role: 'note' },
+                  h('strong', null, freeLabelsOf(lang).privacyTitle),
+                  h('ul', null,
+                    h('li', null, freeLabelsOf(lang).privacyLine1),
+                    h('li', null, freeLabelsOf(lang).privacyLine2),
+                    h('li', null, freeLabelsOf(lang).privacyLine3))) : null),
+              h('div', { className: 'mel-hr' }),
               h('label', null, isZh ? '隐私与分享默认' : 'Privacy & sharing defaults'),
               h('div', { className: 'mel-share-defaults' },
                 h('p', { className: 'mel-sub', style: { margin: '0 0 4px' } }, isZh
@@ -14925,7 +15470,7 @@ ${markup}
                   }, t('deleteAll'))),
               h('label', null, t('settingsAbout')),
               h('div', { className: 'mel-about-stack' },
-                h('div', { className: 'mel-about-release' }, `Melete ${state.release || '2026.12.20 · 明辨 Plus'}`),
+                h('div', { className: 'mel-about-release' }, `Melete ${state.release || '2026.12.20 · Prisma Pro'}`),
                 h('p', { className: 'mel-about-sub' }, `${pkgName} ${state.version}`),
                 h('p', { className: 'mel-about-sub' }, `${fwName} ${fwVer} · Apache-2.0`)),
               updateKey ? h('label', null, checkUpdate) : null,
@@ -15186,14 +15731,7 @@ ${markup}
                     key: c, type: 'button', className: 'mel-chip', 'aria-pressed': intention.includes(c),
                     onClick: () => setIntention(v => (v.includes(c) ? v.replace(c, '').replace(/^[；;\s]+|[；;\s]+$/g, '') : (v ? `${v}；${c}` : c))),
                   }, c))),
-                  h('textarea', { value: intention, placeholder: t('intentionPlaceholder'), maxLength: 500, onChange: e => setIntention(e.target.value) })),
-                h('details', { className: 'mel-adv-sub' },
-                  h('summary', null, h('span', null, freeLabelsOf(lang).adv), h('span', { style: { fontSize: 11, color: 'var(--t3)' } }, '▾')),
-                  h('div', { className: 'mel-adv-sub-body' },
-                    h('label', { className: 'mel-proj-toggle' },
-                      h('input', { type: 'checkbox', checked: settings.enableFreeReview !== false, onChange: e => saveSetting({ enableFreeReview: e.target.checked }) }),
-                      h('span', null, freeLabelsOf(lang).toggle)),
-                    h('p', { className: 'mel-sub', style: { margin: 0, fontSize: 11.5 } }, freeLabelsOf(lang).hint)))) : null)),
+                  h('textarea', { value: intention, placeholder: t('intentionPlaceholder'), maxLength: 500, onChange: e => setIntention(e.target.value) }))) : null)),
             releaseLink && updateInfo.latest !== snoozedUpdate ? h('details', { className: 'mel-adv-box' },
               h('summary', { className: 'mel-adv-head' }, updateTitle + ' · ' + updateInfo.current + ' → ' + updateInfo.latest),
               h('div', { className: 'mel-adv-body mel-btns' },

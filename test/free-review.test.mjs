@@ -188,7 +188,7 @@ test('regression: polish isolates self_letter/I domain, marks freeReviewSource=p
       ],
     },
   }), { enabled: false, freeReview: true, language: 'zh', quotes: built.quotes, inputCards: built.inputCards });
-  assert.equal(polished.meta?.generation?.freeReviewSource, 'public-isolated');
+  assert.equal(polished.meta?.generation?.freeReviewSource, 'public-quotes');
 
   const publicHtml = exportHtml(polished, { includeSelf: false, hideProjects: true });
   assert.equal(isStaticHtml(publicHtml), true);

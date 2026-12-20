@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 0.5.0 — 2026.12.20 · Prisma Pro
+
+- Freier Rückblick als **interaktives Prisma-Pro-Kaleidoskop**: direkter Partner-Ton, Karte zu Geschmack & Entscheidungen oben, zufälliges fest gespeichertes Layout (Editorial / Bento / Masonry). Mit Mindmap, Status-Anzeigen, Vorher/Nachher-Vorschau, Flip-Karte, Spektrum, Punktmatrix, Aufteilung, Liste, Zeitachse, Zitat und bereinigten statischen SVG-Diagrammen.
+- Verschlanktes Deckblatt mit 10 klaren Einzelfokus-Strukturen; kompakte 2–3-Satz-Übersicht standardmäßig eingeklappt.
+- Eine Version nur aus bereinigten Ereignissen und kurzen Zitaten der drei öffentlichen Bereiche (H/A/S), ohne Selbstbeobachtung; beim Export mit offenem Hinweis beibehalten.
+- **KI-Freirückblick aktivieren** in die **Einstellungen** verschoben (mit `i`-Datenschutzhinweis); Offline-HTML & PNG rendern statisch entfaltete Infografiken (max. 4 Seiten). Altes `blocks`-Format bleibt kompatibel.
+
 ## 0.4.0 — 2026.12.20
 
 - Seite „Freier Rückblick“ nach dem Brief an dich selbst hinzugefügt: wird im selben Durchlauf unter Wahrung der DSH-/Codex-Trennung samt optionaler fundierter Karte erzeugt (standardmäßig aktiv, unter Mehr → Erweitert abschaltbar).
