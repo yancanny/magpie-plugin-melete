@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 0.7.0 — 2026.12.21 · Prisma Max
+
+- Fehler beim PNG-Export behoben, bei dem mehrere Seiten zu überlangen Streifen zusammengefügt wurden: Jede Seite wird jetzt als eigenes scharfes PNG gespeichert.
+- 9 neue offizielle Kaleidoskop-Elemente ergänzt (Zutatenliste, Ausschnitt/Lochung, geborgter Applaus SOLO, Abspann, Domino, Volvelle-Wörterbuch, Echo, Streichgedicht und Wetterkarte) mit Hell/Dunkel-Stil und JS-freiem HTML-Export.
+- „Mehr“ auf der Startseite vereinfacht (ohne verschachteltes „Erweitert“) und Kreativmodus ergänzt: Ausgewogen (~25 %) oder Flaggschiff (~25–50 %).
+- Priorität für überraschende, gut belegte Momente, ehrliche Hinweise bei fehlender Fortsetzung und SVG-Qualitätsprüfung.
+
 ## 0.6.0 — 2026.12.20 · Prisma Max
 
 - Wichtige Änderung: Durch das Entfernen alter Layout-Pfade steigt die Ausgabe von Pro auf **`Melete 2026.12.20 · Prisma Max`**. Ältere Dateien werden nicht automatisch gelöscht; bei Bedarf vorher als HTML oder PNG exportieren.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 — 2026.12.21 · Prisma Max
+
+- Fixed share PNG export stitching multiple pages into fewer ultra-tall strips: each visible share page now exports as its own crisp PNG so image count matches page count.
+- Added 9 new official Kaleidoscope artifacts with editorial Light/Dark styling and zero-JS offline HTML export: ingredients label, cutout/punch-hole, borrowed applause (SOLO + defence), end credits, domino chain, volvelle lexicon, cross-turn echo, erasure poem, and collaboration weather map.
+- Flattened Home "More" (removed nested "Advanced" accordion) and added a Free reflection creation mode toggle: Balanced (~25% custom artifacts) or Flagship curation (~25–50% custom artifacts).
+- Prioritized counterintuitive, strongly evidenced moments, enforced honest "no record after this" gaps, and added pre-output SVG quality and contrast normalization.
+
 ## 0.6.0 — 2026.12.20 · Prisma Max
 
 - Breaking change: Because this release slims down legacy pre-Prisma UI rendering branches (`!modern`, `self_letter` fallback), the edition moves from `Pro` to **`Melete 2026.12.20 · Prisma Max`**. Starting here, Prisma Pro is the baseline format. Existing files are never auto-deleted and never crash the list—opening one shows a gentle notice to regenerate or delete. Export any older review to offline HTML or PNG before upgrading if you want to keep its legacy layout.

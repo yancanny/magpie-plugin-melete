@@ -18,27 +18,22 @@ test('settings show the current release in nine languages with English-only fall
   }
 })
 
-test('save all respects both canvas height and request size, preserving order and hidden pages', async () => {
+test('save all exports one crisp PNG per visible share page without stitching, preserving order and hidden pages', async () => {
   const action = extract('const saveAllImages =', 'const saveCurrentImage =')
   const saved = []
-  const pages = [5000, 5000, 5000, 7000, 5000].map((height, id) => ({ id, height, width: 1080 }))
+  const pages = [5000, 5000, 5000, 7000, 5000].map((height, id) => ({
+    id, height, width: 1080,
+    toDataURL: () => `data:image/png;base64,P${id}`,
+  }))
   const noop = () => {}
+  let toastText = ''
   await runInNewContext(action + '\nsaveAllImages()', {
     busy: false, pageSpecs: pages, hiddenBlocks: new Set(['page:4']), pageRefs: { current: pages },
     setBusy: noop, stampNow: noop, setProgressText: noop, D: { saving: noop }, isZh: false,
     renderCardToCanvas: async el => el, theme: 'dark', review: {}, lang: 'en', toolName: 'Melete',
-    document: { createElement() {
-      const drawn = []
-      return {
-        getContext: () => ({ fillRect: noop, drawImage: page => drawn.push(page.id) }),
-        toDataURL() {
-          assert.ok(this.height <= 16000)
-          return 'data:image/png;base64,' + (drawn.length > 2 ? 'X'.repeat(10000001) : drawn.join(''))
-        },
-      }
-    } },
-    buildShareFilename: ({ index }) => index, savedText: () => 'ok', showToast: text => assert.equal(text, 'ok'),
+    buildShareFilename: ({ index }) => index, savedText: () => 'ok', showToast: text => { toastText = text },
     api: async (path, row) => saved.push([row.filename, row.data.split(',')[1]]),
   })
-  assert.deepEqual(saved, [[1, '01'], [2, '2'], [3, '3']])
+  assert.deepEqual(saved, [[1, 'P0'], [2, 'P1'], [3, 'P2'], [4, 'P3']])
+  assert.equal(toastText, 'Saved 4 images')
 })

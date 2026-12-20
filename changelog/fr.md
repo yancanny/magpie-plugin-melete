@@ -1,5 +1,12 @@
 # Notes de version
 
+## 0.7.0 — 2026.12.21 · Prisma Max
+
+- Correction de l'export PNG qui fusionnait plusieurs pages en bandes ultra-longues : chaque page est désormais exportée en un PNG distinct et net.
+- Ajout de 9 nouveaux objets officiels au kaléidoscope (étiquette d'ingrédients, découpe/perforation, applaudissements empruntés SOLO, générique, dominos, volvelle, écho, poème effacé et carte météo) avec thèmes clair/sombre et export HTML sans JS.
+- Menu « Plus » simplifié (sans sous-menu « Avancé ») et ajout du mode de création libre : Équilibré (~25 %) ou Édition phare (~25–50 %).
+- Priorité aux faits contre-intuitifs bien étayés, mentions honnêtes d'absence de suite et contrôle qualité SVG.
+
 ## 0.6.0 — 2026.12.20 · Prisma Max
 
 - Changement majeur : suite à l’allègement des anciens rendus, l’édition passe de Pro à **`Melete 2026.12.20 · Prisma Max`**. Les anciens fichiers ne sont jamais supprimés automatiquement ; exportez-les en HTML ou PNG avant la mise à jour pour conserver leur mise en page.

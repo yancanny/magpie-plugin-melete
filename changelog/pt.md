@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.7.0 — 2026.12.21 · Prisma Max
+
+- Corrigida a exportação PNG que unia várias páginas em tiras muito longas: agora cada página é salva como um PNG separado e nítido.
+- Adicionados 9 novos artefatos oficiais ao caleidoscópio (rótulo de ingredientes, recorte/furo, aplauso emprestado SOLO, créditos, dominó, dicionário volvelle, eco, poema apagado e mapa do tempo) com estilo editorial claro/escuro e HTML sem JS.
+- Simplificado «Mais» na tela inicial (sem submenu «Avançado») e adicionado modo de criação livre: Equilibrado (~25%) ou Destaque (~25–50%).
+- Prioridade a momentos contraintuitivos com evidências, avisos honestos quando não há continuação e validação de qualidade SVG.
+
 ## 0.6.0 — 2026.12.20 · Prisma Max
 
 - Mudança importante: ao remover caminhos de layout antigos, a edição sobe de Pro para **`Melete 2026.12.20 · Prisma Max`**. Arquivos antigos não são apagados automaticamente; exporte para HTML ou PNG antes de atualizar se quiser preservar o layout anterior.

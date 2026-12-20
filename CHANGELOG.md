@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.0 — 2026.12.21 · Prisma Max
+
+### 中文
+- **修复分享长图被拼接成少张超长图的问题**：点击「保存长图」时，现在按**每页分享页独立导出一张高清 PNG**（9 页就是 `-01.png` 到 `-09.png` 9 张），不再把多页纵向拼接成 2 张超长图导致清晰度被压缩；多页保存提示同步显示实际导出张数。
+- **万花筒官方器物库新增 9 件新器物（独立纸本/墨本编辑气质）**：`ingredients`（协作配料表，定性主辅料 + 致敏原提示）、`cutout`（取舍切口 / 题外一孔）、`applause`（借来的掌声 / 词义对照，支持 SOLO 去附和与替它辩一句）、`credits`（片尾字幕）、`domino`（一句话的多米诺）、`volvelle`（同字异物私人词典）、`echo`（跨轮回响 / 认领联）、`erasurePoem`（删剩下的诗）、`weatherMap`（协作天气图，浅底气象传真图 + 站点互动 + `未见下文` 诚实虚尾）。全器物支持深浅双色、单朱红强调色、窄侧栏自适应与零 JS 离线 HTML 导出。
+- **首页「更多」简化与创作模式档位**：点一次「更多」直接展开全部选项（移除嵌套的「高级」二级折叠），并新增「自由复盘创作模式」：默认**稳健**（鼓励约 25% 自创器物），可选**旗舰自由策展**（鼓励约 25–50% 自创器物，适合强模型）。
+- **选材优先级、空轨诚实规则与 SVG 输出前体检**：自由复盘提示词优先挑选「反直觉 + 证据性强」的瞬间，记录未拍到后续时标注 `pending / 未见下文` 绝不脑补；新增 `validateCustomSvgQuality` 校验自创 SVG 画布、图形数量并将极端纯黑/纯白归一化为 `currentColor`，确保深浅模式都可读。
+
+### English
+- **Fixed share PNGs being stitched into fewer ultra-tall strips**: Saving share images now exports **one crisp PNG per visible share page** (e.g., 9 share pages export as `-01.png` through `-09.png`), preventing vertical stitching that caused compression and blurry text. The save toast now reports the exact exported image count.
+- **9 new official Kaleidoscope artifacts with editorial light/dark styling**: Added `ingredients` (qualitative recipe label + allergen note), `cutout` (notch / punch-hole trade-offs), `applause` (SOLO echo muting + defence note), `credits` (end credits), `domino` (chain reaction tiles), `volvelle` (multi-sense personal lexicon), `echo` (cross-turn seam / claim slip), `erasurePoem` (found erasure poem), and `weatherMap` (meteorological fax chart with interactive station pins and honest `pending` dashed tails). All artifacts support Light/Dark paper-and-ink palettes, single restrained accent, narrow-sidebar responsiveness, and zero-JS offline HTML export.
+- **Flattened Home "More" & creation mode toggle**: Clicking "More" once now reveals all options directly (no nested "Advanced" fold), including **Free reflection mode**: **Balanced** (default, encourages ~25% custom artifacts) or **Flagship curation** (encourages ~25–50% custom artifacts for stronger models).
+- **Editorial priority, honest gaps & SVG quality check**: Prompts prioritize counterintuitive, strongly evidenced moments and mark unrecorded outcomes as `pending` instead of guessing. Added `validateCustomSvgQuality` to reject empty/tiny SVGs and normalize pure black/white fills to `currentColor` for safe Light/Dark contrast.
+
 ## 0.6.0 — 2026.12.20 · Prisma Max
 
 > **破坏性变更 / Breaking Change**：由于本轮进行了结构瘦身、移除了早期旧格式兼容路径，对外期号由 `Prisma Pro` 升级为 **`Melete 2026.12.20 · Prisma Max`**。从本版起以 Prisma Pro 数据格式为起始基线，不再兼容早期旧版排版；历史文件不会被自动删除，列表也不会白屏，打开时会温和提示重新生成或手动删除。**如需保留早期复盘的完整排版，请先将其导出为离线详细 HTML 或长图。**
