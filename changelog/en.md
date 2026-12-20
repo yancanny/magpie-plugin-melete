@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.1 — 2026.12.21 · Prisma Max
+
+- Home’s More section starts collapsed. Expand it to choose a free reflection mode using two pill buttons. Your choice is saved automatically.
+- The four main tabs stay in place as you switch pages. The review date picker and Share & Export sit in the same navbar and move to the next row in narrow panels.
+
 ## 0.7.0 — 2026.12.21 · Prisma Max
 
 - Fixed share PNG export stitching multiple pages into fewer ultra-tall strips: each visible share page now exports as its own crisp PNG so image count matches page count.

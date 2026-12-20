@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.1 — 2026.12.21 · Prisma Max
+
+### 中文
+- 首页「更多」默认折叠。展开后，可用两个胶囊按钮选择自由复盘模式，选择会自动保存。
+- 切换四个主页面时，导航标签保持原位。复盘记录的日期选择和分享与导出位于同一顶栏，窄屏时移到下一行。
+
+### English
+- Home’s More section starts collapsed. Expand it to choose a free reflection mode using two pill buttons. Your choice is saved automatically.
+- The four main tabs stay in place as you switch pages. The review date picker and Share & Export sit in the same navbar and move to the next row in narrow panels.
+
 ## 0.7.0 — 2026.12.21 · Prisma Max
 
 ### 中文

@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.7.1 — 2026.12.21 · Prisma Max
+
+- A seção “Mais” da página inicial começa recolhida. Abra-a para selecionar o modo de reflexão livre com dois botões arredondados. Sua escolha é salva automaticamente.
+- As quatro abas principais mantêm a posição ao trocar de página. A seleção de data e o botão de compartilhar e exportar ficam na mesma barra e passam para a linha seguinte em painéis estreitos.
+
 ## 0.7.0 — 2026.12.21 · Prisma Max
 
 - Corrigida a exportação PNG que unia várias páginas em tiras muito longas: agora cada página é salva como um PNG separado e nítido.

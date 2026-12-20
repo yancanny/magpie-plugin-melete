@@ -7,7 +7,7 @@ window.__ModuleLoader__.load({
   factory: (require) => {
     const React = require('react')
     const h = React.createElement
-    const { useState, useEffect, useRef, useSyncExternalStore, useMemo } = React
+    const { useState, useEffect, useRef, useSyncExternalStore, useMemo, useLayoutEffect } = React
 
     const PANEL_ID = 'melete'
     const NS = 'melete'
@@ -54,7 +54,7 @@ window.__ModuleLoader__.load({
   'error.busy': '已经有一次复盘在进行。',
   'error.generic': '这次复盘没有完成：{msg}',
   retry: '再试一次',
-  navReviews: '复盘记录', navNew: '主页', navUltra: '你的新世界：抢先预览', navSettings: '设置',
+  navReviews: '复盘记录', navNew: '主页', navUltra: '你的新世界', navSettings: '设置',
   ultraTitle: '你的新世界',
   ultraKicker: '抢先预览',
   ultraSub: "从你最近的镜子出发，往外走几步：这里放着别人摸索出来的一些工作流、Skill 和小技巧。都来自公开的项目和文档，标了出处和许可。哪条路走不走，由你定。",
@@ -315,7 +315,7 @@ window.__ModuleLoader__.load({
   'error.busy': 'A debrief is already running.',
   'error.generic': 'The debrief did not finish: {msg}',
   retry: 'Try again',
-  navReviews: 'Debrief records', navNew: 'Home', navUltra: 'Your new world: Sneak peek', navSettings: 'Settings',
+  navReviews: 'Reviews', navNew: 'Home', navUltra: 'Your new world', navSettings: 'Settings',
   ultraTitle: 'Your New World',
   ultraKicker: 'Sneak Peek',
   ultraSub: "Starting from your latest mirrors, a few steps outward: here are workflows, Skills and small techniques that other people worked out. All come from public projects and documents, with the source and license shown. Whether to take any path is up to you.",
@@ -576,7 +576,7 @@ window.__ModuleLoader__.load({
   'error.busy': 'すでに感想戦が実行中です。',
   'error.generic': '感想戦が完了しませんでした：{msg}',
   retry: 'もう一度試す',
-  navReviews: '感想戦記録', navNew: 'ホーム', navUltra: 'あなたの新しい世界：先行プレビュー', navSettings: '設定',
+  navReviews: '感想戦記録', navNew: 'ホーム', navUltra: '新しい世界', navSettings: '設定',
   ultraTitle: 'あなたの新しい世界',
   ultraKicker: '先行プレビュー',
   ultraSub: "最近の鏡を出発点に、少し外へ歩いてみます。ここには、ほかの人が試行錯誤して見つけたワークフロー、Skill、ちょっとしたコツを置いています。すべて公開されたプロジェクトや文書のもので、出典とライセンスを添えました。どの道を進むかは、あなたが決めてください。",
@@ -825,7 +825,7 @@ window.__ModuleLoader__.load({
   'error.busy': 'Ya hay un análisis en curso.',
   'error.generic': 'El análisis no pudo completarse: {msg}',
   retry: 'Reintentar',
-  navReviews: 'Historial de análisis', navNew: 'Inicio', navUltra: 'Tu nuevo mundo: Vista previa', navSettings: 'Ajustes',
+  navReviews: 'Historial', navNew: 'Inicio', navUltra: 'Tu nuevo mundo', navSettings: 'Ajustes',
   ultraTitle: 'Tu Nuevo Mundo',
   ultraKicker: 'Vista previa',
   ultraSub: "Partiendo de tus espejos más recientes, unos pasos hacia fuera: aquí hay flujos de trabajo, Skills y pequeñas técnicas que otras personas han ido encontrando. Todo viene de proyectos y documentos públicos, con la fuente y la licencia indicadas. Qué camino tomar, si alguno, lo decides tú.",
@@ -1074,7 +1074,7 @@ window.__ModuleLoader__.load({
   'error.busy': 'Un débrief est déjà en cours.',
   'error.generic': 'Le débrief n’a pas pu aboutir : {msg}',
   retry: 'Réessayer',
-  navReviews: 'Historique des débriefs', navNew: 'Accueil', navUltra: 'Votre nouveau monde : Aperçu', navSettings: 'Paramètres',
+  navReviews: 'Historique', navNew: 'Accueil', navUltra: 'Nouveau monde', navSettings: 'Paramètres',
   ultraTitle: 'Votre Nouveau Monde',
   ultraKicker: 'Aperçu',
   ultraSub: "À partir de vos miroirs les plus récents, quelques pas vers l'extérieur : voici des workflows, des Skills et de petites techniques que d'autres ont mis au point. Tout vient de projets et de documents publics, avec la source et la licence indiquées. Prendre ou non un chemin, c'est à vous de le décider.",
@@ -1323,7 +1323,7 @@ window.__ModuleLoader__.load({
   'error.busy': 'Eine Nachlese läuft bereits.',
   'error.generic': 'Die Nachlese konnte nicht abgeschlossen werden: {msg}',
   retry: 'Erneut versuchen',
-  navReviews: 'Nachlese-Aufzeichnungen', navNew: 'Start', navUltra: 'Deine neue Welt: Vorschau', navSettings: 'Einstellungen',
+  navReviews: 'Verlauf', navNew: 'Start', navUltra: 'Deine neue Welt', navSettings: 'Einstellungen',
   ultraTitle: 'Deine Neue Welt',
   ultraKicker: 'Vorschau',
   ultraSub: "Ausgehend von deinen letzten Spiegeln ein paar Schritte nach außen: Hier liegen Workflows, Skills und kleine Techniken, die andere sich erarbeitet haben. Alles stammt aus öffentlichen Projekten und Dokumenten, mit Quelle und Lizenz. Ob du einen Weg gehst, entscheidest du.",
@@ -1572,7 +1572,7 @@ window.__ModuleLoader__.load({
   'error.busy': 'Разбор уже выполняется.',
   'error.generic': 'Разбор не удалось завершить: {msg}',
   retry: 'Повторить попытку',
-  navReviews: 'Записи разбора', navNew: 'Главная', navUltra: 'Ваш новый мир: Превью', navSettings: 'Настройки',
+  navReviews: 'История', navNew: 'Главная', navUltra: 'Ваш новый мир', navSettings: 'Настройки',
   ultraTitle: 'Ваш Новый Мир',
   ultraKicker: 'Превью',
   ultraSub: "От ваших последних зеркал сделаем несколько шагов наружу: здесь собраны рабочие процессы, Skill и небольшие приёмы, которые нашли другие люди. Всё взято из открытых проектов и документов, указаны источник и лицензия. Идти ли по какому-то пути, решаете вы.",
@@ -1821,7 +1821,7 @@ window.__ModuleLoader__.load({
   'error.busy': 'Já existe uma análise em andamento.',
   'error.generic': 'A análise não pôde ser concluída: {msg}',
   retry: 'Tentar novamente',
-  navReviews: 'Registros de análise', navNew: 'Início', navUltra: 'Seu novo mundo: Prévia', navSettings: 'Configurações',
+  navReviews: 'Histórico', navNew: 'Início', navUltra: 'Seu novo mundo', navSettings: 'Configurações',
   ultraTitle: 'Seu Novo Mundo',
   ultraKicker: 'Prévia',
   ultraSub: "A partir dos seus espelhos mais recentes, alguns passos para fora: aqui estão fluxos de trabalho, Skills e pequenas técnicas que outras pessoas foram descobrindo. Tudo vem de projetos e documentos públicos, com fonte e licença indicadas. Seguir ou não um caminho é decisão sua.",
@@ -2082,7 +2082,7 @@ window.__ModuleLoader__.load({
   "retry": "다시 시도",
   "navReviews": "복기 기록",
   "navNew": "홈",
-  "navUltra": "당신의 신세계: 미리 보기",
+  "navUltra": "당신의 신세계",
   "navSettings": "설정",
   "ultraTitle": "당신의 신세계",
   "ultraKicker": "미리 보기",
@@ -2881,6 +2881,7 @@ window.__ModuleLoader__.load({
   height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-gutter: stable;
   color: var(--t1);
   font-family: var(--font-body);
   background: var(--page);
@@ -3030,10 +3031,18 @@ body[data-ds-dark-theme] .mel[data-style=inca] {
 /* 导航：每一页都在页面顶部同一个位置（与主页左栏对齐），切换页面时不再移位 */
 .mel-navbar {
   position: relative; z-index: 1;
-  max-width: 1400px; width: 100%; margin: 0 auto; box-sizing: border-box;
+  max-width: 1400px; width: 100%; min-height: 48px; margin: 0 auto; box-sizing: border-box;
   padding: calc(var(--dsh-frame-top-clearance, 48px) + var(--sp-2)) var(--sp-4) 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
-.mel-navbar .mel-top { margin-bottom: 0; }
+.mel-navbar .mel-top { min-height: 48px; align-items: center; margin-bottom: 0; flex-wrap: nowrap; flex: none; }
+.mel-navbar .mel-tab { white-space: nowrap; font-weight: 500; }
+.mel[data-w=s] .mel-navbar .mel-top { gap: 4px; }
+.mel[data-w=s] .mel-navbar .mel-tab { padding-inline: 8px; }
+.mel[data-w=xs] .mel-navbar { flex-wrap: wrap; row-gap: 0; }
+.mel[data-w=xs] .mel-navbar .mel-top { flex-basis: 100%; flex-wrap: wrap; }
+.mel[data-w=xs] .mel-navbar .mel-tab { padding-inline: 6px; font-size: 12px; }
+.mel[data-w=xs] .mel-navbar .mel-review-actions { margin-left: auto; }
 .mel-navbar + .mel-wrap { padding-top: var(--sp-3); }
 
 .mel-top {
@@ -5300,6 +5309,20 @@ body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
   user-select: none;
 }
 
+button.mel-adv-head {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-family: inherit;
+}
+
+.mel-free-mode { display: grid; gap: 6px; }
+.mel-free-mode-title { font-size: 12px; font-weight: 500; color: var(--t2); }
+.mel-free-mode .mel-chips { justify-content: flex-start; gap: 4px; margin: 0; }
+.mel-free-mode .mel-chip { white-space: nowrap; font-size: 12px; padding-inline: 6px; }
+.mel-free-mode-hint { margin: 0; font-size: 11.5px; color: var(--t3); }
+
 .mel-adv-head:hover {
   color: var(--t1);
 }
@@ -5699,10 +5722,9 @@ body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
 /* Report layout. Use the panel width because the host can resize independently of the window. */
 .mel .mel-wrap-review { width: 100%; max-width: 1016px; container-type: inline-size; }
 .mel .mel-wrap-review .mel-card { max-width: none; }
-.mel-review-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 16px; }
-.mel-review-top .mel-top { margin: 0; }
-.mel-review-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.mel-review-actions > * { min-width: 0; max-width: 100%; }
+.mel-review-actions { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.mel-review-actions > * { min-width: 0; }
+.mel-review-actions .mel-share-quiet { flex: none; white-space: nowrap; }
 .mel-proj-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: .78rem; color: var(--t2); cursor: pointer; user-select: none; padding: 3px 6px; border-radius: 6px; }
 .mel-proj-toggle input { accent-color: var(--ac); cursor: pointer; margin: 0; }
 .mel-share-defaults { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 2px 0; min-width: 0; }
@@ -6065,9 +6087,7 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
   .mel-bento, .mel-advice-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
   .mel-bento .mel-observation[data-position=lead], .mel-bento .mel-observation[data-position=tail], .mel-bento .mel-observation[data-expanded="true"][data-has-aside="true"] { grid-template-columns: minmax(0,1fr); grid-template-areas: "main" "aside" "more"; gap: 12px; }
   .mel-observation-aside { border-inline-start: 0; padding-inline-start: 0; padding-top: 12px; border-top: 1px solid color-mix(in srgb,var(--line) 80%,transparent); }
-  .mel-review-top .mel-top { width: 100%; min-width: 0; flex-wrap: wrap; }
-  .mel-review-actions { min-width: 0; max-width: 100%; }
-  .mel-wrap-review :is(.mel-top, .mel-corner)::before { inset-inline: 0; }
+  .mel-wrap-review .mel-corner::before { inset-inline: 0; }
   .mel-direction-index { gap: 4px 8px; }
   .mel-dir-hint { width: 100%; margin-inline-start: 0; }
 }
@@ -14362,7 +14382,7 @@ ${markup}
       })
     }
 
-    function ReviewCards({ review, t, style, lang, platform = '', onDelete, tabs, history, windowDrag = false, shareDefaults = {}, onOpenWorld }) {
+    function ReviewCards({ review, t, style, lang, platform = '', onDelete, shareOpen, onCloseShare, shareDefaults = {}, onOpenWorld }) {
       if (!review) return null
       const meta = review.meta || {}
       const copy = reviewCopy(lang)
@@ -14424,7 +14444,12 @@ ${markup}
         if (pulse) target.focus({ preventScroll: true })
       }
       const [confirmDel, setConfirmDel] = useState(false)
-      const [shareOpen, setShareOpen] = useState(false)
+      useEffect(() => {
+        if (shareOpen) {
+          setSealed(true)
+          setExpandedCard(null)
+        }
+      }, [shareOpen])
       const [hideProjects, setHideProjects] = useState(Boolean(shareDefaults.shareHideProjects))
 
       const pick = d => {
@@ -14660,8 +14685,6 @@ h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelop
       if (!modern) {
         const ln = LEGACY_NOTICE[lang2(lang)] || LEGACY_NOTICE.en
         return h(React.Fragment, null,
-          h('header', { className: 'mel-review-top', ...(windowDrag ? { 'data-window-drag': true } : {}) }, tabs,
-            h('div', { className: 'mel-review-actions' }, history)),
           h('section', { className: 'mel-card mel-empty mel-legacy-notice' },
             h('h2', null, ln.title),
             h('p', { className: 'mel-sub' }, ln.body),
@@ -14669,9 +14692,6 @@ h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelop
               h('button', { type: 'button', className: 'mel-btn', onClick: () => onDelete() }, ln.del)) : null))
       }
       return h(React.Fragment, null,
-        h('header', { className: 'mel-review-top', ...(windowDrag ? { 'data-window-drag': true } : {}) }, tabs,
-          h('div', { className: 'mel-review-actions' }, history,
-            h('button', { type: 'button', className: 'mel-btn mel-share-quiet', onClick: () => { setSealed(true); setExpandedCard(null); setShareOpen(true) } }, '✦ ' + (lang === 'zh' ? '分享与导出' : t('sharePostcardBtn'))))),
         h('section', { className: 'mel-card mel-cover mel-cover-v2' },
           h(Emblem, { style, term: t('__term') }),
           h('div', { className: 'mel-kicker' }, coverRange),
@@ -14704,7 +14724,7 @@ h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelop
           meta.failedSources?.length ? h('p', null, (lang === 'zh' ? '本次未能读取 · ' : 'Unavailable for this review · ') + meta.failedSources.map(item => sourceLabel(item.source)).join(' / ')) : null,
           meta.summaryProviderUnavailable ? h('p', null, lang === 'zh' ? '所选汇总供应商暂不可用，已保留来源 Agent 生成的复盘。' : 'The selected summary provider was unavailable. This review retains the source-agent findings.') : null) : null,
         h('div', { className: 'mel-foot' }, deleteControl),
-        shareOpen ? h(ShareDrawer, { review, t, style, lang, platform, hideProjects, onToggleHideProjects: setHideProjects, shareDefaults, onClose: () => setShareOpen(false) }) : null)
+        shareOpen ? h(ShareDrawer, { review, t, style, lang, platform, hideProjects, onToggleHideProjects: setHideProjects, shareDefaults, onClose: onCloseShare }) : null)
     }
 
     // 复制：先用 clipboard，失败退回隐藏 textarea；都失败就返回 false，不提示成功
@@ -15594,6 +15614,8 @@ h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelop
         const [state, setState] = useState(null)
         const [view, setView] = useState('loading')
         const [review, setReview] = useState(null)
+        const [shareReview, setShareReview] = useState(null)
+        useEffect(() => { setShareReview(null) }, [view, review])
         const [ultraReviewId, setUltraReviewId] = useState('')
         const reviewRequest = useRef(0)
         const [showRangePop, setShowRangePop] = useState(false)
@@ -15616,7 +15638,7 @@ h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelop
         const [selectedYear, setSelectedYear] = useState(defaultYear)
         const [from, setFrom] = useState(`${defaultYear}-01-01`)
         const [to, setTo] = useState(todayText())
-        const [showAdv, setShowAdv] = useState(true)
+        const [showAdv, setShowAdv] = useState(false)
         const [activeVoice, setActiveVoice] = useState(null)
         const [showIntention, setShowIntention] = useState(false)
         const [doc, setDoc] = useState('')
@@ -15629,11 +15651,12 @@ h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelop
         const [voiceSeed] = useState(() => Math.floor(Math.random() * 2147483647))
         // 页面宽度档位：按插件区域本身的宽度（不是整个窗口）切换布局；DSH 侧栏开合时也会跟着变
         const rootRef = useRef(null)
+        useLayoutEffect(() => { rootRef.current?.scrollTo(0, 0) }, [view])
         const [wcls, setWcls] = useState('l')
         useEffect(() => {
           const el = rootRef.current
           if (!el) return undefined
-          const fit = () => { const w = el.clientWidth || 1200; setWcls(w < 640 ? 'xs' : w < 980 ? 's' : w < 1280 ? 'm' : 'l') }
+          const fit = () => { const w = el.offsetWidth || 1200; setWcls(w < 640 ? 'xs' : w < 980 ? 's' : w < 1280 ? 'm' : 'l') }
           fit()
           if (typeof ResizeObserver === 'undefined') { window.addEventListener('resize', fit); return () => window.removeEventListener('resize', fit) }
           const ro = new ResizeObserver(fit)
@@ -15908,6 +15931,20 @@ h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelop
           h('button', { type: 'button', className: 'mel-tab', 'aria-pressed': view === 'ultra', onClick: () => { setUltraReviewId(''); setView('ultra'); if (!review && hasReviews) api(`/review?id=${encodeURIComponent(state.reviews[0].id)}`).then(r => setReview(prev => prev || r)).catch(() => {}) } }, t('navUltra')),
           h('button', { type: 'button', className: 'mel-tab', 'aria-pressed': view === 'settings' || view === 'doc', onClick: () => setView('settings') }, t('navSettings')))
 
+        const activeReview = view === 'cards' ? review : null
+        const history = activeReview && state?.reviews?.length ? h('select', {
+          className: 'mel-history-select', value: activeReview.meta?.id, 'aria-label': t('navReviews'), onChange: e => openReview(e.target.value),
+        }, ...state.reviews.map(entry => {
+          const date = new Date(entry.createdAt)
+          const when = Number.isNaN(+date) ? '' : date.toLocaleString(lang, { dateStyle: 'short', timeStyle: 'short' })
+          const year = entry.rangeKind === 'year' ? String(entry.range || '').slice(0, 4) : ''
+          return h('option', { key: entry.id, value: entry.id }, [year, when].filter(Boolean).join(' · ') || entry.id)
+        })) : null
+        const canShare = activeReview && activeReview.format !== 'markdown' && activeReview.meta?.generation?.stages === 2
+        const reviewActions = history || canShare ? h('div', { className: 'mel-review-actions' }, history,
+          canShare ? h('button', { type: 'button', className: 'mel-btn mel-share-quiet', onClick: () => setShareReview(activeReview) },
+            '✦ ' + (lang === 'zh' ? '分享与导出' : t('sharePostcardBtn'))) : null) : null
+
         const hero = h('header', { className: 'mel-hero' },
           h(Emblem, { style, term: t('__term') }),
           h('div', null, h('h1', null, 'Melete', h('span', null, t('__term'))), h('p', null, t('tagline'))))
@@ -15934,28 +15971,19 @@ h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelop
             job: state?.job, style, lang, model, edition: state?.edition, rangeSummary, nums, t, error, errorDetail, errorText, handleRetry, resolvePartial, interrupt, cancelling,
           })
         } else if (view === 'cards') {
-          const history = review && state?.reviews?.length ? h('select', {
-            className: 'mel-history-select', value: review.meta?.id, 'aria-label': t('navReviews'), onChange: e => openReview(e.target.value),
-          }, ...state.reviews.map(entry => {
-            const date = new Date(entry.createdAt)
-            const when = Number.isNaN(+date) ? '' : date.toLocaleString(lang, { dateStyle: 'short', timeStyle: 'short' })
-            const year = entry.rangeKind === 'year' ? String(entry.range || '').slice(0, 4) : ''
-            return h('option', { key: entry.id, value: entry.id }, [year, when].filter(Boolean).join(' · ') || entry.id)
-          })) : null
           body = review ? review.format === 'markdown'
-            ? h(React.Fragment, null, h('div', { className: 'mel-review-actions' }, history),
-                h('article', { className: 'mel-card' },
-                  h('h2', null, review.title), ...(() => {
-                    const markdown = String(review.markdown || '')
-                    const privateStart = markdown.search(/^#{1,3} +(自我观察|写给你自己的信|健康与心理提示|Self[- ]observation|Health and wellbeing)/im)
-                    const pre = value => h('pre', { className: 'mel-legacy-markdown' }, value)
-                    return privateStart < 0 ? [pre(markdown)] : [
-                      pre(markdown.slice(0, privateStart)),
-                      h('details', { key: review.meta?.id }, h('summary', null, t('letterTitle')), pre(markdown.slice(privateStart))),
-                    ]
-                  })(),
-                  h('button', { type: 'button', className: 'mel-btn', onClick: () => { if (window.confirm(t('deleteThisPrompt'))) removeCurrent() } }, t('deleteThis'))))
-            : h(ReviewCards, { review, t, style, lang, platform: state?.platform || '', onDelete: removeCurrent, tabs, history, windowDrag: canDragWindow, shareDefaults: settings, onOpenWorld: id => { setUltraReviewId(id); setView('ultra') }, key: review.meta?.id })
+            ? h('article', { className: 'mel-card' },
+                h('h2', null, review.title), ...(() => {
+                  const markdown = String(review.markdown || '')
+                  const privateStart = markdown.search(/^#{1,3} +(自我观察|写给你自己的信|健康与心理提示|Self[- ]observation|Health and wellbeing)/im)
+                  const pre = value => h('pre', { className: 'mel-legacy-markdown' }, value)
+                  return privateStart < 0 ? [pre(markdown)] : [
+                    pre(markdown.slice(0, privateStart)),
+                    h('details', { key: review.meta?.id }, h('summary', null, t('letterTitle')), pre(markdown.slice(privateStart))),
+                  ]
+                })(),
+                h('button', { type: 'button', className: 'mel-btn', onClick: () => { if (window.confirm(t('deleteThisPrompt'))) removeCurrent() } }, t('deleteThis')))
+            : h(ReviewCards, { review, t, style, lang, platform: state?.platform || '', onDelete: removeCurrent, shareOpen: shareReview === review, onCloseShare: () => setShareReview(null), shareDefaults: settings, onOpenWorld: id => { setUltraReviewId(id); setView('ultra') }, key: review.meta?.id })
           : h('div', { className: 'mel-card mel-empty' },
               h('p', { className: 'mel-sub', style: { margin: '8px 0 16px' } }, t('emptyReviewsHint')),
               h('button', { type: 'button', className: 'mel-btn', onClick: () => setView('home') }, t('navNew')))
@@ -16311,7 +16339,9 @@ h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelop
                 h('button', { type: 'button', className: 'mel-btn', onClick: handleRetry }, t('retry'))) : null,
               notice ? h('p', { className: 'mel-sub', style: { margin: 0, textAlign: 'center' } }, notice) : null),
             h('div', { className: 'mel-adv-box' },
-              h('div', { className: 'mel-adv-body' },
+              h('button', { type: 'button', className: 'mel-adv-head', 'aria-expanded': showAdv,
+                onClick: () => setShowAdv(open => !open) }, t('homeAdv'), h('span', { 'aria-hidden': true }, showAdv ? '▴' : '▾')),
+              showAdv ? h('div', { className: 'mel-adv-body' },
                 isMagpie ? h('fieldset', { className: 'mel-stage-setting' },
                   h('legend', null, isZh ? '记录来源' : 'History sources'),
                   ...(state.agents || []).map(agent => h('label', { key: agent.id },
@@ -16319,21 +16349,23 @@ h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelop
                       agents: e.target.checked ? [...selectedSources, agent.id] : selectedSources.filter(id => id !== agent.id),
                     }) }), agent.name + (agent.available ? '' : isZh ? '（暂不可用）' : ' (unavailable)')))) : null,
                 settingsHint ? h('p', { className: 'mel-err', role: 'alert' }, settingsHint) : null,
-                h('fieldset', { className: 'mel-stage-setting', style: { marginTop: 4 } },
-                  h('legend', null, isZh ? '自由复盘创作模式' : 'Free reflection mode'),
-                  h('label', null,
-                    h('input', { type: 'radio', name: 'mel-fr-mode', checked: settings.freeReviewMode !== 'flagship', onChange: () => saveSetting({ freeReviewMode: 'balanced' }) }),
-                    isZh ? ' 稳健（默认，约 25% 自创器物）' : ' Balanced (default, ~25% custom)'),
-                  h('label', null,
-                    h('input', { type: 'radio', name: 'mel-fr-mode', checked: settings.freeReviewMode === 'flagship', onChange: () => saveSetting({ freeReviewMode: 'flagship' }) }),
-                    isZh ? ' 旗舰自由策展（约 25–50% 自创器物，适合强模型）' : ' Flagship curation (~25–50% custom, best on strong models)')),
+                h('div', { className: 'mel-free-mode' },
+                  h('div', { className: 'mel-free-mode-title' }, isZh ? '自由复盘模式' : 'Free reflection mode'),
+                  h('div', { className: 'mel-chips', role: 'group', 'aria-label': isZh ? '自由复盘模式' : 'Free reflection mode' },
+                    h('button', { type: 'button', className: 'mel-chip', 'aria-pressed': settings.freeReviewMode !== 'flagship',
+                      onClick: () => saveSetting({ freeReviewMode: 'balanced' }) }, isZh ? '稳健（默认）' : 'Balanced (default)'),
+                    h('button', { type: 'button', className: 'mel-chip', 'aria-pressed': settings.freeReviewMode === 'flagship',
+                      onClick: () => saveSetting({ freeReviewMode: 'flagship' }) }, isZh ? '自由策展（强模型）' : 'Flagship curation')),
+                  h('p', { className: 'mel-free-mode-hint' }, isZh
+                    ? '稳健约 25% 自创器物；自由策展约 25–50%，适合强模型。'
+                    : 'Balanced uses about 25% custom artifacts. Flagship uses about 25–50% and suits stronger models.')),
                 h('div', { style: { display: 'flex', flexDirection: 'column', gap: 6, marginTop: 6 } },
                   h('label', { style: { fontSize: 12, fontWeight: 500, color: 'var(--t2)' } }, t('homeIntentLabel')),
                   h('div', { className: 'mel-chips' }, ...chips.map(c => h('button', {
                     key: c, type: 'button', className: 'mel-chip', 'aria-pressed': intention.includes(c),
                     onClick: () => setIntention(v => (v.includes(c) ? v.replace(c, '').replace(/^[；;\s]+|[；;\s]+$/g, '') : (v ? `${v}；${c}` : c))),
                   }, c))),
-                  h('textarea', { value: intention, placeholder: t('intentionPlaceholder'), maxLength: 500, onChange: e => setIntention(e.target.value) }))))),
+                  h('textarea', { value: intention, placeholder: t('intentionPlaceholder'), maxLength: 500, onChange: e => setIntention(e.target.value) }))) : null)),
             releaseLink && updateInfo.latest !== snoozedUpdate ? h('details', { className: 'mel-adv-box' },
               h('summary', { className: 'mel-adv-head' }, updateTitle + ' · ' + updateInfo.current + ' → ' + updateInfo.latest),
               h('div', { className: 'mel-adv-body mel-btns' },
@@ -16378,7 +16410,7 @@ h("p", { id: "mel-envelope-hint", className: "mel-envelope-open-hint" }, envelop
 
         return h('div', { className: 'mel', 'data-style': style, 'data-w': wcls, ref: rootRef, lang },
           view === 'ultra' ? null : h(QuietBoundary, null, h(Backdrop, { style, interactiveLife: view === 'home', grow: view === 'cards', lang, showArch: true, timeWarp: view === 'running' })),
-          view === 'cards' && review && review.format !== 'markdown' ? null : h('div', { className: 'mel-navbar', ...(canDragWindow ? { 'data-window-drag': true } : {}) }, tabs),
+          h('div', { className: 'mel-navbar', ...(canDragWindow ? { 'data-window-drag': true } : {}) }, tabs, reviewActions),
           h('div', { className: view === 'home' ? 'mel-wrap mel-wrap-home' : view === 'cards' ? 'mel-wrap mel-wrap-review' : 'mel-wrap' },
             view === 'cards' || view === 'home' ? null : hero,
             body,

@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.7.1 — 2026.12.21 · Prisma Max
+
+- La sección «Más» de Inicio aparece plegada. Ábrela para elegir el modo de reflexión libre con dos botones redondeados. Tu elección se guarda automáticamente.
+- Las cuatro pestañas principales mantienen su posición al cambiar de página. El selector de fecha y las opciones de compartir y exportar están en la misma barra y pasan a la siguiente fila en paneles estrechos.
+
 ## 0.7.0 — 2026.12.21 · Prisma Max
 
 - Corregida la exportación de imágenes compartidas que unía varias páginas en tiras muy largas: ahora cada página se exporta como un PNG independiente y nítido.

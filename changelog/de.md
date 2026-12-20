@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## 0.7.1 — 2026.12.21 · Prisma Max
+
+- Der Bereich „Mehr“ auf der Startseite ist zunächst eingeklappt. Nach dem Öffnen lässt sich der Modus für die freie Reflexion über zwei abgerundete Schaltflächen wählen. Die Auswahl wird automatisch gespeichert.
+- Beim Seitenwechsel bleiben die vier Hauptregister an ihrer Position. Datumsauswahl sowie Teilen und Exportieren stehen in derselben Navigationsleiste und rücken in schmalen Ansichten in die nächste Zeile.
+
 ## 0.7.0 — 2026.12.21 · Prisma Max
 
 - Fehler beim PNG-Export behoben, bei dem mehrere Seiten zu überlangen Streifen zusammengefügt wurden: Jede Seite wird jetzt als eigenes scharfes PNG gespeichert.

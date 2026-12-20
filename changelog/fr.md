@@ -1,5 +1,10 @@
 # Notes de version
 
+## 0.7.1 — 2026.12.21 · Prisma Max
+
+- La section « Plus » de l’accueil est repliée au départ. Ouvrez-la pour choisir le mode de réflexion libre avec deux boutons arrondis. Votre choix est enregistré automatiquement.
+- Les quatre onglets principaux gardent leur position quand vous changez de page. Le sélecteur de date et les commandes de partage et d’export sont dans la même barre et passent à la ligne suivante dans un panneau étroit.
+
 ## 0.7.0 — 2026.12.21 · Prisma Max
 
 - Correction de l'export PNG qui fusionnait plusieurs pages en bandes ultra-longues : chaque page est désormais exportée en un PNG distinct et net.
