@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 0.4.0 — 2026.12.20
+
+- Seite „Freier Rückblick“ nach dem Brief an dich selbst hinzugefügt: wird im selben Durchlauf unter Wahrung der DSH-/Codex-Trennung samt optionaler fundierter Karte erzeugt (standardmäßig aktiv, unter Mehr → Erweitert abschaltbar).
+- Share-Karten und Offline-HTML aktualisiert: „KI und ich…“-Deckblatt mit festem Erstellungsdatum (bleibt beim Re-Export erhalten), Freier Rückblick ab Seite 2 (max. 4 Seiten) vor den regulären Karten und einmalige melete-skill-Fußzeile am Ende (mit GitHub-Link im HTML).
+- Der freie Rückblick wird vollständig exportiert, wenn er hineinpasst. Bei mehr als vier Seiten haben vollständige, von der KI gewählte Absätze Vorrang. HTML enthält standardmäßig die Selbstbeobachtung. Ist sie ausgeschaltet, bleibt der freie Rückblick auf Basis öffentlicher Karten erhalten.
+- Lizenzwechsel & Hinweise: Eigener Melete-Code wechselt von Apache-2.0 auf MITNC-1.0 (benutzerdefinierte Source-Available-Lizenz); frühere externe Beiträge und ältere Versionen behalten Apache-2.0, Lens bleibt CC BY 4.0 und NOTICE ergänzt React (MIT) und Hintergrundfotos.
+
 ## 0.3.8 — 2026.12.20
 
 - Lange Teilen-Bilder wiederholen den Ereignistitel bei Doppel-Titel-Karten nicht mehr, innere Seitenzahlen überlappen nicht mehr das Sonnen-/Mond-Symbol und sehr hohe Exporte werden sicher aufgeteilt. Das ausführliche Offline-HTML erhält Absatzumbrüche und zeigt Bereichstitel in allen 9 Sprachen an. Bei englischer Oberfläche erscheinen die Versionshinweise in den Einstellungen nur auf Englisch.

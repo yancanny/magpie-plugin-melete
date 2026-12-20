@@ -1,3 +1,4 @@
+// License: Author code from v0.4.0 is MITNC-1.0 (see LICENSE); prior interrupt/diagnostics contributions co-authored by Clever530 remain Apache-2.0 (see LICENSE-APACHE-2.0 & NOTICE) with subsequent modifications noted per Apache-2.0 §4(b).
 // Melete 的浏览器半侧：左边栏入口 + 主面板（主页、复盘卡片、设置）。
 // 手写的 DSH 客户端模块格式：向页面的模块加载器登记包名和一个 factory(require)。
 // 不需要打包工具；改完 DSH 会自动重新载入。
@@ -135,7 +136,7 @@ window.__ModuleLoader__.load({
   cancelBtn: '取消',
   deleteThisPrompt: '确定删除这一期复盘吗？此操作无法撤销。',
   settingsAbout: '关于',
-  aboutText: 'Melete {v} {ed} · 照见图谱 {lv} · Apache-2.0',
+  aboutText: 'Melete {v} {ed} · 照见图谱 {lv} · MITNC-1.0',
   projectRepo: "仓库地址",
   cornerGreek: 'Melete（Μελέτη），希腊神话里掌管练习与沉思的缪斯。',
   cornerChinese: '吾日三省吾身。——《论语》',
@@ -396,7 +397,7 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Cancel',
   deleteThisPrompt: 'Delete this debrief? This cannot be undone.',
   settingsAbout: 'About',
-  aboutText: 'Melete {v} {ed} · Lens {lv} · Apache-2.0',
+  aboutText: 'Melete {v} {ed} · Lens {lv} · MITNC-1.0',
   projectRepo: "Repository",
   cornerGreek: 'Melete (Μελέτη), the muse of practice and contemplation in Hellas.',
   cornerChinese: '"Each day I examine myself on three counts." — The Analects',
@@ -657,7 +658,7 @@ window.__ModuleLoader__.load({
   cancelBtn: 'キャンセル',
   deleteThisPrompt: 'この感想戦を削除しますか？この操作は取り消せません。',
   settingsAbout: 'Meleteについて',
-  aboutText: 'Melete {v} {ed} · 照見図譜 {lv} · Apache-2.0',
+  aboutText: 'Melete {v} {ed} · 照見図譜 {lv} · MITNC-1.0',
   projectRepo: "リポジトリ",
   cornerGreek: 'Melete（Μελέτη）——ギリシャ神話で練習と思索を司るムーサ。',
   cornerChinese: '吾日に三たび吾が身を省みる。——『論語』',
@@ -906,7 +907,7 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Cancelar',
   deleteThisPrompt: '¿Eliminar este análisis? Esta acción no se puede deshacer.',
   settingsAbout: 'Acerca de',
-  aboutText: 'Melete {v} {ed} · Mapa de observación {lv} · Apache-2.0',
+  aboutText: 'Melete {v} {ed} · Mapa de observación {lv} · MITNC-1.0',
   projectRepo: "Repositorio",
   cornerGreek: 'Melete (Μελέτη), musa griega de la práctica y la contemplación.',
   cornerChinese: '«Cada día me examino a mí mismo en tres aspectos.» — Analectas',
@@ -1155,7 +1156,7 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Annuler',
   deleteThisPrompt: 'Supprimer ce débrief ? Cette action est irréversible.',
   settingsAbout: 'À propos',
-  aboutText: 'Melete {v} {ed} · Miroir d’observation {lv} · Apache-2.0',
+  aboutText: 'Melete {v} {ed} · Miroir d’observation {lv} · MITNC-1.0',
   projectRepo: "Dépôt",
   cornerGreek: 'Melete (Μελέτη), muse grecque de la pratique et de la méditation.',
   cornerChinese: '« Chaque jour, je m’examine sur trois points. » — Entretiens de Confucius',
@@ -1404,7 +1405,7 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Abbrechen',
   deleteThisPrompt: 'Diese Nachlese löschen? Dies kann nicht rückgängig gemacht werden.',
   settingsAbout: 'Über Melete',
-  aboutText: 'Melete {v} {ed} · Spiegel-Kompass {lv} · Apache-2.0',
+  aboutText: 'Melete {v} {ed} · Spiegel-Kompass {lv} · MITNC-1.0',
   projectRepo: "Repository",
   cornerGreek: 'Melete (Μελέτη), die griechische Muse der Übung und des Nachdenkens.',
   cornerChinese: '„Dreimal täglich prüfe ich mich selbst.“ — Konfuzius, Gespräche',
@@ -1653,7 +1654,7 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Отмена',
   deleteThisPrompt: 'Удалить этот разбор? Это действие нельзя отменить.',
   settingsAbout: 'О программе',
-  aboutText: 'Melete {v} {ed} · Схема наблюдений {lv} · Apache-2.0',
+  aboutText: 'Melete {v} {ed} · Схема наблюдений {lv} · MITNC-1.0',
   projectRepo: "Репозиторий",
   cornerGreek: 'Melete (Μελέτη) — муза упражнений и размышлений в древнегреческой мифологии.',
   cornerChinese: '«Каждый день я трижды проверяю себя.» — Конфуций, Беседы и суждения',
@@ -1902,7 +1903,7 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Cancelar',
   deleteThisPrompt: 'Excluir esta análise? Esta ação não pode ser desfeita.',
   settingsAbout: 'Sobre',
-  aboutText: 'Melete {v} {ed} · Mapa de observação {lv} · Apache-2.0',
+  aboutText: 'Melete {v} {ed} · Mapa de observação {lv} · MITNC-1.0',
   projectRepo: "Repositório",
   cornerGreek: 'Melete (Μελέτη), a musa grega do exercício e da contemplação.',
   cornerChinese: '“Todos os dias examino a mim mesmo em três pontos.” — Os Analectos',
@@ -2177,7 +2178,7 @@ window.__ModuleLoader__.load({
   "cancelBtn": "취소",
   "deleteThisPrompt": "이 복기 기록을 삭제할까요? 이 작업은 되돌릴 수 없습니다.",
   "settingsAbout": "정보",
-  "aboutText": "Melete {v} {ed} · 조견 도표 {lv} · Apache-2.0",
+  "aboutText": "Melete {v} {ed} · 조견 도표 {lv} · MITNC-1.0",
   "projectRepo": "저장소 주소",
   "cornerGreek": "Melete(Μελέτη), 그리스 신화에서 연습과 사색을 관장하는 뮤즈.",
   "cornerChinese": "나는 날마다 세 가지로 내 몸을 살핀다. ——《논어》",
@@ -2769,6 +2770,34 @@ window.__ModuleLoader__.load({
 .mel-postcard .pc-q-compact { padding:44px 36px; }
 .mel-postcard .pc-q-compact div { font-size:44px; line-height:1.45; overflow-wrap:anywhere; }
 .mel-postcard .pc-source-note { margin:36px 80px 0; font-size:22px; line-height:1.5; color:var(--faint); overflow-wrap:anywhere; }
+.mel-postcard .pc-cover-date { margin:14px 0 0; font-size:28px; color:var(--ac); letter-spacing:.04em; font-variant-numeric:tabular-nums; }
+.mel-postcard .pc-cover-epigraph { margin:16px 0 0; font-family:var(--serif); font-size:36px; line-height:1.38; color:var(--ink); overflow-wrap:anywhere; }
+.mel-postcard .pc-promo-foot { margin:24px 80px 44px; padding-top:20px; border-top:1px dashed var(--line); font-size:22px; line-height:1.55; color:var(--sub); overflow-wrap:anywhere; }
+.mel-postcard .pc-promo-foot a { color:var(--ac); text-decoration:underline; text-underline-offset:4px; }
+.mel-postcard .pc-free-h { margin:8px 0 0; font-family:var(--serif); font-size:44px; line-height:1.3; color:var(--ink); overflow-wrap:anywhere; }
+.mel-postcard .pc-free-p { margin:0; font-size:34px; line-height:1.68; color:var(--ink); white-space:pre-line; overflow-wrap:anywhere; }
+.mel-postcard .pc-free-quote { margin:0; padding:24px 32px; border-left:6px solid var(--ac); border-radius:0 18px 18px 0; background:var(--card); border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+.mel-postcard .pc-free-quote p { margin:0; font-family:var(--serif); font-size:36px; line-height:1.55; color:var(--ink); overflow-wrap:anywhere; }
+.mel-postcard .pc-free-quote cite { display:block; margin-top:12px; font-style:normal; font-size:24px; color:var(--sub); }
+.mel-postcard .pc-free-callout { padding:26px 32px; border-radius:20px; background:var(--card); border:2px solid color-mix(in srgb,var(--ac) 34%,var(--line)); }
+.mel-postcard .pc-free-k { font-size:24px; font-weight:600; color:var(--ac); letter-spacing:.06em; margin-bottom:10px; }
+.mel-postcard .pc-free-callout p { margin:0; font-size:32px; line-height:1.62; color:var(--sub); white-space:pre-line; overflow-wrap:anywhere; }
+.mel-postcard .pc-free-list { padding:26px 32px; border-radius:20px; background:var(--card); border:2px solid var(--line); }
+.mel-postcard .pc-free-list ul { margin:0; padding-left:34px; display:flex; flex-direction:column; gap:14px; }
+.mel-postcard .pc-free-list li { font-size:32px; line-height:1.58; color:var(--ink); overflow-wrap:anywhere; }
+.mel-postcard .pc-free-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.mel-postcard .pc-free-pair-col { padding:24px 28px; border-radius:20px; background:var(--card); border:2px solid var(--line); }
+.mel-postcard .pc-free-pair-col p { margin:0; font-size:30px; line-height:1.58; color:var(--ink); overflow-wrap:anywhere; }
+.mel-postcard .pc-free-tl { padding:26px 32px; border-radius:20px; background:var(--card); border:2px solid var(--line); }
+.mel-postcard .pc-free-tl ol { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:14px; }
+.mel-postcard .pc-free-tl li { display:flex; gap:18px; align-items:baseline; font-size:31px; line-height:1.56; color:var(--ink); overflow-wrap:anywhere; }
+.mel-postcard .pc-free-tl-w { flex:0 0 auto; font-weight:600; color:var(--ac); font-variant-numeric:tabular-nums; }
+.mel-postcard .pc-free-div { border:0; border-top:2px dashed var(--line); margin:8px 0; }
+.mel-postcard .pc-free-profile { padding:28px 34px; border-radius:22px; background:color-mix(in srgb,var(--ac) 7%,var(--card)); border:2px solid color-mix(in srgb,var(--ac) 30%,var(--line)); }
+.mel-postcard .pc-free-profile-grid { display:flex; flex-direction:column; gap:14px; }
+.mel-postcard .pc-free-profile-item { font-size:30px; line-height:1.55; color:var(--ink); overflow-wrap:anywhere; }
+.mel-postcard .pc-free-profile-item b { color:var(--ac); margin-right:12px; }
+.mel-postcard .pc-free-attr { margin:6px 0 0; font-size:23px; color:var(--faint); }
 `
 
     const CSS = `
@@ -5635,6 +5664,38 @@ body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
 .mel-scope-link { display: block; margin-inline-start: auto; color: var(--ac); background: none; border: 0; cursor: pointer; font: inherit; font-size: .82rem; }
 .mel-scope-link:hover { text-decoration: underline; }
 .mel .mel-wrap-review .mel-domains { position: sticky; top: 0; z-index: 7; max-width: none; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 8px; padding: 8px 0; gap: 6px; background: color-mix(in srgb,var(--page) 88%,transparent); backdrop-filter: blur(10px); }
+.mel .mel-wrap-review .mel-domains[data-count="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.mel[data-w=xs] .mel-wrap-review .mel-domains[data-count="5"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mel-free-page { display: flex; flex-direction: column; gap: 16px; padding: 26px 28px; }
+.mel-free-title { margin: 0; font-family: var(--font-display); font-size: 1.4rem; line-height: 1.35; color: var(--t1); }
+.mel-free-sub { margin: -8px 0 4px; font-size: .92rem; color: var(--t2); }
+.mel-free-blocks { display: flex; flex-direction: column; gap: 14px; }
+.mel-free-h { margin: 6px 0 0; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.4; color: var(--t1); }
+.mel-free-p { margin: 0; font-size: .96rem; line-height: 1.8; color: var(--t1); white-space: pre-line; overflow-wrap: anywhere; }
+.mel-free-quote { margin: 0; padding: 12px 16px; border-inline-start: 3px solid var(--ac); background: color-mix(in srgb,var(--page) 55%,transparent); border-radius: 0 10px 10px 0; }
+.mel-free-quote p { margin: 0; font-family: var(--font-display); font-size: 1.02rem; line-height: 1.65; color: var(--t1); }
+.mel-free-quote cite { display: block; margin-top: 6px; font-style: normal; font-size: .82rem; color: var(--t3); }
+.mel-free-callout { padding: 14px 16px; border-radius: 12px; border: 1px solid color-mix(in srgb,var(--ac) 30%,var(--line)); background: color-mix(in srgb,var(--page) 45%,transparent); }
+.mel-free-k { font-size: .78rem; font-weight: 600; color: var(--ac); letter-spacing: .04em; margin-bottom: 6px; }
+.mel-free-callout p { margin: 0; font-size: .92rem; line-height: 1.68; color: var(--t2); white-space: pre-line; }
+.mel-free-list ul { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; font-size: .94rem; line-height: 1.65; color: var(--t1); }
+.mel-free-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mel[data-w=xs] .mel-free-pair { grid-template-columns: 1fr; }
+.mel-free-pair-col { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb,var(--page) 45%,transparent); }
+.mel-free-pair-col p { margin: 0; font-size: .9rem; line-height: 1.62; color: var(--t1); }
+.mel-free-tl ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.mel-free-tl li { display: flex; gap: 10px; align-items: baseline; font-size: .93rem; line-height: 1.6; color: var(--t1); }
+.mel-free-tl-w { flex: 0 0 auto; font-weight: 600; color: var(--ac); font-variant-numeric: tabular-nums; }
+.mel-free-div { border: 0; border-top: 1px dashed var(--line); margin: 4px 0; }
+.mel-free-profile { padding: 16px 18px; border-radius: 12px; border: 1px solid color-mix(in srgb,var(--ac) 28%,var(--line)); background: color-mix(in srgb,var(--ac) 6%,var(--paper)); }
+.mel-free-profile-grid { display: flex; flex-direction: column; gap: 8px; }
+.mel-free-profile-item { font-size: .91rem; line-height: 1.6; color: var(--t1); }
+.mel-free-profile-item b { color: var(--ac); margin-inline-end: 8px; }
+.mel-free-attr { margin: 4px 0 0; font-size: .78rem; color: var(--t3); }
+.mel-adv-sub { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.mel-adv-sub > summary { cursor: pointer; font-size: 12px; font-weight: 500; color: var(--t2); list-style: none; display: flex; align-items: center; justify-content: space-between; }
+.mel-adv-sub > summary::-webkit-details-marker { display: none; }
+.mel-adv-sub-body { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
 .mel-wrap-review .mel-domains .mel-dom { padding: 7px 8px; min-width: 0; gap: 3px; display: flex; }
 .mel-wrap-review .mel-dom-title { white-space: normal; overflow-wrap: anywhere; line-height: 1.18; }
 .mel-wrap-review .mel-dom-icon { width: 14px; height: 14px; }
@@ -7147,6 +7208,11 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           h('line', { x1: '2', y1: '12', x2: '22', y2: '12' }),
           h('path', { d: 'M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z' }))
       }
+      if (d === 'F') {
+        return h('svg', { className: 'mel-dom-icon mel-dom-icon-F', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
+          h('path', { d: 'M12 20h9' }),
+          h('path', { d: 'M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z' }))
+      }
       return h('svg', { className: 'mel-dom-icon mel-dom-icon-I', viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': true },
         h('path', { d: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' }))
     }
@@ -7956,8 +8022,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 
     function sourceExportNote(zh, named) {
       return named
-        ? (zh ? 'AI 生成的个人复盘。名称仅标明对应记录的来源，观察限于所选会话。Melete 独立整理，所提及的厂商未审核或背书。' : 'AI-generated personal review. Names identify the cited sources. Observations are limited to the selected sessions. Prepared independently by Melete, without review or endorsement by the providers named.')
-        : (zh ? 'AI 生成的个人复盘，基于分享者选定的会话。' : 'AI-generated personal review of selected sessions.')
+        ? (zh ? '由你选用的 AI 生成的个人复盘。名称仅标明对应记录的来源，观察限于所选会话。Melete 独立整理，所提及的厂商未审核或背书。' : 'Generated by the AI you chose. Names identify the cited sources. Observations are limited to the selected sessions. Prepared independently by Melete, without review or endorsement by the providers named.')
+        : (zh ? '由你选用的 AI 生成的个人复盘，基于分享者选定的会话。' : 'Generated by the AI you chose, based on selected sessions.')
     }
 
       // 方法库：别人摸索出来的工作流、Skill 与技巧。出处、许可证原样保留；文案按界面语言取，缺了回退英文。
@@ -11822,6 +11888,364 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       return [text.slice(0, idx), h('mark', { key: 'hl', className: 'pc-hl' }, hl), text.slice(idx + hl.length)]
     }
 
+    const MELETE_SKILL_URL = 'https://github.com/yancanny/melete-skill'
+    const FREE_LABELS = {
+      zh: { tab: '自由复盘', sub: '由你选用的 AI 自由书写的回顾', cardHeading: '这一段里的你', attr: '由你选用的 AI 生成', adv: '高级', toggle: '生成自由复盘', hint: '默认开启；关闭或生成失败时不留空页、不影响常规报告。' },
+      en: { tab: 'Free reflection', sub: 'Written freely by the AI you chose', cardHeading: 'Snapshot from this period', attr: 'Generated by the AI you chose', adv: 'Advanced', toggle: 'Include free reflection', hint: 'On by default. Turning it off or a failure never blocks the standard report.' },
+      ja: { tab: '自由振り返り', sub: '選択した AI による自由記述の振り返り', cardHeading: 'この期間のあなた', attr: '選択した AI によって生成', adv: '詳細設定', toggle: '自由振り返りを生成', hint: '既定でオン。オフや生成失敗時も通常の報告はそのまま表示されます。' },
+      ko: { tab: '자유 복기', sub: '선택한 AI가 자유롭게 쓴 회고', cardHeading: '이 시기의 단면', attr: '선택한 AI가 생성함', adv: '고급', toggle: '자유 복기 포함', hint: '기본 켜짐. 끄거나 생성에 실패해도 일반 보고서에는 영향이 없습니다.' },
+      es: { tab: 'Reflexión libre', sub: 'Escrita libremente por la IA que elegiste', cardHeading: 'Instantánea de este período', attr: 'Generado por la IA que elegiste', adv: 'Avanzado', toggle: 'Incluir reflexión libre', hint: 'Activa por defecto. Desactivarla o un fallo no bloquea el informe normal.' },
+      fr: { tab: 'Réflexion libre', sub: 'Rédigée librement par l’IA que vous avez choisie', cardHeading: 'Instantané de cette période', attr: 'Généré par l’IA que vous avez choisie', adv: 'Avancé', toggle: 'Inclure la réflexion libre', hint: 'Activé par défaut. Désactivé ou en échec, le bilan standard reste intact.' },
+      de: { tab: 'Freier Rückblick', sub: 'Frei verfasst von der von dir gewählten KI', cardHeading: 'Momentaufnahme dieser Zeit', attr: 'Erstellt von der von dir gewählten KI', adv: 'Erweitert', toggle: 'Freien Rückblick einschließen', hint: 'Standardmäßig an. Ausgeschaltet oder bei Fehler bleibt der Bericht unberührt.' },
+      ru: { tab: 'Свободный разбор', sub: 'Свободный текст, созданный выбранным вами ИИ', cardHeading: 'Штрихи этого периода', attr: 'Создано выбранным вами ИИ', adv: 'Дополнительно', toggle: 'Включить свободный разбор', hint: 'Включено по умолчанию. Отключение или сбой не мешают обычному отчёту.' },
+      pt: { tab: 'Reflexão livre', sub: 'Escrita livremente pela IA que você escolheu', cardHeading: 'Retrato deste período', attr: 'Gerado pela IA que você escolheu', adv: 'Avançado', toggle: 'Incluir reflexão livre', hint: 'Ativo por padrão. Desativar ou falhar não bloqueia o relatório padrão.' },
+    }
+    const freeLabelsOf = lang => FREE_LABELS[String(lang || 'zh').slice(0, 2).toLowerCase()] || FREE_LABELS.en
+    const COVER_MONTHS = {
+      en: ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      es: ['', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+      fr: ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+      de: ['', 'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+      ru: ['', 'январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'],
+      pt: ['', 'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
+    }
+    function formatDayInTzClient(input, tz = '') {
+      const date = input instanceof Date ? input : new Date(input)
+      if (Number.isNaN(date.getTime())) return ''
+      const opts = { year: 'numeric', month: '2-digit', day: '2-digit' }
+      if (tz) opts.timeZone = tz
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', opts).formatToParts(date)
+        const get = k => parts.find(p => p.type === k)?.value || ''
+        if (get('year') && get('month') && get('day')) return `${get('year')}-${get('month')}-${get('day')}`
+      } catch {}
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+    }
+    function formatCoverHeadlineClient(lang, { kind = 'custom', year = null, month = null, days = null } = {}) {
+      const code = String(lang || 'zh').slice(0, 2).toLowerCase()
+      const m = Number.isInteger(month) && month >= 1 && month <= 12 ? month : null
+      const y = Number.isInteger(year) && year >= 2000 && year <= 2100 ? year : null
+      const d = Number.isInteger(days) && days > 0 ? days : null
+      if (code === 'zh') return kind === 'year' && y ? `我和 AI 的 ${y}` : kind === 'month' && m ? `我和 AI 的 ${m} 月` : kind === 'days' && d ? `我和 AI 的这 ${d} 天` : kind === 'all' ? '我和 AI 的这些日子' : '我和 AI 的这段时间'
+      if (code === 'ja') return kind === 'year' && y ? `わたしと AI の ${y}` : kind === 'month' && m ? `わたしと AI の ${m} 月` : kind === 'days' && d ? `わたしと AI のこの ${d} 日間` : kind === 'all' ? 'わたしと AI のこれまでの日々' : 'わたしと AI のこの期間'
+      if (code === 'ko') return kind === 'year' && y ? `나와 AI의 ${y}` : kind === 'month' && m ? `나와 AI의 ${m}월` : kind === 'days' && d ? `나와 AI의 이 ${d}일` : kind === 'all' ? '나와 AI의 이 나날' : '나와 AI의 이 기간'
+      if (code === 'es') return kind === 'year' && y ? `La IA y yo en ${y}` : kind === 'month' && m ? `La IA y yo en ${COVER_MONTHS.es[m]}` : kind === 'days' && d ? `La IA y yo en estos ${d} días` : kind === 'all' ? 'La IA y yo en todos estos días' : 'La IA y yo en este período'
+      if (code === 'fr') return kind === 'year' && y ? `L’IA et moi en ${y}` : kind === 'month' && m ? `L’IA et moi en ${COVER_MONTHS.fr[m]}` : kind === 'days' && d ? `L’IA et moi sur ces ${d} jours` : kind === 'all' ? 'L’IA et moi au fil de ces jours' : 'L’IA et moi sur cette période'
+      if (code === 'de') return kind === 'year' && y ? `KI und ich ${y}` : kind === 'month' && m ? `KI und ich im ${COVER_MONTHS.de[m]}` : kind === 'days' && d ? `KI und ich in diesen ${d} Tagen` : kind === 'all' ? 'KI und ich in all diesen Tagen' : 'KI und ich in dieser Zeit'
+      if (code === 'ru') return kind === 'year' && y ? `Я и ИИ в ${y}` : kind === 'month' && m ? `Я и ИИ: ${COVER_MONTHS.ru[m]}` : kind === 'days' && d ? `Я и ИИ за эти ${d} дней` : kind === 'all' ? 'Я и ИИ за все эти дни' : 'Я и ИИ за этот период'
+      if (code === 'pt') return kind === 'year' && y ? `Eu e a IA em ${y}` : kind === 'month' && m ? `Eu e a IA em ${COVER_MONTHS.pt[m]}` : kind === 'days' && d ? `Eu e a IA nestes ${d} dias` : kind === 'all' ? 'Eu e a IA ao longo destes dias' : 'Eu e a IA neste período'
+      return kind === 'year' && y ? `Me and AI in ${y}` : kind === 'month' && m ? `Me and AI in ${COVER_MONTHS.en[m]}` : kind === 'days' && d ? `Me and AI over these ${d} days` : kind === 'all' ? 'Me and AI over these days' : 'Me and AI over this period'
+    }
+    function buildCoverMetaClient(review, lang = 'zh') {
+      const meta = review?.meta || {}
+      const tz = typeof meta.timezone === 'string' && meta.timezone.trim() ? meta.timezone.trim() : 'UTC'
+      const rangeStr = typeof meta.range === 'string' && meta.range.trim() ? meta.range.trim() : (meta.rangeLabel || '')
+      const matches = String(rangeStr).match(/\d{4}-\d{2}-\d{2}/g) || []
+      let fromDay = matches[0] || ''
+      let toDay = matches[1] || matches[0] || ''
+      if (!fromDay && meta.rangeBounds && Number.isFinite(meta.rangeBounds.until)) {
+        fromDay = meta.rangeBounds.since > 0 ? formatDayInTzClient(meta.rangeBounds.since, tz) : (meta.stats?.earliest || formatDayInTzClient(meta.rangeBounds.until, tz))
+        toDay = formatDayInTzClient(meta.rangeBounds.until, tz)
+      } else if (!fromDay && meta.createdAt) {
+        fromDay = typeof meta.createdDateLocal === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(meta.createdDateLocal) ? meta.createdDateLocal : formatDayInTzClient(meta.createdAt, tz)
+        toDay = fromDay
+      }
+      const dot = s => String(s || '').replace(/-/g, '.')
+      const subtitleDate = (typeof meta.coverDate === 'string' && meta.coverDate.trim())
+        ? meta.coverDate.trim()
+        : (fromDay && toDay && fromDay !== toDay ? `${dot(fromDay)} – ${dot(toDay)}` : dot(fromDay || toDay) || rangeStr)
+      let kind = String(meta.rangeKind || '').toLowerCase()
+      let year = Number.isInteger(meta.year) ? meta.year : null
+      let month = Number.isInteger(meta.month) && meta.month >= 1 && meta.month <= 12 ? meta.month : null
+      let days = Number.isInteger(meta.days) && meta.days > 0 ? meta.days : null
+      if (!kind) {
+        if (/全部|all/i.test(rangeStr)) kind = 'all'
+        else if (/(?:^|[^\d])(7|14|30|90|365)\s*天|\b(7|14|30|90|365)\s*days?\b/i.test(rangeStr)) {
+          kind = 'days'
+          const dm = rangeStr.match(/(?:^|[^\d])(7|14|30|90|365)\s*天|\b(7|14|30|90|365)\s*days?\b/i)
+          days = Number(dm?.[1] || dm?.[2]) || days
+        } else if (days) kind = 'days'
+        else kind = 'custom'
+      }
+      if (kind === 'custom' && !month && fromDay && toDay) {
+        const mf = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fromDay), mt = /^(\d{4})-(\d{2})-(\d{2})$/.exec(toDay)
+        if (mf && mt && mf[1] === mt[1] && mf[2] === mt[2] && Number(mf[3]) === 1 && Number(mt[3]) === new Date(Date.UTC(Number(mf[1]), Number(mf[2]), 0)).getUTCDate()) {
+          kind = 'month'; year = year || Number(mf[1]); month = Number(mf[2])
+        }
+      }
+      if (kind === 'year' && !year) {
+        const ym = String(rangeStr).match(/\b(20\d{2})\b/) || String(fromDay).match(/\b(20\d{2})\b/)
+        if (ym) year = Number(ym[1])
+      }
+      if (kind === 'month' && !month && fromDay) {
+        const mm = Number(fromDay.slice(5, 7)); if (mm >= 1 && mm <= 12) month = mm
+      }
+      if (kind === 'days' && !days && meta.rangeBounds?.since && meta.rangeBounds?.until) {
+        const diff = Math.round((meta.rangeBounds.until - meta.rangeBounds.since) / 86400000)
+        if (diff > 0) days = [7, 14, 30, 90, 365].find(n => Math.abs(n - diff) <= 2) || diff
+      }
+      const createdYear = Number.isInteger(meta.createdYearLocal) ? meta.createdYearLocal
+        : (typeof meta.createdDateLocal === 'string' && /^\d{4}-/.test(meta.createdDateLocal) ? Number(meta.createdDateLocal.slice(0, 4))
+          : Number(formatDayInTzClient(meta.createdAt || meta.rangeBounds?.until || Date.now(), tz).slice(0, 4)) || new Date().getUTCFullYear())
+      const footerYear = (kind === 'year' && Number.isInteger(year) && year >= 2000 && year <= 2100) ? year : createdYear
+      return { kind, year, month, days, title: formatCoverHeadlineClient(lang, { kind, year, month, days }), subtitleDate, footerYear }
+    }
+    function promoFooterTextClient(lang = 'zh', year = new Date().getFullYear()) {
+      const code = String(lang || 'zh').slice(0, 2).toLowerCase()
+      const y = Number.isInteger(Number(year)) ? Number(year) : new Date().getFullYear()
+      const map = {
+        zh: `想看使用回顾，可以跟 AI Agent 说：使用 GitHub 上的 melete-skill 复盘我的${y}。`,
+        en: `Want your own usage review? Tell your AI Agent: Use melete-skill on GitHub to review my ${y}.`,
+        ja: `自分の利用振り返りを見たいときは、AI エージェントに伝えてみてください：GitHub の melete-skill で私の${y}年を振り返って。`,
+        ko: `내 사용 회고를 보고 싶다면 AI 에이전트에게 말해 보세요: GitHub의 melete-skill로 나의 ${y}년을 복기해 줘.`,
+        es: `¿Quieres ver tu propio resumen de uso? Dile a tu agente de IA: Usa melete-skill en GitHub para revisar mi ${y}.`,
+        fr: `Envie de voir votre propre bilan d’usage ? Dites à votre agent IA : Utilise melete-skill sur GitHub pour faire le bilan de mon ${y}.`,
+        de: `Du möchtest deinen eigenen Nutzungsrückblick sehen? Sag deinem KI-Agenten: Nutze melete-skill auf GitHub für meinen Rückblick auf ${y}.`,
+        ru: `Хотите увидеть свой разбор использования ИИ? Скажите ИИ-агенту: Используй melete-skill на GitHub, чтобы подвести итоги моего ${y} года.`,
+        pt: `Quer ver sua própria retrospectiva de uso? Diga ao seu agente de IA: Use melete-skill no GitHub para revisar meu ${y}.`,
+      }
+      return map[code] || map.en
+    }
+    function renderPromoFooterNode(lang, year, className) {
+      const text = promoFooterTextClient(lang, year)
+      const parts = text.split('melete-skill')
+      if (parts.length !== 2) return h('p', { key: 'promo-foot', className }, text)
+      return h('p', { key: 'promo-foot', className },
+        parts[0],
+        h('a', { href: MELETE_SKILL_URL, target: '_blank', rel: 'noopener noreferrer' }, 'melete-skill'),
+        parts[1])
+    }
+    function cleanFreeStr(v, maxLen = 4000) {
+      return typeof v === 'string' ? v.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, maxLen) : ''
+    }
+    function normFreePriority(value) {
+      if (typeof value === 'number' && Number.isFinite(value)) return value <= 1 ? 1 : value >= 3 ? 3 : 2
+      if (typeof value === 'string') {
+        const v = value.trim().toLowerCase()
+        if (v === '1' || v === 'high' || v === 'essential' || v === 'core' || v === 'must') return 1
+        if (v === '3' || v === 'low' || v === 'optional') return 3
+        if (v === '2' || v === 'medium' || v === 'normal') return 2
+      }
+      return undefined
+    }
+    function selectFreeReviewForExportClient(review, { includeSelf = true } = {}) {
+      if (!review || typeof review !== 'object') return null
+      if (includeSelf) return review.freeReview ?? review.publicFreeReview ?? null
+      if (review.publicFreeReview) return review.publicFreeReview
+      if (review.meta?.generation?.freeReviewSource === 'public-isolated') return review.freeReview ?? null
+      return null
+    }
+    function collectUnknownFreeText(obj, out = [], depth = 0) {
+      if (depth > 4 || obj == null) return out
+      if (typeof obj === 'string') { const s = cleanFreeStr(obj, 4000); if (s) out.push(s); return out }
+      if (typeof obj === 'number' || typeof obj === 'boolean') { out.push(String(obj)); return out }
+      if (Array.isArray(obj)) { obj.forEach(item => collectUnknownFreeText(item, out, depth + 1)); return out }
+      if (typeof obj === 'object') {
+        const skip = new Set(['type', 'kind', 'component', 'layout', 'style', 'script', 'code', 'html', 'svg', 'onclick', 'id', 'className', 'href', 'src', 'url', 'priority', 'importance'])
+        const prio = ['heading', 'title', 'label', 'subtitle', 'text', 'body', 'content', 'summary', 'left', 'right', 'paragraphs', 'items', 'rows']
+        const keys = [...prio.filter(k => Object.hasOwn(obj, k)), ...Object.keys(obj).filter(k => !prio.includes(k) && !skip.has(k))]
+        for (const k of keys) {
+          if (skip.has(k)) continue
+          const v = obj[k]
+          if (Array.isArray(v) && v.every(r => Array.isArray(r))) v.forEach(r => { const c = r.map(x => cleanFreeStr(String(x ?? ''), 400)).filter(Boolean); if (c.length) out.push(c.join(' · ')) })
+          else collectUnknownFreeText(v, out, depth + 1)
+        }
+      }
+      return out
+    }
+    function normalizeFreeBlockListClient(rawList, cl) {
+      const blocks = []
+      const pushRaw = item => {
+        if (typeof item === 'string') { const t = cl(item); if (t) blocks.push({ type: 'prose', text: t }); return }
+        if (!item || typeof item !== 'object' || Array.isArray(item)) return
+        const tp = typeof item.type === 'string' ? item.type.trim().toLowerCase() : ''
+        if (tp === 'profilecard' || tp === 'profile_card' || tp === 'profile-card' || tp === 'card') return
+        const pr = normFreePriority(item.priority ?? item.importance)
+        const wp = b => b && pr !== undefined && b.type !== 'divider' ? { ...b, priority: pr } : b
+        if (tp === 'divider' || tp === 'hr') { blocks.push({ type: 'divider' }); return }
+        if (tp === 'heading' || tp === 'title' || tp === 'section') { const t = cl(item.text || item.title || item.heading || '').slice(0, 200); if (t) blocks.push(wp({ type: 'heading', text: t })); return }
+        if (tp === 'prose' || tp === 'paragraph' || tp === 'text' || (!tp && (item.text || item.paragraphs || item.body))) {
+          const ps = Array.isArray(item.paragraphs) ? item.paragraphs.map(p => cl(String(p ?? ''))).filter(Boolean)
+            : cl(item.text || item.body || item.content || '').split(/\n[ \t]*\n/).map(s => s.trim()).filter(Boolean)
+          ps.forEach(text => blocks.push(wp({ type: 'prose', text }))); return
+        }
+        if (tp === 'quote' || tp === 'pullquote') { const text = cl(item.text || item.quote || item.body || '').slice(0, 800), cite = cl(item.cite || item.source || item.by || '').slice(0, 160); if (text) blocks.push(wp({ type: 'quote', text, ...(cite ? { cite } : {}) })); return }
+        if (tp === 'callout' || tp === 'note' || tp === 'aside') { const label = cl(item.label || item.title || '').slice(0, 120), text = cl(item.text || item.body || item.content || '').slice(0, 1400); if (text) blocks.push(wp({ type: 'callout', ...(label ? { label } : {}), text })); return }
+        if (tp === 'list' || tp === 'bullets') {
+          const t = cl(item.title || item.label || '').slice(0, 160)
+          const items = (Array.isArray(item.items) ? item.items : []).map(it => typeof it === 'string' ? cl(it).slice(0, 400) : cl([it?.label || it?.title, it?.text || it?.body].filter(Boolean).join('：')).slice(0, 400)).filter(Boolean).slice(0, 12)
+          if (items.length) blocks.push(wp({ type: 'list', ...(t ? { title: t } : {}), items })); return
+        }
+        if (tp === 'pair' || tp === 'contrast' || tp === 'compare') {
+          const ll = cl(item.leftLabel || item.leftTitle || item.fromLabel || '').slice(0, 100), rl = cl(item.rightLabel || item.rightTitle || item.toLabel || '').slice(0, 100)
+          const l = cl(item.left || item.from || '').slice(0, 800), r = cl(item.right || item.to || '').slice(0, 800)
+          if (l && r) blocks.push(wp({ type: 'pair', ...(ll ? { leftLabel: ll } : {}), left: l, ...(rl ? { rightLabel: rl } : {}), right: r }))
+          else if (l || r) blocks.push(wp({ type: 'prose', text: l || r }))
+          return
+        }
+        if (tp === 'timeline' || tp === 'moments') {
+          const t = cl(item.title || item.label || '').slice(0, 160)
+          const items = (Array.isArray(item.items) ? item.items : []).map(it => typeof it === 'string' ? { when: '', text: cl(it).slice(0, 400) } : { when: cl(it?.when || it?.date || it?.label || '').slice(0, 80), text: cl(it?.text || it?.body || it?.summary || '').slice(0, 400) }).filter(it => it.text).slice(0, 10)
+          if (items.length) blocks.push(wp({ type: 'timeline', ...(t ? { title: t } : {}), items })); return
+        }
+        const fallback = collectUnknownFreeText(item, []).map(cl).filter(Boolean)
+        if (fallback.length) {
+          let rem = fallback.join('\n')
+          const maxChunk = 3800
+          while (rem.length > maxChunk) {
+            let splitAt = rem.lastIndexOf('\n', maxChunk)
+            if (splitAt < maxChunk * 0.4) splitAt = rem.lastIndexOf('。', maxChunk) + 1
+            if (splitAt < maxChunk * 0.4) splitAt = rem.lastIndexOf(' ', maxChunk)
+            if (splitAt < maxChunk * 0.4) splitAt = maxChunk
+            const part = rem.slice(0, splitAt).trim()
+            if (part) blocks.push(wp({ type: 'prose', text: part }))
+            rem = rem.slice(splitAt).trim()
+          }
+          if (rem) blocks.push(wp({ type: 'prose', text: rem }))
+        }
+      }
+      if (Array.isArray(rawList)) rawList.forEach(pushRaw)
+      return blocks
+    }
+    function normalizeFreeReviewClient(raw, sanitize = x => x) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+      const cl = s => cleanFreeStr(sanitize(cleanFreeStr(s)))
+      const title = cl(raw.title || '').slice(0, 160)
+      const subtitle = cl(raw.subtitle || '').slice(0, 260)
+      let blocks = normalizeFreeBlockListClient(raw.blocks, cl)
+      if (!blocks.length && (raw.body || raw.prose || raw.text)) {
+        blocks = cl(raw.body || raw.prose || raw.text).split(/\n[ \t]*\n/).map(s => s.trim()).filter(Boolean).map(text => ({ type: 'prose', text }))
+      }
+      const substantive = blocks.filter(b => b.type !== 'divider' && b.type !== 'heading')
+      const charCount = substantive.reduce((s, b) => s + (b.text || b.left || (b.items || []).map(x => typeof x === 'string' ? x : x.text).join('')).length, 0)
+      if (!substantive.length || charCount < 12) return null
+      let shareBlocks = null
+      if (Array.isArray(raw.shareBlocks) && raw.shareBlocks.length) {
+        const sb = normalizeFreeBlockListClient(raw.shareBlocks, cl)
+        const ss = sb.filter(b => b.type !== 'divider' && b.type !== 'heading')
+        if (ss.length && ss.reduce((s, b) => s + (b.text || b.left || (b.items || []).map(x => typeof x === 'string' ? x : x.text).join('')).length, 0) >= 12) shareBlocks = sb
+      }
+      const rawCard = raw.profileCard || raw.card
+      let profileCard = null
+      if (rawCard && typeof rawCard === 'object' && !Array.isArray(rawCard)) {
+        const heading = cl(rawCard.heading || rawCard.title || '').slice(0, 120)
+        const items = (Array.isArray(rawCard.items) ? rawCard.items : []).map(it => typeof it === 'string' ? { label: '', text: cl(it).slice(0, 320) } : { label: cl(it?.label || it?.key || it?.title || '').slice(0, 60), text: cl(it?.text || it?.value || it?.body || '').slice(0, 320) }).filter(it => it.text).slice(0, 6)
+        if (items.length) profileCard = { ...(heading ? { heading } : {}), items }
+      }
+      return { ...(title ? { title } : {}), ...(subtitle ? { subtitle } : {}), blocks, ...(shareBlocks ? { shareBlocks } : {}), ...(profileCard ? { profileCard } : {}) }
+    }
+    function paginateFreeReviewClient(fr, { maxPages = 4, pageBudget = 820 } = {}) {
+      if (!fr) return []
+      const wLen = s => { let w = 0; for (const ch of String(s || '')) w += ch === '\n' ? 26 : ch.charCodeAt(0) > 0x2e80 ? 1 : 0.56; return w }
+      const bW = b => !b ? 0 : b.type === 'divider' ? 42 : b.type === 'heading' ? 72 + wLen(b.text) * 1.4 : b.type === 'prose' ? 54 + wLen(b.text) : b.type === 'quote' ? 96 + wLen(b.text) * 1.15 + wLen(b.cite || '') : b.type === 'callout' ? 110 + wLen(b.label || '') + wLen(b.text) : b.type === 'list' ? 90 + wLen(b.title || '') + (b.items || []).reduce((s, x) => s + 34 + wLen(x), 0) : b.type === 'pair' ? 120 + Math.max(wLen(b.left), wLen(b.right)) * 1.65 : b.type === 'timeline' ? 95 + wLen(b.title || '') + (b.items || []).reduce((s, x) => s + 44 + wLen(x.when || '') + wLen(x.text || ''), 0) : b.type === 'profileCard' ? 120 + (b.items || []).reduce((s, x) => s + 48 + wLen(x.label || '') + wLen(x.text || ''), 0) : 60
+      const splitText = (text, maxW) => {
+        const s = String(text || '').trim(); if (!s) return []
+        const units = []
+        for (const sent of s.split(/(?<=[。！？!?\.])\s*/u).filter(Boolean)) {
+          if (wLen(sent) <= maxW) units.push(sent)
+          else {
+            for (const cl of sent.split(/(?<=[；;，,、—\n])\s*/u).filter(Boolean)) {
+              if (wLen(cl) <= maxW) units.push(cl)
+              else {
+                let wb = ''
+                for (const tok of cl.split(/(\s+)/).filter(Boolean)) {
+                  if (wb && wLen(wb + tok) > maxW) { units.push(wb.trim()); wb = tok.trimStart() } else wb += tok
+                }
+                if (wb.trim()) units.push(wb.trim())
+              }
+            }
+          }
+        }
+        const out = []; let buf = ''
+        for (const u of units) {
+          const next = buf ? buf + (/[A-Za-z0-9]$/.test(buf) && /^[A-Za-z0-9]/.test(u) ? ' ' : '') + u : u
+          if (buf && wLen(next) > maxW) { out.push(buf.trim()); buf = u } else buf = next
+        }
+        if (buf.trim()) out.push(buf.trim())
+        return out.length ? out : [s]
+      }
+      const splitProse = b => {
+        if (b.type !== 'prose' || bW(b) <= pageBudget - 40) return [b]
+        const chunks = splitText(b.text, Math.max(120, pageBudget - 94))
+        return chunks.length <= 1 ? [b] : chunks.map(text => b.priority !== undefined ? { type: 'prose', text, priority: b.priority } : { type: 'prose', text })
+      }
+      const cleanSeq = items => {
+        const isSubst = b => b && b.type !== 'divider' && b.type !== 'heading'
+        const keep = items.map((b, i) => {
+          if (b.type !== 'heading') return true
+          for (let j = i + 1; j < items.length; j++) {
+            if (items[j].type === 'heading' || items[j].type === 'divider') break
+            if (isSubst(items[j])) return true
+          }
+          return false
+        })
+        const out = []
+        for (let i = 0; i < items.length; i++) {
+          if (!keep[i]) continue
+          const b = items[i]
+          if (b.type === 'divider' && (!out.length || out[out.length - 1].type === 'divider')) continue
+          out.push(b)
+        }
+        while (out.length && out[out.length - 1].type === 'divider') out.pop()
+        return out
+      }
+      const firstBudget = Math.max(460, pageBudget - ((fr.title ? 90 : 0) + (fr.subtitle ? 60 : 0)))
+      const expand = (bs, card) => [...bs.flatMap(splitProse), ...(card?.items?.length ? [{ type: 'profileCard', heading: card.heading || '', items: card.items }] : [])]
+      const pack = items => {
+        const pages = []; let cur = [], weight = 0
+        for (const it of items) {
+          const lim = pages.length === 0 ? firstBudget : pageBudget, w = bW(it)
+          if (cur.length && weight + w > lim) {
+            if (cur.length > 1 && (cur[cur.length - 1].type === 'heading' || cur[cur.length - 1].type === 'divider')) {
+              const carry = cur.pop(); pages.push(cur); cur = carry.type === 'divider' ? [it] : [carry, it]; weight = cur.reduce((s, x) => s + bW(x), 0)
+            } else { pages.push(cur); cur = it.type === 'divider' ? [] : [it]; weight = cur.reduce((s, x) => s + bW(x), 0) }
+          } else { cur.push(it); weight += w }
+        }
+        if (cur.length) pages.push(cur)
+        return pages.filter(p => p.some(b => b.type !== 'divider'))
+      }
+      const card = fr.profileCard ? { ...fr.profileCard, items: fr.profileCard.items.map(i => ({ ...i })) } : null
+      let pages = pack(expand(fr.blocks, card))
+      if (pages.length > maxPages && fr.shareBlocks?.length) {
+        const swc = pack(expand(fr.shareBlocks, card))
+        if (swc.length <= maxPages) pages = swc
+        else { const so = pack(expand(fr.shareBlocks, null)); pages = so.length <= maxPages ? so : swc }
+      }
+      if (pages.length > maxPages) {
+        const src = fr.shareBlocks?.length ? fr.shareBlocks : fr.blocks
+        const cands = []
+        src.flatMap(splitProse).forEach(b => cands.push({ b, orig: cands.length, prio: b.priority ?? 2 }))
+        if (card?.items?.length) cands.push({ b: { type: 'profileCard', heading: card.heading || '', items: card.items }, orig: cands.length, prio: 3 })
+        const order = cands.filter(c => c.b.type !== 'divider' && c.b.type !== 'heading').sort((a, b) => (a.prio - b.prio) || (a.orig - b.orig))
+        const sel = new Set()
+        const build = s => cleanSeq(cands.filter(c => c.b.type === 'heading' || c.b.type === 'divider' || s.has(c.orig)).map(c => c.b))
+        for (const it of order) { const t = new Set(sel); t.add(it.orig); if (pack(build(t)).length <= maxPages) sel.add(it.orig) }
+        if (!sel.size && order.length) sel.add(order[0].orig)
+        pages = pack(build(sel))
+        if (pages.length > maxPages) pages = pages.slice(0, maxPages)
+      }
+      return pages.map((pageBlocks, index) => ({ index, total: pages.length, title: index === 0 ? (fr.title || '') : '', subtitle: index === 0 ? (fr.subtitle || '') : '', blocks: pageBlocks }))
+    }
+        function renderFreeBlockReact(b, lang, prefix, key) {
+      const FL = freeLabelsOf(lang)
+      if (!b || typeof b !== 'object') return null
+      if (b.type === 'divider') return h('hr', { key, className: `${prefix}-div` })
+      if (b.type === 'heading') return h('h3', { key, className: `${prefix}-h` }, b.text)
+      if (b.type === 'prose') return h('p', { key, className: `${prefix}-p` }, b.text)
+      if (b.type === 'quote') return h('blockquote', { key, className: `${prefix}-quote` }, h('p', null, b.text), b.cite ? h('cite', null, '— ' + b.cite) : null)
+      if (b.type === 'callout') return h('div', { key, className: `${prefix}-callout` }, b.label ? h('div', { className: `${prefix}-k` }, b.label) : null, h('p', null, b.text))
+      if (b.type === 'list') return h('div', { key, className: `${prefix}-list` }, b.title ? h('div', { className: `${prefix}-k` }, b.title) : null, h('ul', null, ...(b.items || []).map((it, i) => h('li', { key: i }, it))))
+      if (b.type === 'pair') return h('div', { key, className: `${prefix}-pair` },
+        h('div', { className: `${prefix}-pair-col` }, b.leftLabel ? h('div', { className: `${prefix}-k` }, b.leftLabel) : null, h('p', null, b.left)),
+        h('div', { className: `${prefix}-pair-col` }, b.rightLabel ? h('div', { className: `${prefix}-k` }, b.rightLabel) : null, h('p', null, b.right)))
+      if (b.type === 'timeline') return h('div', { key, className: `${prefix}-tl` }, b.title ? h('div', { className: `${prefix}-k` }, b.title) : null,
+        h('ol', null, ...(b.items || []).map((it, i) => h('li', { key: i }, it.when ? h('span', { className: `${prefix}-tl-w` }, it.when) : null, h('span', null, it.text)))))
+      if (b.type === 'profileCard') return h('aside', { key, className: `${prefix}-profile` },
+        h('div', { className: `${prefix}-k` }, b.heading || FL.cardHeading),
+        h('div', { className: `${prefix}-profile-grid` }, ...(b.items || []).map((it, i) => h('div', { key: i, className: `${prefix}-profile-item` }, it.label ? h('b', null, it.label) : null, h('span', null, it.text)))))
+      return null
+    }
+
     function buildShareData(review, lang, userEdits = {}, { hideProjects = false, includeSelf = false, concise = true } = {}) {
       const isZh = (lang || '').startsWith('zh')
       const langPrefix = (lang || 'zh').slice(0, 2)
@@ -11838,16 +12262,19 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const sourceNames = exportSourceNames(review || {})
       const clean = s => cleanPrivacy(withoutSourceNames(s, sourceNames), projs, { hideProjects, lang })
 
+      const coverMeta = buildCoverMetaClient(review, lang)
       let headline = ''
       if (userEdits.headline !== undefined) {
         headline = clean(userEdits.headline)
-      } else if (share.headline) {
-        headline = clean(share.headline)
-      } else if (canUseSummary && review?.title) {
-        headline = clean(review.title)
       } else {
-        headline = safeDefaultCover
+        headline = coverMeta.title || safeDefaultCover
       }
+      const coverSubtitleDate = coverMeta.subtitleDate || clean(review?.meta?.range || '')
+      const rawEpigraph = share.headline || review?.title || ''
+      const coverEpigraph = canUseSummary && rawEpigraph && clean(rawEpigraph) !== headline ? clean(rawEpigraph) : ''
+      const selectedFree = selectFreeReviewForExportClient(review, { includeSelf })
+      const freeReview = selectedFree ? normalizeFreeReviewClient(selectedFree, clean) : null
+      const freePages = freeReview ? paginateFreeReviewClient(freeReview) : []
 
       const summary = userEdits.summary !== undefined
         ? clean(userEdits.summary)
@@ -12022,6 +12449,11 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         hasSelfAvailable,
         projectCount: projs.size,
         headline,
+        coverSubtitleDate,
+        coverEpigraph,
+        footerYear: coverMeta.footerYear,
+        freeReview,
+        freePages,
         summary,
         lines,
         range,
@@ -12224,8 +12656,10 @@ ${markup}
       const isZh = (lang || '').startsWith('zh')
       const toolName = review?.meta?.edition || (REPO_URL.includes('agy-plugin-melete') ? 'Antigravity' : 'DSH')
 
+      const FL = freeLabelsOf(lang)
       const pageSpecs = [
         { id: 'overview', available: true },
+        ...(data.freePages || []).map((fp, idx) => ({ id: 'free-' + (idx + 1), freePage: fp, available: true })),
         { id: 'usage', available: data.hCards.length > 0 || Boolean(data.hAdvice) || Boolean(data.hQuestion) || data.topCapabilities.length > 0 },
         { id: 'ai', available: data.aCards.length > 0 || Boolean(data.noteToAi) || Boolean(data.aAdvice) || Boolean(data.aQuestion) },
         { id: 'society', available: data.sCards.length > 0 || Boolean(data.sAdvice) || Boolean(data.sQuestion) },
@@ -12427,14 +12861,18 @@ ${markup}
         return i >= 0 ? i + 1 : Math.max(1, pageSpecs.findIndex(p => p.id === id) + 1)
       }
 
-      const renderFooter = (pageId, withOrnament) => h('div', { className: `blk pc-sign${hiddenBlocks.has('sign:' + pageId) ? ' off' : ''}`, 'data-b': 'sign:' + pageId },
-        eye('sign:' + pageId),
-        withOrnament ? h('div', { dangerouslySetInnerHTML: { __html: ornamentSvg(shareStyle, 896) } }) : null,
-        h('div', { className: 'pc-sign-row' },
-          h('span', { className: 'pc-mark' }, sealMark),
-          h('span', { className: 'pc-word' }, 'Melete'),
-          h('span', null, '· ' + t('shareSignature')),
-          h('span', { className: 'pc-tag' }, `${String(pagePos(pageId)).padStart(2, '0')} / ${String(totalVisible).padStart(2, '0')}`)))
+      const lastVisiblePageId = visiblePages.length ? visiblePages[visiblePages.length - 1].id : (pageSpecs.length ? pageSpecs[pageSpecs.length - 1].id : '')
+
+      const renderFooter = (pageId, withOrnament) => h(React.Fragment, { key: 'foot-' + pageId },
+        h('div', { className: `blk pc-sign${hiddenBlocks.has('sign:' + pageId) ? ' off' : ''}`, 'data-b': 'sign:' + pageId },
+          eye('sign:' + pageId),
+          withOrnament ? h('div', { dangerouslySetInnerHTML: { __html: ornamentSvg(shareStyle, 896) } }) : null,
+          h('div', { className: 'pc-sign-row' },
+            h('span', { className: 'pc-mark' }, sealMark),
+            h('span', { className: 'pc-word' }, 'Melete'),
+            h('span', null, '· ' + t('shareSignature')),
+            h('span', { className: 'pc-tag' }, `${String(pagePos(pageId)).padStart(2, '0')} / ${String(totalVisible).padStart(2, '0')}`))),
+        pageId === lastVisiblePageId ? renderPromoFooterNode(lang, data.footerYear, 'pc-promo-foot') : null)
 
       const PAGE_DOMAIN_CODE = { usage: 'H', ai: 'A', society: 'S', self: 'I' }
       const renderDirBar = (pageId) => {
@@ -12451,14 +12889,14 @@ ${markup}
           }))
       }
 
-      const renderInnerHead = (pageId, idx) => {
-        const metaPage = D.pages[pageId] || { title: pageId, sub: '' }
+      const renderInnerHead = (pageId, idx, customTitle = '', customSub = '') => {
+        const metaPage = customTitle ? { title: customTitle, sub: customSub } : (D.pages[pageId] || { title: pageId, sub: '' })
         return h('header', { className: 'pc-inner-head' },
           h('svg', { className: 'pc-inner-orb pc-orb', viewBox: '-60 -60 120 120', dangerouslySetInnerHTML: { __html: orbSvg(shareStyle) } }),
           h('div', { className: 'pc-inner-top' },
             h('span', { className: 'pc-mark' }, sealMark),
             h('span', { className: 'pc-word' }, 'Melete'),
-            data.range ? h('span', null, data.range) : null,
+            (data.coverSubtitleDate || data.range) ? h('span', null, data.coverSubtitleDate || data.range) : null,
             h('span', { className: 'pc-page-no' }, `${String(pagePos(pageId)).padStart(2, '0')} / ${String(totalVisible).padStart(2, '0')}`)),
           h('div', { className: 'pc-inner-title-row' },
             h('span', { className: 'pc-vol' }, volNumeral(idx)),
@@ -12532,11 +12970,13 @@ ${markup}
               h('div', { className: 'pc-top' },
                 h('span', { className: 'pc-mark' }, sealMark),
                 h('span', { className: 'pc-word' }, 'Melete'),
-                h('span', { className: 'pc-range' }, data.range)),
+                h('span', { className: 'pc-range' }, data.coverSubtitleDate || data.range)),
               h('div', { className: `blk pc-cover${hiddenBlocks.has('cover') ? ' off' : ''}` },
                 eye('cover'),
                 h('div', { className: 'pc-kicker' }, volNumeral(idx) + ' · ' + D.pages.overview.title),
                 editable('headline', data.headline, '…', 'headline'),
+                data.coverSubtitleDate ? h('p', { className: 'pc-cover-date' }, data.coverSubtitleDate) : null,
+                data.coverEpigraph ? h('p', { className: 'pc-cover-epigraph' }, data.coverEpigraph) : null,
                 data.summary ? editable('summary', data.summary, '…', 'pc-summary') : null)),
             h('div', { key: 'body', className: 'pc-body' },
               statCards.length ? h('section', { className: `blk${hiddenBlocks.has('nums') ? ' off' : ''}` },
@@ -12553,7 +12993,7 @@ ${markup}
                 eye('toc'),
                 h('div', { className: 'pc-toc' },
                   ...visiblePages.map((p, pi) => h('span', { key: p.id, className: 'pc-toc-pill' },
-                    h('b', null, String(pi + 1).padStart(2, '0')), (D.pages[p.id] || {}).title || p.id)))),
+                    h('b', null, String(pi + 1).padStart(2, '0')), p.freePage ? (p.freePage.total > 1 ? `${FL.tab} ${p.freePage.index + 1}` : FL.tab) : ((D.pages[p.id] || {}).title || p.id))))),
               data.recentStats ? h('section', { className: `blk pc-box${hiddenBlocks.has('recent-stats') ? ' off' : ''}` },
                 eye('recent-stats'),
                 h('p', { className: 'pc-box-text' }, isZh
@@ -12563,6 +13003,17 @@ ${markup}
                 eye('question'),
                 editable('question', data.question, t('sharePhQ'), '')) : null),
             h('p', { key: 'sn', className: 'pc-source-note' }, sourceExportNote(isZh, showVerifiedSources)),
+            renderFooter(id, false),
+          ]
+        } else if (spec.freePage) {
+          const fp = spec.freePage
+          const fpTitle = fp.index === 0 ? (fp.title || FL.tab) : `${FL.tab} · ${fp.index + 1}/${fp.total}`
+          const fpSub = fp.index === 0 ? (fp.subtitle || FL.sub) : FL.attr
+          content = [
+            renderInnerHead(id, idx, fpTitle, fpSub),
+            h('div', { key: 'body', className: 'pc-body' },
+              ...fp.blocks.map((b, bi) => renderFreeBlockReact(b, lang, 'pc-free', 'fb-' + bi)),
+              fp.index === fp.total - 1 ? h('p', { key: 'attr', className: 'pc-free-attr' }, FL.attr) : null),
             renderFooter(id, false),
           ]
         } else if (id === 'usage') {
@@ -12700,7 +13151,7 @@ ${markup}
                 setActivePageId(p.id)
                 pageRefs.current[p.id]?.scrollIntoView({ block: 'start', behavior: 'smooth' })
               },
-            }, h('span', null, String(i + 1).padStart(2, '0')), (D.pages[p.id] || {}).title || p.id))),
+            }, h('span', null, String(i + 1).padStart(2, '0')), p.freePage ? (p.freePage.total > 1 ? `${FL.tab} ${p.freePage.index + 1}` : FL.tab) : ((D.pages[p.id] || {}).title || p.id)))),
           h('div', { className: 'mel-share-stage' },
             h('div', { className: 'mel-share-long', ref: stageRef }, ...pageSpecs.map((p, i) => renderPage(p, i))))),
         h('aside', { className: 'mel-share-side' },
@@ -12843,17 +13294,20 @@ ${markup}
       ;(Array.isArray(review.self) ? review.self : []).forEach(m => groups.I.push(m))
       ;(Array.isArray(review.inner) ? review.inner : []).forEach(m => groups.I.push(m))
       const letter = typeof review.self_letter === 'string' ? review.self_letter.trim() : ''
+      const freeReviewData = normalizeFreeReviewClient(review.freeReview)
+      const activeDomains = freeReviewData ? [...DOMAINS, 'F'] : DOMAINS
+      const freeLabels = freeLabelsOf(lang)
       const tooling = review.tooling || {}
       if (tooling.human) groups.H.push(tooling.human)
       if (tooling.ai) groups.A.push(tooling.ai)
       if (tooling.society) groups.S.push(tooling.society)
-      const first = DOMAINS.find(d => groups[d].length) || (letter ? "I" : "H")
+      const first = DOMAINS.find(d => groups[d].length) || (letter ? "I" : freeReviewData ? "F" : "H")
       const [tab, setTab] = useState(first)
 
 
       const [fx, setFx] = useState({ d: "", n: 0, dir: "r" })
       const [sealTap, setSealTap] = useState(0)
-      const visible = groups[tab]
+      const visible = groups[tab] || []
       const [expandedCard, setExpandedCard] = useState(null)
       const [sealed, setSealed] = useState(true)
       useEffect(() => {
@@ -12876,20 +13330,21 @@ ${markup}
       const [hideProjects, setHideProjects] = useState(Boolean(shareDefaults.shareHideProjects))
 
       const pick = d => {
-        const dir = DOMAINS.indexOf(d) >= DOMAINS.indexOf(tab) ? "r" : "l"
+        const dir = activeDomains.indexOf(d) >= activeDomains.indexOf(tab) ? "r" : "l"
         setFx({ d, n: fx.n + 1, dir })
         if (d !== tab) setSealed(true)
         setTab(d)
         setExpandedCard(null)
         setCopied(false)
       }
-      const dc = d => `var(--d${d})`
+      const dc = d => d === 'F' ? 'var(--ac)' : `var(--d${d})`
       const costLine = formatUsageCost(review, t)
 
-      // 回调上一版带动效的卡片 Tab：4 列网格，顶部彩色指示条，图标动画，数量统计
-      const tiles = h("div", { className: "mel-domains", role: "tablist", "aria-label": t("mirrors") }, ...DOMAINS.map(d => {
-        const count = groups[d].length
-        const countText = d === "I" && sealed && (count || letter) ? t("sealed") : t("domainPos", { n: count })
+      // 回调上一版带动效的卡片 Tab：有自由复盘时 5 列并排在「给自己的信」之后，无内容时不留空页
+      const tiles = h("div", { className: "mel-domains", "data-count": String(activeDomains.length), role: "tablist", "aria-label": t("mirrors") }, ...activeDomains.map(d => {
+        const count = d === 'F' ? (freeReviewData?.blocks?.length || 0) : groups[d].length
+        const countText = d === 'F' ? freeLabels.attr : (d === "I" && sealed && (count || letter) ? t("sealed") : t("domainPos", { n: count }))
+        const label = d === 'F' ? freeLabels.tab : copy.domains[DOMAINS.indexOf(d)]
         return h("button", {
           key: d,
           type: "button",
@@ -12904,9 +13359,9 @@ ${markup}
           onKeyDown: e => {
             if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
               e.preventDefault()
-              const cur = DOMAINS.indexOf(tab)
-              const next = e.key === "ArrowRight" ? (cur + 1) % DOMAINS.length : (cur - 1 + DOMAINS.length) % DOMAINS.length
-              const nextD = DOMAINS[next]
+              const cur = activeDomains.indexOf(tab)
+              const next = e.key === "ArrowRight" ? (cur + 1) % activeDomains.length : (cur - 1 + activeDomains.length) % activeDomains.length
+              const nextD = activeDomains[next]
               pick(nextD)
               const nextEl = document.getElementById(`mel-tab-${nextD}`)
               if (nextEl) nextEl.focus()
@@ -12916,11 +13371,23 @@ ${markup}
         h("div", { className: "mel-dom-header" },
           renderDomainIcon(d),
           h("span", { className: "mel-dom-count" }, countText)),
-        h("span", { className: "mel-dom-title" }, copy.domains[DOMAINS.indexOf(d)]))
+        h("span", { className: "mel-dom-title" }, label))
       }))
 
       let panel
-      if (tab === "I" && sealed && (groups.I.length || letter || !modern)) {
+      if (tab === 'F' && freeReviewData) {
+        panel = h('article', {
+          id: 'mel-panel-F',
+          role: 'tabpanel',
+          'aria-labelledby': 'mel-tab-F',
+          className: 'mel-card mel-free-page',
+        },
+          freeReviewData.title ? h('h2', { className: 'mel-free-title' }, freeReviewData.title) : null,
+          freeReviewData.subtitle ? h('p', { className: 'mel-free-sub' }, freeReviewData.subtitle) : null,
+          h('div', { className: 'mel-free-blocks' }, ...freeReviewData.blocks.map((b, bi) => renderFreeBlockReact(b, lang, 'mel-free', 'mfb-' + bi))),
+          freeReviewData.profileCard ? renderFreeBlockReact({ type: 'profileCard', ...freeReviewData.profileCard }, lang, 'mel-free', 'mfb-card') : null,
+          h('p', { className: 'mel-free-attr' }, freeLabels.attr))
+      } else if (tab === "I" && sealed && (groups.I.length || letter || !modern)) {
         panel = h("div", {
           id: "mel-panel-I",
           role: "tabpanel",
@@ -12941,7 +13408,7 @@ ${markup}
         h("h2", null, t("letterTitle")),
         (groups.I.length || letter) ? null : h("p", { className: "mel-sub" }, t("letterBody")),
         sealTap ? h("p", { key: `h${sealTap}`, className: "mel-sealhint" }, t("sealedHint")) : null)
-      } else if (!groups[tab].length) {
+      } else if (!visible.length) {
         panel = h("div", { id: `mel-panel-${tab}`, role: "tabpanel", "aria-labelledby": `mel-tab-${tab}`, className: "mel-card mel-empty" }, t(`empty${tab}`))
       } else {
         panel = h("div", { id: `mel-panel-${tab}`, role: "tabpanel", "aria-labelledby": `mel-tab-${tab}` },
@@ -12963,9 +13430,10 @@ ${markup}
       const extras = []
       const toolboxCard = tab !== "I" && meta.toolbox && meta.toolbox.caps ? h(ToolboxCard, { tb: meta.toolbox, t, key: "toolbox" }) : null
       const privateClosed = tab === 'I' && sealed
-      const directionNames = (REVIEW_DIRECTIONS[lang] || REVIEW_DIRECTIONS.en)[DOMAINS.indexOf(tab)].split('|')
+      const isFreeTab = tab === 'F'
+      const directionNames = isFreeTab ? [] : (REVIEW_DIRECTIONS[lang] || REVIEW_DIRECTIONS.en)[DOMAINS.indexOf(tab)].split('|')
       const methodBank = DIRECTION_METHODS[lang === 'zh' ? 'zh' : 'en']
-      const directions = privateClosed ? null : h('div', { className: 'mel-direction-index', style: { '--directions': directionNames.length, '--dc': dc(tab) } },
+      const directions = (privateClosed || isFreeTab) ? null : h('div', { className: 'mel-direction-index', style: { '--directions': directionNames.length, '--dc': dc(tab) } },
         ...directionNames.map((label, i) => {
           const code = tab + (i + 1)
           const re = new RegExp('^' + code + '(?:[^0-9]|$)', 'i')
@@ -12980,9 +13448,9 @@ ${markup}
           })
         }),
         h('span', { className: 'mel-dir-hint' }, lang === 'zh' ? '悬停方向查看评判方式' : 'Hover a direction to see criteria'))
-      const advice = Array.isArray(review.advice?.[tab]) ? review.advice[tab] : []
+      const advice = !isFreeTab && Array.isArray(review.advice?.[tab]) ? review.advice[tab] : []
       const note = tab === 'A' && ai.note_to_ai
-      if (!privateClosed && (modern || advice.length || note)) {
+      if (!privateClosed && !isFreeTab && (modern || advice.length || note)) {
         const oddAdvice = advice.length % 2 === 1
         extras.push(h('section', { className: 'mel-card mel-domain-advice', key: 'advice' },
           h('div', { className: 'mel-advice-head' },
@@ -14203,7 +14671,7 @@ ${markup}
           setNotice('')
           setCancelling(false)
           try {
-            await api('/review', { range: rangeBody, days: range.kind === 'days' ? range.n : 30, intention: intention.trim(), lang, region: regionCulture(), highlightsAndMaxims: true,
+            await api('/review', { range: rangeBody, days: range.kind === 'days' ? range.n : 30, intention: intention.trim(), lang, region: regionCulture(), highlightsAndMaxims: true, freeReview: settings.enableFreeReview !== false,
               ...(selectedModel ? { model: selectedModel } : {}),
               ...(state?.edition === 'Magpie' ? { sources: settings.agents, provider: settings.provider } : {}) })
             setState(s => (s ? { ...s, job: { state: 'reading' } } : s))
@@ -14718,7 +15186,14 @@ ${markup}
                     key: c, type: 'button', className: 'mel-chip', 'aria-pressed': intention.includes(c),
                     onClick: () => setIntention(v => (v.includes(c) ? v.replace(c, '').replace(/^[；;\s]+|[；;\s]+$/g, '') : (v ? `${v}；${c}` : c))),
                   }, c))),
-                  h('textarea', { value: intention, placeholder: t('intentionPlaceholder'), maxLength: 500, onChange: e => setIntention(e.target.value) }))) : null)),
+                  h('textarea', { value: intention, placeholder: t('intentionPlaceholder'), maxLength: 500, onChange: e => setIntention(e.target.value) })),
+                h('details', { className: 'mel-adv-sub' },
+                  h('summary', null, h('span', null, freeLabelsOf(lang).adv), h('span', { style: { fontSize: 11, color: 'var(--t3)' } }, '▾')),
+                  h('div', { className: 'mel-adv-sub-body' },
+                    h('label', { className: 'mel-proj-toggle' },
+                      h('input', { type: 'checkbox', checked: settings.enableFreeReview !== false, onChange: e => saveSetting({ enableFreeReview: e.target.checked }) }),
+                      h('span', null, freeLabelsOf(lang).toggle)),
+                    h('p', { className: 'mel-sub', style: { margin: 0, fontSize: 11.5 } }, freeLabelsOf(lang).hint)))) : null)),
             releaseLink && updateInfo.latest !== snoozedUpdate ? h('details', { className: 'mel-adv-box' },
               h('summary', { className: 'mel-adv-head' }, updateTitle + ' · ' + updateInfo.current + ' → ' + updateInfo.latest),
               h('div', { className: 'mel-adv-body mel-btns' },

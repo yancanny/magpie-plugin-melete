@@ -1,19 +1,64 @@
 Melete for Magpie
-Copyright 2026 Yan Canny
+Copyright (c) 2026 Yan Canny and Melete contributors
 
-Code: Apache License, Version 2.0 (see LICENSE).
+Licensing
+- Starting from v0.4.0, Melete author-owned code (lib/, ui/, dist/client.js,
+  index.mjs, page/, test/) switched from Apache-2.0 to the MIT + NO CLAUDE
+  License (MITNC-1.0, SPDX: LicenseRef-MITNC-1.0), a custom source-available
+  license (see LICENSE).
+  Upstream license text: https://github.com/the-shop/mitnc/blob/main/LICENSE
+  Upstream commit: c60939f0d38bcd3368c16680de33d2cf96adb87a
+- External contributions co-authored by Clever530 <wu-shanglin@hotmail.com>
+  (interrupt-review control and failure diagnostics adapted in commit 7d7a6cd
+  in dist/client.js, lib/server.mjs, ui/shared-bridge.js, and
+  test/cancel-diagnostics.test.mjs) remain licensed under the Apache License,
+  Version 2.0 (see LICENSE-APACHE-2.0). Original contributor attribution is
+  preserved and subsequent modifications by the Melete project are noted per
+  Apache-2.0 §4(b).
+- Prior releases and copies distributed under Apache-2.0 (<= v0.3.8) retain
+  their original Apache-2.0 authorization.
+- React, React DOM and Scheduler in the bundled runtime remain licensed under
+  the MIT License. See dist/react.LICENSE, dist/react-dom.LICENSE and
+  dist/scheduler.LICENSE.
+- Melete reflection framework (lens/lens-for-chat.md) and method library
+  (lens/methods.json) remain licensed under Creative Commons Attribution 4.0
+  International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+  Source: https://github.com/yancanny/melete-skill
+  The framework is bundled at a fixed version; it is not fetched at runtime.
+- The architecture, animals, sun and moon in the backgrounds and share images
+  are original line drawings made in code for this project.
 
-Melete reflection framework (lens/lens-for-chat.md): CC BY 4.0.
-Source: https://github.com/yancanny/melete-skill
-Local source of truth: Melete/melete/references/lens/.
-License: https://creativecommons.org/licenses/by/4.0/
-The framework is bundled at a fixed version; it is not fetched at runtime.
+Background photos ("Your New World" page, assets/)
+- xinjiang-01-fir-forest.jpg — Xinjiang Fir forest, by lwtt93, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Xinjiang_Fir_forest_(5211135412).jpg
+- xinjiang-02-moon-bay.jpg — Moon Bay, Kanas, by Niranarm, public domain
+  https://commons.wikimedia.org/wiki/File:MoonBay_IMG_0921.jpg
+- xinjiang-03-foggy-lake.jpg — Kanas Lake, Altay, by Muye Ma, CC0 1.0
+  https://commons.wikimedia.org/wiki/File:Kanas_Lake,_Altay,_China_(Unsplash).jpg
+- xinjiang-04-autumn-lake.jpg — Kanas Lake, by Charlie fong, public domain
+  https://commons.wikimedia.org/wiki/File:%E5%96%80%E7%BA%B3%E6%96%AF%E6%B9%96.jpg
+  The photos were only resized and compressed; nothing else was changed.
 
-The card presentation and review field meanings are derived from the author's
-dsh-plugin-melete development version (Apache-2.0):
-https://github.com/yancanny/dsh-plugin-melete
-Magpie-specific UI and adapters are a separate implementation. No civilization
-illustrations, background photos or third-party quote collections are bundled.
+"Voices" cards on the home page
+- Excerpts from conversations between Yan Canny and several AI models, and from
+  chats with friends, on 8 November 2026. Model answers are quoted as written
+  and do not represent the views of the models' developers; model names only
+  identify the source. Friends' answers are shown with their consent under
+  nicknames. Translations into other languages were made for this project.
 
-DSH and Codex are external runtimes installed by the user, not redistributed.
-Magpie is the host application, not included in this package.
+Quotations
+- Quotations shown in the interface come from classical texts in the public
+  domain. Short modern translations were written for this project.
+
+Third-party runtimes
+- DSH and Codex are external runtimes installed by the user, not redistributed.
+- Magpie is the host application, not included in this package.
+
+Name
+- "Melete" is reserved by the author. Derivative works must credit the original
+  source and must not use the name for any feature that views other people's data.
+
+本插件作者自研代码自 v0.4.0 起许可证从 Apache-2.0 切换为 MITNC-1.0（自定义源码可用许可，见 LICENSE）；
+Clever530 参与的中断与诊断相关贡献保留原 Apache-2.0 许可与署名（见 LICENSE-APACHE-2.0）；
+此前按 Apache-2.0 发布的旧版与副本仍保留原授权；React 运行时使用 MIT；照见图谱与方法库保持 CC BY 4.0；背景照片作者与许可见上。
+使用、改编或再发布时请注明来源：Melete。"Melete"名称由作者保留，不得用于查看他人数据的功能。

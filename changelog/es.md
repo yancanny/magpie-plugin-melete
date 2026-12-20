@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.4.0 — 2026.12.20
+
+- Añadida la página «Reflexión libre» junto a la carta personal, generada en una sola ejecución respetando el aislamiento entre DSH y Codex, con tarjeta opcional con base real (activa por defecto, desactivable en Más → Avanzado, sin páginas vacías).
+- Actualizadas las tarjetas compartibles y el HTML sin conexión: titular «La IA y yo…» con fecha original conservada al reexportar, Reflexión libre desde la página 2 (máx. 4) antes de las tarjetas habituales y un único pie melete-skill al final (con enlace a GitHub en HTML).
+- La reflexión libre se exporta completa si cabe. Por encima de cuatro páginas se priorizan párrafos completos elegidos por la IA. El HTML incluye la autoobservación por defecto. Al desactivarla, conserva la reflexión libre basada en tarjetas públicas.
+- Cambio de licencia y avisos: el código propio de Melete pasó de Apache-2.0 a MITNC-1.0 (licencia personalizada de código disponible); las contribuciones externas previas y versiones anteriores conservan Apache-2.0, el marco sigue bajo CC BY 4.0 y NOTICE completa las atribuciones de React (MIT) y fotos de fondo.
+
 ## 0.3.8 — 2026.12.20
 
 - Las imágenes largas compartidas ya no duplican el título del hecho en las tarjetas de doble título, la numeración interior ya no se superpone al emblema solar/lunar y las exportaciones muy altas se dividen en partes seguras. El HTML detallado sin conexión conserva los saltos de párrafo y traduce los encabezados de dominio en los 9 idiomas. Al elegir inglés, las notas de versión de Ajustes se muestran solo en inglés.

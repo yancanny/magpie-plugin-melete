@@ -1,3 +1,4 @@
+// License notice: Author-owned code from v0.4.0 is MITNC-1.0 (see LICENSE); prior contributions co-authored by Clever530 (7d7a6cd) remain Apache-2.0 (see LICENSE-APACHE-2.0 & NOTICE) with subsequent modifications noted per Apache-2.0 §4(b).
 // Magpie Route A bridge: mounts the shared DSH/Antigravity React panel inside Magpie,
 // defaulting to all applied & available Magpie agents and exposing Magpie providers.
 (function () {
@@ -105,6 +106,7 @@
         occasionalSwitch: s.settings?.occasionalSwitch !== false,
         defaultDays: s.settings?.defaultDays ?? null,
         highlightsAndMaxims: s.settings?.highlightsAndMaxims !== false,
+        enableFreeReview: s.settings?.enableFreeReview !== false,
         model: currentModel,
         provider: s.settings?.provider || '',
         agents: selectedAgents,
@@ -180,6 +182,7 @@
           until: range.to ? new Date(range.to + 'T23:59:59.999').getTime() : undefined,
           intention: bodyObj.intention || '',
           highlightsAndMaxims: bodyObj.highlightsAndMaxims !== false,
+          freeReview: bodyObj.freeReview !== false,
           language: bodyObj.lang || hostLang,
         } });
         activeJobId = job.id;

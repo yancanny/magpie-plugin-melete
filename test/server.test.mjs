@@ -177,6 +177,17 @@ test('joint multi-select runs isolated Stage 1, tool-less Stage 2, and routes /a
         assert.equal(scope, null);
         return { text: JSON.stringify({ eventTitle: '在两个工具里都先要求核对', title: '高度重视前置核验的审慎型协作者' }) };
       }
+      if (prompt.startsWith('[MELETE_POLISH]')) {
+        assert.equal(scope, null);
+        return { text: JSON.stringify({
+          title: 'DSH 与 Codex 联合复盘',
+          summary: '两个 Agent 各自在源头核对了协作轨迹。',
+          shareCoverNote: '在两个工具之间保持核对节奏的这段时间。',
+          question: '两家分工接下来怎么调整？',
+          methodIdeas: [],
+          freeReview: { title: '跨工具边注', blocks: [{ type: 'prose', text: '在两个工具之间来回验证，让节奏始终稳在自己手里。' }] },
+        }), runtime: 'codex-app-server' };
+      }
       seenSynthPrompts.push(prompt);
       const marker = '阶段一已校验结构化输入：\n';
       const parsed = JSON.parse(prompt.slice(prompt.indexOf(marker) + marker.length));

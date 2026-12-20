@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.4.0 — 2026.12.20
+
+- Adicionada a página «Reflexão livre» após a carta pessoal, gerada na mesma execução preservando o isolamento entre DSH e Codex, com cartão opcional com base real (ativa por padrão, desativável em Mais → Avançado, sem página vazia).
+- Atualizados os cartões de compartilhamento e o HTML offline: título «Eu e a IA…» com a data original preservada ao reexportar, Reflexão livre a partir da página 2 (até 4 páginas) antes dos cartões padrão e um único rodapé melete-skill ao final (com link para o GitHub no HTML).
+- A reflexão livre é exportada na íntegra quando cabe. Acima de quatro páginas, são priorizados os parágrafos completos escolhidos pela IA. O HTML inclui a auto-observação por padrão. Ao desativá-la, fica a reflexão livre baseada em cartões públicos.
+- Mudança de licença e avisos: o código próprio do Melete passou de Apache-2.0 para MITNC-1.0 (licença personalizada de código disponível); contribuições externas prévias e versões anteriores mantêm Apache-2.0, o guia segue em CC BY 4.0 e o NOTICE foi atualizado com atribuições de React (MIT) e fotos de fundo.
+
 ## 0.3.8 — 2026.12.20
 
 - Imagens longas compartilhadas não repetem mais o título do evento em cards de título duplo, a numeração interna não sobrepõe o emblema do sol/lua e exportações muito altas são divididas com segurança. O HTML detalhado offline preserva quebras de parágrafo e traduz os títulos de domínio nos 9 idiomas. Ao selecionar inglês, as notas de atualização nas definições aparecem apenas em inglês.

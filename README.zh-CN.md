@@ -91,4 +91,4 @@ node test/real-runtime.mjs codex
 
 ## 许可
 
-代码 Apache-2.0；内置 Melete 图谱 CC BY 4.0，保留来源与署名，见 LICENSE、NOTICE。名称 Melete 保持原项目身份。当前为早期版本，社区收录申请待审核。
+自 v0.4.0 起，本插件作者自研代码许可证从 Apache-2.0 切换为 **MITNC-1.0**（自定义源码可用许可，`LicenseRef-MITNC-1.0`，见 LICENSE）；外部协作者（`Clever530`）既有贡献保留原 Apache-2.0 许可与署名（见 LICENSE-APACHE-2.0、NOTICE），此前按 Apache-2.0 发布的旧版与副本仍保留原授权；内置 Melete 图谱保持 CC BY 4.0，React 运行时（MIT）与背景照片署名见 NOTICE。名称 Melete 保持原项目身份。当前为早期版本，社区收录申请待审核。

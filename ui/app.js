@@ -735,7 +735,7 @@ function settingsView() {
     ${state.agents.map(a => `<div class="settings-row"><span>${sourceName(a.id)}<small class="version"> · ${h(a.version)}</small></span><span class="badge">${t(a.available ? 'available' : 'unavailable')}</span></div>`).join('')}
   </section>
   <section class="panel"><h2>${t('data')}</h2><p class="sub">${t('dataNote')}</p><button class="text danger" id="clear">${t('clear')}</button>${deleteConfirm ? `<div class="delete-confirm"><p>${t('clearQuestion')}</p><div class="actions"><button class="secondary danger" id="confirm-clear">${t('confirmDelete')}</button><button class="text" id="cancel-delete">${t('cancel')}</button></div></div>` : ''}</section>
-  <details class="panel"><summary>${t('about')}</summary><p class="muted-block">${t('aboutText')}</p><p class="muted-block">${t('aboutLimits')}</p><p class="version">${t('version')} · Apache-2.0 / CC BY 4.0</p></details>`;
+  <details class="panel"><summary>${t('about')}</summary><p class="muted-block">${t('aboutText')}</p><p class="muted-block">${t('aboutLimits')}</p><p class="version">${t('version')} · MITNC-1.0 / CC BY 4.0</p></details>`;
 }
 
 const IGNORED_PROJECTS = new Set(['', '?', '未知项目', '未命名项目', 'unknown']);

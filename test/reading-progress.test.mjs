@@ -75,7 +75,7 @@ test('Magpie job shows scan progress, then per-source reading counts, with no ex
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
     const created = await (await call('jobs', 'POST', {
-      sources: ['dsh'], highlightsAndMaxims: false, ...range,
+      sources: ['dsh'], highlightsAndMaxims: false, freeReview: false, ...range,
     })).json();
     const jobOf = async () => (await call('job?id=' + created.id)).json();
     await scanReady;

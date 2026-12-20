@@ -1,4 +1,12 @@
 # Changelog
+
+## 0.4.0 — 2026.12.20
+
+- Added Free reflection as a scrollable sibling tab after Self-observation, generated in the same single review run with an optional grounded profile card while preserving Magpie’s isolated DSH/Codex read boundaries; on by default and toggleable in More → Advanced, leaving no blank page when off or failed.
+- Updated share postcards and offline HTML: localized "Me and AI…" cover headlines with timezone-fixed creation dates (preserved on re-export), Free reflection from page 2 (up to 4 pages) ahead of standard cards, and a single localized melete-skill footer at the bottom of the final page (with a GitHub link in HTML).
+- Free reflection exports in full when it fits. Beyond four pages, the export prioritizes complete passages selected by the AI. HTML includes Self-observation by default. Turn it off to keep a Free reflection based on public cards.
+- License switch & notices: Melete author-owned code switched from Apache-2.0 to MITNC-1.0 (custom source-available license); prior external contributions and earlier releases retain Apache-2.0, Lens remains CC BY 4.0, and NOTICE now accurately attributes bundled React (MIT) and background photos.
+
 ## 0.3.8 — 2026.12.20
 - Share long images no longer repeat the event title in dual-title cards, interior page numbers no longer overlap the sun/moon emblem, and extra-tall exports split safely into parts to avoid blank canvases or oversized uploads. Detailed offline HTML now preserves paragraph breaks in dual-title cards and localizes H/A/S domain headings across all 9 languages. Settings now shows English-only release notes when English is selected.
 ## 0.3.7 — 2026.12.20

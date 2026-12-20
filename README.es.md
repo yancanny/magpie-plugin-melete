@@ -65,7 +65,7 @@ La interfaz de tarjetas admite temas claro y oscuro y nueve idiomas, incluido el
 
 Ejecuta `npm test` para las pruebas automáticas. `node test/real-runtime.mjs dsh` y `node test/real-runtime.mjs codex` usan historiales ficticios, pero llaman a agentes y modelos reales y consumen cuota.
 
-Código: Apache-2.0. El mapa de Melete incluido: CC BY 4.0; consulta [LICENSE](LICENSE) y [NOTICE](NOTICE). Es una versión inicial; la inclusión en la comunidad está pendiente.
+Código: desde v0.4.0, el código propio de Melete cambió de Apache-2.0 a **MITNC-1.0** (licencia personalizada de código disponible, `LicenseRef-MITNC-1.0`, ver [LICENSE](LICENSE)). Las contribuciones externas previas (`Clever530`) siguen bajo Apache-2.0 (ver [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0) y [NOTICE](NOTICE)), y las versiones anteriores bajo Apache-2.0 conservan su autorización original. El mapa de Melete incluido sigue bajo CC BY 4.0; consulta [NOTICE](NOTICE) para React (MIT) y fotos de fondo. Es una versión inicial; la inclusión en la comunidad está pendiente.
 
 ## Comparativa de versiones de Melete
 
