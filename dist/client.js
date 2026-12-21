@@ -5800,14 +5800,31 @@ button.mel-adv-head {
 .mel-kp-grid[data-layout="bento"] > .mel-kp-third { grid-column: span 4; }
 .mel-kp-masonry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .mel-kp-masonry-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.mel-kp-card { --kt: 217,149,170; --kc: #e6a9bc; position: relative; border-radius: 19px; padding: 18px 20px; border: 1px solid rgba(var(--kt),.26); background: linear-gradient(155deg,rgba(var(--kt),.12),color-mix(in srgb,var(--paper) 94%,transparent) 58%); box-shadow: 0 10px 28px rgba(0,0,0,.18); gap: 8px; display: flex; flex-direction: column; transition: transform 180ms ease, border-color 180ms ease; }
-.mel-kp-card:hover { transform: translateY(-2px); border-color: rgba(var(--kt),.48); }
+.mel-kp-card { --kt: 217,149,170; --kc: #e6a9bc; --mx: 50%; --my: 50%; position: relative; overflow: hidden; border-radius: 19px; padding: 18px 20px; border: 1px solid rgba(var(--kt),.34); background: linear-gradient(155deg, color-mix(in srgb, var(--kc) 9%, var(--paper)), var(--paper) 58%); box-shadow: 0 10px 28px rgba(0,0,0,.16); gap: 8px; display: flex; flex-direction: column; transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+.mel-kp-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; background: radial-gradient(360px circle at var(--mx) var(--my), color-mix(in srgb, var(--kc, var(--ac)) 14%, transparent), transparent 62%); transition: opacity 220ms ease; }
+.mel-kp-card:hover { transform: translateY(-2px); border-color: rgba(var(--kt),.52); }
+.mel-kp-card:hover::after { opacity: 1; }
+.mel-kp-card > * { position: relative; z-index: 1; }
 .mel-kp-card[data-tone="rose"] { --kt: 230,169,188; --kc: #e6a9bc; }
 .mel-kp-card[data-tone="indigo"] { --kt: 168,183,242; --kc: #a8b7f2; }
 .mel-kp-card[data-tone="amber"] { --kt: 233,194,139; --kc: #e9c28b; }
 .mel-kp-card[data-tone="jade"] { --kt: 154,212,196; --kc: #9ad4c4; }
 .mel-kp-card[data-tone="plum"] { --kt: 202,174,227; --kc: #caaee3; }
 .mel-kp-card[data-tone="sky"] { --kt: 158,200,232; --kc: #9ec8e8; }
+.mel[data-theme="light"] .mel-kp-card[data-tone="rose"], .mel.light .mel-kp-card[data-tone="rose"] { --kc: #a94c6a; }
+.mel[data-theme="light"] .mel-kp-card[data-tone="indigo"], .mel.light .mel-kp-card[data-tone="indigo"] { --kc: #4d5fa8; }
+.mel[data-theme="light"] .mel-kp-card[data-tone="amber"], .mel.light .mel-kp-card[data-tone="amber"] { --kc: #9a6d2e; }
+.mel[data-theme="light"] .mel-kp-card[data-tone="jade"], .mel.light .mel-kp-card[data-tone="jade"] { --kc: #2f7d69; }
+.mel[data-theme="light"] .mel-kp-card[data-tone="plum"], .mel.light .mel-kp-card[data-tone="plum"] { --kc: #6f4e94; }
+.mel[data-theme="light"] .mel-kp-card[data-tone="sky"], .mel.light .mel-kp-card[data-tone="sky"] { --kc: #356f99; }
+@media (prefers-color-scheme: light) {
+  .mel:not([data-theme="dark"]) .mel-kp-card[data-tone="rose"] { --kc: #a94c6a; }
+  .mel:not([data-theme="dark"]) .mel-kp-card[data-tone="indigo"] { --kc: #4d5fa8; }
+  .mel:not([data-theme="dark"]) .mel-kp-card[data-tone="amber"] { --kc: #9a6d2e; }
+  .mel:not([data-theme="dark"]) .mel-kp-card[data-tone="jade"] { --kc: #2f7d69; }
+  .mel:not([data-theme="dark"]) .mel-kp-card[data-tone="plum"] { --kc: #6f4e94; }
+  .mel:not([data-theme="dark"]) .mel-kp-card[data-tone="sky"] { --kc: #356f99; }
+}
 .mel-kp-card[data-kind="stamp"] { border-style: dashed; border-width: 1.5px; }
 .mel-kp-kicker { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .07em; color: var(--kc); }
 .mel-kp-kicker::before { content: ""; width: 6px; height: 6px; border-radius: 99px; background: currentColor; }
@@ -5816,16 +5833,16 @@ button.mel-adv-head {
 .mel-kp-quote { margin: 2px 0; font-family: var(--font-display); font-size: 19.5px; line-height: 1.48; color: var(--t1); }
 .mel-kp-date { align-self: flex-start; margin-top: auto; padding: 2px 8px; border-radius: 6px; font-size: 11px; background: color-mix(in srgb,var(--t1) 8%,transparent); color: var(--t2); }
 .mel-kp-mm-svg, .mel-kp-custom-svg svg { display: block; width: 100%; max-width: 680px; height: auto; margin: 2px auto; }
-.mel-kp-mm-line { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 1.8; transition: stroke 180ms ease; }
+.mel-kp-mm-line { fill: none; stroke: color-mix(in srgb, var(--t1) 24%, transparent); stroke-width: 1.8; transition: stroke 180ms ease; }
 .mel-kp-mm-line.on { stroke: var(--kc); stroke-width: 2.6; }
 .mel-kp-mm-node { cursor: pointer; }
-.mel-kp-mm-node rect { fill: #16151f; stroke: rgba(255,255,255,.22); stroke-width: 1.2; transition: all 160ms ease; }
+.mel-kp-mm-node rect { fill: var(--paper); stroke: color-mix(in srgb, var(--t1) 24%, transparent); stroke-width: 1.2; transition: all 160ms ease; }
 .mel-kp-mm-node text { fill: var(--t2); font-size: 12px; }
-.mel-kp-mm-node.on rect { fill: rgba(var(--kt),.22); stroke: var(--kc); stroke-width: 1.8; }
-.mel-kp-mm-node.on text { fill: #fff; font-weight: 600; }
-.mel-kp-mm-bg, .mel-kp-flow-bg { fill: #171722; stroke: none; }
-.mel-kp-mm-hub circle:last-of-type { fill: rgba(var(--kt),.18); stroke: var(--kc); stroke-width: 1.6; }
-.mel-kp-mm-hub text { fill: #fff; font-size: 13px; font-weight: 600; font-family: var(--font-display); }
+.mel-kp-mm-node.on rect { fill: color-mix(in srgb, var(--kc) 22%, var(--paper)); stroke: var(--kc); stroke-width: 1.8; }
+.mel-kp-mm-node.on text { fill: var(--t1); font-weight: 600; }
+.mel-kp-mm-bg, .mel-kp-flow-bg { fill: color-mix(in srgb, var(--page) 60%, var(--paper)); stroke: none; }
+.mel-kp-mm-hub circle:last-of-type { fill: color-mix(in srgb, var(--kc) 18%, var(--paper)); stroke: var(--kc); stroke-width: 1.6; }
+.mel-kp-mm-hub text { fill: var(--t1); font-size: 13px; font-weight: 600; font-family: var(--font-display); }
 .mel-kp-detail { margin-top: auto; padding: 10px 12px; border-radius: 11px; background: color-mix(in srgb,var(--page) 54%,transparent); border: 1px solid rgba(var(--kt),.24); font-size: 12.6px; line-height: 1.56; color: var(--t2); }
 .mel-kp-detail b { color: var(--t1); }
 .mel-kp-seg { align-self: flex-start; display: inline-flex; padding: 2px; border-radius: 99px; background: color-mix(in srgb,var(--page) 58%,transparent); border: 1px solid var(--line); gap: 2px; }
@@ -5839,7 +5856,7 @@ button.mel-adv-head {
 .mel-kp-mini-l { height: 6px; border-radius: 4px; background: color-mix(in srgb,var(--t1) 16%,transparent); }
 .mel-kp-mini-qr { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 6px; border: 1.5px solid var(--kc); background: repeating-conic-gradient(rgba(var(--kt),.75) 0 25%,transparent 0 50%) 50%/9px 9px; transition: all 260ms ease; }
 .mel-kp-mini.after .mel-kp-mini-qr { opacity: 0; transform: scale(.4); }
-.mel-kp-mini-link { font-size: 11px; color: #9ad4c4; margin-top: auto; }
+.mel-kp-mini-link { font-size: 11px; color: var(--kc); margin-top: auto; }
 .mel-kp-flip { flex: 1; perspective: 900px; cursor: pointer; display: flex; }
 .mel-kp-flip-in { display: grid; width: 100%; min-height: 156px; transform-style: preserve-3d; transition: transform 460ms cubic-bezier(.22,.85,.28,1); }
 .mel-kp-flip.flipped .mel-kp-flip-in { transform: rotateY(180deg); }
@@ -5849,7 +5866,7 @@ button.mel-adv-head {
 .mel-kp-face small { font-size: 11px; color: var(--t3); }
 .mel-kp-spec-ends { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--t3); }
 .mel-kp-spec-bar { position: relative; height: 6px; border-radius: 99px; margin: 14px 10px 26px; background: linear-gradient(90deg,#e6a9bc,#a8b7f2,#9ad4c4); }
-.mel-kp-bead { position: absolute; top: 50%; transform: translate(-50%,-50%); width: 16px; height: 16px; border-radius: 99px; border: 2px solid #16141a; background: #fff; cursor: pointer; padding: 0; transition: transform 160ms ease; }
+.mel-kp-bead { position: absolute; top: 50%; transform: translate(-50%,-50%); width: 16px; height: 16px; border-radius: 99px; border: 2px solid var(--paper); background: var(--t1); cursor: pointer; padding: 0; transition: transform 160ms ease; }
 .mel-kp-bead.on { transform: translate(-50%,-50%) scale(1.28); box-shadow: 0 0 0 4px rgba(var(--kt),.34); }
 .mel-kp-bead span { position: absolute; top: 19px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10.5px; color: var(--t3); }
 .mel-kp-bead.on span { color: var(--t1); font-weight: 600; }
@@ -5876,10 +5893,10 @@ button.mel-adv-head {
 .mel[data-w="s"] .mel-kp-masonry, .mel[data-w="xs"] .mel-kp-masonry { grid-template-columns: 1fr; }
 .mel[data-w="s"] .mel-kp-grid > .mel-kp-card, .mel[data-w="xs"] .mel-kp-grid > .mel-kp-card { grid-column: span 12 !important; }
     /* 新一代官方器物（独立编辑纸感/墨感，单强调色，去重框，支持深浅模式） */
-.mel-kp-root { --ep-paper: #17272E; --ep-ink: #F2EDDC; --ep-quiet: #B7C6C4; --ep-spot: #FF9D72; --ep-line: rgba(242,237,220,.16); --ep-grid: rgba(242,237,220,.105); --ep-iso: rgba(242,237,220,.24); }
-.mel[data-theme="light"] .mel-kp-root, .mel.light .mel-kp-root, [data-theme="light"] .mel-kp-root { --ep-paper: #FAF8EF; --ep-ink: #202E36; --ep-quiet: #536063; --ep-spot: #B44123; --ep-line: rgba(32,46,54,.16); --ep-grid: rgba(32,46,54,.115); --ep-iso: rgba(32,46,54,.24); }
-@media (prefers-color-scheme: light) { .mel:not([data-theme="dark"]) .mel-kp-root { --ep-paper: #FAF8EF; --ep-ink: #202E36; --ep-quiet: #536063; --ep-spot: #B44123; --ep-line: rgba(32,46,54,.16); --ep-grid: rgba(32,46,54,.115); --ep-iso: rgba(32,46,54,.24); } }
-.mel-kp-card[data-editorial="1"] { background: var(--ep-paper); color: var(--ep-ink); border: 1px solid var(--ep-line); border-radius: 6px; box-shadow: none; padding: 22px 24px; container-type: inline-size; }
+.mel-kp-root { --ep-paper: #17272E; --ep-ink: #F2EDDC; --ep-quiet: #B7C6C4; --ep-spot: #FF9D72; --ep-jade: #80b29b; --ep-gold: #caa463; --ep-line: rgba(242,237,220,.16); --ep-grid: rgba(242,237,220,.105); --ep-iso: rgba(242,237,220,.24); }
+.mel[data-theme="light"] .mel-kp-root, .mel.light .mel-kp-root, [data-theme="light"] .mel-kp-root { --ep-paper: #FAF8EF; --ep-ink: #202E36; --ep-quiet: #536063; --ep-spot: #B44123; --ep-jade: #3c6957; --ep-gold: #8a682e; --ep-line: rgba(32,46,54,.16); --ep-grid: rgba(32,46,54,.115); --ep-iso: rgba(32,46,54,.24); }
+@media (prefers-color-scheme: light) { .mel:not([data-theme="dark"]) .mel-kp-root { --ep-paper: #FAF8EF; --ep-ink: #202E36; --ep-quiet: #536063; --ep-spot: #B44123; --ep-jade: #3c6957; --ep-gold: #8a682e; --ep-line: rgba(32,46,54,.16); --ep-grid: rgba(32,46,54,.115); --ep-iso: rgba(32,46,54,.24); } }
+.mel-kp-card[data-editorial="1"] { --kc: var(--ep-spot); background: var(--ep-paper); color: var(--ep-ink); border: 1px solid var(--ep-line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.09); padding: 22px 24px; container-type: inline-size; }
 .mel-kp-card[data-editorial="1"]:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--ep-spot) 45%, var(--ep-line)); }
 .mel-kp-card[data-editorial="1"] .mel-kp-kicker { color: var(--ep-spot); }
 .mel-kp-card[data-editorial="1"] .mel-kp-title { color: var(--ep-ink); font-family: var(--font-display, Georgia, serif); font-size: 20px; letter-spacing: -.01em; }
@@ -5956,8 +5973,80 @@ button.mel-adv-head {
 .mel-wx-note { margin-top: 10px; padding: 11px 13px; border-top: 1px solid var(--ep-line); }
 .mel-wx-note blockquote { margin: 4px 0; font-family: var(--font-display, Georgia, serif); font-size: 14.5px; color: var(--ep-ink); }
 .mel-wx-note p { margin: 2px 0 0; font-size: 12.8px; line-height: 1.56; color: var(--ep-quiet); }
-@container (max-width: 639px) { .mel-wx-labels { grid-template-columns: 1fr !important; } .mel-app-tracks { grid-template-columns: 1fr; } .mel-echo-pair { grid-template-columns: 1fr; } .mel-echo-seam { text-align: center; } }
-@media (prefers-reduced-motion: reduce) { .mel-dom-tile, .mel-cut-hole, .mel-app-track, .mel-cred-list li button { transition: none !important; } }
+.mel-pl-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.mel-pl-list { display: flex; flex-direction: column; gap: 7px; }
+.mel-pl-row { border: 1px solid var(--ep-line); border-radius: 8px; overflow: hidden; background: color-mix(in srgb, var(--ep-ink) 3%, var(--ep-paper)); }
+.mel-pl-row.open { border-color: color-mix(in srgb, var(--ep-spot) 48%, var(--ep-line)); }
+.mel-pl-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 0; background: transparent; color: var(--ep-ink); font: inherit; text-align: left; cursor: pointer; }
+.mel-pl-claim { font-size: 13.5px; font-weight: 600; min-width: 0; }
+.mel-pl-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.mel-pl-when { font-size: 11.5px; color: var(--ep-quiet); }
+.mel-pl-stamp { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; white-space: nowrap; }
+.mel-pl-stamp.is-done { color: var(--ep-jade); }
+.mel-pl-stamp.is-shift { color: var(--ep-gold); }
+.mel-pl-stamp.is-hold { color: var(--ep-quiet); }
+.mel-pl-stamp.is-open { color: var(--ep-spot); }
+.mel-pl-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px; border-top: 1px dashed var(--ep-line); }
+.mel-pl-q { padding: 8px 10px; border-radius: 6px; background: var(--ep-paper); border-left: 2.5px solid var(--ep-line); font-size: 12.5px; line-height: 1.5; color: var(--ep-ink); }
+.mel-pl-q.is-to { border-left-color: var(--ep-spot); }
+.mel-pl-q small { display: block; font-size: 11px; color: var(--ep-quiet); margin-bottom: 2px; }
+.mel-mx-wrap { overflow-x: auto; }
+.mel-mx-table { width: 100%; border-collapse: separate; border-spacing: 5px; font-size: 12.8px; }
+.mel-mx-table th { font-size: 12px; font-weight: 600; color: var(--ep-quiet); text-align: left; padding: 7px 9px; border-radius: 6px; background: color-mix(in srgb, var(--ep-ink) 5%, var(--ep-paper)); }
+.mel-mx-table th.is-rh { width: 96px; background: transparent; }
+.mel-mx-table th.is-picked { border: 1.5px solid var(--ep-spot); color: var(--ep-ink); }
+.mel-mx-table td { padding: 8px 9px; border-radius: 6px; border: 1px solid var(--ep-line); background: var(--ep-paper); color: var(--ep-ink); cursor: pointer; vertical-align: top; }
+.mel-mx-table td.is-picked { border-color: color-mix(in srgb, var(--ep-spot) 45%, var(--ep-line)); background: color-mix(in srgb, var(--ep-spot) 7%, var(--ep-paper)); }
+.mel-mx-table td.on { outline: 2px solid var(--ep-spot); outline-offset: -1px; }
+.mel-mx-stack { display: none; flex-direction: column; gap: 8px; }
+.mel-mx-scard { border: 1px solid var(--ep-line); border-radius: 8px; padding: 10px; background: color-mix(in srgb, var(--ep-ink) 3%, var(--ep-paper)); }
+.mel-mx-scard.is-picked { border-color: var(--ep-spot); }
+.mel-mx-scard h4 { margin: 0 0 6px; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; gap: 6px; color: var(--ep-ink); }
+.mel-mx-sitem { display: flex; flex-direction: column; width: 100%; text-align: left; font: inherit; font-size: 12.5px; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--ep-line); background: var(--ep-paper); color: var(--ep-ink); margin-bottom: 5px; cursor: pointer; }
+.mel-mx-sitem.on { border-color: var(--ep-spot); }
+.mel-mx-sitem small { font-size: 11px; color: var(--ep-quiet); }
+.mel-mx-insp { margin-top: 10px; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--ep-line); border-left: 3px solid var(--ep-spot); font-size: 12.8px; color: var(--ep-ink); background: color-mix(in srgb, var(--ep-ink) 3%, var(--ep-paper)); }
+.mel-mx-insp small { display: block; font-size: 11px; color: var(--ep-quiet); margin-bottom: 2px; }
+.mel-ev-grid, .mel-mn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.mel-ev-col { font-size: 11px; letter-spacing: .06em; color: var(--ep-quiet); font-weight: 600; margin-bottom: 6px; }
+.mel-ev-claim { padding: 9px 11px; border: 1px solid var(--ep-line); border-radius: 8px; margin-bottom: 7px; background: color-mix(in srgb, var(--ep-ink) 3%, var(--ep-paper)); }
+.mel-ev-claim p { margin: 0 0 5px; font-size: 13.5px; color: var(--ep-ink); }
+.mel-ev-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.mel-ev-cnt { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--ep-ink) 8%, transparent); color: var(--ep-quiet); }
+.mel-ev-ref { border: 1px solid color-mix(in srgb, var(--ep-spot) 45%, var(--ep-line)); background: color-mix(in srgb, var(--ep-spot) 10%, transparent); color: var(--ep-spot); font-size: 11px; font-weight: 700; border-radius: 5px; padding: 1px 6px; cursor: pointer; }
+.mel-ev-ref.on { background: var(--ep-spot); color: var(--ep-paper); }
+.mel-ev-srcs { display: flex; flex-direction: column; gap: 7px; max-height: 300px; overflow: auto; }
+.mel-ev-src { padding: 8px 10px; border: 1px solid var(--ep-line); border-radius: 8px; font-size: 12.5px; color: var(--ep-ink); background: var(--ep-paper); cursor: pointer; }
+.mel-ev-src.on { border-color: var(--ep-spot); background: color-mix(in srgb, var(--ep-spot) 10%, var(--ep-paper)); }
+.mel-ev-src small { display: flex; gap: 6px; font-size: 11px; color: var(--ep-quiet); margin-bottom: 2px; }
+.mel-cd-grid { display: grid; grid-template-columns: 240px 1fr; gap: 16px; align-items: center; }
+.mel-cd-svg { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto; }
+.mel-cd-slice { fill: var(--ep-spot); cursor: pointer; transition: opacity 150ms ease; }
+.mel-cd-panel { padding: 12px 14px; border: 1px solid var(--ep-line); border-radius: 8px; background: color-mix(in srgb, var(--ep-ink) 3%, var(--ep-paper)); }
+.mel-cd-panel h4 { margin: 0 0 3px; font-size: 19px; font-family: var(--font-display, Georgia, serif); color: var(--ep-ink); }
+.mel-cd-cnt { font-size: 12px; color: var(--ep-spot); font-weight: 600; margin-bottom: 7px; }
+.mel-pal-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12px; color: var(--ep-quiet); }
+.mel-pal-bar input[type="range"] { flex: 1; min-width: 140px; accent-color: var(--ep-spot); }
+.mel-pal-stage { position: relative; padding: 10px 4px 12px; }
+.mel-pal-ghost { position: absolute; inset: 12px 8px 8px; border-radius: 8px; border: 1px solid var(--ep-line); background: color-mix(in srgb, var(--ep-ink) 4%, var(--ep-paper)); pointer-events: none; }
+.mel-pal-ghost.g1 { transform: rotate(-1.3deg) translate(-2px, 2px); opacity: .7; }
+.mel-pal-ghost.g2 { transform: rotate(1.1deg) translate(2px, 4px); opacity: .5; }
+.mel-pal-sheet { position: relative; z-index: 1; padding: 13px 15px; border-radius: 8px; border: 1px solid var(--ep-line); background: var(--ep-paper); }
+.mel-pal-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--ep-quiet); margin-bottom: 5px; }
+.mel-pal-text { margin: 0; font-family: var(--font-display, Georgia, serif); font-size: 15.5px; line-height: 1.72; color: var(--ep-ink); }
+.mel-pal-del { text-decoration: line-through; color: var(--ep-quiet); background: color-mix(in srgb, var(--ep-ink) 8%, transparent); padding: 0 2px; border-radius: 3px; }
+.mel-pal-ins { color: var(--ep-spot); background: color-mix(in srgb, var(--ep-spot) 13%, transparent); border-bottom: 1.5px solid var(--ep-spot); padding: 0 2px; border-radius: 3px; }
+.mel-pal-all { display: flex; flex-direction: column; gap: 8px; }
+.mel-mn-text { padding: 13px 15px; border: 1px solid var(--ep-line); border-radius: 8px; background: color-mix(in srgb, var(--ep-ink) 3%, var(--ep-paper)); font-family: var(--font-display, Georgia, serif); font-size: 14.5px; line-height: 1.85; color: var(--ep-ink); }
+.mel-mn-span { border-bottom: 1.5px dashed color-mix(in srgb, var(--ep-spot) 60%, transparent); cursor: pointer; padding: 0 2px; border-radius: 3px; }
+.mel-mn-span.on { background: color-mix(in srgb, var(--ep-spot) 14%, transparent); border-bottom: 2px solid var(--ep-spot); }
+.mel-mn-notes { display: flex; flex-direction: column; gap: 7px; }
+.mel-mn-note { padding: 9px 11px; border: 1px solid var(--ep-line); border-left: 3px solid var(--ep-line); border-radius: 8px; background: var(--ep-paper); font-size: 12.5px; color: var(--ep-ink); cursor: pointer; }
+.mel-mn-note.on { border-color: color-mix(in srgb, var(--ep-spot) 45%, var(--ep-line)); border-left-color: var(--ep-spot); background: color-mix(in srgb, var(--ep-spot) 8%, var(--ep-paper)); }
+.mel-mn-note b { display: block; font-size: 11px; color: var(--ep-spot); margin-bottom: 2px; }
+.mel-mn-alt { margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--ep-line); color: var(--ep-quiet); font-size: 12px; }
+@container (max-width: 639px) { .mel-wx-labels { grid-template-columns: 1fr !important; } .mel-app-tracks { grid-template-columns: 1fr; } .mel-echo-pair { grid-template-columns: 1fr; } .mel-echo-seam { text-align: center; } .mel-pl-detail, .mel-ev-grid, .mel-mn-grid, .mel-cd-grid { grid-template-columns: 1fr; } .mel-mx-wrap { display: none; } .mel-mx-stack { display: flex; } .mel-pl-when { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mel-dom-tile, .mel-cut-hole, .mel-app-track, .mel-cred-list li button, .mel-kp-card, .mel-kp-card::after { transition: none !important; } .mel-kp-card:hover::after { opacity: 0 !important; } }
 @media (max-width: 820px) {
   .mel-kp-taste-grid { grid-template-columns: 1fr; }
   .mel-kp-masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -12611,6 +12700,64 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         const stations = (Array.isArray(raw.stations) ? raw.stations : []).map(st => st && typeof st === 'object' && cl(st.label || '') && cl(st.note || '') ? { kind: wKinds.has(String(st.kind || '').toLowerCase()) ? String(st.kind).toLowerCase() : 'low', ...(cl(st.time || '') ? { time: cl(st.time).slice(0, 24) } : {}), label: cl(st.label).slice(0, 42), ...(cl(st.quote || '') ? { quote: cl(st.quote).slice(0, 160) } : {}), note: cl(st.note).slice(0, 180), ...(st.pending ? { pending: true } : {}) } : null).filter(Boolean).slice(0, 5)
         return forecast && stations.length >= 3 ? { type: 'weatherMap', ...base, forecast, stations } : noteFb(forecast || stations.map(s => `${s.label}：${s.note}`).join('；'))
       }
+      if (kind === 'promiseledger' || kind === 'promise_ledger' || kind === 'ledger') {
+        const vs = new Set(['done', 'shift', 'hold', 'open'])
+        const items = (Array.isArray(raw.items) ? raw.items : []).map((it, idx) => {
+          if (!it || typeof it !== 'object') return null
+          const claim = cl(it.claim || it.label || it.text || '').slice(0, 60)
+          const status = vs.has(String(it.status || '').toLowerCase()) ? String(it.status).toLowerCase() : 'open'
+          const fromWhen = cl(it.fromWhen || it.from?.when || '').slice(0, 24), fromText = cl(it.fromText || it.from?.text || '').slice(0, 150)
+          const toWhen = cl(it.toWhen || it.to?.when || '').slice(0, 24), toText = cl(it.toText || it.to?.text || '').slice(0, 150)
+          const pending = Boolean(it.pending) || (status === 'open' && !toText)
+          return claim ? { id: idx + 1, claim, status, ...(fromWhen ? { fromWhen } : {}), ...(fromText ? { fromText } : {}), ...(toWhen ? { toWhen } : {}), ...(toText ? { toText } : {}), ...(pending ? { pending: true } : {}) } : null
+        }).filter(Boolean).slice(0, 8)
+        if (items.length >= 3) return { type: 'promiseLedger', ...base, items }
+        return items.length ? { type: 'echo', ...base, fromWhen: items[0].fromWhen || '', fromText: items[0].fromText || items[0].claim, toWhen: items[0].toWhen || '', toText: items[0].toText || '', ...(items[0].pending ? { pending: true } : {}) } : noteFb('')
+      }
+      if (kind === 'decisionmatrix' || kind === 'decision_matrix' || kind === 'matrix') {
+        const options = (Array.isArray(raw.options) ? raw.options : []).map(o => cl(typeof o === 'string' ? o : (o?.label || o?.name || '')).slice(0, 28)).filter(Boolean).slice(0, 4)
+        const rows = (Array.isArray(raw.rows) ? raw.rows : []).map(r => cl(typeof r === 'string' ? r : (r?.label || r?.name || '')).slice(0, 24)).filter(Boolean).slice(0, 5)
+        const rc = Array.isArray(raw.cells) ? raw.cells : []
+        const cells = rows.map((_, ri) => options.map((__, ci) => {
+          const cell = Array.isArray(rc[ri]) ? rc[ri][ci] : null
+          if (!cell) return { text: '', pending: true }
+          if (typeof cell === 'string') return { text: cl(cell).slice(0, 44) }
+          const text = cl(cell.text || cell.value || '').slice(0, 44), quote = cl(cell.quote || '').slice(0, 140), when = cl(cell.when || '').slice(0, 24)
+          return { text, ...(quote ? { quote } : {}), ...(when ? { when } : {}), ...(cell.pending || !text ? { pending: true } : {}) }
+        }))
+        const picked = Number.isInteger(raw.picked) && raw.picked >= 0 && raw.picked < options.length ? raw.picked : null
+        return options.length >= 2 && rows.length >= 2 ? { type: 'decisionMatrix', ...base, options, rows, cells, ...(picked !== null ? { picked } : {}) } : noteFb(options.join(' / '))
+      }
+      if (kind === 'evidenceindex' || kind === 'evidence_index' || kind === 'evidence') {
+        const sources = (Array.isArray(raw.sources) ? raw.sources : []).map((s, idx) => {
+          if (!s || typeof s !== 'object') return null
+          const quote = cl(s.quote || s.text || '').slice(0, 140), when = cl(s.when || '').slice(0, 24), speaker = String(s.speaker || 'you').toLowerCase() === 'ai' ? 'ai' : 'you'
+          const id = Number.isFinite(Number(s.id)) && Number(s.id) > 0 ? Number(s.id) : idx + 1
+          return quote ? { id, when, speaker, quote } : null
+        }).filter(Boolean).slice(0, 12)
+        const validIds = new Set(sources.map(s => s.id))
+        const claims = (Array.isArray(raw.claims) ? raw.claims : []).map(x => {
+          if (!x || typeof x !== 'object') return null
+          const text = cl(x.text || x.claim || '').slice(0, 60), refs = (Array.isArray(x.refs) ? x.refs : []).map(Number).filter(id => validIds.has(id)).slice(0, 3)
+          return text && refs.length ? { text, refs } : null
+        }).filter(Boolean).slice(0, 8)
+        return claims.length >= 2 && sources.length >= 2 ? { type: 'evidenceIndex', ...base, claims, sources } : noteFb(claims.map(x => x.text).join('；'))
+      }
+      if (kind === 'circadiandial' || kind === 'circadian_dial' || kind === 'dial') {
+        const rh = Array.isArray(raw.hours) ? raw.hours : (Array.isArray(raw.hours_24) ? raw.hours_24 : [])
+        const hours = Array.from({ length: 24 }, (_, hr) => { const v = rh[hr]; const n = typeof v === 'object' && v !== null ? Number(v.count ?? v.you ?? 0) : Number(v || 0); return Number.isFinite(n) && n > 0 ? Math.min(9999, Math.round(n)) : 0 })
+        const spots = (Array.isArray(raw.spots) ? raw.spots : []).map(sp => sp && typeof sp === 'object' && (cl(sp.label || '') || cl(sp.quote || '')) ? { hour: Math.max(0, Math.min(23, Math.floor(Number(sp.hour ?? 0)))), label: cl(sp.label || '').slice(0, 40), ...(cl(sp.quote || '') ? { quote: cl(sp.quote).slice(0, 160) } : {}), ...(cl(sp.note || '') ? { note: cl(sp.note).slice(0, 180) } : {}) } : null).filter(Boolean).slice(0, 4)
+        return hours.reduce((a, b) => a + b, 0) >= 10 ? { type: 'circadianDial', ...base, hours, spots } : noteFb(spots.map(s => `${s.hour}:00 ${s.label}`).join('；'))
+      }
+      if (kind === 'palimpsest' || kind === 'rewrite') {
+        const layers = (Array.isArray(raw.layers) ? raw.layers : []).map(l => l && typeof l === 'object' && cl(l.text || l.quote || '') ? { ...(cl(l.when || '') ? { when: cl(l.when).slice(0, 28) } : {}), text: cl(l.text || l.quote).slice(0, 180) } : null).filter(Boolean).slice(0, 5)
+        return layers.length >= 2 ? { type: 'palimpsest', ...base, layers } : noteFb(layers[0]?.text || '')
+      }
+      if (kind === 'marginnotes' || kind === 'margin_notes' || kind === 'marginalia') {
+        const text = cl(raw.text || raw.quote || '').slice(0, 320)
+        const notes = (Array.isArray(raw.notes) ? raw.notes : []).map((n, idx) => n && typeof n === 'object' && cl(n.span || n.anchor || '') && cl(n.text || n.note || '') ? { id: idx + 1, span: cl(n.span || n.anchor).slice(0, 80), ...(cl(n.tag || '') ? { tag: cl(n.tag).slice(0, 20) } : {}), text: cl(n.text || n.note).slice(0, 140), ...(cl(n.alt || '') ? { alt: cl(n.alt).slice(0, 120) } : {}) } : null).filter(Boolean).slice(0, 5)
+        return text && notes.length ? { type: 'marginNotes', ...base, text, notes } : noteFb(text)
+      }
       if (kind === 'customdiagram' || kind === 'custom_diagram' || kind === 'svg') {
         const safeSvg = sanitizeCustomSvgClient(raw.svg || '')
         const caption = cl(raw.caption || raw.text || '').slice(0, 260)
@@ -12620,11 +12767,11 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
     }
     function kpCardTextClient(c) {
       if (!c) return ''
-      return [c.kicker, c.title, c.text, c.note, c.center, c.caption, c.forecast, c.kept, c.allergen, c.userLine, c.aiLine, c.word, c.fromText, c.toText, c.front?.text, c.back?.text, ...(c.items || []).map(x => typeof x === 'string' ? x : [x.when, x.label, x.name, x.note, x.text].filter(Boolean).join(' ')), ...(c.rows || []).map(r => r.role + ' ' + r.name), ...(c.senses || []).map(s => s.context + ' ' + s.meaning), ...(c.stations || []).map(s => s.label + ' ' + s.note), ...(c.nodes || []).map(n => [n.label, n.sub, n.detail].filter(Boolean).join(' ')), ...(c.edges || []).map(e => e.label || ''), ...(c.marks || []).map(m => m.label + ' ' + m.detail), ...(c.active || []).map(a => a.label + ' ' + a.detail)].filter(Boolean).join(' ')
+      return [c.kicker, c.title, c.text, c.note, c.center, c.caption, c.forecast, c.kept, c.allergen, c.userLine, c.aiLine, c.word, c.fromText, c.toText, c.front?.text, c.back?.text, ...(c.items || []).map(x => typeof x === 'string' ? x : [x.when, x.label, x.name, x.note, x.text, x.claim, x.fromText, x.toText].filter(Boolean).join(' ')), ...(c.options || []), ...(c.rows || []).map(r => typeof r === 'string' ? r : (r.role + ' ' + r.name)), ...(c.claims || []).map(x => x.text), ...(c.sources || []).map(s => s.quote), ...(c.spots || []).map(s => s.label + ' ' + (s.quote || '')), ...(c.layers || []).map(l => l.text), ...(c.notes || []).map(n => n.span + ' ' + n.text), ...(c.senses || []).map(s => s.context + ' ' + s.meaning), ...(c.stations || []).map(s => s.label + ' ' + s.note), ...(c.nodes || []).map(n => [n.label, n.sub, n.detail].filter(Boolean).join(' ')), ...(c.edges || []).map(e => e.label || ''), ...(c.marks || []).map(m => m.label + ' ' + m.detail), ...(c.active || []).map(a => a.label + ' ' + a.detail)].filter(Boolean).join(' ')
     }
     function kpCardCatClient(c) {
-      if (['mindmap', 'flow', 'modeMeter', 'miniMock', 'spectrum', 'dotMatrix', 'splitBar', 'timeline', 'customDiagram', 'weatherMap', 'domino', 'volvelle', 'ingredients', 'applause'].includes(c?.type)) return 'visual'
-      if (['stamp', 'flipCard', 'erasurePoem', 'credits', 'echo'].includes(c?.type)) return 'quote'
+      if (['mindmap', 'flow', 'modeMeter', 'miniMock', 'spectrum', 'dotMatrix', 'splitBar', 'timeline', 'customDiagram', 'weatherMap', 'domino', 'volvelle', 'ingredients', 'applause', 'circadianDial', 'decisionMatrix', 'promiseLedger'].includes(c?.type)) return 'visual'
+      if (['stamp', 'flipCard', 'erasurePoem', 'credits', 'echo', 'palimpsest', 'marginNotes', 'evidenceIndex'].includes(c?.type)) return 'quote'
       return 'sharp'
     }
     function collectUnknownFreeText(obj, out = [], depth = 0) {
@@ -12809,15 +12956,35 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       return h('article', { key, className: `pc-kp-card${c.type === 'stamp' ? ' pc-kp-stamp' : ''}` }, ...kids)
     }
     const ARTIFACT_LABELS_CLIENT = {
-      zh: { pending: '未见下文', allergen: '致敏原提示', main: '主料', sub: '辅料', dash: '佐料', trace: '一撮', dropped: '被否掉的', kept: '留下来的', punch: '跳出选项', solo: 'SOLO 去附和', echo: '复述/附和', fresh: '独立增量', defence: '替它辩一句', you: '你说', ai: 'AI 说', play: '依次点亮', reset: '重看', push: '推一下', stand: '扶起来', misread: 'AI 曾误解为', from: '当初', to: '后来', poemSrc: '摘编自公开原话', poemOrig: '看原句', poemOnly: '只看诗', high: '高压', low: '低压', front: '冷锋', rain: '雨区', clear: '转晴' },
-      en: { pending: 'No record after', allergen: 'Allergen note', main: 'Base', sub: 'Secondary', dash: 'Pinch', trace: 'Trace', dropped: 'Dropped', kept: 'Kept', punch: 'Step outside', solo: 'SOLO', echo: 'Echo', fresh: 'New signal', defence: 'In its defence', you: 'You said', ai: 'AI said', play: 'Spotlight', reset: 'Reset', push: 'Push', stand: 'Stand up', misread: 'AI misread as', from: 'Earlier', to: 'Later', poemSrc: 'From public quotes', poemOrig: 'Originals', poemOnly: 'Poem only', high: 'High', low: 'Low', front: 'Front', rain: 'Rain', clear: 'Clearing' },
-      ja: { pending: 'その後の記録なし', allergen: 'アレルゲン注意', main: '主原料', sub: '副原料', dash: 'ひとつまみ', trace: '微量', dropped: '見送り', kept: '採用', punch: '枠の外へ', solo: 'SOLO', echo: '繰り返し', fresh: '独自の視点', defence: '別の見方', you: 'あなた', ai: 'AI', play: '順に点灯', reset: '戻す', push: '倒す', stand: '立て直す', misread: 'AIの誤解', from: '以前', to: 'その後', poemSrc: '公開引用から抜粋', poemOrig: '元文を見る', poemOnly: '詩だけ', high: '高気圧', low: '低気圧', front: '寒冷前線', rain: '雨域', clear: '晴れ間' },
-      ko: { pending: '이후 기록 없음', allergen: '알레르기 주의', main: '주원료', sub: '부원료', dash: '약간', trace: '소량', dropped: '제외됨', kept: '남김', punch: '틀 밖으로', solo: 'SOLO', echo: '반복', fresh: '독립 판단', defence: '변론 한마디', you: '당신', ai: 'AI', play: '순서대로 보기', reset: '초기화', push: '밀기', stand: '세우기', misread: 'AI의 오해', from: '이전', to: '이후', poemSrc: '공개 원문 발췌', poemOrig: '원문 보기', poemOnly: '시만 보기', high: '고기압', low: '저기압', front: '한랭전선', rain: '비 구역', clear: '맑아짐' },
-      es: { pending: 'Sin registro posterior', allergen: 'Alérgenos', main: 'Base', sub: 'Secundario', dash: 'Toque', trace: 'Traza', dropped: 'Descartado', kept: 'Se queda', punch: 'Fuera de marco', solo: 'SOLO', echo: 'Eco', fresh: 'Aporte propio', defence: 'En su defensa', you: 'Dijiste', ai: 'IA dijo', play: 'Iluminar', reset: 'Reiniciar', push: 'Empujar', stand: 'Levantar', misread: 'IA entendió', from: 'Antes', to: 'Después', poemSrc: 'Citas públicas', poemOrig: 'Originales', poemOnly: 'Solo poema', high: 'Alta', low: 'Baja', front: 'Frente', rain: 'Lluvia', clear: 'Despeja' },
-      fr: { pending: 'Pas de suite enregistrée', allergen: 'Allergènes', main: 'Base', sub: 'Secondaire', dash: 'Pincée', trace: 'Trace', dropped: 'Écarté', kept: 'Gardé', punch: 'Hors cadre', solo: 'SOLO', echo: 'Écho', fresh: 'Apport neuf', defence: 'À décharge', you: 'Vous', ai: 'IA', play: 'Éclairer', reset: 'Réinitialiser', push: 'Pousser', stand: 'Relever', misread: 'IA a cru', from: 'Avant', to: 'Ensuite', poemSrc: 'Citations publiques', poemOrig: 'Originaux', poemOnly: 'Poème seul', high: 'Anticyclone', low: 'Dépression', front: 'Front', rain: 'Pluie', clear: 'Éclaircie' },
-      de: { pending: 'Keine Fortsetzung', allergen: 'Allergene', main: 'Hauptteil', sub: 'Nebenanteil', dash: 'Prise', trace: 'Spur', dropped: 'Verworfen', kept: 'Behalten', punch: 'Außerhalb', solo: 'SOLO', echo: 'Echo', fresh: 'Eigener Beitrag', defence: 'Gegenlesart', you: 'Du', ai: 'KI', play: 'Beleuchten', reset: 'Zurück', push: 'Anstoßen', stand: 'Aufstellen', misread: 'KI las es als', from: 'Vorher', to: 'Später', poemSrc: 'Aus Zitaten', poemOrig: 'Originale', poemOnly: 'Nur Gedicht', high: 'Hoch', low: 'Tief', front: 'Front', rain: 'Regen', clear: 'Aufklarung' },
-      ru: { pending: 'Дальше записей нет', allergen: 'Аллергены', main: 'Основа', sub: 'Доп.', dash: 'Щепотка', trace: 'След', dropped: 'Отброшено', kept: 'Оставлено', punch: 'Вне вариантов', solo: 'SOLO', echo: 'Эхо', fresh: 'Своя мысль', defence: 'В защиту', you: 'Вы', ai: 'ИИ', play: 'Подсветить', reset: 'Сброс', push: 'Толкнуть', stand: 'Поставить', misread: 'ИИ понял как', from: 'Раньше', to: 'Позже', poemSrc: 'Из цитат', poemOrig: 'Оригиналы', poemOnly: 'Только стих', high: 'Антициклон', low: 'Циклон', front: 'Фронт', rain: 'Дождь', clear: 'Прояснение' },
-      pt: { pending: 'Sem registro posterior', allergen: 'Alérgenos', main: 'Base', sub: 'Secundário', dash: 'Pitada', trace: 'Traço', dropped: 'Descartado', kept: 'Mantido', punch: 'Fora das opções', solo: 'SOLO', echo: 'Eco', fresh: 'Novo sinal', defence: 'Em defesa', you: 'Você', ai: 'IA', play: 'Destacar', reset: 'Reiniciar', push: 'Empurrar', stand: 'Erguer', misread: 'IA entendeu', from: 'Antes', to: 'Depois', poemSrc: 'Citações públicas', poemOrig: 'Originais', poemOnly: 'Só poema', high: 'Alta', low: 'Baixa', front: 'Frente', rain: 'Chuva', clear: 'Melhora' },
+      zh: { pending: '未见下文', allergen: '致敏原提示', main: '主料', sub: '辅料', dash: '佐料', trace: '一撮', dropped: '被否掉的', kept: '留下来的', punch: '跳出选项', solo: 'SOLO 去附和', echo: '复述/附和', fresh: '独立增量', defence: '替它辩一句', you: '你说', ai: 'AI 说', play: '依次点亮', reset: '重看', push: '推一下', stand: '扶起来', misread: 'AI 曾误解为', from: '当初', to: '后来', poemSrc: '摘编自公开原话', poemOrig: '看原句', poemOnly: '只看诗', high: '高压', low: '低压', front: '冷锋', rain: '雨区', clear: '转晴', plAll: '全部', plDone: '已兑现', plShift: '改了口', plHold: '先搁着', plOpen: '未见下文', mxDim: '维度', mxPicked: '你拍的板', mxEmpty: '未发生 / 未见下文', evClaims: '核心观察', evSources: '可核对出处', evOne: '1 处出处', evMulti: '{n} 处互证', cdUnit: '次发起', cdNote: '仅呈现使用时间线索，不做健康推断。', cdNoQuote: '该时段暂无摘录原话', palVer: '版本', palBase: '初版', palDiff: '相对上一版', palExpand: '全部展开', palFold: '逐版叠看', mnAlt: '另一种读法' },
+      en: { pending: 'No record after', allergen: 'Allergen note', main: 'Base', sub: 'Secondary', dash: 'Pinch', trace: 'Trace', dropped: 'Dropped', kept: 'Kept', punch: 'Step outside', solo: 'SOLO', echo: 'Echo', fresh: 'New signal', defence: 'In its defence', you: 'You said', ai: 'AI said', play: 'Spotlight', reset: 'Reset', push: 'Push', stand: 'Stand up', misread: 'AI misread as', from: 'Earlier', to: 'Later', poemSrc: 'From public quotes', poemOrig: 'Originals', poemOnly: 'Poem only', high: 'High', low: 'Low', front: 'Front', rain: 'Rain', clear: 'Clearing', plAll: 'All', plDone: 'Done', plShift: 'Shifted', plHold: 'On hold', plOpen: 'No follow-up', mxDim: 'Factor', mxPicked: 'Picked', mxEmpty: 'None recorded', evClaims: 'Observations', evSources: 'Verifiable sources', evOne: '1 source', evMulti: '{n} sources', cdUnit: 'starts', cdNote: 'Time-pattern clue only, not a health claim.', cdNoQuote: 'No quote for this hour', palVer: 'Draft', palBase: 'Initial', palDiff: 'vs. previous', palExpand: 'Show all', palFold: 'Layer view', mnAlt: 'Another reading' },
+      ja: { pending: 'その後の記録なし', allergen: 'アレルゲン注意', main: '主原料', sub: '副原料', dash: 'ひとつまみ', trace: '微量', dropped: '見送り', kept: '採用', punch: '枠の外へ', solo: 'SOLO', echo: '繰り返し', fresh: '独自の視点', defence: '別の見方', you: 'あなた', ai: 'AI', play: '順に点灯', reset: '戻す', push: '倒す', stand: '立て直す', misread: 'AIの誤解', from: '以前', to: 'その後', poemSrc: '公開引用から抜粋', poemOrig: '元文を見る', poemOnly: '詩だけ', high: '高気圧', low: '低気圧', front: '寒冷前線', rain: '雨域', clear: '晴れ間', plAll: 'すべて', plDone: '達成', plShift: '変更', plHold: '保留', plOpen: '続報なし', mxDim: '軸', mxPicked: '選択', mxEmpty: '記録なし', evClaims: '観察', evSources: '確認できる出典', evOne: '出典 1 件', evMulti: '出典 {n} 件', cdUnit: '回開始', cdNote: '時間帯の手がかりであり、健康判断ではありません。', cdNoQuote: 'この時間帯の引用はありません', palVer: '版', palBase: '初版', palDiff: '前版との差', palExpand: 'すべて展開', palFold: '重ねて見る', mnAlt: '別の読み方' },
+      ko: { pending: '이후 기록 없음', allergen: '알레르기 주의', main: '주원료', sub: '부원료', dash: '약간', trace: '소량', dropped: '제외됨', kept: '남김', punch: '틀 밖으로', solo: 'SOLO', echo: '반복', fresh: '독립 판단', defence: '변론 한마디', you: '당신', ai: 'AI', play: '순서대로 보기', reset: '초기화', push: '밀기', stand: '세우기', misread: 'AI의 오해', from: '이전', to: '이후', poemSrc: '공개 원문 발췌', poemOrig: '원문 보기', poemOnly: '시만 보기', high: '고기압', low: '저기압', front: '한랭전선', rain: '비 구역', clear: '맑아짐', plAll: '전체', plDone: '이행됨', plShift: '변경됨', plHold: '보류', plOpen: '후속 없음', mxDim: '기준', mxPicked: '선택됨', mxEmpty: '기록 없음', evClaims: '관찰', evSources: '확인 가능한 출처', evOne: '출처 1건', evMulti: '출처 {n}건', cdUnit: '회 시작', cdNote: '시간대 단서일 뿐 건강 판단이 아닙니다.', cdNoQuote: '이 시간대의 인용문이 없습니다', palVer: '판', palBase: '초판', palDiff: '이전 판 대비', palExpand: '모두 펼치기', palFold: '겹쳐 보기', mnAlt: '다른 해석' },
+      es: { pending: 'Sin registro posterior', allergen: 'Alérgenos', main: 'Base', sub: 'Secundario', dash: 'Toque', trace: 'Traza', dropped: 'Descartado', kept: 'Se queda', punch: 'Fuera de marco', solo: 'SOLO', echo: 'Eco', fresh: 'Aporte propio', defence: 'En su defensa', you: 'Dijiste', ai: 'IA dijo', play: 'Iluminar', reset: 'Reiniciar', push: 'Empujar', stand: 'Levantar', misread: 'IA entendió', from: 'Antes', to: 'Después', poemSrc: 'Citas públicas', poemOrig: 'Originales', poemOnly: 'Solo poema', high: 'Alta', low: 'Baja', front: 'Frente', rain: 'Lluvia', clear: 'Despeja', plAll: 'Todo', plDone: 'Cumplido', plShift: 'Cambiado', plHold: 'En pausa', plOpen: 'Sin seguimiento', mxDim: 'Criterio', mxPicked: 'Elegido', mxEmpty: 'Sin registro', evClaims: 'Observaciones', evSources: 'Fuentes verificables', evOne: '1 fuente', evMulti: '{n} fuentes', cdUnit: 'inicios', cdNote: 'Solo pista horaria; no es una lectura de salud.', cdNoQuote: 'Sin cita para esta hora', palVer: 'Versión', palBase: 'Inicial', palDiff: 'vs. anterior', palExpand: 'Ver todo', palFold: 'Por capas', mnAlt: 'Otra lectura' },
+      fr: { pending: 'Pas de suite enregistrée', allergen: 'Allergènes', main: 'Base', sub: 'Secondaire', dash: 'Pincée', trace: 'Trace', dropped: 'Écarté', kept: 'Gardé', punch: 'Hors cadre', solo: 'SOLO', echo: 'Écho', fresh: 'Apport neuf', defence: 'À décharge', you: 'Vous', ai: 'IA', play: 'Éclairer', reset: 'Réinitialiser', push: 'Pousser', stand: 'Relever', misread: 'IA a cru', from: 'Avant', to: 'Ensuite', poemSrc: 'Citations publiques', poemOrig: 'Originaux', poemOnly: 'Poème seul', high: 'Anticyclone', low: 'Dépression', front: 'Front', rain: 'Pluie', clear: 'Éclaircie', plAll: 'Tout', plDone: 'Tenu', plShift: 'Modifié', plHold: 'En pause', plOpen: 'Sans suite', mxDim: 'Critère', mxPicked: 'Retenu', mxEmpty: 'Non enregistré', evClaims: 'Observations', evSources: 'Sources vérifiables', evOne: '1 source', evMulti: '{n} sources', cdUnit: 'départs', cdNote: 'Repère horaire uniquement, sans avis de santé.', cdNoQuote: 'Pas de citation à cette heure', palVer: 'Version', palBase: 'Initiale', palDiff: 'vs. précédente', palExpand: 'Tout déplier', palFold: 'En couches', mnAlt: 'Autre lecture' },
+      de: { pending: 'Keine Fortsetzung', allergen: 'Allergene', main: 'Hauptteil', sub: 'Nebenanteil', dash: 'Prise', trace: 'Spur', dropped: 'Verworfen', kept: 'Behalten', punch: 'Außerhalb', solo: 'SOLO', echo: 'Echo', fresh: 'Eigener Beitrag', defence: 'Gegenlesart', you: 'Du', ai: 'KI', play: 'Beleuchten', reset: 'Zurück', push: 'Anstoßen', stand: 'Aufstellen', misread: 'KI las es als', from: 'Vorher', to: 'Später', poemSrc: 'Aus Zitaten', poemOrig: 'Originale', poemOnly: 'Nur Gedicht', high: 'Hoch', low: 'Tief', front: 'Front', rain: 'Regen', clear: 'Aufklarung', plAll: 'Alle', plDone: 'Erledigt', plShift: 'Geändert', plHold: 'Pausiert', plOpen: 'Offen', mxDim: 'Kriterium', mxPicked: 'Gewählt', mxEmpty: 'Nicht erfasst', evClaims: 'Beobachtungen', evSources: 'Prüfbare Quellen', evOne: '1 Quelle', evMulti: '{n} Quellen', cdUnit: 'Starts', cdNote: 'Nur Zeithinweis, keine Gesundheitsaussage.', cdNoQuote: 'Kein Zitat für diese Stunde', palVer: 'Fassung', palBase: 'Erstfassung', palDiff: 'vs. vorher', palExpand: 'Alle zeigen', palFold: 'Überlagert', mnAlt: 'Andere Lesart' },
+      ru: { pending: 'Дальше записей нет', allergen: 'Аллергены', main: 'Основа', sub: 'Доп.', dash: 'Щепотка', trace: 'След', dropped: 'Отброшено', kept: 'Оставлено', punch: 'Вне вариантов', solo: 'SOLO', echo: 'Эхо', fresh: 'Своя мысль', defence: 'В защиту', you: 'Вы', ai: 'ИИ', play: 'Подсветить', reset: 'Сброс', push: 'Толкнуть', stand: 'Поставить', misread: 'ИИ понял как', from: 'Раньше', to: 'Позже', poemSrc: 'Из цитат', poemOrig: 'Оригиналы', poemOnly: 'Только стих', high: 'Антициклон', low: 'Циклон', front: 'Фронт', rain: 'Дождь', clear: 'Прояснение', plAll: 'Все', plDone: 'Выполнено', plShift: 'Изменено', plHold: 'На паузе', plOpen: 'Без продолжения', mxDim: 'Критерий', mxPicked: 'Выбрано', mxEmpty: 'Нет записи', evClaims: 'Наблюдения', evSources: 'Проверяемые источники', evOne: '1 источник', evMulti: 'Источников: {n}', cdUnit: 'запусков', cdNote: 'Только подсказка по времени, не оценка здоровья.', cdNoQuote: 'Нет цитаты для этого часа', palVer: 'Версия', palBase: 'Черновик', palDiff: 'к прошлой', palExpand: 'Показать все', palFold: 'Слоями', mnAlt: 'Иное прочтение' },
+      pt: { pending: 'Sem registro posterior', allergen: 'Alérgenos', main: 'Base', sub: 'Secundário', dash: 'Pitada', trace: 'Traço', dropped: 'Descartado', kept: 'Mantido', punch: 'Fora das opções', solo: 'SOLO', echo: 'Eco', fresh: 'Novo sinal', defence: 'Em defesa', you: 'Você', ai: 'IA', play: 'Destacar', reset: 'Reiniciar', push: 'Empurrar', stand: 'Erguer', misread: 'IA entendeu', from: 'Antes', to: 'Depois', poemSrc: 'Citações públicas', poemOrig: 'Originais', poemOnly: 'Só poema', high: 'Alta', low: 'Baixa', front: 'Frente', rain: 'Chuva', clear: 'Melhora', plAll: 'Tudo', plDone: 'Feito', plShift: 'Mudou', plHold: 'Em espera', plOpen: 'Sem retorno', mxDim: 'Critério', mxPicked: 'Escolhido', mxEmpty: 'Sem registro', evClaims: 'Observações', evSources: 'Fontes verificáveis', evOne: '1 fonte', evMulti: '{n} fontes', cdUnit: 'inícios', cdNote: 'Apenas pista de horário, não inferência de saúde.', cdNoQuote: 'Sem citação para esta hora', palVer: 'Versão', palBase: 'Inicial', palDiff: 'vs. anterior', palExpand: 'Expandir', palFold: 'Em camadas', mnAlt: 'Outra leitura' },
+    }
+    function diffTextClient(aStr, bStr) {
+      const a = Array.from(String(aStr || '')), b = Array.from(String(bStr || ''))
+      const m = a.length, n = b.length
+      const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1))
+      for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1])
+      const raw = []; let i = 0, j = 0
+      while (i < m || j < n) {
+        if (i < m && j < n && a[i] === b[j]) { raw.push(['eq', a[i++]]); j++ }
+        else if (j < n && (i === m || dp[i][j + 1] >= dp[i + 1][j])) raw.push(['ins', b[j++]])
+        else raw.push(['del', a[i++]])
+      }
+      const out = []
+      for (const [op, ch] of raw) { if (out.length && out[out.length - 1][0] === op) out[out.length - 1][1] += ch; else out.push([op, ch]) }
+      return out
+    }
+    function kpCardGlow(e) {
+      const r = e.currentTarget.getBoundingClientRect()
+      e.currentTarget.style.setProperty('--mx', `${Math.round(e.clientX - r.left)}px`)
+      e.currentTarget.style.setProperty('--my', `${Math.round(e.clientY - r.top)}px`)
     }
     function KaleidoscopeCardReact({ c, spanClass, lang = 'zh' }) {
       const al = ARTIFACT_LABELS_CLIENT[String(lang || 'zh').slice(0, 2).toLowerCase()] || ARTIFACT_LABELS_CLIENT.en
@@ -12839,18 +13006,26 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const [volIdx, setVolIdx] = useState(0)
       const [showOrig, setShowOrig] = useState(false)
       const [wxIdx, setWxIdx] = useState(0)
+      const [plFilter, setPlFilter] = useState('all')
+      const [plOpen, setPlOpen] = useState(c.items?.[0]?.id ?? 1)
+      const [mxSel, setMxSel] = useState([0, Number.isInteger(c.picked) ? c.picked : 0])
+      const [evSel, setEvSel] = useState(c.sources?.[0]?.id ?? 1)
+      const [cdHour, setCdHour] = useState(() => { const hrs = Array.isArray(c.hours) && c.hours.length === 24 ? c.hours : []; return c.spots?.[0]?.hour ?? (hrs.length ? hrs.indexOf(Math.max(...hrs)) : 0) })
+      const [palIdx, setPalIdx] = useState(Math.max(0, (c.layers?.length || 1) - 1))
+      const [palAll, setPalAll] = useState(false)
+      const [mnSel, setMnSel] = useState(c.notes?.[0]?.id ?? 1)
       const cls = `mel-kp-card${spanClass ? ' ' + spanClass : ''}`
       const head = [c.kicker ? h('div', { key: 'k', className: 'mel-kp-kicker' }, c.kicker) : null, c.title && c.type !== 'stamp' ? h('h3', { key: 't', className: 'mel-kp-title' }, c.title) : null]
       if (c.type === 'stamp') {
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'stamp' }, head[0], h('p', { className: 'mel-kp-quote' }, `“${c.text}”`), c.note ? h('p', { className: 'mel-kp-body' }, c.note) : null, c.date ? h('span', { className: 'mel-kp-date' }, c.date) : null)
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'stamp', onPointerMove: kpCardGlow }, head[0], h('p', { className: 'mel-kp-quote' }, `“${c.text}”`), c.note ? h('p', { className: 'mel-kp-body' }, c.note) : null, c.date ? h('span', { className: 'mel-kp-date' }, c.date) : null)
       }
       if (c.type === 'note') {
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'note' }, ...head, h('p', { className: 'mel-kp-body' }, c.text))
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'note', onPointerMove: kpCardGlow }, ...head, h('p', { className: 'mel-kp-body' }, c.text))
       }
       if (c.type === 'mindmap') {
         const nodes = c.nodes || []; const leftN = nodes.slice(0, Math.ceil(nodes.length / 2)); const rightN = nodes.slice(Math.ceil(nodes.length / 2))
         const cur = nodes.find(n => n.id === mmId) || nodes[0]
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'mindmap' }, ...head,
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'mindmap', onPointerMove: kpCardGlow }, ...head,
           h('svg', { className: 'mel-kp-mm-svg', viewBox: '0 0 560 220', role: 'img', 'aria-label': c.center },
             ...leftN.map((n, i) => { const y = Math.round(110 + (i - (leftN.length - 1) / 2) * 64); return h('path', { key: 'pl' + n.id, className: `mel-kp-mm-line${cur?.id === n.id ? ' on' : ''}`, d: `M234,110 C188,110 176,${y} 128,${y}` }) }),
             ...rightN.map((n, i) => { const y = Math.round(110 + (i - (rightN.length - 1) / 2) * 64); return h('path', { key: 'pr' + n.id, className: `mel-kp-mm-line${cur?.id === n.id ? ' on' : ''}`, d: `M326,110 C372,110 384,${y} 432,${y}` }) }),
@@ -12861,19 +13036,19 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       }
       if (c.type === 'modeMeter') {
         const st = c.states[stIdx] || c.states[0]
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'modeMeter' }, ...head,
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'modeMeter', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: 'mel-kp-seg' }, ...c.states.map((s, i) => h('button', { key: i, type: 'button', className: i === stIdx ? 'on' : '', onClick: () => setStIdx(i) }, s.label))),
           h('div', null, ...(st.meters || []).map((m, j) => h('div', { key: j }, h('div', { className: 'mel-kp-meter-t' }, h('span', null, m.label), h('b', null, m.valueLabel)), h('div', { className: 'mel-kp-meter-bar' }, h('i', { style: { width: m.percent + '%' } }))))),
           st.note ? h('div', { className: 'mel-kp-detail' }, st.note) : null)
       }
       if (c.type === 'miniMock') {
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'miniMock' }, ...head,
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'miniMock', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: 'mel-kp-seg' }, h('button', { type: 'button', className: !isAfter ? 'on' : '', onClick: () => setIsAfter(false) }, c.before.label), h('button', { type: 'button', className: isAfter ? 'on' : '', onClick: () => setIsAfter(true) }, c.after.label)),
           h('div', { className: `mel-kp-mini${isAfter ? ' after' : ''}` }, h('span', { className: 'mel-kp-mini-qr' }), h('span', { className: 'mel-kp-mini-l', style: { width: '46%' } }), h('span', { className: 'mel-kp-mini-l', style: { width: '74%' } }), h('span', { className: 'mel-kp-mini-l', style: { width: '62%' } }), isAfter && c.after.note ? h('span', { className: 'mel-kp-mini-link' }, '↗ ' + c.after.note) : null),
           c.note ? h('p', { className: 'mel-kp-body' }, c.note) : null)
       }
       if (c.type === 'flipCard') {
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'flipCard' }, ...head,
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'flipCard', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: `mel-kp-flip${flipped ? ' flipped' : ''}`, role: 'button', tabIndex: 0, onClick: () => setFlipped(v => !v), onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlipped(v => !v) } } },
             h('div', { className: 'mel-kp-flip-in' },
               h('div', { className: 'mel-kp-face' }, h('small', null, c.front.label || ''), h('p', null, c.front.text), h('small', null, (c.front.meta || '') + '  ↻')),
@@ -12881,7 +13056,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       }
       if (c.type === 'spectrum') {
         const cur = c.marks[specIdx] || c.marks[0]
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'spectrum' }, ...head,
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'spectrum', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: 'mel-kp-spec-ends' }, h('span', null, c.leftLabel), h('span', null, c.rightLabel)),
           h('div', { className: 'mel-kp-spec-bar' }, ...c.marks.map((mk, i) => h('button', { key: i, type: 'button', className: `mel-kp-bead${i === specIdx ? ' on' : ''}`, style: { left: mk.pos + '%' }, onClick: () => setSpecIdx(i) }, h('span', null, mk.label)))),
           cur ? h('div', { className: 'mel-kp-detail' }, h('b', null, cur.label + '：'), cur.detail) : null)
@@ -12889,21 +13064,21 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       if (c.type === 'dotMatrix') {
         const am = new Map((c.active || []).map(a => [a.index, a]))
         const cur = am.get(dmIdx) || c.active[0]
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'dotMatrix' }, ...head,
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'dotMatrix', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: 'mel-kp-dm' }, ...Array.from({ length: c.total || 40 }, (_, i) => am.has(i) ? h('button', { key: i, type: 'button', className: `hot${i === cur?.index ? ' on' : ''}`, onClick: () => setDmIdx(i), 'aria-label': am.get(i).label }) : h('i', { key: i, className: i % 5 === 1 ? 'mid' : '' }))),
           cur ? h('div', { className: 'mel-kp-detail' }, h('b', null, cur.label + '：'), cur.detail) : null)
       }
       if (c.type === 'splitBar') {
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'splitBar' }, ...head,
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'splitBar', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: 'mel-kp-split' }, h('button', { type: 'button', style: { width: c.left.percent + '%' }, onClick: () => setSide('left') }, c.left.label), h('button', { type: 'button', style: { width: (100 - c.left.percent) + '%' }, onClick: () => setSide('right') }, c.right.label)),
           h('div', { className: 'mel-kp-chips' }, ...c.left.items.map((x, i) => h('span', { key: 'l' + i, className: side === 'left' ? 'on' : '' }, x)), ...c.right.items.map((x, i) => h('span', { key: 'r' + i, className: side === 'right' ? 'on' : '' }, x))))
       }
       if (c.type === 'pills') {
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'pills' }, ...head,
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'pills', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: 'mel-kp-pills' }, ...(c.items || []).map((x, i) => h('button', { key: i, type: 'button', className: `mel-kp-pill${doneSet.has(i) ? ' done' : ''}`, onClick: () => setDoneSet(prev => { const n = new Set(prev); if (n.has(i)) n.delete(i); else n.add(i); return n }) }, doneSet.has(i) ? '✓ ' : '× ', x))))
       }
       if (c.type === 'timeline') {
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'timeline' }, ...head,
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'timeline', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: 'mel-kp-tl' }, ...(c.items || []).map((it, i) => h('button', { key: i, type: 'button', onClick: () => setTlIdx(i) }, h('b', null, it.when), h('span', null, it.label || ''), i === tlIdx ? h('small', null, it.text) : null))))
       }
       if (c.type === 'flow') {
@@ -12946,14 +13121,14 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
             h('rect', { x: p.x, y: p.y, width: boxW, height: boxH, rx: 11 }),
             h('text', { x: p.cx, y: p.cy + 4, textAnchor: 'middle' }, n.label.slice(0, 10)))
         })
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'flow' }, ...head,
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'flow', onPointerMove: kpCardGlow }, ...head,
           h('svg', { className: 'mel-kp-mm-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': c.title || 'flow' }, ...edgeEls, ...nodeEls),
           curNode?.sub ? h('div', { className: 'mel-kp-detail' }, h('b', null, curNode.label + '：'), curNode.sub) : null,
           c.caption ? h('p', { className: 'mel-kp-body' }, c.caption) : null)
       }
       if (c.type === 'ingredients') {
         const wText = w => (w === 'main' ? al.main : w === 'dash' ? al.dash : w === 'trace' ? al.trace : al.sub)
-        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'ingredients' }, ...head,
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'ingredients', onPointerMove: kpCardGlow }, ...head,
           c.netLabel ? h('div', { className: 'mel-ep-meta' }, c.netLabel) : null,
           h('ul', { className: 'mel-ing-list' }, ...(c.items || []).map((it, i) =>
             h('li', { key: i, className: 'mel-ing-row' },
@@ -12967,7 +13142,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           c.allergen ? h('div', { className: 'mel-ing-allergen' }, h('b', null, al.allergen + '：'), c.allergen) : null)
       }
       if (c.type === 'cutout') {
-        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'cutout' }, ...head,
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'cutout', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: 'mel-cut-box' },
             h('div', null,
               h('small', { className: 'mel-ep-meta' }, al.dropped),
@@ -12982,7 +13157,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           c.pending ? h('div', { className: 'mel-ep-pending-bar' }, al.pending) : null)
       }
       if (c.type === 'applause') {
-        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'applause' }, ...head,
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'applause', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: 'mel-app-tracks' },
             h('div', { className: 'mel-app-track' + (soloOn ? ' dim' : '') }, h('b', null, al.you), h('p', null, c.userLine)),
             h('div', { className: 'mel-app-track is-ai' }, h('b', null, al.ai), h('p', null, c.aiLine))),
@@ -12999,7 +13174,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       if (c.type === 'credits') {
         const rows = c.rows || []
         const activeRow = credIdx >= 0 ? rows[credIdx] : null
-        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'credits' }, ...head,
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'credits', onPointerMove: kpCardGlow }, ...head,
           h('ul', { className: 'mel-cred-list' }, ...rows.map((r, i) =>
             h('li', { key: i, className: credIdx >= 0 && credIdx !== i ? 'dim' : '' },
               h('button', { type: 'button', onClick: () => setCredIdx(credIdx === i ? -1 : i) },
@@ -13012,7 +13187,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       }
       if (c.type === 'domino') {
         const items = c.items || []
-        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'domino' }, ...head,
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'domino', onPointerMove: kpCardGlow }, ...head,
           h('ol', { className: 'mel-dom-row' }, ...items.map((it, i) =>
             h('li', { key: i },
               h('button', { type: 'button', className: 'mel-dom-tile' + (i < domTipped ? ' tipped' : ''), onClick: () => setDomTipped(i + 1) },
@@ -13027,7 +13202,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       if (c.type === 'volvelle') {
         const senses = c.senses || []
         const cur = senses[volIdx] || senses[0]
-        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'volvelle' }, ...head,
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'volvelle', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: 'mel-vol-dial' },
             h('span', { className: 'mel-vol-hub' }, c.word),
             ...senses.map((s, i) => h('button', { key: i, type: 'button', className: 'mel-ep-btn' + (i === volIdx ? ' on' : ''), onClick: () => setVolIdx(i) }, s.context))),
@@ -13037,7 +13212,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
             cur.aiMisread ? h('p', { style: { color: 'var(--ep-spot)', fontSize: 12 } }, al.misread + '：' + cur.aiMisread) : null) : null)
       }
       if (c.type === 'echo') {
-        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'echo' }, ...head,
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'echo', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: 'mel-echo-pair' },
             h('div', { className: 'mel-echo-node' },
               h('small', null, al.from + (c.fromWhen ? ' · ' + c.fromWhen : '')),
@@ -13049,7 +13224,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           c.note ? h('p', { className: 'mel-kp-body' }, c.note) : null)
       }
       if (c.type === 'erasurePoem') {
-        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'erasurePoem' }, ...head,
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'erasurePoem', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: 'mel-poem-sheet' }, ...(showOrig ? (c.sourceLines || []) : (c.kept || [])).map((l, i) => h('p', { key: i, className: 'mel-poem-line' }, l))),
           h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },
             h('span', { className: 'mel-ep-meta' }, al.poemSrc),
@@ -13063,7 +13238,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         const pts = stations.map((s, i) => ({ x: ((i + 0.5) / n) * 1000, y: i % 2 === 0 ? 78 : 22, s, i }))
         const last = pts[pts.length - 1]
         const cur = stations[wxIdx] || stations[0]
-        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'weatherMap' }, ...head,
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'weatherMap', onPointerMove: kpCardGlow }, ...head,
           h('p', { className: 'mel-wx-forecast' }, c.forecast),
           h('div', { className: 'mel-wx-frame' },
             h('svg', { className: 'mel-wx-svg', viewBox: '0 0 1000 100', preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': c.title || 'weatherMap' },
@@ -13095,8 +13270,132 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
             h('p', null, cur.note),
             cur.pending ? h('div', { className: 'mel-ep-pending-bar' }, al.pending) : null) : null)
       }
+      if (c.type === 'promiseLedger') {
+        const items = c.items || []
+        const stLbl = s => s === 'done' ? al.plDone : s === 'shift' ? al.plShift : s === 'hold' ? al.plHold : al.plOpen
+        const cnt = { all: items.length, done: 0, shift: 0, hold: 0, open: 0 }
+        items.forEach(it => { cnt[it.status] = (cnt[it.status] || 0) + 1 })
+        const shown = items.filter(it => plFilter === 'all' || it.status === plFilter)
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'promiseLedger', onPointerMove: kpCardGlow }, ...head,
+          h('div', { className: 'mel-pl-bar' }, ...[['all', al.plAll], ['done', al.plDone], ['shift', al.plShift], ['hold', al.plHold], ['open', al.plOpen]].map(([k, lbl]) =>
+            h('button', { key: k, type: 'button', className: 'mel-ep-btn' + (plFilter === k ? ' on' : ''), onClick: () => setPlFilter(k) }, `${lbl} ${cnt[k]}`))),
+          h('div', { className: 'mel-pl-list' }, ...shown.map(it => {
+            const isOpen = plOpen === it.id
+            return h('div', { key: it.id, className: 'mel-pl-row' + (isOpen ? ' open' : '') },
+              h('button', { type: 'button', className: 'mel-pl-trigger', 'aria-expanded': isOpen, onClick: () => setPlOpen(isOpen ? null : it.id) },
+                h('span', { className: 'mel-pl-claim' }, it.claim),
+                h('span', { className: 'mel-pl-right' },
+                  it.fromWhen ? h('span', { className: 'mel-pl-when' }, `${it.fromWhen}${it.toWhen ? ' → ' + it.toWhen : ''}`) : null,
+                  h('span', { className: `mel-pl-stamp is-${it.status}` }, stLbl(it.status)))),
+              isOpen ? h('div', { className: 'mel-pl-detail' },
+                h('div', { className: 'mel-pl-q' }, h('small', null, `${al.from}${it.fromWhen ? ' · ' + it.fromWhen : ''}`), it.fromText || it.claim),
+                h('div', { className: 'mel-pl-q is-to' }, h('small', null, `${al.to}${it.toWhen ? ' · ' + it.toWhen : ''}`), it.toText || h('span', { className: 'mel-ep-pending' }, al.pending))) : null)
+          })))
+      }
+      if (c.type === 'decisionMatrix') {
+        const opts = c.options || [], rows = c.rows || [], cells = c.cells || []
+        const picked = Number.isInteger(c.picked) ? c.picked : -1
+        const [ar, ac] = mxSel
+        const cur = cells[ar]?.[ac] || {}
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'decisionMatrix', onPointerMove: kpCardGlow }, ...head,
+          h('div', { className: 'mel-mx-wrap' },
+            h('table', { className: 'mel-mx-table' },
+              h('thead', null, h('tr', null, h('th', { className: 'is-rh' }, al.mxDim), ...opts.map((o, ci) => h('th', { key: ci, className: ci === picked ? 'is-picked' : '' }, o, ci === picked ? h('span', { className: 'mel-pl-stamp is-open', style: { marginInlineStart: '6px' } }, al.mxPicked) : null)))),
+              h('tbody', null, ...rows.map((r, ri) => h('tr', { key: ri }, h('th', { className: 'is-rh' }, r), ...opts.map((_, ci) => {
+                const cell = cells[ri]?.[ci] || {}
+                return h('td', { key: ci, className: (ci === picked ? 'is-picked ' : '') + (ar === ri && ac === ci ? 'on' : ''), onClick: () => setMxSel([ri, ci]) }, cell.text || h('span', { className: 'mel-ep-pending' }, al.mxEmpty))
+              })))))),
+          h('div', { className: 'mel-mx-stack' }, ...opts.map((o, ci) => h('div', { key: ci, className: 'mel-mx-scard' + (ci === picked ? ' is-picked' : '') },
+            h('h4', null, h('span', null, o), ci === picked ? h('span', { className: 'mel-pl-stamp is-open' }, al.mxPicked) : null),
+            ...rows.map((r, ri) => {
+              const cell = cells[ri]?.[ci] || {}
+              return h('button', { key: ri, type: 'button', className: 'mel-mx-sitem' + (ar === ri && ac === ci ? ' on' : ''), onClick: () => setMxSel([ri, ci]) }, h('small', null, r), h('span', null, cell.text || al.mxEmpty))
+            })))),
+          h('div', { className: 'mel-mx-insp' },
+            h('small', null, `${opts[ac] || ''} · ${rows[ar] || ''}${cur.when ? ' · ' + cur.when : ''}`),
+            cur.quote ? `“${cur.quote}”` : (cur.text || al.mxEmpty)))
+      }
+      if (c.type === 'evidenceIndex') {
+        const claims = c.claims || [], sources = c.sources || []
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'evidenceIndex', onPointerMove: kpCardGlow }, ...head,
+          h('div', { className: 'mel-ev-grid' },
+            h('div', null, h('div', { className: 'mel-ev-col' }, al.evClaims), ...claims.map((cl, i) =>
+              h('div', { key: i, className: 'mel-ev-claim' }, h('p', null, cl.text),
+                h('div', { className: 'mel-ev-meta' },
+                  h('span', { className: 'mel-ev-cnt' }, cl.refs.length > 1 ? al.evMulti.replace('{n}', String(cl.refs.length)) : al.evOne),
+                  ...cl.refs.map(id => h('button', { key: id, type: 'button', className: 'mel-ev-ref' + (evSel === id ? ' on' : ''), onClick: () => setEvSel(id) }, `[${id}]`)))))),
+            h('div', null, h('div', { className: 'mel-ev-col' }, al.evSources),
+              h('div', { className: 'mel-ev-srcs' }, ...sources.map(s =>
+                h('div', { key: s.id, className: 'mel-ev-src' + (evSel === s.id ? ' on' : ''), onClick: () => setEvSel(s.id) },
+                  h('small', null, h('span', { className: 'mel-ev-ref' }, `[${s.id}]`), s.when || '', s.speaker === 'ai' ? al.ai : al.you),
+                  h('div', null, `“${s.quote}”`)))))))
+      }
+      if (c.type === 'circadianDial') {
+        const hrs = Array.isArray(c.hours) && c.hours.length === 24 ? c.hours : new Array(24).fill(0)
+        const maxV = Math.max(...hrs, 1), cx = 120, cy = 120, rIn = 48, rMax = 98, step = (Math.PI * 2) / 24
+        const spot = (c.spots || []).find(s => s.hour === cdHour)
+        const hh = String(cdHour).padStart(2, '0')
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'circadianDial', onPointerMove: kpCardGlow }, ...head,
+          h('div', { className: 'mel-cd-grid' },
+            h('svg', { className: 'mel-cd-svg', viewBox: '0 0 240 240', role: 'img', 'aria-label': c.title || 'circadianDial' },
+              h('circle', { cx, cy, r: rIn - 2, fill: 'color-mix(in srgb, var(--ep-ink) 5%, var(--ep-paper))', stroke: 'var(--ep-line)' }),
+              ...hrs.map((v, hr) => {
+                const a0 = -Math.PI / 2 + hr * step + 0.025, a1 = -Math.PI / 2 + (hr + 1) * step - 0.025
+                const rOut = rIn + Math.max(7, (v / maxV) * (rMax - rIn))
+                const d = `M${(cx + rIn * Math.cos(a0)).toFixed(1)},${(cy + rIn * Math.sin(a0)).toFixed(1)} L${(cx + rOut * Math.cos(a0)).toFixed(1)},${(cy + rOut * Math.sin(a0)).toFixed(1)} A${rOut.toFixed(1)},${rOut.toFixed(1)} 0 0 1 ${(cx + rOut * Math.cos(a1)).toFixed(1)},${(cy + rOut * Math.sin(a1)).toFixed(1)} L${(cx + rIn * Math.cos(a1)).toFixed(1)},${(cy + rIn * Math.sin(a1)).toFixed(1)} A${rIn},${rIn} 0 0 0 ${(cx + rIn * Math.cos(a0)).toFixed(1)},${(cy + rIn * Math.sin(a0)).toFixed(1)} Z`
+                const op = hr === cdHour ? 1 : (v === 0 ? 0.14 : 0.28 + (v / maxV) * 0.6)
+                return h('path', { key: hr, className: 'mel-cd-slice', d, fillOpacity: op.toFixed(2), stroke: hr === cdHour ? 'var(--ep-ink)' : 'none', strokeWidth: hr === cdHour ? 1.4 : 0, onClick: () => setCdHour(hr) })
+              }),
+              ...[0, 6, 12, 18].map(hr => h('text', { key: 'l' + hr, x: cx + (rMax + 15) * Math.cos(-Math.PI / 2 + (hr + 0.5) * step), y: cy + (rMax + 15) * Math.sin(-Math.PI / 2 + (hr + 0.5) * step), textAnchor: 'middle', dominantBaseline: 'central', fontSize: 10, fill: 'var(--ep-quiet)' }, String(hr).padStart(2, '0'))),
+              h('text', { x: cx, y: cy - 5, textAnchor: 'middle', fontSize: 18, fontWeight: 700, fill: 'var(--ep-ink)', style: { fontFamily: 'var(--font-display, Georgia, serif)' } }, `${hh}:00`),
+              h('text', { x: cx, y: cy + 13, textAnchor: 'middle', fontSize: 11, fill: 'var(--ep-quiet)' }, `${hrs[cdHour]} ${al.cdUnit}`)),
+            h('div', { className: 'mel-cd-panel' },
+              h('h4', null, spot ? `${hh}:00 · ${spot.label}` : `${hh}:00`),
+              h('div', { className: 'mel-cd-cnt' }, `${hrs[cdHour]} ${al.cdUnit}`),
+              spot?.quote ? h('blockquote', { className: 'mel-ep-quote' }, `“${spot.quote}”`) : null,
+              h('p', { className: 'mel-kp-body', style: { marginTop: '6px' } }, spot?.note || al.cdNoQuote))),
+          h('div', { className: 'mel-ep-meta' }, al.cdNote))
+      }
+      if (c.type === 'palimpsest') {
+        const layers = c.layers || []
+        const renderDiff = idx => idx === 0 ? layers[0].text : diffTextClient(layers[idx - 1].text, layers[idx].text).map(([op, s], k) =>
+          op === 'del' ? h('span', { key: k, className: 'mel-pal-del' }, s) : op === 'ins' ? h('span', { key: k, className: 'mel-pal-ins' }, s) : s)
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'palimpsest', onPointerMove: kpCardGlow }, ...head,
+          h('div', { className: 'mel-pal-bar' },
+            h('span', null, `${al.palVer} ${palIdx + 1}/${layers.length}`),
+            h('input', { type: 'range', min: 0, max: Math.max(0, layers.length - 1), value: palIdx, disabled: palAll, onChange: e => setPalIdx(Number(e.target.value)) }),
+            h('button', { type: 'button', className: 'mel-ep-btn' + (palAll ? ' on' : ''), onClick: () => setPalAll(v => !v) }, palAll ? al.palFold : al.palExpand)),
+          palAll
+            ? h('div', { className: 'mel-pal-all' }, ...layers.map((l, i) => h('div', { key: i, className: 'mel-pal-sheet' }, h('div', { className: 'mel-pal-meta' }, h('span', null, l.when || `${al.palVer} ${i + 1}`), h('span', null, i === 0 ? al.palBase : al.palDiff)), h('p', { className: 'mel-pal-text' }, renderDiff(i)))))
+            : h('div', { className: 'mel-pal-stage' },
+              h('div', { className: 'mel-pal-ghost g1' }), h('div', { className: 'mel-pal-ghost g2' }),
+              h('div', { className: 'mel-pal-sheet' },
+                h('div', { className: 'mel-pal-meta' }, h('span', null, layers[palIdx]?.when || `${al.palVer} ${palIdx + 1}`), h('span', null, palIdx === 0 ? al.palBase : al.palDiff)),
+                h('p', { className: 'mel-pal-text' }, renderDiff(palIdx)))))
+      }
+      if (c.type === 'marginNotes') {
+        const notes = c.notes || []
+        let rest = String(c.text || ''); const parts = []
+        notes.forEach(n => {
+          const idx = rest.indexOf(n.span)
+          if (idx >= 0) {
+            if (idx > 0) parts.push(rest.slice(0, idx))
+            parts.push(h('span', { key: n.id, className: 'mel-mn-span' + (mnSel === n.id ? ' on' : ''), onClick: () => setMnSel(n.id) }, n.span))
+            rest = rest.slice(idx + n.span.length)
+          }
+        })
+        if (rest) parts.push(rest)
+        return h('article', { className: cls, 'data-editorial': '1', 'data-kind': 'marginNotes', onPointerMove: kpCardGlow }, ...head,
+          h('div', { className: 'mel-mn-grid' },
+            h('div', { className: 'mel-mn-text' }, ...parts),
+            h('div', { className: 'mel-mn-notes' }, ...notes.map(n =>
+              h('div', { key: n.id, className: 'mel-mn-note' + (mnSel === n.id ? ' on' : ''), onClick: () => setMnSel(n.id) },
+                n.tag ? h('b', null, n.tag) : null,
+                h('div', null, n.text),
+                n.alt ? h('div', { className: 'mel-mn-alt' }, `${al.mnAlt}：${n.alt}`) : null)))))
+      }
       if (c.type === 'customDiagram') {
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'customDiagram' }, ...head, h('div', { className: 'mel-kp-custom-svg', dangerouslySetInnerHTML: { __html: c.svg } }), c.caption ? h('p', { className: 'mel-kp-body' }, c.caption) : null)
+        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'customDiagram', onPointerMove: kpCardGlow }, ...head, h('div', { className: 'mel-kp-custom-svg', dangerouslySetInnerHTML: { __html: c.svg } }), c.caption ? h('p', { className: 'mel-kp-body' }, c.caption) : null)
       }
       return null
     }
@@ -13105,11 +13404,11 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       if (layout === 'masonry' || !cards.length) return spans
       const roleOf = c => {
         if (layout === 'editorial') {
-          if (['mindmap', 'flow', 'customDiagram', 'weatherMap', 'domino'].includes(c.type)) return 'full'
+          if (['mindmap', 'flow', 'customDiagram', 'weatherMap', 'domino', 'promiseLedger', 'decisionMatrix', 'evidenceIndex', 'circadianDial', 'palimpsest', 'marginNotes'].includes(c.type)) return 'full'
           if (['stamp', 'flipCard', 'note', 'erasurePoem', 'credits'].includes(c.type)) return 'third'
           return 'half'
         }
-        if (['mindmap', 'flow', 'spectrum', 'customDiagram', 'weatherMap', 'domino'].includes(c.type)) return 'wide'
+        if (['mindmap', 'flow', 'spectrum', 'customDiagram', 'weatherMap', 'domino', 'promiseLedger', 'decisionMatrix', 'evidenceIndex', 'circadianDial', 'palimpsest', 'marginNotes'].includes(c.type)) return 'wide'
         if (['modeMeter', 'dotMatrix', 'credits'].includes(c.type)) return 'narrow'
         if (['stamp', 'flipCard', 'note', 'erasurePoem'].includes(c.type)) return 'third'
         return 'half'

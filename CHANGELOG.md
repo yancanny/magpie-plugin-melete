@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.0 — 2026.12.21 · Prisma Max
+
+### 中文
+- 新增 6 件万花筒官方器物：`promiseLedger`（对账簿）、`decisionMatrix`（权衡矩阵）、`evidenceIndex`（证据索引，中性显示出处数）、`circadianDial`（节律罗盘，仅用真实 24 小时统计）、`palimpsest`（重写本，自动计算版本差异）与 `marginNotes`（批注稿纸）。
+- 修复深色与浅色模式下的可读性问题：离线 HTML 深色模式现正确切换编辑纸感器物底色；修复思维导图、流程图、光谱尺等在浅色模式下的硬编码深色底色与文字对比度。
+- 所有器物卡片改为完全不透明表面，在文明背景下文字清晰可读；悬停时增加轻微跟随鼠标的光效（尊重系统减少动效偏好）。
+
+### English
+- Added 6 official kaleidoscope artifacts: `promiseLedger`, `decisionMatrix`, `evidenceIndex` (neutral source counts without punitive labels), `circadianDial` (single-ring real 24h counts only), `palimpsest` (automatic version diff), and `marginNotes`.
+- Fixed light/dark mode contrast across existing artifacts: offline HTML dark mode now switches editorial card surfaces properly; removed hardcoded dark fills/text in mindmap, flow, and spectrum cards for crisp light-mode readability.
+- Made all artifact cards fully opaque over civilization backgrounds and added a subtle mouse-following hover sheen (disabled when reduced motion is preferred).
+
 ## 0.7.1 — 2026.12.21 · Prisma Max
 
 ### 中文
