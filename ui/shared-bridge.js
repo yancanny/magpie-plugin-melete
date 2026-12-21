@@ -83,7 +83,7 @@
     if (s.job?.id) activeJobId = s.job.id;
     return {
       version: s.version || '',
-      release: s.release || '2026.12.20 · 明辨 Plus',
+      release: s.release || '2026.12.21 · Prisma Max',
       packageName: s.packageName || 'magpie-plugin-melete',
       platform: s.platform || '',
       updateKey: s.updateKey,
@@ -107,6 +107,7 @@
         defaultDays: s.settings?.defaultDays ?? null,
         highlightsAndMaxims: s.settings?.highlightsAndMaxims !== false,
         enableFreeReview: s.settings?.enableFreeReview !== false,
+        freeReviewMode: s.settings?.freeReviewMode || 'balanced',
         model: currentModel,
         provider: s.settings?.provider || '',
         agents: selectedAgents,
@@ -183,6 +184,7 @@
           intention: bodyObj.intention || '',
           highlightsAndMaxims: bodyObj.highlightsAndMaxims !== false,
           freeReview: bodyObj.freeReview !== false,
+          freeReviewMode: bodyObj.freeReviewMode,
           language: bodyObj.lang || hostLang,
         } });
         activeJobId = job.id;

@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.9.0 — 2026.12.21 · Prisma Max
+
+- Con suficiente material, la reflexión libre propone de 6 a 9 tarjetas en modo equilibrado y de 8 a 12 en avanzado. Las columnas se reorganizan según la altura real al expandir, filtrar o cambiar el tamaño.
+- Nuevo espacio independiente de Autorretrato (fuera del límite normal): sortea 2 pistas opcionales evitando repetir formatos recientes, admite un SVG estático seguro, una nota manual para más adelante (nunca se inyecta automáticamente) y un colofón verificado del modelo que se oculta si desactivas las fuentes verificadas.
+- Nuevo espacio independiente de Nota breve (0–1 por entrega): destaca un único momento concreto con cita desplegable.
+- Se corrigió la alineación del colofón, las comillas y firmas duplicadas, y se sincronizaron las etiquetas de versión.
+
 ## 0.7.1 — 2026.12.21 · Prisma Max
 
 - La sección «Más» de Inicio aparece plegada. Ábrela para elegir el modo de reflexión libre con dos botones redondeados. Tu elección se guarda automáticamente.

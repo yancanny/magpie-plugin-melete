@@ -173,6 +173,13 @@ test('regression: polish isolates self_letter/I domain, marks freeReviewSource=p
     methodIdeas: [{ name: '方法建议', why: '保留原文且不变外链', try: '先试一次', url: 'https://example.com/magpie-method' }],
   };
   const built = buildPolishPrompt({ review, language: 'zh', enabled: false, freeReview: true });
+  assert.match(built.prompt, /6–9 张/);
+  const flagship = buildPolishPrompt({ review, enabled: false, freeReviewMode: 'flagship' });
+  assert.match(flagship.prompt, /8–12 张/);
+  for (const [result, expected] of [[built, 12], [flagship, 16]]) {
+    const menu = result.prompt.match(/优先从 (stamp.+?customDiagram) 中挑/)[1].split('/');
+    assert.equal(new Set(menu).size, expected);
+  }
   assert.ok(!built.prompt.includes('PRIVATE_I_MAGPIE'), 'polish prompt must isolate self cards');
   assert.ok(!built.prompt.includes('SELF_LETTER_MAGPIE_SENTINEL'), 'polish prompt must isolate self_letter');
   const polished = applyPolish(review, JSON.stringify({

@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 0.9.0 — 2026.12.21 · Prisma Max
+
+- Bei genügend Material umfasst der freie Rückblick 6–9 Karten im ausgewogenen und 8–12 im erweiterten Modus. Die Spalten ordnen sich nach realer Kartenhöhe beim Aufklappen, Filtern oder Anpassen der Größe neu an.
+- Neuer unabhängiger Bereich Selbstporträt (separat vom Kartenlimit): lost 2 optionale Impulse mit geringerer Wiederholungsgewichtung aus, unterstützt eine geprüfte statische SVG-Vignette, eine manuell kopierbare Notiz (nie automatisch eingefügt) und ein geprüftes Modell-Kolophon, das beim Teilen ausgeblendet werden kann.
+- Neuer unabhängiger Bereich Notiz (optional 0–1 pro Ausgabe) zu einem konkreten Moment mit aufklappbarem Zitat.
+- Ausrichtung des Kolophons, doppelte Anführungszeichen sowie doppelte Signaturen korrigiert und Versionsangaben abgeglichen.
+
 ## 0.7.1 — 2026.12.21 · Prisma Max
 
 - Der Bereich „Mehr“ auf der Startseite ist zunächst eingeklappt. Nach dem Öffnen lässt sich der Modus für die freie Reflexion über zwei abgerundete Schaltflächen wählen. Die Auswahl wird automatisch gespeichert.

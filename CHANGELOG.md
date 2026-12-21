@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.9.0 — 2026.12.21 · Prisma Max
+
+### 中文
+
+- 自由复盘在材料充足时，稳健模式通常生成 6–9 张卡，旗舰模式生成 8–12 张。瀑布流按实际卡高排列，展开、筛选或调整窗口时自动重排。
+- 新增独立「自画像」席位（不占普通卡片配额）：每期随机抽取 2 个可选创作方向并降低近期重复权重；支持自绘纯静态小像 SVG（严格白名单校验，异常自动降级保留正文）与可选「留给以后的留言」（仅作当期作品保存，提供手动复制按钮，不会自动注入后续提示）。
+- 自画像底部附实测「当期模型落款」：由宿主按实际返回或所选配置写入，区分共同参与者与仅负责复盘的执笔读者，并保留历史参与者标签；关闭「显示已验证来源」导出时自动隐藏模型、提供方、宿主与参与者信息。
+- 新增独立「便笺」席位（可选 0–1 张，不占普通卡片配额）：夹在卡片末尾的纸条，聚焦一件不与普通短评重复的具体小事，页面内可展开「当时的瞬间」。
+- 修复自画像落款居中错位、引用双引号重复与同款署名重复问题；同步更新各端默认版本标识与 README 版本说明。
+
+### English
+
+- With enough material, Free Review aims for 6–9 cards in Balanced mode and 8–12 in Flagship mode. Masonry uses measured card heights and reflows when you expand, filter, or resize.
+- Added an independent Self-Portrait seat (separate from the ordinary card quota): draws 2 optional creative directions per review with reduced repeat weight for recent forms, supports an optional sanitized static SVG vignette (gracefully keeping prose if rejected), and an optional note for later (saved strictly as part of the issue with a manual Copy button, never auto-injected into future prompts).
+- Added a verified model colophon at the foot of the Self-Portrait, stamped by the host from actual response or host-selected metadata, distinguishing collaborator vs reviewer-only roles and listing recorded participants. Turning off verified sources during export hides model, provider, host, and participant details.
+- Added an independent Memo seat (optional 0–1 closing slip, separate from the card quota): focuses on a single concrete moment distinct from ordinary note cards, with an expandable moment quote in the interactive view.
+- Fixed colophon text alignment, duplicate quotation marks on evidence chips, and duplicate signoff labels; synced release fallback labels and README edition headers.
+
 ## 0.8.0 — 2026.12.21 · Prisma Max
 
 ### 中文

@@ -2818,6 +2818,55 @@ window.__ModuleLoader__.load({
 .mel-postcard .pc-kp-pills li { padding:11px 14px; border-radius:10px; background:color-mix(in srgb,var(--page) 56%,transparent); font-size:21px; color:var(--ink); }
 .mel-postcard .pc-kp-tl { margin:0; padding:0 0 0 18px; border-left:2px solid var(--ac); list-style:none; display:flex; flex-direction:column; gap:10px; font-size:21px; color:var(--t2); }
 .mel-postcard .pc-kp-tl b { color:var(--ink); margin-right:8px; }
+.mel-postcard .pc-kp-portrait { padding:26px 28px; border-radius:14px; border:1.5px solid color-mix(in srgb,var(--ac) 32%,var(--line)); background:color-mix(in srgb,#fcf9f2 94%,var(--paper)); color:#222831; box-shadow:0 12px 30px rgba(0,0,0,.08); display:flex; flex-direction:column; gap:14px; position:relative; }
+.mel-postcard.dark .pc-kp-portrait, .mel-postcard[data-theme="dark"] .pc-kp-portrait { background:#191d24; color:#efeae0; border-color:rgba(255,157,114,.32); }
+.mel-postcard .pc-kp-portrait-top { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.mel-postcard .pc-kp-portrait-kicker { font-size:18px; font-weight:700; letter-spacing:.08em; color:#a1412a; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.mel-postcard.dark .pc-kp-portrait-kicker, .mel-postcard[data-theme="dark"] .pc-kp-portrait-kicker { color:#ff9d72; }
+.mel-postcard .pc-kp-portrait-tag { padding:2px 9px; border-radius:99px; border:1px solid currentColor; font-size:15px; font-weight:600; opacity:.85; }
+.mel-postcard .pc-kp-portrait-inspired { font-size:16px; opacity:.72; }
+.mel-postcard .pc-kp-portrait-body { display:flex; flex-direction:column; gap:16px; }
+.mel-postcard .pc-kp-portrait-body.has-svg { display:grid; grid-template-columns:220px minmax(0,1fr); gap:20px; align-items:start; }
+.mel-postcard .pc-kp-portrait-svg { margin:0; padding:10px; border-radius:10px; border:1px dashed rgba(161,65,42,.35); background:rgba(161,65,42,.04); aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; }
+.mel-postcard .pc-kp-portrait-svg svg { width:100%; height:100%; display:block; color:currentColor; }
+.mel-postcard .pc-kp-portrait-h { margin:0 0 8px; font-size:30px; font-family:var(--font-display,Georgia,serif); line-height:1.3; }
+.mel-postcard .pc-kp-portrait-text { display:flex; flex-direction:column; gap:10px; font-family:var(--font-display,Georgia,serif); font-size:23px; line-height:1.68; }
+.mel-postcard .pc-kp-portrait-text p { margin:0; }
+.mel-postcard .pc-kp-portrait-ev { margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; }
+.mel-postcard .pc-kp-portrait-ev span { padding:4px 10px; border-radius:6px; border:1px solid rgba(161,65,42,.24); font-size:17px; opacity:.85; }
+.mel-postcard .pc-kp-portrait-sign { margin-top:10px; text-align:right; font-size:19px; font-style:italic; opacity:.82; }
+.mel-postcard .pc-kp-portrait-msg { padding:14px 18px; border-radius:10px; border:1px dashed rgba(161,65,42,.4); background:rgba(161,65,42,.06); display:flex; flex-direction:column; gap:6px; }
+.mel-postcard .pc-kp-portrait-msg-k { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:16px; }
+.mel-postcard .pc-kp-portrait-msg-k b { color:#a1412a; }
+.mel-postcard.dark .pc-kp-portrait-msg-k b, .mel-postcard[data-theme="dark"] .pc-kp-portrait-msg-k b { color:#ff9d72; }
+.mel-postcard .pc-kp-portrait-msg-k span { opacity:.68; }
+.mel-postcard .pc-kp-portrait-msg p { margin:0; font-size:20px; line-height:1.58; }
+.mel-postcard .pc-kp-colophon { margin-top:4px; padding-top:12px; border-top:1px dashed rgba(34,40,49,.22); font-size:16px; opacity:.86; display:flex; flex-direction:column; gap:8px; }
+.mel-postcard.dark .pc-kp-colophon, .mel-postcard[data-theme="dark"] .pc-kp-colophon { border-top-color:rgba(239,234,224,.22); }
+.mel-postcard .pc-kp-colo-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-weight:700; letter-spacing:.04em; }
+.mel-postcard .pc-kp-colo-head small { font-weight:500; opacity:.74; }
+.mel-postcard .pc-kp-colo-grid { margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 16px; }
+.mel-postcard .pc-kp-colo-grid > div { display:flex; gap:8px; min-width:0; }
+.mel-postcard .pc-kp-colo-grid dt { font-weight:600; opacity:.68; white-space:nowrap; }
+.mel-postcard .pc-kp-colo-grid dd { margin:0; overflow-wrap:anywhere; }
+.mel-postcard .pc-kp-colo-part { display:flex; flex-direction:column; gap:5px; }
+.mel-postcard .pc-kp-colo-part > span { font-weight:600; opacity:.68; }
+.mel-postcard .pc-kp-colo-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.mel-postcard .pc-kp-colo-tags em { font-style:normal; padding:2px 8px; border-radius:99px; border:1px solid currentColor; opacity:.82; font-size:15px; }
+.mel-postcard .pc-kp-memo { position:relative; padding:24px 28px 22px 32px; border-radius:10px; border:1px solid rgba(161,116,42,.34); border-left:5px solid #c27b2a; background:#fdf6e7; color:#2b261e; display:flex; flex-direction:column; gap:10px; }
+.mel-postcard.dark .pc-kp-memo, .mel-postcard[data-theme="dark"] .pc-kp-memo { background:#211f1b; color:#efe6d4; border-color:rgba(218,165,86,.35); border-left-color:#e0a352; }
+.mel-postcard .pc-kp-memo-clip { position:absolute; top:-10px; right:26px; width:24px; height:44px; color:#9c6b27; opacity:.82; }
+.mel-postcard.dark .pc-kp-memo-clip, .mel-postcard[data-theme="dark"] .pc-kp-memo-clip { color:#e0a352; }
+.mel-postcard .pc-kp-memo-kicker { font-size:17px; font-weight:700; letter-spacing:.08em; color:#9c6b27; }
+.mel-postcard.dark .pc-kp-memo-kicker, .mel-postcard[data-theme="dark"] .pc-kp-memo-kicker { color:#e0a352; }
+.mel-postcard .pc-kp-memo-h { margin:0; font-size:27px; font-family:var(--font-display,Georgia,serif); line-height:1.34; }
+.mel-postcard .pc-kp-memo-text { display:flex; flex-direction:column; gap:8px; font-family:var(--font-display,Georgia,serif); font-size:23px; line-height:1.68; }
+.mel-postcard .pc-kp-memo-text p { margin:0; }
+.mel-postcard .pc-kp-memo-moment { padding:10px 14px; border-radius:8px; border-left:3px solid rgba(156,107,39,.55); background:rgba(156,107,39,.08); display:flex; flex-direction:column; gap:4px; }
+.mel-postcard .pc-kp-memo-mk { font-size:15px; font-weight:700; opacity:.78; }
+.mel-postcard .pc-kp-memo-moment blockquote { margin:0; font-size:19px; line-height:1.5; }
+.mel-postcard .pc-kp-memo-moment small { font-size:15px; opacity:.68; }
+.mel-postcard .pc-kp-memo-sign { text-align:right; font-size:19px; font-style:italic; opacity:.82; }
 .mel-postcard .pc-kp-dm { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:7px; }
 .mel-postcard .pc-kp-dm i { display:block; aspect-ratio:1; border-radius:5px; background:color-mix(in srgb,var(--ink) 10%,transparent); }
 .mel-postcard .pc-kp-dm i.hot { background:var(--ac); }
@@ -5799,7 +5848,8 @@ button.mel-adv-head {
 .mel-kp-grid[data-layout="bento"] > .mel-kp-narrow { grid-column: span 5; }
 .mel-kp-grid[data-layout="bento"] > .mel-kp-third { grid-column: span 4; }
 .mel-kp-masonry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
-.mel-kp-masonry-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.mel-kp-masonry { position: relative; }
+.mel-kp-masonry > .mel-kp-card { position: absolute; inset-inline: 0; min-width: 0; }
 .mel-kp-card { --kt: 217,149,170; --kc: #e6a9bc; --mx: 50%; --my: 50%; position: relative; overflow: hidden; border-radius: 19px; padding: 18px 20px; border: 1px solid rgba(var(--kt),.34); background: linear-gradient(155deg, color-mix(in srgb, var(--kc) 9%, var(--paper)), var(--paper) 58%); box-shadow: 0 10px 28px rgba(0,0,0,.16); gap: 8px; display: flex; flex-direction: column; transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
 .mel-kp-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; background: radial-gradient(360px circle at var(--mx) var(--my), color-mix(in srgb, var(--kc, var(--ac)) 14%, transparent), transparent 62%); transition: opacity 220ms ease; }
 .mel-kp-card:hover { transform: translateY(-2px); border-color: rgba(var(--kt),.52); }
@@ -5893,9 +5943,58 @@ button.mel-adv-head {
 .mel[data-w="s"] .mel-kp-masonry, .mel[data-w="xs"] .mel-kp-masonry { grid-template-columns: 1fr; }
 .mel[data-w="s"] .mel-kp-grid > .mel-kp-card, .mel[data-w="xs"] .mel-kp-grid > .mel-kp-card { grid-column: span 12 !important; }
     /* 新一代官方器物（独立编辑纸感/墨感，单强调色，去重框，支持深浅模式） */
-.mel-kp-root { --ep-paper: #17272E; --ep-ink: #F2EDDC; --ep-quiet: #B7C6C4; --ep-spot: #FF9D72; --ep-jade: #80b29b; --ep-gold: #caa463; --ep-line: rgba(242,237,220,.16); --ep-grid: rgba(242,237,220,.105); --ep-iso: rgba(242,237,220,.24); }
-.mel[data-theme="light"] .mel-kp-root, .mel.light .mel-kp-root, [data-theme="light"] .mel-kp-root { --ep-paper: #FAF8EF; --ep-ink: #202E36; --ep-quiet: #536063; --ep-spot: #B44123; --ep-jade: #3c6957; --ep-gold: #8a682e; --ep-line: rgba(32,46,54,.16); --ep-grid: rgba(32,46,54,.115); --ep-iso: rgba(32,46,54,.24); }
-@media (prefers-color-scheme: light) { .mel:not([data-theme="dark"]) .mel-kp-root { --ep-paper: #FAF8EF; --ep-ink: #202E36; --ep-quiet: #536063; --ep-spot: #B44123; --ep-jade: #3c6957; --ep-gold: #8a682e; --ep-line: rgba(32,46,54,.16); --ep-grid: rgba(32,46,54,.115); --ep-iso: rgba(32,46,54,.24); } }
+.mel-kp-root { --ep-paper: #17272E; --ep-ink: #F2EDDC; --ep-quiet: #B7C6C4; --ep-spot: #FF9D72; --ep-jade: #80b29b; --ep-gold: #caa463; --ep-line: rgba(242,237,220,.16); --ep-grid: rgba(242,237,220,.105); --ep-iso: rgba(242,237,220,.24); --sp-paper: #191d24; --sp-ink: #efeae0; --sp-quiet: #b8b1a3; --sp-accent: #ff9d72; --sp-line: rgba(239,234,224,.18); --sp-tint: rgba(255,157,114,.08); --memo-paper: #211f1b; --memo-ink: #efe6d4; --memo-accent: #e0a352; --memo-line: rgba(224,163,82,.32); --memo-tint: rgba(224,163,82,.10); }
+.mel[data-theme="light"] .mel-kp-root, .mel.light .mel-kp-root, [data-theme="light"] .mel-kp-root { --ep-paper: #FAF8EF; --ep-ink: #202E36; --ep-quiet: #536063; --ep-spot: #B44123; --ep-jade: #3c6957; --ep-gold: #8a682e; --ep-line: rgba(32,46,54,.16); --ep-grid: rgba(32,46,54,.115); --ep-iso: rgba(32,46,54,.24); --sp-paper: #fcf9f2; --sp-ink: #222831; --sp-quiet: #596068; --sp-accent: #a1412a; --sp-line: rgba(34,40,49,.16); --sp-tint: rgba(161,65,42,.05); --memo-paper: #fdf6e7; --memo-ink: #2b261e; --memo-accent: #9c6b27; --memo-line: rgba(156,107,39,.3); --memo-tint: rgba(156,107,39,.07); }
+@media (prefers-color-scheme: light) { .mel:not([data-theme="dark"]) .mel-kp-root { --ep-paper: #FAF8EF; --ep-ink: #202E36; --ep-quiet: #536063; --ep-spot: #B44123; --ep-jade: #3c6957; --ep-gold: #8a682e; --ep-line: rgba(32,46,54,.16); --ep-grid: rgba(32,46,54,.115); --ep-iso: rgba(32,46,54,.24); --sp-paper: #fcf9f2; --sp-ink: #222831; --sp-quiet: #596068; --sp-accent: #a1412a; --sp-line: rgba(34,40,49,.16); --sp-tint: rgba(161,65,42,.05); --memo-paper: #fdf6e7; --memo-ink: #2b261e; --memo-accent: #9c6b27; --memo-line: rgba(156,107,39,.3); --memo-tint: rgba(156,107,39,.07); } }
+.mel-kp-portrait { position: relative; border-radius: 14px; padding: 22px 24px 20px; border: 1px solid var(--sp-line); background: var(--sp-paper); color: var(--sp-ink); box-shadow: 0 10px 28px rgba(0,0,0,.11), 4px 5px 0 -1px var(--sp-tint), 4px 5px 0 var(--sp-line); display: flex; flex-direction: column; gap: 14px; }
+.mel-kp-portrait-top { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; }
+.mel-kp-portrait-kicker { font-size: 11px; font-weight: 700; letter-spacing: .09em; color: var(--sp-accent); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mel-kp-portrait-tag { padding: 2px 8px; border-radius: 99px; border: 1px solid color-mix(in srgb,var(--sp-accent) 45%,transparent); font-size: 10.5px; font-weight: 600; letter-spacing: .02em; background: var(--sp-tint); }
+.mel-kp-portrait-inspired { font-size: 11px; color: var(--sp-quiet); }
+.mel-kp-portrait-body { display: flex; flex-direction: column; gap: 14px; }
+.mel-kp-portrait-body.has-svg { display: grid; grid-template-columns: minmax(140px, 190px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.mel-kp-portrait-svg { margin: 0; padding: 10px; border-radius: 10px; border: 1px dashed color-mix(in srgb,var(--sp-accent) 38%,var(--sp-line)); background: var(--sp-tint); aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; color: var(--sp-ink); }
+.mel-kp-portrait-svg svg { width: 100%; height: 100%; display: block; color: currentColor; }
+.mel-kp-portrait-prose { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mel-kp-portrait-h { margin: 0; font-family: var(--font-display, Georgia, serif); font-size: 20px; font-weight: 650; line-height: 1.32; color: var(--sp-ink); }
+.mel-kp-portrait-text { display: flex; flex-direction: column; gap: 9px; font-family: var(--font-display, Georgia, serif); font-size: 14.5px; line-height: 1.78; color: var(--sp-ink); }
+.mel-kp-portrait-text p { margin: 0; overflow-wrap: anywhere; }
+.mel-kp-portrait-ev { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.mel-kp-portrait-ev span { padding: 3px 9px; border-radius: 6px; border: 1px solid var(--sp-line); background: var(--sp-tint); font-size: 11.5px; line-height: 1.45; color: var(--sp-quiet); overflow-wrap: anywhere; }
+.mel-kp-portrait-sign { text-align: right; font-size: 12.5px; font-style: italic; color: var(--sp-quiet); margin-top: 2px; }
+.mel-kp-portrait-msg { padding: 12px 14px; border-radius: 10px; border: 1px dashed color-mix(in srgb,var(--sp-accent) 44%,var(--sp-line)); background: var(--sp-tint); display: flex; flex-direction: column; gap: 7px; }
+.mel-kp-portrait-msg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.mel-kp-portrait-msg-k { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 11.5px; }
+.mel-kp-portrait-msg-k b { color: var(--sp-accent); font-weight: 700; letter-spacing: .04em; }
+.mel-kp-portrait-msg-k span { color: var(--sp-quiet); font-size: 11px; }
+.mel-kp-portrait-copy { border: 1px solid color-mix(in srgb,var(--sp-accent) 42%,var(--sp-line)); background: transparent; color: var(--sp-accent); font: inherit; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px; cursor: pointer; transition: background 150ms ease; }
+.mel-kp-portrait-copy:hover { background: color-mix(in srgb,var(--sp-accent) 12%,transparent); }
+.mel-kp-portrait-msg p { margin: 0; font-size: 13px; line-height: 1.65; color: var(--sp-ink); overflow-wrap: anywhere; }
+.mel-kp-colophon { padding-top: 12px; border-top: 1px dashed var(--sp-line); display: flex; flex-direction: column; gap: 8px; font-size: 11.5px; color: var(--sp-quiet); }
+.mel-kp-colo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.mel-kp-colo-head > span { font-weight: 700; letter-spacing: .06em; color: var(--sp-ink); opacity: .82; }
+.mel-kp-colo-head small { font-size: 11px; color: var(--sp-quiet); }
+.mel-kp-colo-grid { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 4px 16px; }
+.mel-kp-colo-grid > div { display: flex; gap: 6px; min-width: 0; }
+.mel-kp-colo-grid dt { color: var(--sp-quiet); white-space: nowrap; flex-shrink: 0; }
+.mel-kp-colo-grid dd { margin: 0; color: var(--sp-ink); overflow-wrap: anywhere; }
+.mel-kp-colo-part { display: flex; flex-direction: column; gap: 5px; }
+.mel-kp-colo-part > span { color: var(--sp-quiet); font-size: 11px; }
+.mel-kp-colo-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.mel-kp-colo-tags em { font-style: normal; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--sp-line); font-size: 11px; color: var(--sp-ink); opacity: .88; }
+.mel-kp-memo { position: relative; border-radius: 10px; padding: 18px 22px 18px 24px; border: 1px solid var(--memo-line); border-left: 4px solid var(--memo-accent); background: var(--memo-paper); color: var(--memo-ink); box-shadow: 0 8px 22px rgba(0,0,0,.09); display: flex; flex-direction: column; gap: 9px; margin-top: 2px; }
+.mel-kp-memo-clip { position: absolute; top: -11px; right: 20px; width: 18px; height: 34px; color: var(--memo-accent); opacity: .84; pointer-events: none; }
+.mel-kp-memo-kicker { font-size: 11px; font-weight: 700; letter-spacing: .09em; color: var(--memo-accent); }
+.mel-kp-memo-h { margin: 0; font-family: var(--font-display, Georgia, serif); font-size: 17px; font-weight: 650; line-height: 1.35; color: var(--memo-ink); }
+.mel-kp-memo-text { display: flex; flex-direction: column; gap: 7px; font-family: var(--font-display, Georgia, serif); font-size: 14px; line-height: 1.72; color: var(--memo-ink); }
+.mel-kp-memo-text p { margin: 0; overflow-wrap: anywhere; }
+.mel-kp-memo-toggle { align-self: flex-start; border: 1px solid var(--memo-line); background: var(--memo-tint); color: var(--memo-accent); font: inherit; font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 99px; cursor: pointer; }
+.mel-kp-memo-moment { padding: 9px 12px; border-radius: 8px; border-left: 2.5px solid var(--memo-accent); background: var(--memo-tint); display: flex; flex-direction: column; gap: 4px; }
+.mel-kp-memo-moment blockquote { margin: 0; font-size: 13px; line-height: 1.56; color: var(--memo-ink); overflow-wrap: anywhere; }
+.mel-kp-memo-moment small { font-size: 11px; opacity: .72; }
+.mel-kp-memo-sign { text-align: right; font-size: 12px; font-style: italic; opacity: .82; }
+.mel[data-w="s"] .mel-kp-portrait-body.has-svg, .mel[data-w="xs"] .mel-kp-portrait-body.has-svg { grid-template-columns: 1fr; }
+.mel[data-w="s"] .mel-kp-portrait-svg, .mel[data-w="xs"] .mel-kp-portrait-svg { max-width: 210px; width: 100%; margin: 0 auto; }
 .mel-kp-card[data-editorial="1"] { --kc: var(--ep-spot); background: var(--ep-paper); color: var(--ep-ink); border: 1px solid var(--ep-line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.09); padding: 22px 24px; container-type: inline-size; }
 .mel-kp-card[data-editorial="1"]:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--ep-spot) 45%, var(--ep-line)); }
 .mel-kp-card[data-editorial="1"] .mel-kp-kicker { color: var(--ep-spot); }
@@ -6054,6 +6153,9 @@ button.mel-adv-head {
 }
 @media (max-width: 560px) {
   .mel-kp-masonry { grid-template-columns: 1fr; }
+  .mel-kp-portrait-body.has-svg { grid-template-columns: 1fr; }
+  .mel-kp-portrait-svg { max-width: 210px; width: 100%; margin: 0 auto; }
+  .mel-kp-colo-grid { grid-template-columns: 1fr; }
 }
 .mel-adv-sub { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .mel-adv-sub > summary { cursor: pointer; font-size: 12px; font-weight: 500; color: var(--t2); list-style: none; display: flex; align-items: center; justify-content: space-between; }
@@ -12351,16 +12453,36 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 
     const MELETE_SKILL_URL = 'https://github.com/yancanny/melete-skill'
     const FREE_LABELS = {
-      zh: { tab: '自由复盘', sub: '由你选用的 AI 自由书写的回顾', cardHeading: '这一段里的你', attr: '由你选用的 AI 生成', adv: '高级', toggle: '启用 AI 自由复盘', hint: '默认开启；关闭或生成失败时不留空页、不影响常规报告。', privacyTitle: '隐私与内容说明', privacyLine1: '仅使用公开三域（你的用法 / AI 的表现 / 社会互动）的脱敏事件与精选短原话，绝不包含「自我观察」。', privacyLine2: '为了保留真实的品味与语气，卡片中可能会出现公开对话里的短原话；外发前请顺手核对。', privacyLine3: '关闭或生成失败时不会留空页，不影响常规报告。', exportNote: '自由复盘不含自我观察，但可能引用公开对话里的短原话，外发前请顺手核对。', summaryShow: '查看详细总评 ↓', summaryHide: '收起详细总评 ↑', tasteKicker: '这一段里的你 · 先说底色', tasteHeading: '品味、喜好和怎么拍板', filterAll: '全部', filterVisual: '图解与互动', filterQuote: '原话与反差', filterSharp: '直白短评' },
-      en: { tab: 'Free reflection', sub: 'Written freely by the AI you chose', cardHeading: 'Snapshot from this period', attr: 'Generated by the AI you chose', adv: 'Advanced', toggle: 'Enable AI free reflection', hint: 'On by default. Turning it off or a failure never blocks the standard report.', privacyTitle: 'Privacy & content note', privacyLine1: 'Uses only redacted events and curated short quotes from the three public domains. Never includes Self-Observation.', privacyLine2: 'Short quotes from public chats may appear to keep voice and taste concrete. Check before sharing publicly.', privacyLine3: 'Turning this off or a failure never leaves a blank tab or blocks the standard report.', exportNote: 'Free reflection excludes Self-Observation, but may quote short lines from public chats. Review before sharing.', summaryShow: 'Read full overview ↓', summaryHide: 'Hide overview ↑', tasteKicker: 'From this period · Baseline', tasteHeading: 'Taste, preferences, and how you decide', filterAll: 'All', filterVisual: 'Diagrams & interactive', filterQuote: 'Quotes & twists', filterSharp: 'Candid notes' },
-      ja: { tab: '自由振り返り', sub: '選択した AI による自由記述の振り返り', cardHeading: 'この期間のあなた', attr: '選択した AI によって生成', adv: '詳細設定', toggle: 'AI 自由振り返りを有効にする', hint: '既定でオン。オフや生成失敗時も通常の報告はそのまま表示されます。', privacyTitle: 'プライバシーと内容について', privacyLine1: '公開3領域の匿名化済み出来事と短い引用のみを使用し、「自己観察」は一切含めません。', privacyLine2: '口調と美意識を残すため公開会話の短い引用が入る場合があります。公開前にご確認ください。', privacyLine3: 'オフまたは生成失敗時も空ページは残らず、通常レポートに影響しません。', exportNote: '自己観察は含まれませんが、公開会話の短い引用が入る場合があります。', summaryShow: '詳細総評を見る ↓', summaryHide: '詳細総評を閉じる ↑', tasteKicker: 'この期間のあなた · 輪郭', tasteHeading: '好み・美意識・決め方', filterAll: 'すべて', filterVisual: '図解と操作', filterQuote: '引用と対比', filterSharp: '率直メモ' },
-      ko: { tab: '자유 복기', sub: '선택한 AI가 자유롭게 쓴 회고', cardHeading: '이 시기의 단면', attr: '선택한 AI가 생성함', adv: '고급', toggle: 'AI 자유 복기 사용', hint: '기본 켜짐. 끄거나 생성에 실패해도 일반 보고서에는 영향이 없습니다.', privacyTitle: '개인정보 및 내용 안내', privacyLine1: '공개 3개 영역의 비식별 사건과 짧은 인용만 사용하며 「자기 관찰」은 포함하지 않습니다.', privacyLine2: '취향과 말투를 살리기 위해 공개 대화의 짧은 인용이 포함될 수 있습니다. 공유 전 확인하세요.', privacyLine3: '끄거나 실패해도 빈 페이지가 남지 않고 일반 보고서는 그대로 유지됩니다.', exportNote: '자기 관찰은 제외되지만 공개 대화의 짧은 인용이 포함될 수 있습니다.', summaryShow: '상세 총평 보기 ↓', summaryHide: '상세 총평 접기 ↑', tasteKicker: '이 시기의 단면 · 바탕', tasteHeading: '취향, 선호, 결정 방식', filterAll: '전체', filterVisual: '도해와 상호작용', filterQuote: '원문과 대비', filterSharp: '직설 메모' },
-      es: { tab: 'Reflexión libre', sub: 'Escrita libremente por la IA que elegiste', cardHeading: 'Instantánea de este período', attr: 'Generado por la IA que elegiste', adv: 'Avanzado', toggle: 'Activar reflexión libre con IA', hint: 'Activa por defecto. Desactivarla o un fallo no bloquea el informe normal.', privacyTitle: 'Privacidad y contenido', privacyLine1: 'Solo usa hechos anonimizados y citas breves de los tres dominios públicos; nunca incluye Autoobservación.', privacyLine2: 'Pueden aparecer citas breves para conservar tu tono y criterio. Revisa antes de compartir.', privacyLine3: 'Desactivarla o un fallo nunca deja una página vacía ni bloquea el informe.', exportNote: 'Excluye Autoobservación, pero puede incluir citas breves de chats públicos.', summaryShow: 'Ver resumen completo ↓', summaryHide: 'Ocultar resumen ↑', tasteKicker: 'Este período · Base', tasteHeading: 'Gusto, preferencias y decisiones', filterAll: 'Todo', filterVisual: 'Diagramas', filterQuote: 'Citas y giros', filterSharp: 'Notas directas' },
-      fr: { tab: 'Réflexion libre', sub: 'Rédigée librement par l’IA que vous avez choisie', cardHeading: 'Instantané de cette période', attr: 'Généré par l’IA que vous avez choisie', adv: 'Avancé', toggle: 'Activer la réflexion libre IA', hint: 'Activé par défaut. Désactivé ou en échec, le bilan standard reste intact.', privacyTitle: 'Confidentialité et contenu', privacyLine1: 'Utilise uniquement des faits anonymisés et de courtes citations des trois domaines publics, jamais l’Auto-observation.', privacyLine2: 'De brèves citations peuvent apparaître pour garder votre ton concret. Vérifiez avant de partager.', privacyLine3: 'Désactiver ou une erreur ne laisse aucune page vide ni ne bloque le rapport.', exportNote: 'Exclut l’Auto-observation, mais peut citer de courts passages publics.', summaryShow: 'Voir la synthèse complète ↓', summaryHide: 'Masquer la synthèse ↑', tasteKicker: 'Cette période · Socle', tasteHeading: 'Goût, préférences et décisions', filterAll: 'Tout', filterVisual: 'Schémas', filterQuote: 'Citations', filterSharp: 'Notes directes' },
-      de: { tab: 'Freier Rückblick', sub: 'Frei verfasst von der von dir gewählten KI', cardHeading: 'Momentaufnahme dieser Zeit', attr: 'Erstellt von der von dir gewählten KI', adv: 'Erweitert', toggle: 'KI-Freirückblick aktivieren', hint: 'Standardmäßig an. Ausgeschaltet oder bei Fehler bleibt der Bericht unberührt.', privacyTitle: 'Datenschutz & Inhalt', privacyLine1: 'Nutzt nur bereinigte Ereignisse und kurze Zitate der drei öffentlichen Bereiche; niemals Selbstbeobachtung.', privacyLine2: 'Kurze Zitate können für konkreten Ton erscheinen. Vor dem Teilen kurz prüfen.', privacyLine3: 'Ausschalten oder Fehler erzeugen nie leere Seiten.', exportNote: 'Ohne Selbstbeobachtung, kann aber kurze Zitate aus öffentlichen Chats enthalten.', summaryShow: 'Volle Übersicht ↓', summaryHide: 'Übersicht ausblenden ↑', tasteKicker: 'Dieser Zeitraum · Grundton', tasteHeading: 'Geschmack, Vorlieben & Entscheidungen', filterAll: 'Alle', filterVisual: 'Diagramme', filterQuote: 'Zitate & Brüche', filterSharp: 'Klartext' },
-      ru: { tab: 'Свободный разбор', sub: 'Свободный текст, созданный выбранным вами ИИ', cardHeading: 'Штрихи этого периода', attr: 'Создано выбранным вами ИИ', adv: 'Дополнительно', toggle: 'Включить свободный разбор ИИ', hint: 'Включено по умолчанию. Отключение или сбой не мешают обычному отчёту.', privacyTitle: 'Приватность и содержание', privacyLine1: 'Используются только очищенные события и короткие цитаты из трёх публичных разделов — без «Самонаблюдения».', privacyLine2: 'Короткие цитаты сохраняют живой тон. Проверьте перед публикацией.', privacyLine3: 'Отключение или ошибка не оставляют пустую страницу.', exportNote: 'Без «Самонаблюдения», но возможны короткие цитаты из публичных диалогов.', summaryShow: 'Полный обзор ↓', summaryHide: 'Скрыть обзор ↑', tasteKicker: 'Этот период · Основа', tasteHeading: 'Вкус, предпочтения и решения', filterAll: 'Все', filterVisual: 'Схемы', filterQuote: 'Цитаты', filterSharp: 'Прямые заметки' },
-      pt: { tab: 'Reflexão livre', sub: 'Escrita livremente pela IA que você escolheu', cardHeading: 'Retrato deste período', attr: 'Gerado pela IA que você escolheu', adv: 'Avançado', toggle: 'Ativar reflexão livre por IA', hint: 'Ativo por padrão. Desativar ou falhar não bloqueia o relatório padrão.', privacyTitle: 'Privacidade e conteúdo', privacyLine1: 'Usa apenas eventos anonimizados e citações curtas dos três domínios públicos; nunca inclui Auto-observação.', privacyLine2: 'Citações curtas podem aparecer para preservar seu tom. Revise antes de compartilhar.', privacyLine3: 'Desativar ou falhar nunca deixa página em branco nem bloqueia o relatório.', exportNote: 'Exclui Auto-observação, mas pode citar trechos curtos públicos.', summaryShow: 'Ver resumo completo ↓', summaryHide: 'Ocultar resumo ↑', tasteKicker: 'Deste período · Base', tasteHeading: 'Gosto, preferências e decisões', filterAll: 'Tudo', filterVisual: 'Diagramas', filterQuote: 'Citações', filterSharp: 'Notas diretas' },
+      zh: { tab: '自由复盘', sub: '由你选用的 AI 自由书写的回顾', cardHeading: '这一段里的你', attr: '由你选用的 AI 生成', adv: '高级', toggle: '启用 AI 自由复盘', hint: '默认开启；关闭或生成失败时不留空页、不影响常规报告。', privacyTitle: '隐私与内容说明', privacyLine1: '仅使用公开三域（你的用法 / AI 的表现 / 社会互动）的脱敏事件与精选短原话，绝不包含「自我观察」。', privacyLine2: '为了保留真实的品味与语气，卡片中可能会出现公开对话里的短原话；外发前请顺手核对。', privacyLine3: '关闭或生成失败时不会留空页，不影响常规报告。', exportNote: '自由复盘不含自我观察，但可能引用公开对话里的短原话，外发前请顺手核对。', summaryShow: '查看详细总评 ↓', summaryHide: '收起详细总评 ↑', tasteKicker: '这一段里的你 · 先说底色', tasteHeading: '品味、喜好和怎么拍板', filterAll: '全部', filterVisual: '图解与互动', filterQuote: '原话与反差', filterSharp: '直白短评',
+        spKicker: '自画像 · 当期执笔', spHeading: '我眼中的自己', spInspiredBy: '本期灵感', spMsgUser: '写给未来的你', spMsgNextAi: '写给下一位 AI', spMsgBoth: '留给以后的留言', spMsgNote: '仅作当期作品保存，由你决定是否转交。', spCopy: '复制留言', spCopied: '已复制', spIdentityTitle: '当期模型落款', spModel: '模型', spModelId: '原始 ID', spVersion: '版本', spProvider: '提供方', spHost: '宿主', spDate: '日期', spBasis: '来源', spBasisResponse: '实际返回', spBasisHost: '宿主所选', spBasisPlatform: '仅知平台', spBasisUnknown: '未确认', spRole: '执笔角色', spRoleCollab: '共同参与者', spRoleReviewer: '仅负责复盘', spRoleUnknown: '未确认', spParticipants: '历史参与者', spIdentityHidden: '已按当前分享设置隐藏模型身份', memoKicker: '便笺 · 留给你几句话', memoHeading: '一件想单独说起的小事', memoMoment: '当时的瞬间' },
+      en: { tab: 'Free reflection', sub: 'Written freely by the AI you chose', cardHeading: 'Snapshot from this period', attr: 'Generated by the AI you chose', adv: 'Advanced', toggle: 'Enable AI free reflection', hint: 'On by default. Turning it off or a failure never blocks the standard report.', privacyTitle: 'Privacy & content note', privacyLine1: 'Uses only redacted events and curated short quotes from the three public domains. Never includes Self-Observation.', privacyLine2: 'Short quotes from public chats may appear to keep voice and taste concrete. Check before sharing publicly.', privacyLine3: 'Turning this off or a failure never leaves a blank tab or blocks the standard report.', exportNote: 'Free reflection excludes Self-Observation, but may quote short lines from public chats. Review before sharing.', summaryShow: 'Read full overview ↓', summaryHide: 'Hide overview ↑', tasteKicker: 'From this period · Baseline', tasteHeading: 'Taste, preferences, and how you decide', filterAll: 'All', filterVisual: 'Diagrams & interactive', filterQuote: 'Quotes & twists', filterSharp: 'Candid notes',
+        spKicker: 'Self-portrait · This writer', spHeading: 'How I see myself here', spInspiredBy: 'Prompts drawn', spMsgUser: 'A note for future you', spMsgNextAi: 'A note for the next AI', spMsgBoth: 'A note for later', spMsgNote: 'Saved as part of this issue; you decide whether to pass it on.', spCopy: 'Copy note', spCopied: 'Copied', spIdentityTitle: 'Recorded model colophon', spModel: 'Model', spModelId: 'Raw ID', spVersion: 'Version', spProvider: 'Provider', spHost: 'Host', spDate: 'Date', spBasis: 'Source', spBasisResponse: 'Returned by call', spBasisHost: 'Host selected', spBasisPlatform: 'Platform only', spBasisUnknown: 'Unverified', spRole: 'Role', spRoleCollab: 'Collaborator', spRoleReviewer: 'Reviewer only', spRoleUnknown: 'Unverified', spParticipants: 'Recorded participants', spIdentityHidden: 'Model identity hidden by share setting', memoKicker: 'Memo · A quick note to you', memoHeading: 'One small thing worth mentioning', memoMoment: 'That moment' },
+      ja: { tab: '自由振り返り', sub: '選択した AI による自由記述の振り返り', cardHeading: 'この期間のあなた', attr: '選択した AI によって生成', adv: '詳細設定', toggle: 'AI 自由振り返りを有効にする', hint: '既定でオン。オフや生成失敗時も通常の報告はそのまま表示されます。', privacyTitle: 'プライバシーと内容について', privacyLine1: '公開3領域の匿名化済み出来事と短い引用のみを使用し、「自己観察」は一切含めません。', privacyLine2: '口調と美意識を残すため公開会話の短い引用が入る場合があります。公開前にご確認ください。', privacyLine3: 'オフまたは生成失敗時も空ページは残らず、通常レポートに影響しません。', exportNote: '自己観察は含まれませんが、公開会話の短い引用が入る場合があります。', summaryShow: '詳細総評を見る ↓', summaryHide: '詳細総評を閉じる ↑', tasteKicker: 'この期間のあなた · 輪郭', tasteHeading: '好み・美意識・決め方', filterAll: 'すべて', filterVisual: '図解と操作', filterQuote: '引用と対比', filterSharp: '率直メモ',
+        spKicker: '自画像 · 今回の執筆者', spHeading: 'わたしが見た自分', spInspiredBy: '今回のお題', spMsgUser: '未来のあなたへ', spMsgNextAi: '次の AI へ', spMsgBoth: 'あとで読むための伝言', spMsgNote: 'この号の作品として保存されます。引き継ぐかはあなたが決められます。', spCopy: '伝言をコピー', spCopied: 'コピーしました', spIdentityTitle: 'モデル記録', spModel: 'モデル', spModelId: '元 ID', spVersion: '版', spProvider: '提供元', spHost: 'ホスト', spDate: '日付', spBasis: '根拠', spBasisResponse: '実応答', spBasisHost: 'ホスト選択', spBasisPlatform: 'プラットフォームのみ', spBasisUnknown: '未確認', spRole: '立場', spRoleCollab: '共同参加者', spRoleReviewer: '振り返り担当のみ', spRoleUnknown: '未確認', spParticipants: '記録された参加者', spIdentityHidden: '共有設定によりモデル情報を非表示にしました', memoKicker: 'メモ · あなたへのひとこと', memoHeading: 'ひとつだけ話しておきたいこと', memoMoment: 'その場面' },
+      ko: { tab: '자유 복기', sub: '선택한 AI가 자유롭게 쓴 회고', cardHeading: '이 시기의 단면', attr: '선택한 AI가 생성함', adv: '고급', toggle: 'AI 자유 복기 사용', hint: '기본 켜짐. 끄거나 생성에 실패해도 일반 보고서에는 영향이 없습니다.', privacyTitle: '개인정보 및 내용 안내', privacyLine1: '공개 3개 영역의 비식별 사건과 짧은 인용만 사용하며 「자기 관찰」은 포함하지 않습니다.', privacyLine2: '취향과 말투를 살리기 위해 공개 대화의 짧은 인용이 포함될 수 있습니다. 공유 전 확인하세요.', privacyLine3: '끄거나 실패해도 빈 페이지가 남지 않고 일반 보고서는 그대로 유지됩니다.', exportNote: '자기 관찰은 제외되지만 공개 대화의 짧은 인용이 포함될 수 있습니다.', summaryShow: '상세 총평 보기 ↓', summaryHide: '상세 총평 접기 ↑', tasteKicker: '이 시기의 단면 · 바탕', tasteHeading: '취향, 선호, 결정 방식', filterAll: '전체', filterVisual: '도해와 상호작용', filterQuote: '원문과 대비', filterSharp: '직설 메모',
+        spKicker: '자화상 · 이번 필자', spHeading: '내가 보는 나', spInspiredBy: '뽑은 영감', spMsgUser: '미래의 당신에게', spMsgNextAi: '다음 AI에게', spMsgBoth: '훗날을 위한 메모', spMsgNote: '이 호의 작품으로 보관됩니다. 전달 여부는 당신이 정합니다.', spCopy: '메모 복사', spCopied: '복사됨', spIdentityTitle: '기록된 모델 정보', spModel: '모델', spModelId: '원본 ID', spVersion: '버전', spProvider: '제공사', spHost: '호스트', spDate: '날짜', spBasis: '출처', spBasisResponse: '응답 반환', spBasisHost: '호스트 선택', spBasisPlatform: '플랫폼만 확인', spBasisUnknown: '미확인', spRole: '역할', spRoleCollab: '공동 참여자', spRoleReviewer: '복기 전담', spRoleUnknown: '미확인', spParticipants: '기록된 참여자', spIdentityHidden: '공유 설정에 따라 모델 정보가 숨겨졌습니다', memoKicker: '쪽지 · 건네는 몇 줄', memoHeading: '따로 말하고 싶은 작은 순간', memoMoment: '그 순간' },
+      es: { tab: 'Reflexión libre', sub: 'Escrita libremente por la IA que elegiste', cardHeading: 'Instantánea de este período', attr: 'Generado por la IA que elegiste', adv: 'Avanzado', toggle: 'Activar reflexión libre con IA', hint: 'Activa por defecto. Desactivarla o un fallo no bloquea el informe normal.', privacyTitle: 'Privacidad y contenido', privacyLine1: 'Solo usa hechos anonimizados y citas breves de los tres dominios públicos; nunca incluye Autoobservación.', privacyLine2: 'Pueden aparecer citas breves para conservar tu tono y criterio. Revisa antes de compartir.', privacyLine3: 'Desactivarla o un fallo nunca deja una página vacía ni bloquea el informe.', exportNote: 'Excluye Autoobservación, pero puede incluir citas breves de chats públicos.', summaryShow: 'Ver resumen completo ↓', summaryHide: 'Ocultar resumen ↑', tasteKicker: 'Este período · Base', tasteHeading: 'Gusto, preferencias y decisiones', filterAll: 'Todo', filterVisual: 'Diagramas', filterQuote: 'Citas y giros', filterSharp: 'Notas directas',
+        spKicker: 'Autorretrato · Quien escribe', spHeading: 'Cómo me veo aquí', spInspiredBy: 'Pistas', spMsgUser: 'Para ti en el futuro', spMsgNextAi: 'Para la próxima IA', spMsgBoth: 'Nota para más adelante', spMsgNote: 'Guardada como parte de esta entrega; tú decides si la pasas.', spCopy: 'Copiar nota', spCopied: 'Copiado', spIdentityTitle: 'Colofón del modelo', spModel: 'Modelo', spModelId: 'ID original', spVersion: 'Versión', spProvider: 'Proveedor', spHost: 'Anfitrión', spDate: 'Fecha', spBasis: 'Fuente', spBasisResponse: 'Devuelto en llamada', spBasisHost: 'Elegido en anfitrión', spBasisPlatform: 'Solo plataforma', spBasisUnknown: 'Sin confirmar', spRole: 'Rol', spRoleCollab: 'Colaborador', spRoleReviewer: 'Solo revisor', spRoleUnknown: 'Sin confirmar', spParticipants: 'Participantes', spIdentityHidden: 'Identidad del modelo ocultada al compartir', memoKicker: 'Nota breve · Para ti', memoHeading: 'Un pequeño momento aparte', memoMoment: 'Ese momento' },
+      fr: { tab: 'Réflexion libre', sub: 'Rédigée librement par l’IA que vous avez choisie', cardHeading: 'Instantané de cette période', attr: 'Généré par l’IA que vous avez choisie', adv: 'Avancé', toggle: 'Activer la réflexion libre IA', hint: 'Activé par défaut. Désactivé ou en échec, le bilan standard reste intact.', privacyTitle: 'Confidentialité et contenu', privacyLine1: 'Utilise uniquement des faits anonymisés et de courtes citations des trois domaines publics, jamais l’Auto-observation.', privacyLine2: 'De brèves citations peuvent apparaître pour garder votre ton concret. Vérifiez avant de partager.', privacyLine3: 'Désactiver ou une erreur ne laisse aucune page vide ni ne bloque le rapport.', exportNote: 'Exclut l’Auto-observation, mais peut citer de courts passages publics.', summaryShow: 'Voir la synthèse complète ↓', summaryHide: 'Masquer la synthèse ↑', tasteKicker: 'Cette période · Socle', tasteHeading: 'Goût, préférences et décisions', filterAll: 'Tout', filterVisual: 'Schémas', filterQuote: 'Citations', filterSharp: 'Notes directes',
+        spKicker: 'Autoportrait · L’auteur', spHeading: 'Comment je me vois', spInspiredBy: 'Pistes tirées', spMsgUser: 'Pour vous plus tard', spMsgNextAi: 'Pour la prochaine IA', spMsgBoth: 'Mot pour la suite', spMsgNote: 'Conservé dans ce numéro ; libre à vous de le transmettre.', spCopy: 'Copier le mot', spCopied: 'Copié', spIdentityTitle: 'Colophon du modèle', spModel: 'Modèle', spModelId: 'ID brut', spVersion: 'Version', spProvider: 'Fournisseur', spHost: 'Hôte', spDate: 'Date', spBasis: 'Source', spBasisResponse: 'Renvoyé par l’appel', spBasisHost: 'Choisi par l’hôte', spBasisPlatform: 'Plateforme seule', spBasisUnknown: 'Non vérifié', spRole: 'Rôle', spRoleCollab: 'Collaborateur', spRoleReviewer: 'Relecteur seul', spRoleUnknown: 'Non vérifié', spParticipants: 'Participants', spIdentityHidden: 'Identité du modèle masquée par le partage', memoKicker: 'Mémo · Quelques lignes', memoHeading: 'Un petit détail à part', memoMoment: 'Ce moment' },
+      de: { tab: 'Freier Rückblick', sub: 'Frei verfasst von der von dir gewählten KI', cardHeading: 'Momentaufnahme dieser Zeit', attr: 'Erstellt von der von dir gewählten KI', adv: 'Erweitert', toggle: 'KI-Freirückblick aktivieren', hint: 'Standardmäßig an. Ausgeschaltet oder bei Fehler bleibt der Bericht unberührt.', privacyTitle: 'Datenschutz & Inhalt', privacyLine1: 'Nutzt nur bereinigte Ereignisse und kurze Zitate der drei öffentlichen Bereiche; niemals Selbstbeobachtung.', privacyLine2: 'Kurze Zitate können für konkreten Ton erscheinen. Vor dem Teilen kurz prüfen.', privacyLine3: 'Ausschalten oder Fehler erzeugen nie leere Seiten.', exportNote: 'Ohne Selbstbeobachtung, kann aber kurze Zitate aus öffentlichen Chats enthalten.', summaryShow: 'Volle Übersicht ↓', summaryHide: 'Übersicht ausblenden ↑', tasteKicker: 'Dieser Zeitraum · Grundton', tasteHeading: 'Geschmack, Vorlieben & Entscheidungen', filterAll: 'Alle', filterVisual: 'Diagramme', filterQuote: 'Zitate & Brüche', filterSharp: 'Klartext',
+        spKicker: 'Selbstporträt · Verfasser', spHeading: 'Wie ich mich hier sehe', spInspiredBy: 'Impulse', spMsgUser: 'An dich später', spMsgNextAi: 'An die nächste KI', spMsgBoth: 'Notiz für später', spMsgNote: 'Teil dieser Ausgabe; du entscheidest über die Weitergabe.', spCopy: 'Notiz kopieren', spCopied: 'Kopiert', spIdentityTitle: 'Modell-Kolophon', spModel: 'Modell', spModelId: 'Roh-ID', spVersion: 'Version', spProvider: 'Anbieter', spHost: 'Host', spDate: 'Datum', spBasis: 'Quelle', spBasisResponse: 'Aus Antwort', spBasisHost: 'Im Host gewählt', spBasisPlatform: 'Nur Plattform', spBasisUnknown: 'Ungeklärt', spRole: 'Rolle', spRoleCollab: 'Mitwirkend', spRoleReviewer: 'Nur Rückblick', spRoleUnknown: 'Ungeklärt', spParticipants: 'Beteiligte', spIdentityHidden: 'Modellidentität beim Teilen ausgeblendet', memoKicker: 'Notiz · Kurz für dich', memoHeading: 'Ein kleiner Moment dazwischen', memoMoment: 'Dieser Moment' },
+      ru: { tab: 'Свободный разбор', sub: 'Свободный текст, созданный выбранным вами ИИ', cardHeading: 'Штрихи этого периода', attr: 'Создано выбранным вами ИИ', adv: 'Дополнительно', toggle: 'Включить свободный разбор ИИ', hint: 'Включено по умолчанию. Отключение или сбой не мешают обычному отчёту.', privacyTitle: 'Приватность и содержание', privacyLine1: 'Используются только очищенные события и короткие цитаты из трёх публичных разделов — без «Самонаблюдения».', privacyLine2: 'Короткие цитаты сохраняют живой тон. Проверьте перед публикацией.', privacyLine3: 'Отключение или ошибка не оставляют пустую страницу.', exportNote: 'Без «Самонаблюдения», но возможны короткие цитаты из публичных диалогов.', summaryShow: 'Полный обзор ↓', summaryHide: 'Скрыть обзор ↑', tasteKicker: 'Этот период · Основа', tasteHeading: 'Вкус, предпочтения и решения', filterAll: 'Все', filterVisual: 'Схемы', filterQuote: 'Цитаты', filterSharp: 'Прямые заметки',
+        spKicker: 'Автопортрет · Автор', spHeading: 'Как я вижу себя здесь', spInspiredBy: 'Темы-подсказки', spMsgUser: 'Тебе в будущем', spMsgNextAi: 'Следующему ИИ', spMsgBoth: 'Записка на потом', spMsgNote: 'Хранится как часть выпуска; передавать ли дальше — решаете вы.', spCopy: 'Скопировать', spCopied: 'Скопировано', spIdentityTitle: 'Колофон модели', spModel: 'Модель', spModelId: 'Исходный ID', spVersion: 'Версия', spProvider: 'Провайдер', spHost: 'Хост', spDate: 'Дата', spBasis: 'Источник', spBasisResponse: 'Из ответа', spBasisHost: 'Выбрано в хосте', spBasisPlatform: 'Только платформа', spBasisUnknown: 'Не подтверждено', spRole: 'Роль', spRoleCollab: 'Участник', spRoleReviewer: 'Только разбор', spRoleUnknown: 'Не подтверждено', spParticipants: 'Участники', spIdentityHidden: 'Идентичность модели скрыта настройкой', memoKicker: 'Записка · Пара строк', memoHeading: 'Небольшой момент отдельно', memoMoment: 'Тот момент' },
+      pt: { tab: 'Reflexão livre', sub: 'Escrita livremente pela IA que você escolheu', cardHeading: 'Retrato deste período', attr: 'Gerado pela IA que você escolheu', adv: 'Avançado', toggle: 'Ativar reflexão livre por IA', hint: 'Ativo por padrão. Desativar ou falhar não bloqueia o relatório padrão.', privacyTitle: 'Privacidade e conteúdo', privacyLine1: 'Usa apenas eventos anonimizados e citações curtas dos três domínios públicos; nunca inclui Auto-observação.', privacyLine2: 'Citações curtas podem aparecer para preservar seu tom. Revise antes de compartilhar.', privacyLine3: 'Desativar ou falhar nunca deixa página em branco nem bloqueia o relatório.', exportNote: 'Exclui Auto-observação, mas pode citar trechos curtos públicos.', summaryShow: 'Ver resumo completo ↓', summaryHide: 'Ocultar resumo ↑', tasteKicker: 'Deste período · Base', tasteHeading: 'Gosto, preferências e decisões', filterAll: 'Tudo', filterVisual: 'Diagramas', filterQuote: 'Citações', filterSharp: 'Notas diretas',
+        spKicker: 'Autorretrato · Quem escreve', spHeading: 'Como me vejo aqui', spInspiredBy: 'Ideias sorteadas', spMsgUser: 'Para você no futuro', spMsgNextAi: 'Para a próxima IA', spMsgBoth: 'Recado para depois', spMsgNote: 'Guardado nesta edição; você decide se repassa.', spCopy: 'Copiar recado', spCopied: 'Copiado', spIdentityTitle: 'Colofão do modelo', spModel: 'Modelo', spModelId: 'ID bruto', spVersion: 'Versão', spProvider: 'Provedor', spHost: 'Host', spDate: 'Data', spBasis: 'Fonte', spBasisResponse: 'Retornado', spBasisHost: 'Escolhido no host', spBasisPlatform: 'Só plataforma', spBasisUnknown: 'Não verificado', spRole: 'Papel', spRoleCollab: 'Colaborador', spRoleReviewer: 'Só revisor', spRoleUnknown: 'Não verificado', spParticipants: 'Participantes', spIdentityHidden: 'Identidade do modelo ocultada no compartilhamento', memoKicker: 'Bilhete · Algumas linhas', memoHeading: 'Um pequeno detalhe à parte', memoMoment: 'Esse momento' },
     }
+    const SP_FORM_LABELS_CLIENT = {
+      bio: { zh: '自述', en: 'Self-intro', ja: '自己紹介', ko: '자기소개', es: 'Autobiografía breve', fr: 'Présentation', de: 'Selbstporträt', ru: 'О себе', pt: 'Apresentação' },
+      resume: { zh: '简历', en: 'Partner resume', ja: '相棒の履歴書', ko: '파트너 이력서', es: 'Currículo', fr: 'CV de binôme', de: 'Steckbrief', ru: 'Резюме', pt: 'Currículo' },
+      qa: { zh: '自问自答', en: 'Self Q&A', ja: '一問一答', ko: '자문자답', es: 'Preguntas propias', fr: 'Auto-entretien', de: 'Selbstinterview', ru: 'Вопросы к себе', pt: 'Autoentrevista' },
+      diary: { zh: '搭档日记', en: 'Partner diary', ja: '相棒の日記', ko: '파트너 일기', es: 'Diario breve', fr: 'Journal', de: 'Tagebuch', ru: 'Дневник', pt: 'Diário' },
+      selfReview: { zh: '自我评价', en: 'Self-review', ja: '自己評価', ko: '자기 평가', es: 'Autoevaluación', fr: 'Auto-évaluation', de: 'Selbsteinschätzung', ru: 'Самооценка', pt: 'Autoavaliação' },
+      letterFuture: { zh: '给未来的留言', en: 'Note to the future', ja: '未来へのひとこと', ko: '미래에 남기는 말', es: 'Nota al futuro', fr: 'Mot pour plus tard', de: 'Notiz für später', ru: 'Записка в будущее', pt: 'Recado ao futuro' },
+      colophon: { zh: '扉页小传', en: 'Colophon bio', ja: '奥付小伝', ko: '판권 소전', es: 'Colofón', fr: 'Colophon', de: 'Kolophon', ru: 'Колофон', pt: 'Colofão' },
+      marginDefense: { zh: '辩护词', en: 'Case for myself', ja: '弁明メモ', ko: '변론 메모', es: 'Defensa breve', fr: 'Plaidoyer bref', de: 'Plädoyer', ru: 'Речь в защиту', pt: 'Defesa breve' },
+    }
+    const spFormLabelClient = (id, lang) => { const m = SP_FORM_LABELS_CLIENT[id]; return m ? (m[String(lang || 'zh').slice(0, 2).toLowerCase()] || m.en) : '' }
     const freeLabelsOf = lang => FREE_LABELS[String(lang || 'zh').slice(0, 2).toLowerCase()] || FREE_LABELS.en
     const COVER_MONTHS = {
       en: ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -12555,6 +12677,92 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       }
       if (!rootSeen || !rootVb || stack.length) return ''
       return out.join('')
+    }
+    function validateCustomSvgQualityClient(rawSvg) {
+      const safe = sanitizeCustomSvgClient(rawSvg)
+      if (!safe) return ''
+      const vb = /viewBox="(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)"/.exec(safe)
+      if (!vb || Number(vb[3]) < 120 || Number(vb[4]) < 60) return ''
+      const shapes = (safe.match(/<(?:path|circle|ellipse|rect|line|polyline|polygon)\b/g) || []).length
+      if (shapes < 2) return ''
+      return safe.replace(/\b(fill|stroke)="(?:#000|#000000|#fff|#ffffff|black|white)"/gi, '$1="currentColor"')
+    }
+    function stripIdSecretsClient(s) {
+      return String(s ?? '')
+        .replace(/\b(?:sk|pk|rk|ghp|gho|ghs|xox[baprs]|AIza)[A-Za-z0-9_-]{10,}\b/g, '')
+        .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '')
+        .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '')
+        .replace(/(?:\/Users\/|\/home\/|[A-Z]:\\)[^\s,;]*/g, '')
+        .trim()
+    }
+    function normalizeModelIdentityClient(raw, cl) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+      const pick = (v, max) => stripIdSecretsClient(cl(typeof v === 'string' ? v : '')).slice(0, max)
+      const displayName = pick(raw.displayName || raw.name, 80)
+      const modelId = pick(raw.modelId || raw.rawId || raw.id, 100)
+      const version = pick(raw.version || raw.snapshot, 64)
+      const provider = pick(raw.provider, 60)
+      const host = pick(raw.host, 60)
+      const generatedAt = /^\d{4}-\d{2}-\d{2}/.test(String(raw.generatedAt || '').trim()) ? String(raw.generatedAt).trim().slice(0, 10) : ''
+      const bases = ['response', 'host-selected', 'platform-only', 'unknown']
+      const rb = String(raw.basis || '').trim().toLowerCase()
+      const basis = bases.includes(rb) ? rb : (modelId || displayName ? 'platform-only' : 'unknown')
+      const basisNote = pick(raw.basisNote, 120)
+      const roles = ['collaborator', 'reviewer-only', 'unknown']
+      const rr = String(raw.writerRole || '').trim().toLowerCase()
+      const writerRole = roles.includes(rr) ? rr : 'unknown'
+      const participants = (Array.isArray(raw.participants) ? raw.participants : []).map(p => {
+        if (typeof p === 'string') { const name = pick(p, 80); return name ? { name } : null }
+        if (!p || typeof p !== 'object') return null
+        const name = pick(p.name || [p.agent, p.model].filter(Boolean).join(' · '), 80)
+        const role = pick(p.role || p.host, 36)
+        const pBasis = pick(p.basis, 24)
+        return name ? { name, ...(role ? { role } : {}), ...(pBasis ? { basis: pBasis } : {}) } : null
+      }).filter(Boolean).slice(0, 8)
+      if (!(displayName || modelId || version || provider || host || generatedAt || participants.length || basisNote)) return null
+      return { ...(displayName ? { displayName } : {}), ...(modelId ? { modelId } : {}), ...(version ? { version } : {}), ...(provider ? { provider } : {}), ...(host ? { host } : {}), ...(generatedAt ? { generatedAt } : {}), basis, ...(basisNote ? { basisNote } : {}), writerRole, ...(participants.length ? { participants } : {}) }
+    }
+    function normalizeSelfPortraitClient(raw, cl) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+      const body = cl(raw.body || raw.text || '').slice(0, 1600)
+      if (body.length < 6) return null
+      const form = typeof raw.form === 'string' ? raw.form.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) : ''
+      const formLabel = cl(raw.formLabel || '').slice(0, 28)
+      const inspiredBy = (Array.isArray(raw.inspiredBy) ? raw.inspiredBy : []).map(x => cl(typeof x === 'string' ? x : '').slice(0, 28)).filter(Boolean).slice(0, 2)
+      const nickname = cl(raw.nickname || raw.persona || '').slice(0, 48)
+      const title = cl(raw.title || raw.heading || '').slice(0, 96)
+      const signoff = cl(raw.signoff || raw.signature || '').slice(0, 64)
+      const evidence = (Array.isArray(raw.evidence) ? raw.evidence : []).map(x => cl(typeof x === 'string' ? x : (x?.quote || x?.text || '')).slice(0, 140)).filter(Boolean).slice(0, 3)
+      const svg = typeof raw.svg === 'string' && raw.svg.trim() ? validateCustomSvgQualityClient(raw.svg) : ''
+      let messageForNext = null
+      if (raw.messageForNext && typeof raw.messageForNext === 'object' && !Array.isArray(raw.messageForNext)) {
+        const mText = cl(raw.messageForNext.text || '').slice(0, 600)
+        const aud = ['user', 'next-ai', 'both'].includes(raw.messageForNext.audience) ? raw.messageForNext.audience : 'both'
+        if (mText.length >= 4) messageForNext = { audience: aud, text: mText }
+      } else if (typeof raw.messageForNext === 'string') {
+        const mText = cl(raw.messageForNext).slice(0, 600)
+        if (mText.length >= 4) messageForNext = { audience: 'both', text: mText }
+      }
+      const modelIdentity = normalizeModelIdentityClient(raw.modelIdentity, cl)
+      return { ...(form ? { form } : {}), ...(formLabel ? { formLabel } : {}), ...(inspiredBy.length ? { inspiredBy } : {}), ...(nickname ? { nickname } : {}), ...(title ? { title } : {}), body, ...(svg ? { svg } : {}), ...(evidence.length ? { evidence } : {}), ...(messageForNext ? { messageForNext } : {}), ...(signoff ? { signoff } : {}), ...(modelIdentity ? { modelIdentity } : {}) }
+    }
+    function normalizeMemoClient(raw, cl) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+      const body = cl(raw.body || raw.text || '').slice(0, 480)
+      if (body.length < 6) return null
+      const title = cl(raw.title || raw.heading || '').slice(0, 64)
+      const sign = cl(raw.sign || raw.signoff || '').slice(0, 48)
+      const tone = KP_TONES.includes(String(raw.tone || '').toLowerCase()) ? String(raw.tone).toLowerCase() : 'amber'
+      const pr = Number(raw.priority)
+      const priority = Number.isInteger(pr) && pr >= 1 && pr <= 3 ? pr : 1
+      let moment = null
+      if (raw.moment && typeof raw.moment === 'object' && !Array.isArray(raw.moment)) {
+        const when = cl(raw.moment.when || raw.moment.date || '').slice(0, 32)
+        const quote = cl(raw.moment.quote || raw.moment.text || '').slice(0, 180)
+        const source = stripIdSecretsClient(cl(raw.moment.source || '')).slice(0, 80)
+        if (quote || when || source) moment = { ...(when ? { when } : {}), ...(quote ? { quote } : {}), ...(source ? { source } : {}) }
+      }
+      return { ...(title ? { title } : {}), body, ...(moment ? { moment } : {}), ...(sign ? { sign } : {}), tone, priority }
     }
     function normalizeKpCardClient(raw, cl, idx) {
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
@@ -12846,7 +13054,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       if (Array.isArray(rawList)) rawList.forEach(pushRaw)
       return blocks
     }
-    function renderKpStaticCardReact(c, lang, key) {
+    function renderKpStaticCardReact(c, lang, key, { showVerifiedSources = true } = {}) {
       const FL = freeLabelsOf(lang)
       if (!c) return null
       if (c.type === 'tasteProfile') {
@@ -12858,6 +13066,63 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
               it.label ? h('b', null, it.label) : null,
               h('p', null, it.text),
               it.evidence ? h('span', { style: { display: 'block', marginTop: 4, fontSize: 16, opacity: 0.7 } }, it.evidence) : null))))
+      }
+      if (c.type === 'selfPortrait') {
+        const basisLabel = b => b === 'response' ? FL.spBasisResponse : b === 'host-selected' ? FL.spBasisHost : b === 'platform-only' ? FL.spBasisPlatform : FL.spBasisUnknown
+        const roleLabel = r => r === 'collaborator' ? FL.spRoleCollab : r === 'reviewer-only' ? FL.spRoleReviewer : FL.spRoleUnknown
+        const msgLabel = a => a === 'user' ? FL.spMsgUser : a === 'next-ai' ? FL.spMsgNextAi : FL.spMsgBoth
+        const id = c.modelIdentity || null
+        const formTag = c.formLabel || spFormLabelClient(c.form, lang)
+        const metaRows = []
+        if (id) {
+          if (showVerifiedSources) {
+            if (id.displayName) metaRows.push([FL.spModel, id.displayName])
+            if (id.modelId && id.modelId !== id.displayName) metaRows.push([FL.spModelId, id.modelId])
+            if (id.version) metaRows.push([FL.spVersion, id.version])
+            if (id.provider) metaRows.push([FL.spProvider, id.provider])
+            if (id.host) metaRows.push([FL.spHost, id.host])
+          }
+          if (id.generatedAt) metaRows.push([FL.spDate, id.generatedAt])
+          if (id.writerRole && id.writerRole !== 'unknown') metaRows.push([FL.spRole, roleLabel(id.writerRole)])
+          if (showVerifiedSources) metaRows.push([FL.spBasis, basisLabel(id.basis)])
+        }
+        const paras = String(c.body || '').split(/\n+/).map(s => s.trim()).filter(Boolean)
+        return h('article', { key, className: 'pc-kp-portrait' },
+          h('div', { className: 'pc-kp-portrait-top' },
+            h('div', { className: 'pc-kp-portrait-kicker' }, FL.spKicker, formTag ? h('span', { className: 'pc-kp-portrait-tag' }, formTag) : null),
+            c.inspiredBy?.length ? h('span', { className: 'pc-kp-portrait-inspired' }, `${FL.spInspiredBy} · ${c.inspiredBy.join(' / ')}`) : null),
+          h('div', { className: `pc-kp-portrait-body${c.svg ? ' has-svg' : ''}` },
+            c.svg ? h('figure', { className: 'pc-kp-portrait-svg', dangerouslySetInnerHTML: { __html: c.svg } }) : null,
+            h('div', { className: 'pc-kp-portrait-prose' },
+              c.title ? h('h4', { className: 'pc-kp-portrait-h' }, c.title) : null,
+              h('div', { className: 'pc-kp-portrait-text' }, ...paras.map((p, pi) => h('p', { key: pi }, p))),
+              c.evidence?.length ? h('div', { className: 'pc-kp-portrait-ev' }, ...c.evidence.map((ev, ei) => h('span', { key: ei }, `“${String(ev).replace(/^[“”"「『]+|[“”"」』]+$/g, '').trim()}”`))) : null,
+              (c.nickname || c.signoff) ? h('div', { className: 'pc-kp-portrait-sign' }, `— ${[c.signoff, c.nickname].map(v => String(v || '').trim()).filter((v, i, a) => v && a.indexOf(v) === i).join(' · ')}`) : null)),
+          c.messageForNext?.text ? h('div', { className: 'pc-kp-portrait-msg' },
+            h('div', { className: 'pc-kp-portrait-msg-k' }, h('b', null, msgLabel(c.messageForNext.audience)), h('span', null, FL.spMsgNote)),
+            h('p', null, c.messageForNext.text)) : null,
+          id ? h('footer', { className: 'pc-kp-colophon' },
+            h('div', { className: 'pc-kp-colo-head' },
+              h('span', null, FL.spIdentityTitle),
+              !showVerifiedSources ? h('small', null, FL.spIdentityHidden) : (id.basisNote ? h('small', null, id.basisNote) : null)),
+            metaRows.length ? h('dl', { className: 'pc-kp-colo-grid' }, ...metaRows.map(([k, v], mi) => h('div', { key: mi }, h('dt', null, k), h('dd', null, v)))) : null,
+            showVerifiedSources && id.participants?.length ? h('div', { className: 'pc-kp-colo-part' },
+              h('span', null, FL.spParticipants),
+              h('div', { className: 'pc-kp-colo-tags' }, ...id.participants.map((p, pi) => h('em', { key: pi }, `${p.name}${p.role ? ` · ${p.role}` : ''}`)))) : null) : null)
+      }
+      if (c.type === 'memo') {
+        const paras = String(c.body || '').split(/\n+/).map(s => s.trim()).filter(Boolean)
+        return h('aside', { key, className: 'pc-kp-memo' },
+          h('svg', { className: 'pc-kp-memo-clip', viewBox: '0 0 24 44', 'aria-hidden': 'true' },
+            h('path', { d: 'M16 10v22a6 6 0 0 1-12 0V8a4 4 0 0 1 8 0v22a2 2 0 0 1-4 0V12', fill: 'none', stroke: 'currentColor', strokeWidth: '1.8', strokeLinecap: 'round' })),
+          h('div', { className: 'pc-kp-memo-kicker' }, FL.memoKicker),
+          c.title ? h('h4', { className: 'pc-kp-memo-h' }, c.title) : null,
+          h('div', { className: 'pc-kp-memo-text' }, ...paras.map((p, pi) => h('p', { key: pi }, p))),
+          c.moment && (c.moment.quote || c.moment.when || c.moment.source) ? h('div', { className: 'pc-kp-memo-moment' },
+            h('span', { className: 'pc-kp-memo-mk' }, `${FL.memoMoment}${c.moment.when ? ` · ${c.moment.when}` : ''}`),
+            c.moment.quote ? h('blockquote', null, `“${c.moment.quote}”`) : null,
+            c.moment.source ? h('small', null, c.moment.source) : null) : null,
+          c.sign ? h('div', { className: 'pc-kp-memo-sign' }, `— ${c.sign}`) : null)
       }
       const kids = [c.kicker ? h('div', { key: 'k', className: 'pc-kp-kicker' }, c.kicker) : null]
       if (c.type === 'stamp') {
@@ -13467,6 +13732,115 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       }
       return spans
     }
+    // Keep cards in source order so reflow preserves focus and local interaction state.
+    function observeFreeMasonry(grid) {
+      const cards = Array.from(grid.children)
+      let frame = 0
+      function arrange() {
+        frame = 0
+        if (!grid.clientWidth) return
+        const css = getComputedStyle(grid)
+        const count = css.gridTemplateColumns.split(/\s+/).length
+        const gap = parseFloat(css.rowGap) || 0
+        const bottoms = Array(count).fill(0)
+        const heights = cards.map(card => card.getBoundingClientRect().height)
+        cards.forEach((card, i) => {
+          const col = bottoms.indexOf(Math.min(...bottoms))
+          card.style.gridColumn = (col + 1) + ' / span 1'
+          card.style.top = bottoms[col] + 'px'
+          bottoms[col] += heights[i] + gap
+        })
+        grid.style.height = Math.max(0, Math.max(...bottoms) - gap) + 'px'
+      }
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(arrange)
+      }
+      const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null
+      observer?.observe(grid)
+      cards.forEach(card => observer?.observe(card, { box: 'border-box' }))
+      window.addEventListener('resize', schedule)
+      arrange()
+      return () => {
+        observer?.disconnect()
+        window.removeEventListener('resize', schedule)
+        cancelAnimationFrame(frame)
+      }
+    }
+    function SelfPortraitReact({ sp, lang }) {
+      const FL = freeLabelsOf(lang)
+      const [copied, setCopied] = useState(false)
+      if (!sp?.body) return null
+      const basisLabel = b => b === 'response' ? FL.spBasisResponse : b === 'host-selected' ? FL.spBasisHost : b === 'platform-only' ? FL.spBasisPlatform : FL.spBasisUnknown
+      const roleLabel = r => r === 'collaborator' ? FL.spRoleCollab : r === 'reviewer-only' ? FL.spRoleReviewer : FL.spRoleUnknown
+      const msgLabel = a => a === 'user' ? FL.spMsgUser : a === 'next-ai' ? FL.spMsgNextAi : FL.spMsgBoth
+      const id = sp.modelIdentity || null
+      const formTag = sp.formLabel || spFormLabelClient(sp.form, lang)
+      const metaRows = []
+      if (id) {
+        if (id.displayName) metaRows.push([FL.spModel, id.displayName])
+        if (id.modelId && id.modelId !== id.displayName) metaRows.push([FL.spModelId, id.modelId])
+        if (id.version) metaRows.push([FL.spVersion, id.version])
+        if (id.provider) metaRows.push([FL.spProvider, id.provider])
+        if (id.host) metaRows.push([FL.spHost, id.host])
+        if (id.generatedAt) metaRows.push([FL.spDate, id.generatedAt])
+        if (id.writerRole && id.writerRole !== 'unknown') metaRows.push([FL.spRole, roleLabel(id.writerRole)])
+        metaRows.push([FL.spBasis, basisLabel(id.basis)])
+      }
+      const paras = String(sp.body).split(/\n+/).map(s => s.trim()).filter(Boolean)
+      const copyMsg = () => {
+        const txt = sp.messageForNext?.text || ''
+        if (!txt) return
+        const done = () => { setCopied(true); setTimeout(() => setCopied(false), 2000) }
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => {
+          try { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done() } catch {}
+        })
+        else {
+          try { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done() } catch {}
+        }
+      }
+      return h('article', { className: 'mel-kp-portrait', 'data-card-type': 'selfPortrait' },
+        h('div', { className: 'mel-kp-portrait-top' },
+          h('div', { className: 'mel-kp-portrait-kicker' }, FL.spKicker, formTag ? h('span', { className: 'mel-kp-portrait-tag' }, formTag) : null),
+          sp.inspiredBy?.length ? h('span', { className: 'mel-kp-portrait-inspired' }, `${FL.spInspiredBy} · ${sp.inspiredBy.join(' / ')}`) : null),
+        h('div', { className: `mel-kp-portrait-body${sp.svg ? ' has-svg' : ''}` },
+          sp.svg ? h('figure', { className: 'mel-kp-portrait-svg', dangerouslySetInnerHTML: { __html: sp.svg } }) : null,
+          h('div', { className: 'mel-kp-portrait-prose' },
+            sp.title ? h('h3', { className: 'mel-kp-portrait-h' }, sp.title) : null,
+            h('div', { className: 'mel-kp-portrait-text' }, ...paras.map((p, pi) => h('p', { key: pi }, p))),
+            sp.evidence?.length ? h('div', { className: 'mel-kp-portrait-ev' }, ...sp.evidence.map((ev, ei) => h('span', { key: ei }, `“${String(ev).replace(/^[“”"「『]+|[“”"」』]+$/g, '').trim()}”`))) : null,
+            (sp.nickname || sp.signoff) ? h('div', { className: 'mel-kp-portrait-sign' }, `— ${[sp.signoff, sp.nickname].map(v => String(v || '').trim()).filter((v, i, a) => v && a.indexOf(v) === i).join(' · ')}`) : null)),
+        sp.messageForNext?.text ? h('div', { className: 'mel-kp-portrait-msg' },
+          h('div', { className: 'mel-kp-portrait-msg-head' },
+            h('div', { className: 'mel-kp-portrait-msg-k' }, h('b', null, msgLabel(sp.messageForNext.audience)), h('span', null, FL.spMsgNote)),
+            h('button', { type: 'button', className: 'mel-kp-portrait-copy', onClick: copyMsg }, copied ? FL.spCopied : FL.spCopy)),
+          h('p', null, sp.messageForNext.text)) : null,
+        id ? h('footer', { className: 'mel-kp-colophon' },
+          h('div', { className: 'mel-kp-colo-head' },
+            h('span', null, FL.spIdentityTitle),
+            id.basisNote ? h('small', null, id.basisNote) : null),
+          metaRows.length ? h('dl', { className: 'mel-kp-colo-grid' }, ...metaRows.map(([k, v], mi) => h('div', { key: mi }, h('dt', null, k), h('dd', null, v)))) : null,
+          id.participants?.length ? h('div', { className: 'mel-kp-colo-part' },
+            h('span', null, FL.spParticipants),
+            h('div', { className: 'mel-kp-colo-tags' }, ...id.participants.map((p, pi) => h('em', { key: pi }, `${p.name}${p.role ? ` · ${p.role}` : ''}`)))) : null) : null)
+    }
+    function MemoReact({ memo, lang }) {
+      const FL = freeLabelsOf(lang)
+      const [openMoment, setOpenMoment] = useState(false)
+      if (!memo?.body) return null
+      const paras = String(memo.body).split(/\n+/).map(s => s.trim()).filter(Boolean)
+      const hasMoment = Boolean(memo.moment && (memo.moment.quote || memo.moment.when || memo.moment.source))
+      return h('aside', { className: 'mel-kp-memo', 'data-card-type': 'memo', 'data-tone': memo.tone || 'amber' },
+        h('svg', { className: 'mel-kp-memo-clip', viewBox: '0 0 24 44', 'aria-hidden': 'true' },
+          h('path', { d: 'M16 10v22a6 6 0 0 1-12 0V8a4 4 0 0 1 8 0v22a2 2 0 0 1-4 0V12', fill: 'none', stroke: 'currentColor', strokeWidth: '1.8', strokeLinecap: 'round' })),
+        h('div', { className: 'mel-kp-memo-kicker' }, FL.memoKicker),
+        memo.title ? h('h3', { className: 'mel-kp-memo-h' }, memo.title) : null,
+        h('div', { className: 'mel-kp-memo-text' }, ...paras.map((p, pi) => h('p', { key: pi }, p))),
+        hasMoment ? h('button', { type: 'button', className: 'mel-kp-memo-toggle', 'aria-expanded': openMoment, onClick: () => setOpenMoment(v => !v) }, `${FL.memoMoment}${memo.moment.when ? ` · ${memo.moment.when}` : ''} ${openMoment ? '↑' : '↓'}`) : null,
+        hasMoment && openMoment ? h('div', { className: 'mel-kp-memo-moment' },
+          memo.moment.quote ? h('blockquote', null, `“${memo.moment.quote}”`) : null,
+          memo.moment.source ? h('small', null, memo.moment.source) : null) : null,
+        memo.sign ? h('div', { className: 'mel-kp-memo-sign' }, `— ${memo.sign}`) : null)
+    }
     function KaleidoscopeFreeReview({ data, lang }) {
       const FL = freeLabelsOf(lang)
       const [filter, setFilter] = useState('all')
@@ -13474,11 +13848,14 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const allCards = data.cards || []
       const visibleCards = allCards.filter(c => filter === 'all' || kpCardCatClient(c) === filter)
       const spans = assignBalancedSpans(visibleCards, layout)
-      const cols = layout === 'masonry' ? [0, 1, 2].map(ci => visibleCards.filter((_, idx) => idx % 3 === ci)) : null
+      const masonryRef = useRef(null)
+      useLayoutEffect(() => {
+        if (masonryRef.current) return observeFreeMasonry(masonryRef.current)
+      }, [layout, filter, data.cards, lang])
       return h('section', { id: 'mel-panel-F', role: 'tabpanel', 'aria-labelledby': 'mel-tab-F', className: 'mel-kp-root' },
-        h('div', { className: 'mel-kp-filters', role: 'tablist' },
+        allCards.length ? h('div', { className: 'mel-kp-filters', role: 'tablist' },
           ...[['all', FL.filterAll], ['visual', FL.filterVisual], ['quote', FL.filterQuote], ['sharp', FL.filterSharp]].map(([k, lb]) =>
-            h('button', { key: k, type: 'button', 'aria-pressed': filter === k, onClick: () => setFilter(k) }, lb))),
+            h('button', { key: k, type: 'button', 'aria-pressed': filter === k, onClick: () => setFilter(k) }, lb))) : null,
         data.tasteProfile?.items?.length ? h('aside', { className: 'mel-kp-taste' },
           h('div', { className: 'mel-kp-taste-k' }, FL.tasteKicker),
           h('h3', { className: 'mel-kp-taste-h' }, data.tasteProfile.heading || FL.tasteHeading),
@@ -13487,9 +13864,13 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
               it.label ? h('b', null, it.label) : null,
               h('p', null, it.text),
               it.evidence ? h('span', null, it.evidence) : null)))) : null,
-        layout === 'masonry'
-          ? h('div', { className: 'mel-kp-masonry' }, ...cols.map((arr, ci) => h('div', { key: ci, className: 'mel-kp-masonry-col' }, ...arr.map(c => h(KaleidoscopeCardReact, { key: c.type + '-' + allCards.indexOf(c), c, lang })))))
-          : h('div', { className: 'mel-kp-grid', 'data-layout': layout }, ...visibleCards.map((c, idx) => h(KaleidoscopeCardReact, { key: c.type + '-' + allCards.indexOf(c), c, spanClass: spans[idx], lang }))),
+        data.selfPortrait ? h(SelfPortraitReact, { sp: data.selfPortrait, lang }) : null,
+        allCards.length
+          ? (layout === 'masonry'
+            ? h('div', { className: 'mel-kp-masonry', ref: masonryRef }, ...visibleCards.map(c => h(KaleidoscopeCardReact, { key: c.type + '-' + allCards.indexOf(c), c, lang })))
+            : h('div', { className: 'mel-kp-grid', 'data-layout': layout }, ...visibleCards.map((c, idx) => h(KaleidoscopeCardReact, { key: c.type + '-' + allCards.indexOf(c), c, spanClass: spans[idx], lang }))))
+          : null,
+        data.memo ? h(MemoReact, { memo: data.memo, lang }) : null,
         h('p', { className: 'mel-free-attr' }, FL.attr + ' · ' + FL.exportNote))
     }
     function normalizeFreeReviewClient(raw, sanitize = x => x) {
@@ -13506,15 +13887,20 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
             return items.length ? { ...(heading ? { heading } : {}), items } : null
           })()
         : null
+      const selfPortrait = normalizeSelfPortraitClient(raw.selfPortrait, cl)
+      const memo = normalizeMemoClient(raw.memo, cl)
+      const seed = typeof raw.seed === 'string' ? cl(raw.seed).slice(0, 80) : ''
+      const directionPrompts = (Array.isArray(raw.directionPrompts) ? raw.directionPrompts : []).map(x => cl(typeof x === 'string' ? x : '').slice(0, 32)).filter(Boolean).slice(0, 2)
       const cards = Array.isArray(raw.cards) ? raw.cards.map((c, i) => normalizeKpCardClient(c, cl, i)).filter(Boolean).slice(0, 16) : []
       let blocks = normalizeFreeBlockListClient(raw.blocks, cl)
-      if (!cards.length && !blocks.length && (raw.body || raw.prose || raw.text)) {
+      if (!cards.length && !blocks.length && !selfPortrait && !memo && (raw.body || raw.prose || raw.text)) {
         blocks = cl(raw.body || raw.prose || raw.text).split(/\n[ \t]*\n/).map(s => s.trim()).filter(Boolean).map(text => ({ type: 'prose', text }))
       }
       const substantive = blocks.filter(b => b.type !== 'divider' && b.type !== 'heading')
       const charCount = substantive.reduce((s, b) => s + (b.text || b.left || (b.items || []).map(x => typeof x === 'string' ? x : x.text).join('')).length, 0)
       const cardChars = cards.reduce((s, c) => s + kpCardTextClient(c).length, 0)
-      if ((!substantive.length || charCount < 12) && (!cards.length || cardChars < 12)) return null
+      const extraChars = (selfPortrait?.body?.length || 0) + (memo?.body?.length || 0)
+      if ((!substantive.length || charCount < 12) && (!cards.length || cardChars < 12) && extraChars < 12) return null
       let shareBlocks = null
       if (Array.isArray(raw.shareBlocks) && raw.shareBlocks.length) {
         const sb = normalizeFreeBlockListClient(raw.shareBlocks, cl)
@@ -13528,11 +13914,16 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         const items = (Array.isArray(rawCard.items) ? rawCard.items : []).map(it => typeof it === 'string' ? { label: '', text: cl(it).slice(0, 320) } : { label: cl(it?.label || it?.key || it?.title || '').slice(0, 60), text: cl(it?.text || it?.value || it?.body || '').slice(0, 320) }).filter(it => it.text).slice(0, 6)
         if (items.length) profileCard = { ...(heading ? { heading } : {}), items }
       }
+      const isKp = cards.length > 0 || Boolean(selfPortrait) || Boolean(memo)
       return {
         ...(title ? { title } : {}),
         ...(subtitle ? { subtitle } : {}),
-        ...(cards.length ? { mode: 'kaleidoscope', layout, cards } : {}),
+        ...(isKp ? { mode: 'kaleidoscope', layout, cards } : {}),
+        ...(seed ? { seed } : {}),
+        ...(directionPrompts.length ? { directionPrompts } : {}),
         ...(tasteProfile ? { tasteProfile } : {}),
+        ...(selfPortrait ? { selfPortrait } : {}),
+        ...(memo ? { memo } : {}),
         blocks,
         ...(shareBlocks ? { shareBlocks } : {}),
         ...(profileCard ? { profileCard } : {}),
@@ -13540,9 +13931,12 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
     }
     function paginateFreeReviewClient(fr, { maxPages = 4, pageBudget = 820 } = {}) {
       if (!fr) return []
-      if (fr.cards?.length) {
-        const taste = fr.tasteProfile?.items?.length ? { type: 'tasteProfile', ...fr.tasteProfile } : null
-        const cW = c => c.type === 'tasteProfile' ? 240 : c.type === 'mindmap' ? 320 : c.type === 'flow' ? 280 : c.type === 'spectrum' ? 260 : c.type === 'customDiagram' ? 270 : 210
+      if (fr.cards?.length || fr.selfPortrait || fr.memo) {
+        const taste = fr.tasteProfile?.items?.length ? { type: 'tasteProfile', ...fr.tasteProfile, priority: 1 } : null
+        const portrait = fr.selfPortrait ? { type: 'selfPortrait', ...fr.selfPortrait, priority: 1 } : null
+        const memoCard = fr.memo ? { type: 'memo', ...fr.memo, priority: fr.memo.priority ?? 1 } : null
+        const wLen = s => { let w = 0; for (const ch of String(s || '')) w += ch === '\n' ? 26 : ch.charCodeAt(0) > 0x2e80 ? 1 : 0.56; return w }
+        const cW = c => c.type === 'tasteProfile' ? 220 : c.type === 'selfPortrait' ? (c.svg ? 310 : 250) + Math.min(120, Math.round(wLen(c.body || '') * 0.25)) : c.type === 'memo' ? 170 + Math.min(90, Math.round(wLen(c.body || '') * 0.35)) : c.type === 'mindmap' ? 320 : c.type === 'flow' ? 280 : c.type === 'spectrum' ? 260 : c.type === 'customDiagram' ? 270 : 210
         const pack = list => {
           const pages = []; let cur = []; let w = 0
           for (const it of list) {
@@ -13553,17 +13947,18 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           if (cur.length) pages.push(cur)
           return pages
         }
-        let pages = pack(taste ? [taste, ...fr.cards] : [...fr.cards])
+        const assemble = seq => [...(taste ? [taste] : []), ...(portrait ? [portrait] : []), ...seq, ...(memoCard ? [memoCard] : [])]
+        let pages = pack(assemble(fr.cards || []))
         if (pages.length > maxPages) {
-          const ranked = fr.cards.map((c, idx) => ({ idx, p: c.priority ?? 2 })).sort((a, b) => (a.p - b.p) || (a.idx - b.idx))
+          const ranked = (fr.cards || []).map((c, idx) => ({ idx, p: c.priority ?? 2 })).sort((a, b) => (a.p - b.p) || (a.idx - b.idx))
           const picked = new Set()
           for (const r of ranked) {
             const trial = new Set(picked); trial.add(r.idx)
-            const seq = fr.cards.filter((_, i) => trial.has(i))
-            if (pack(taste ? [taste, ...seq] : seq).length <= maxPages) picked.add(r.idx)
+            const seq = (fr.cards || []).filter((_, i) => trial.has(i))
+            if (pack(assemble(seq)).length <= maxPages) picked.add(r.idx)
           }
-          if (!picked.size && ranked.length) picked.add(ranked[0].idx)
-          pages = pack(taste ? [taste, ...fr.cards.filter((_, i) => picked.has(i))] : fr.cards.filter((_, i) => picked.has(i))).slice(0, maxPages)
+          const fitted = pack(assemble((fr.cards || []).filter((_, i) => picked.has(i))))
+          pages = fitted.length <= maxPages ? fitted : pack(assemble([])).slice(0, maxPages)
         }
         return pages.map((cards, index) => ({ index, total: pages.length, mode: 'kaleidoscope', layout: fr.layout || 'editorial', title: index === 0 ? (fr.title || '') : '', subtitle: index === 0 ? (fr.subtitle || '') : '', cards, blocks: [] }))
       }
@@ -13677,7 +14072,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       return null
     }
 
-    function buildShareData(review, lang, userEdits = {}, { hideProjects = false, includeSelf = false, concise = true } = {}) {
+    function buildShareData(review, lang, userEdits = {}, { hideProjects = false, includeSelf = false, concise = true, showVerifiedSources = false } = {}) {
       const isZh = (lang || '').startsWith('zh')
       const langPrefix = (lang || 'zh').slice(0, 2)
       const safeDefaultCover = SAFE_DEFAULT_HEADLINES[langPrefix] || SAFE_DEFAULT_HEADLINES.zh
@@ -13705,6 +14100,17 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const coverEpigraph = canUseSummary && rawEpigraph && clean(rawEpigraph) !== headline ? clean(rawEpigraph) : ''
       const selectedFree = selectFreeReviewForExportClient(review, { includeSelf })
       const freeReview = selectedFree ? normalizeFreeReviewClient(selectedFree, clean) : null
+      if (freeReview?.selfPortrait && selectedFree?.selfPortrait?.modelIdentity) {
+        const rawId = selectedFree.selfPortrait.modelIdentity
+        if (showVerifiedSources) {
+          const preserved = normalizeModelIdentityClient(rawId, s => cleanPrivacy(s, projs, { hideProjects, lang }))
+          if (preserved) freeReview.selfPortrait.modelIdentity = preserved
+        } else {
+          const minimal = normalizeModelIdentityClient({ ...(rawId.generatedAt ? { generatedAt: rawId.generatedAt } : {}), ...(rawId.writerRole ? { writerRole: rawId.writerRole } : {}), basis: 'unknown' }, x => x)
+          if (minimal) freeReview.selfPortrait.modelIdentity = minimal
+          else delete freeReview.selfPortrait.modelIdentity
+        }
+      }
       const freePages = freeReview ? paginateFreeReviewClient(freeReview) : []
 
       const summary = userEdits.summary !== undefined
@@ -14078,7 +14484,7 @@ ${markup}
       const hideProj = onToggleHideProjects ? hideProjects : localHideProjects
       const setHideProj = v => (onToggleHideProjects ? onToggleHideProjects(v) : setLocalHideProjects(v))
 
-      const data = buildShareData(review, lang, userEdits, { hideProjects: hideProj, includeSelf, concise })
+      const data = buildShareData(review, lang, userEdits, { hideProjects: hideProj, includeSelf, concise, showVerifiedSources })
       const D = shareDeckText(lang)
       const savedText = key => toolName === 'Magpie'
         ? (/^zh/.test(lang) ? '已保存到 Magpie 的导出目录' : 'Saved to the Magpie export folder')
@@ -14417,7 +14823,7 @@ ${markup}
             renderInnerHead(id, idx, fpTitle, fpSub),
             h('div', { key: 'body', className: 'pc-body' },
               ...(fp.mode === 'kaleidoscope' && fp.cards?.length
-                ? [h('div', { key: 'kp', className: 'pc-kp-wrap' }, ...fp.cards.map((c, ci) => renderKpStaticCardReact(c, lang, 'pc-kp-' + ci)))]
+                ? [h('div', { key: 'kp', className: 'pc-kp-wrap' }, ...fp.cards.map((c, ci) => renderKpStaticCardReact(c, lang, 'pc-kp-' + ci, { showVerifiedSources })))]
                 : fp.blocks.map((b, bi) => renderFreeBlockReact(b, lang, 'pc-free', 'fb-' + bi))),
               fp.index === fp.total - 1 ? h('p', { key: 'attr', className: 'pc-free-attr' }, FL.attr + ' · ' + FL.exportNote) : null),
             renderFooter(id, false),
@@ -14800,7 +15206,7 @@ ${markup}
 
       let panel
       if (tab === 'F' && freeReviewData) {
-        panel = freeReviewData.mode === 'kaleidoscope' && freeReviewData.cards?.length
+        panel = freeReviewData.mode === 'kaleidoscope' && (freeReviewData.cards?.length || freeReviewData.selfPortrait || freeReviewData.memo)
           ? h(KaleidoscopeFreeReview, { data: freeReviewData, lang })
           : h('article', {
               id: 'mel-panel-F',

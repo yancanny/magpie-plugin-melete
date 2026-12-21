@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 — 2026.12.21 · Prisma Max
+
+- With enough material, Free Review aims for 6–9 cards in Balanced mode and 8–12 in Flagship mode. Masonry uses measured card heights and reflows when you expand, filter, or resize.
+- Added an independent Self-Portrait seat (separate from the ordinary card quota): draws 2 optional creative directions per review with reduced repeat weight for recent forms, supports an optional sanitized static SVG vignette (gracefully keeping prose if rejected), and an optional note for later (saved strictly as part of the issue with a manual Copy button, never auto-injected into future prompts).
+- Added a verified model colophon at the foot of the Self-Portrait, stamped by the host from actual response or host-selected metadata, distinguishing collaborator vs reviewer-only roles and listing recorded participants. Turning off verified sources during export hides model, provider, host, and participant details.
+- Added an independent Memo seat (optional 0–1 closing slip, separate from the card quota): focuses on a single concrete moment distinct from ordinary note cards, with an expandable moment quote in the interactive view.
+- Fixed colophon text alignment, duplicate quotation marks on evidence chips, and duplicate signoff labels; synced release fallback labels and README edition headers.
+
 ## 0.7.1 — 2026.12.21 · Prisma Max
 
 - Home’s More section starts collapsed. Expand it to choose a free reflection mode using two pill buttons. Your choice is saved automatically.

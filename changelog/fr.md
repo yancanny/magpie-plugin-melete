@@ -1,5 +1,12 @@
 # Notes de version
 
+## 0.9.0 — 2026.12.21 · Prisma Max
+
+- Si le contenu suffit, la réflexion libre vise 6 à 9 cartes en mode équilibré et 8 à 12 en avancé. Les colonnes se réorganisent selon la hauteur réelle après dépliage, filtrage ou redimensionnement.
+- Ajout d’un espace indépendant Autoportrait (hors quota normal) : tire 2 pistes créatives en évitant les formes récentes, accepte une vignette SVG statique sécurisée, un mot à copier manuellement (jamais réinjecté automatiquement) et un colophon modèle vérifié masquable lors du partage.
+- Ajout d’un espace indépendant Mémo (0–1 par numéro) consacré à un moment concret avec citation dépliable.
+- Correction de l’alignement du colophon, des guillemets et signatures en double, et synchronisation des libellés de version.
+
 ## 0.7.1 — 2026.12.21 · Prisma Max
 
 - La section « Plus » de l’accueil est repliée au départ. Ouvrez-la pour choisir le mode de réflexion libre avec deux boutons arrondis. Votre choix est enregistré automatiquement.

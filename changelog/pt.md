@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.9.0 — 2026.12.21 · Prisma Max
+
+- Com material suficiente, a reflexão livre costuma ter 6 a 9 cartões no modo equilibrado e 8 a 12 no avançado. As colunas se ajustam à altura real ao expandir, filtrar ou redimensionar.
+- Novo espaço independente de Autorretrato (fora da cota comum): sorteia 2 direções criativas reduzindo repetições recentes, aceita vinheta SVG estática segura, recado copiável manualmente (nunca reinjetado automaticamente) e colofão verificado do modelo ocultável no compartilhamento.
+- Novo espaço independente de Bilhete (0–1 por edição) sobre um momento concreto com citação expansível.
+- Corrigidos o alinhamento do colofão, aspas e assinaturas duplicadas, e sincronizados os rótulos de versão.
+
 ## 0.7.1 — 2026.12.21 · Prisma Max
 
 - A seção “Mais” da página inicial começa recolhida. Abra-a para selecionar o modo de reflexão livre com dois botões arredondados. Sua escolha é salva automaticamente.

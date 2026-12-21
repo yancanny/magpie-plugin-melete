@@ -1,6 +1,6 @@
 # Melete for Magpie
 
-**Melete 2026.12.20 · Prisma Pro**
+**Melete 2026.12.21 · Prisma Max**
 
 简体中文 · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
