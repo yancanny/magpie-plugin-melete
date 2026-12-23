@@ -4,6 +4,7 @@
 
 ### 中文
 
+- 九语 README 与插件清单的期号已统一为 Mneme Pro。
 - 「02 协作复盘」新增四类零额外 token 特殊卡片并启用双列空位自动补齐（仅当本域卡片为奇数且有真实数据时补入 1 张）：`H` 域「隐形规矩 / 如果重来」、`A` 域「一句判词（实证反差 vs 公道话）」、`S` 域「没拍到的下文」。
 - 修复「AI 的信」客户端 SVG 消毒误拦标准 `xmlns="http://www.w3.org/2000/svg"` 导致真实生成的 AI 小礼物全部不显示的问题；补齐 `.mel-lt-gift svg` 默认线稿描边样式；补齐九语 `emptyI` 文案并针对被跳过的 `I` 域给出明确人话说明。
 - 自适应并发与单域容错（零额外 token）：本地/单通道固定并发 `1`，云端默认 `5`、遇 `429` 自动降档 `5→2→1`；「01 记忆空间」前移第 1 波并发；单域（如 `S`）两次解析仍失败时跳过该域并保留其余已完成卡片；`02 协作复盘` 正面优先显示核心判断、`04 自画像` 展签更像签语且下方明确给出判断/机制/建议/边界、`05 自由复盘` 去重并统一口吻；修复报错原因与重试按钮、底部隐私锁图标排版。
@@ -14,6 +15,7 @@
 
 ### English
 
+- Aligned the package edition label and all nine READMEs with Mneme Pro.
 - Added 4 zero-extra-token special cards with automatic odd-slot balancing in Step 02 (only when a section has an odd card count and real backing data): Unspoken rule / Replay (`H`), One-line contrast (`A`), and Open thread (`S`).
 - Fixed `sanitizeGiftSvgClient` mistakenly rejecting standard `xmlns="http://www.w3.org/2000/svg"` (which hid every real AI-drawn gift SVG), added default line-art stroke styling for `.mel-lt-gift svg`, added missing 9-language `emptyI` copy, and clarified when domain `I` was skipped on a run.
 - Adaptive concurrency & single-domain resilience (zero extra tokens): `1` for local/sequential hosts, up to `5` for parallel cloud calls stepping down `5→2→1` on `429`; moved Memory Space into Wave 1; skips a single failed domain (e.g. `S`) while keeping completed cards. Step 02 leads with core judgments, Step 04 upper placards feel more like fortune slips while the lower dossier gives judgment/mechanism/suggestion/boundary, Step 05 deduplicates angles, and error/privacy-note layouts are tidied up.
