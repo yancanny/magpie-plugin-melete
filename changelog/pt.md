@@ -1,13 +1,12 @@
 # Histórico de alterações
 
-## [Unreleased]
+## 0.9.5 — 2026.12.23 · Mneme Pro
 
-- O pacote e os nove README agora identificam a edição Mneme Pro.
-- Concorrência adaptativa e resiliência por domínio (zero tokens extras): `1` local, até `5` na nuvem (`5→2→1` em `429`); Memória sobe para a onda 1 e uma falha isolada não descarta o restante. Passo 02 destaca o julgamento central, 04 refina etiquetas e recomendação, 05 remove duplicatas e o layout de erro/cadeado foi ajustado.
-- Carta da IA em duas etapas (carta guiada pelo ritmo e depois 3–4 presentes SVG minimalistas saneados sem ícones prontos); coluna direita reúne Notas de margem (frio) e presentes 2×2 (brilho quente); «Do outro lado» fixa um jogo por edição (75% jogo da velha / avião de papel, 25% `<iframe>` isolado, apenas Reiniciar).
-- Base de desenvolvimento atualizada para **Melete 2026.12.23 · Mneme Pro (`0.9.5`)**: estrutura em 5 passos, limite de 9 imagens e HTML estático sem scripts.
-- Alívio visual e nuvem de pontos precisa: Gesso removido, mantendo `40.000` pontos transparentes (idênticos ao girar ou parar) e curvas; três legendas extras removidas; microvisualizações em 01–04; passo 05 «Caleidoscópio» com paleta harmonizada e blocos apenas em «Tudo»; prédios estáticos ocultos.
-- Exportação pública corrigida para excluir cartões de auto-observação do esqueleto de memória local.
+- Os registros agora têm cinco etapas. O Espaço de memória reúne linhas principais, projetos paralelos, notas e pendências com opções locais para fixar, ocultar e anotar.
+- Os cartões de colaboração dão o julgamento primeiro e abrem as fontes e a análise. Quando há evidência suficiente, os dados existentes preenchem o espaço livre sem outra chamada ao modelo.
+- A carta da IA pode usar a revisão completa ou os registros públicos. A área lateral traz notas de citações e presentes desenhados que acompanham os temas claro e escuro.
+- O autorretrato reúne uma escultura em nuvem de pontos, legendas breves e um dossiê sobre julgamentos, mecanismos, sugestões e limites. A revisão livre acompanha a paleta ativa.
+- As séries para compartilhar têm até nove imagens e o HTML offline tem cinco etapas estáticas. A exportação pública filtra memórias privadas quando a auto-observação está desativada. Os nove README refletem esta edição.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 

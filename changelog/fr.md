@@ -1,13 +1,12 @@
 # Notes de version
 
-## [Unreleased]
+## 0.9.5 — 2026.12.23 · Mneme Pro
 
-- Le paquet et les neuf README indiquent désormais l’édition Mneme Pro.
-- Concurrence adaptative et résilience par domaine (zéro token en plus) : `1` en local, jusqu’à `5` dans le cloud (`5→2→1` sur `429`) ; Mémoire passe en vague 1 et un domaine en échec n’annule plus les autres. L’étape 02 affiche d’abord le jugement, 04 affine cartels et conseils, 05 déduplique et l’alignement erreur/cadenas est corrigé.
-- Lettre de l’IA en deux étapes (rédaction guidée par le rythme puis 3 à 4 cadeaux SVG minimalistes assainis sans icônes prédéfinies) ; colonne droite avec Notes en marge (pointillé froid) et cadeaux 2×2 (lueur chaude) ; « Outre-écran » fige un jeu par édition (75% morpion / avion en papier, 25% `<iframe>` isolé, Réinitialiser seul).
-- Base de développement passée en **Melete 2026.12.23 · Mneme Pro (`0.9.5`)** : structure en 5 étapes, plafond de 9 images et HTML statique sans scripts.
-- Allègement visuel et nuage de points précis : Plâtre retiré, `40 000` points transparents (identiques en rotation et au repos) et courbes conservés ; trois légendes retirées ; microvisualisations sur 01–04 ; étape 05 « Kaléidoscope » à palette harmonisée et blocs réservés à « Tout » ; bâtiments statiques masqués.
-- Correction de l’export public pour exclure les cartes d’auto-observation du squelette de mémoire local.
+- Les bilans suivent cinq étapes. L’Espace mémoire rassemble fils principaux, projets secondaires, notes et suites ouvertes, avec épinglage, masquage et annotations sur l’appareil.
+- Les cartes de collaboration commencent par le constat et donnent accès aux sources et à l’analyse. Si les éléments suffisent, une case libre se complète à partir du bilan sans nouvel appel au modèle.
+- La lettre de l’IA peut s’appuyer sur le bilan complet ou sur les éléments publics. Le volet latéral rassemble notes sur les citations et cadeaux dessinés adaptés aux thèmes clair et sombre.
+- L’autoportrait associe un pupitre à nuage de points, des cartels courts et un dossier sur les constats, les mécanismes, les pistes et les limites. Le bilan libre reprend la palette choisie.
+- Chaque série à partager compte jusqu’à neuf images. Le HTML hors ligne présente les cinq étapes en version statique. L’export public filtre les souvenirs privés si l’auto-observation est désactivée. Les neuf README indiquent cette édition.
 
 ## 0.9.0 — 2026.12.21 · Prisma Max
 
