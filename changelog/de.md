@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Brief der KI jetzt zweistufig (persönlicher Brief aus Rhythmus, dann 3–4 bereinigte Linien-SVG-Geschenke ohne Vorgabe-Icons); rechte Spalte kombiniert Randnotizen (kühl) und 2×2-Geschenke (warmes Hervorheben); „Hinter dem Glas“ wählt ein festes Spiel (75% Tic-Tac-Toe / Papierflieger, 25% isoliertes `<iframe>`-Minispiel, nur Zurücksetzen).
 - Entwicklungsstand auf **Melete 2026.12.23 · Mneme Pro (`0.9.5`)** angehoben: Fünf-Schritte-Struktur, 9-Bilder-Limit und statisches HTML ohne Skripte.
 - Visuelle Entlastung und präzise Punktwolke: Gips entfernt, transparente `40.000` Punkte (beim Drehen und im Stillstand identisch) und Höhenlinien behalten; drei Zusatztexte entfernt; Mikrovisualisierungen in 01–04; Schritt 05 „Kaleidoskop“ mit harmonisierter Palette und Blöcken nur unter „Alle“; statische Gebäude ausgeblendet.
 - Öffentlicher Export schließt Selbstbeobachtungs-Karten im lokalen Erinnerungsskelett strikt aus.

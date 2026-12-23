@@ -4,12 +4,14 @@
 
 ### 中文
 
+- 同步「AI 的信」新模块与界面：右栏并列「原话旁注」（冷色虚线）与 2×2 AI 礼物陈列（悬停/点击浮现理由并暖光点亮左栏句子，无多余眉标）；「隔屏同桌」每期按确定性哈希固定一个（75% 井字棋/纸飞机，25% 严格沙箱 `<iframe>` 微游戏，仅留「重置」），修正井字棋开局光标位置；同步两阶段 SVG 礼物消毒（无预置图库）与离线 HTML 静态礼物渲染。
 - 版本基线推进至 **Melete 2026.12.23 · Mneme Pro（`0.9.5` 开发版）**：同步五步复盘结构（记忆空间、协作复盘、AI 的信、双层自画像与写生台、自由复盘），共享 9 图分享上限与五步纯静态离线 HTML（安全内嵌雕塑 PNG）。
 - 界面减负与高精度点云：移除白石膏风格，保留透明 `40,000` 点高精度点云（浅色深墨 / 深色暖金，拖转与静止一致）与等高切片；清理自画像冗余注释；记忆空间改用折线活跃山脊、三分比例条、几何节点、点击展开引用与 `⋯` 菜单；协作复盘新增 AI 信号点阵与卡片微光谱，覆盖范围改为折叠小字；AI 的信改用单色眉标、无框右栏与纵向阅读标尺；`05 自由复盘` 副标题改为「万花筒」，配色随当期主题协调且底色 / AI 小传 / 便笺仅在「全部」下展示；复盘记录页隐藏静态建筑。
 - 修复公开导出（关闭自我观察时）可能从本地记忆骨架带出自我观察卡片及误分类 `domain: 'I'` 卡片的问题。
 
 ### English
 
+- Synced the updated Letter from AI module and UI: cool-dashed Margin Notes alongside a quiet 2×2 AI Gifts shelf (hover/click reveals the note and warms the matching sentence, no extra eyebrows); Across the glass pins one game per review (75% Tic-tac-toe or Paper Plane; 25% strict `allow-scripts` sandboxed `<iframe>` micro-game, Reset only) with the Tic-tac-toe cursor parked outside the top-right corner; synced two-stage SVG gift sanitization (no preset icons) and static offline HTML gift rendering.
 - Baseline advanced to **Melete 2026.12.23 · Mneme Pro (`0.9.5` develop)**: synced the five-step review structure (Memory Space, Collaboration, Letter from AI, two-layer Self-portrait with Sketch Stand, Free Review), the 9-image share cap, and zero-script 5-step static offline HTML with inline PNG sculpture previews.
 - Visual declutter and high-precision point cloud: removed Plaster finish, keeping transparent `40,000`-point stipple shading (charcoal ink on light, warm gold on dark, identical while dragging or idle) plus Contours; dropped three extra Self-portrait captions; added Memory Space SVG ridge, 3-segment bar, geometric markers, click-to-reveal quotes, and `⋯` menu; added Collaboration signal dot matrix, micro spectrum axes, and quiet coverage summary; switched Letter from AI to a monochrome eyebrow, frameless right rail, and vertical reading ruler; updated Step 05 to “Kaleidoscope” with harmonized palette and “All”-only summary blocks; hid static background buildings on Review Records.
 - Fixed public HTML export (`includeSelf=false`) so local memory skeletons strictly exclude self-observation scraps and misfiled `domain: 'I'` cards.

@@ -5944,9 +5944,12 @@ body[data-ds-dark-theme] .mel-stage .mel-scope-details {
 .mel-lt-aside { margin: 2px 0; padding: 10px 14px; border-radius: 10px; border: 1px dashed var(--lt-edge); background: color-mix(in srgb, var(--lt-aside) 72%, transparent); font-size: 13.5px; line-height: 1.7; color: var(--cv-ink2); }
 .mel-lt-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.75; color: var(--cv-ink2); }
 .mel-lt-div { text-align: center; letter-spacing: .5em; font-size: 12px; color: var(--lt-accent); opacity: .58; margin: 6px 0; }
-.mel-lt-hl { display: inline; padding: 0 2px !important; margin: 0 1px !important; border-radius: 3px !important; background: var(--lt-hl) !important; border-bottom: 1.5px solid var(--lt-accent) !important; color: var(--cv-ink) !important; cursor: pointer; font: inherit !important; line-height: inherit !important; transition: background .15s; }
-.mel-lt-hl:hover, .mel-lt-hl.is-on { background: var(--lt-hl-on) !important; }
-.mel-lt-hl sup { font-size: 9px; margin-left: 1px; color: var(--lt-accent); font-weight: 700; }
+.mel-lt-hl { display: inline; padding: 0 2px !important; margin: 0 1px !important; border: 0 !important; border-radius: 3px !important; background: color-mix(in srgb, var(--pf-accent) 9%, transparent) !important; border-bottom: 1.5px dashed color-mix(in srgb, var(--pf-accent) 78%, transparent) !important; color: var(--cv-ink) !important; cursor: pointer; font: inherit !important; line-height: inherit !important; transition: background .15s, border-color .15s; }
+.mel-lt-hl:hover, .mel-lt-hl.is-on { background: color-mix(in srgb, var(--pf-accent) 20%, transparent) !important; border-bottom-color: var(--pf-accent) !important; }
+.mel-lt-hl sup { font-size: 9px; margin-left: 1px; color: var(--pf-accent); font-weight: 700; }
+.mel-lt-gift-hl { display: inline; padding: 0 2px; border-radius: 4px; transition: background .22s ease, box-shadow .22s ease; }
+.mel-lt-gift-hl.is-on { background: color-mix(in srgb, #e6a63f 28%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, #e6a63f 18%, transparent); }
+body[data-ds-dark-theme] .mel-lt-gift-hl.is-on { background: color-mix(in srgb, #f2be63 26%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, #f2be63 18%, transparent); }
 .mel-lt-qbox { margin-top: 18px; padding: 13px 16px; border-radius: 12px; background: var(--cv-2); border: 1px solid var(--cv-line); }
 .mel-lt-qbox small { display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lt-accent); font-weight: 700; margin-bottom: 5px; }
 .mel-lt-qbox p { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--cv-ink); }
@@ -5980,19 +5983,35 @@ body[data-ds-dark-theme] .mel-lt-btn.is-primary { color: #17191d !important; }
 .mel-lt-hldot.is-on, .mel-lt-hldot:hover { border-color: var(--lt-accent) !important; background: var(--lt-hl-on) !important; color: var(--cv-ink) !important; }
 .mel-lt-marg { padding: 4px 0 12px; border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); min-width: 0; }
 .mel-lt-marg.is-idle { color: var(--cv-muted); }
+.mel-lt-gifts { padding: 8px 0 12px; border-bottom: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); min-width: 0; }
+.mel-lt-gifts-inline { display: none; margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--lt-edge); border-bottom: 0; }
+.mel-lt-gift-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.mel-lt-gift { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 10px 6px !important; border-radius: 10px !important; border: 0 !important; background: transparent !important; color: var(--cv-muted) !important; cursor: pointer; transition: background .18s ease, color .18s ease, transform .18s ease; }
+.mel-lt-gift:hover, .mel-lt-gift.is-on { background: color-mix(in srgb, #e6a63f 14%, transparent) !important; color: var(--cv-ink) !important; transform: translateY(-1px); }
+.mel-lt-gift svg { display: block; width: 38px; height: 38px; color: currentColor; }
+.mel-lt-gift span { font-size: 10.5px; line-height: 1.3; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
+.mel-lt-gift-pop { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, #e6a63f 10%, transparent); border-left: 2px solid #d99429; font-size: 12px; line-height: 1.55; color: var(--cv-ink2); min-width: 0; }
+.mel-lt-gift-pop b { display: block; font-size: 11px; color: #a86c14; margin-bottom: 3px; font-weight: 650; }
+body[data-ds-dark-theme] .mel-lt-gift-pop b { color: #f0bf68; }
+.mel-lt-gift-pop p { margin: 0; overflow-wrap: anywhere; }
+.mel-lt-gift-pop q { display: block; margin-top: 4px; font-size: 11.5px; color: var(--cv-muted); overflow-wrap: anywhere; }
 .mel-desk-pet { position: relative; padding: 4px 0 0; border-radius: 0; background: transparent; border: 0; overflow: visible; min-width: 0; }
 .mel-desk-pet-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 10.5px; color: var(--cv-subtle); }
 .mel-desk-pet-head b { color: var(--cv-muted); font-weight: 600; letter-spacing: .04em; }
 .mel-desk-pet-tools { display: flex; gap: 4px; }
-.mel-desk-pet-tools button { font-size: 10px !important; padding: 1px 6px !important; border-radius: 999px !important; border: 0 !important; background: color-mix(in srgb, var(--cv-2) 72%, transparent) !important; color: var(--cv-muted) !important; cursor: pointer; }
-.mel-desk-stage { position: relative; height: 140px; border-radius: 10px; background: transparent; border: 0; overflow: hidden; }
-.mel-desk-svg { display: block; width: 100%; height: 100%; pointer-events: none; }
-.mel-desk-ttt { position: absolute; inset: 12px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 5px; }
+.mel-desk-pet-tools button { font-size: 10px !important; padding: 1px 7px !important; border-radius: 999px !important; border: 0 !important; background: color-mix(in srgb, var(--cv-2) 72%, transparent) !important; color: var(--cv-muted) !important; cursor: pointer; }
+.mel-desk-pet-tools button:hover { color: var(--cv-ink) !important; background: var(--cv-2) !important; }
+.mel-desk-stage { position: relative; height: 146px; border-radius: 10px; background: color-mix(in srgb, var(--cv-2) 32%, transparent); border: 0; overflow: hidden; }
+.mel-desk-svg { display: block; width: 100%; height: 100%; }
+.mel-desk-iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+.mel-desk-ttt { position: absolute; inset: 24px 32px 10px 14px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 5px; }
 .mel-desk-cell { border: 1px solid color-mix(in srgb, var(--lt-edge) 55%, transparent) !important; border-radius: 7px !important; background: color-mix(in srgb, var(--cv-surface) 45%, transparent) !important; color: var(--cv-ink) !important; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0 !important; }
 .mel-desk-cell.is-ai { color: var(--lt-accent) !important; }
 .mel-desk-cell.is-me { color: var(--pf-accent) !important; }
 .mel-desk-cell:hover { background: var(--lt-aside) !important; }
-.mel-desk-cursor { position: absolute; top: 0; left: 0; width: 16px; height: 16px; pointer-events: none; transition: transform 1.15s cubic-bezier(.22,.61,.36,1), opacity .35s; will-change: transform; z-index: 2; }
+.mel-desk-plane-stage { position: absolute; inset: 0; cursor: crosshair; touch-action: manipulation; }
+.mel-desk-plane-btn { position: absolute; inset: 0; width: 100%; height: 100%; border: 0 !important; background: transparent !important; padding: 0 !important; cursor: crosshair; }
+.mel-desk-cursor { position: absolute; top: 0; left: 0; width: 16px; height: 16px; pointer-events: none; transition: transform 1.0s cubic-bezier(.22,.61,.36,1), opacity .35s; will-change: transform; z-index: 2; }
 .mel-desk-cursor svg { display: block; width: 14px; height: 14px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.18)); }
 .mel-desk-cursor span { position: absolute; left: 12px; top: 10px; font-size: 9px; line-height: 1; padding: 2px 5px; border-radius: 999px; background: var(--lt-accent); color: #fffdf8; white-space: nowrap; font-weight: 600; opacity: .88; }
 body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
@@ -6138,9 +6157,10 @@ body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
   .mel-placard::before, .mel-placard::after { display: none; }
 }
 @media (max-width: 860px) {
-  .mel-lt-layout { grid-template-columns: 1fr; }
+  .mel-lt-layout { grid-template-columns: minmax(0, 1fr); }
   .mel-lt-rail { display: none; }
   .mel-lt-marg-inline { display: block; }
+  .mel-lt-gifts-inline { display: block; }
 }
 @media (max-width: 660px) {
   .mel-pc-wing, .mel-pf-grid, .mel-pf-pair { grid-template-columns: minmax(0, 1fr); }
@@ -16401,7 +16421,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         railIdle: '点击信里带底色的短句，这里会翻出对应的原话与另一种读法。',
         railPrivFull: '本封信可读取本次完整复盘记录，对外分享前请自行核对。',
         railPrivPublic: '本封信仅依据公开协作层（H / A / S）写成。',
-        closeNote: '收起', altLabel: '另一种读法',
+        closeNote: '收起', altLabel: '另一种读法', giftPrefix: 'AI 给你的礼物',
         coloTitle: 'AI 落款', roleCollab: '共同参与过协作', roleReviewer: '读档搭档（仅参与复盘）', roleUnknown: '执笔读者',
         settingToggle: '生成 AI 的信（自由发言搭档信）', settingHint: '默认开启。基于本次完整协作记录自由发言，也可在已有复盘里随时补写或切换「仅公开记录」。',
       },
@@ -16418,7 +16438,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         railIdle: 'Click any highlighted phrase in the letter to inspect the matching quote and an alternative reading.',
         railPrivFull: 'Draws on this full review. Check before sharing publicly.',
         railPrivPublic: 'Draws strictly on the public collaboration layer (H / A / S).',
-        closeNote: 'Close', altLabel: 'Another reading',
+        closeNote: 'Close', altLabel: 'Another reading', giftPrefix: 'Gift from AI',
         coloTitle: 'AI signature', roleCollab: 'Collaborator in this log', roleReviewer: 'Archival reader (review only)', roleUnknown: 'Writer',
         settingToggle: 'Generate AI letter (free-form partner note)', settingHint: 'On by default. Draws on the full review and can also be drafted on demand for older reviews (or switched to public only).',
       },
@@ -16433,7 +16453,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         qLabel: '返事を急がない問い', railKicker: '余白のメモ',
         railIdle: '本文のハイライトを押すと、元の引用と別の読み方が開きます。',
         railPrivFull: '今回の全記録を参照しています。公開前に内容をご確認ください。',
-        railPrivPublic: '公開の協働層（H / A / S）のみで作成されています。', closeNote: '閉じる', altLabel: '別の読み方',
+        railPrivPublic: '公開の協働層（H / A / S）のみで作成されています。', closeNote: '閉じる', altLabel: '別の読み方', giftPrefix: 'AI からの贈り物',
         coloTitle: 'AI 署名', roleCollab: '協働に参加', roleReviewer: '記録の読み手', roleUnknown: '執筆者',
         settingToggle: 'AI の手紙を生成する', settingHint: '既定でオン。全記録に基づく自由発言で、過去の振り返りにも後から書けます。',
       },
@@ -16448,7 +16468,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         qLabel: '답을 재촉하지 않는 질문', railKicker: '여백 메모',
         railIdle: '밑줄 친 문구를 누르면 실제 원문과 다른 읽기가 열립니다.',
         railPrivFull: '이번 전체 복기 기록을 참조합니다. 외부 공유 전 확인하세요.',
-        railPrivPublic: '공개 협업 층(H / A / S)만 사용했습니다.', closeNote: '닫기', altLabel: '다른 읽기',
+        railPrivPublic: '공개 협업 층(H / A / S)만 사용했습니다.', closeNote: '닫기', altLabel: '다른 읽기', giftPrefix: 'AI가 건넨 선물',
         coloTitle: 'AI 서명', roleCollab: '협업 참여', roleReviewer: '기록 독자', roleUnknown: '작성자',
         settingToggle: 'AI의 편지 생성', settingHint: '기본 켜짐. 전체 복기를 바탕으로 자유롭게 작성하며 기존 복기에서도 쓸 수 있습니다.',
       },
@@ -16463,7 +16483,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         qLabel: 'Una pregunta abierta', railKicker: 'Nota al margen',
         railIdle: 'Haz clic en una frase subrayada para ver la cita y otra lectura.',
         railPrivFull: 'Basada en la revisión completa. Revisa antes de compartir.',
-        railPrivPublic: 'Basada únicamente en la capa pública (H / A / S).', closeNote: 'Cerrar', altLabel: 'Otra lectura',
+        railPrivPublic: 'Basada únicamente en la capa pública (H / A / S).', closeNote: 'Cerrar', altLabel: 'Otra lectura', giftPrefix: 'Regalo de la IA',
         coloTitle: 'Firma de la IA', roleCollab: 'Colaborador', roleReviewer: 'Lector del archivo', roleUnknown: 'Autor',
         settingToggle: 'Generar carta de la IA', settingHint: 'Activado por defecto. Voz libre sobre toda la revisión.',
       },
@@ -16478,7 +16498,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         qLabel: 'Une question ouverte', railKicker: 'Note en marge',
         railIdle: 'Cliquez sur une phrase soulignée pour voir la citation et une autre lecture.',
         railPrivFull: 'S’appuie sur toute la revue. Vérifiez avant de partager.',
-        railPrivPublic: 'S’appuie uniquement sur la couche publique (H / A / S).', closeNote: 'Fermer', altLabel: 'Autre lecture',
+        railPrivPublic: 'S’appuie uniquement sur la couche publique (H / A / S).', closeNote: 'Fermer', altLabel: 'Autre lecture', giftPrefix: 'Cadeau de l’IA',
         coloTitle: 'Signature IA', roleCollab: 'Collaborateur', roleReviewer: 'Lecteur', roleUnknown: 'Auteur',
         settingToggle: 'Générer la lettre de l’IA', settingHint: 'Activé par défaut. Parole libre sur toute la revue.',
       },
@@ -16493,7 +16513,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         qLabel: 'Eine offene Frage', railKicker: 'Randnotiz',
         railIdle: 'Klicke auf eine markierte Stelle, um das Originalzitat und eine zweite Lesart zu sehen.',
         railPrivFull: 'Nutzt die gesamte Nachlese. Vor dem Teilen prüfen.',
-        railPrivPublic: 'Nutzt nur die öffentliche Schicht (H / A / S).', closeNote: 'Schließen', altLabel: 'Andere Lesart',
+        railPrivPublic: 'Nutzt nur die öffentliche Schicht (H / A / S).', closeNote: 'Schließen', altLabel: 'Andere Lesart', giftPrefix: 'Geschenk der KI',
         coloTitle: 'KI-Signatur', roleCollab: 'Mitwirkend', roleReviewer: 'Archivleser', roleUnknown: 'Autor',
         settingToggle: 'Brief der KI erstellen', settingHint: 'Standardmäßig aktiv. Freie Rede über die ganze Nachlese.',
       },
@@ -16508,7 +16528,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         qLabel: 'Открытый вопрос', railKicker: 'Заметка на полях',
         railIdle: 'Нажмите на выделенную фразу, чтобы открыть цитату и другое чтение.',
         railPrivFull: 'Опирается на весь разбор. Проверьте перед публикацией.',
-        railPrivPublic: 'Только открытый слой (H / A / S).', closeNote: 'Закрыть', altLabel: 'Другой взгляд',
+        railPrivPublic: 'Только открытый слой (H / A / S).', closeNote: 'Закрыть', altLabel: 'Другой взгляд', giftPrefix: 'Подарок от ИИ',
         coloTitle: 'Подпись ИИ', roleCollab: 'Участник', roleReviewer: 'Читатель архива', roleUnknown: 'Автор',
         settingToggle: 'Создавать письмо ИИ', settingHint: 'Включено по умолчанию. Свободное слово по всему разбору.',
       },
@@ -16523,7 +16543,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         qLabel: 'Uma pergunta em aberto', railKicker: 'Nota de margem',
         railIdle: 'Clique em uma frase destacada para ver a citação e outra leitura.',
         railPrivFull: 'Baseada na revisão completa. Revise antes de compartilhar.',
-        railPrivPublic: 'Apenas camada pública (H / A / S).', closeNote: 'Fechar', altLabel: 'Outra leitura',
+        railPrivPublic: 'Apenas camada pública (H / A / S).', closeNote: 'Fechar', altLabel: 'Outra leitura', giftPrefix: 'Presente da IA',
         coloTitle: 'Assinatura IA', roleCollab: 'Colaborador', roleReviewer: 'Leitor', roleUnknown: 'Autor',
         settingToggle: 'Gerar carta da IA', settingHint: 'Ativo por padrão. Voz livre sobre toda a revisão.',
       },
@@ -16596,30 +16616,39 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
       return out.join('\n').trim()
     }
 
-    function renderAnnotatedLine(text, highlights, activeIdx, onPick) {
+    function renderAnnotatedLine(text, highlights, activeIdx, onPick, activeGiftPhrase) {
       const list = Array.isArray(highlights) ? highlights : []
-      if (!text || !list.length) return text
+      const gPhrase = typeof activeGiftPhrase === 'string' && activeGiftPhrase.length >= 2 ? activeGiftPhrase : ''
+      if (!text || (!list.length && !gPhrase)) return text
       const hits = []
       list.forEach((hl, idx) => {
         if (!hl?.phrase) return
         const pos = text.indexOf(hl.phrase)
-        if (pos >= 0) hits.push({ pos, end: pos + hl.phrase.length, idx, hl })
+        if (pos >= 0) hits.push({ pos, end: pos + hl.phrase.length, idx, hl, kind: 'hl' })
       })
+      if (gPhrase) {
+        const gPos = text.indexOf(gPhrase)
+        if (gPos >= 0) hits.push({ pos: gPos, end: gPos + gPhrase.length, kind: 'gift', phrase: gPhrase })
+      }
       if (!hits.length) return text
-      hits.sort((a, b) => a.pos - b.pos || b.end - a.end)
+      hits.sort((a, b) => a.pos - b.pos || (a.kind === 'hl' ? -1 : 1) || b.end - a.end)
       const nodes = []
       let cursor = 0
       for (const hit of hits) {
         if (hit.pos < cursor) continue
         if (hit.pos > cursor) nodes.push(text.slice(cursor, hit.pos))
-        const on = activeIdx === hit.idx
-        nodes.push(h('button', {
-          key: 'hl-' + hit.idx + '-' + hit.pos,
-          type: 'button',
-          className: 'mel-lt-hl' + (on ? ' is-on' : ''),
-          'aria-pressed': on,
-          onClick: () => onPick(on ? -1 : hit.idx),
-        }, hit.hl.phrase, h('sup', { 'aria-hidden': true }, String(hit.idx + 1))))
+        if (hit.kind === 'gift') {
+          nodes.push(h('mark', { key: 'gf-' + hit.pos, className: 'mel-lt-gift-hl is-on' }, hit.phrase))
+        } else {
+          const on = activeIdx === hit.idx
+          nodes.push(h('button', {
+            key: 'hl-' + hit.idx + '-' + hit.pos,
+            type: 'button',
+            className: 'mel-lt-hl' + (on ? ' is-on' : ''),
+            'aria-pressed': on,
+            onClick: () => onPick(on ? -1 : hit.idx),
+          }, hit.hl.phrase, h('sup', { 'aria-hidden': true }, String(hit.idx + 1))))
+        }
         cursor = hit.end
       }
       if (cursor < text.length) nodes.push(text.slice(cursor))
@@ -16636,7 +16665,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         st: { done: '已收尾', active: '进行中', paused: '暂歇', pivoted: '转弯' },
         sk: { quest: '偶发小事', mood: '当时状态', spark: '灵感碎片', detour: '临时拐弯' },
         settingLabel: '记忆空间', settingToggle: '生成记忆空间（每期年鉴快照）', settingHint: '默认开启。自动把当期主线、支线与状态碎片整理成抽屉档案，支持钉住、隐藏和留注脚。',
-        tocTitle: '信笺目录', hlNav: '旁注快跳', deskTitle: '隔屏同桌', deskSketch: '涂鸦', deskGame: '井字棋', deskPause: '静置', deskPlay: '动起来', deskHintSketch: '读信的时候，它在一旁轻描几笔', deskHintGame: '点格子，跟它安静下一盘', deskWinAi: '我连成一线啦，再来？', deskWinMe: '你赢啦', deskDraw: '平局，挺默契', deskJump: '↑ 看那条旁注',
+        tocTitle: '信笺目录', hlNav: '旁注快跳', deskTitle: '隔屏同桌', deskReset: '重置', deskHintGame: '点格子，跟它安静下一盘', deskHintPlane: '点空白处，折一架纸飞机飞过去', deskPlaneCount: '已放飞 {n} 次', deskWinAi: '我连成一线啦，重置再来？', deskWinMe: '你赢啦', deskDraw: '平局，挺默契', deskJump: '↑ 看那条旁注',
       },
       en: {
         kicker: '01 · Memory Space', srcCurated: 'Curated almanac', srcLocal: 'Derived from this review',
@@ -16647,7 +16676,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         st: { done: 'Done', active: 'Active', paused: 'Paused', pivoted: 'Pivoted' },
         sk: { quest: 'Side quest', mood: 'State / mood', spark: 'Spark', detour: 'Detour' },
         settingLabel: 'Memory Space', settingToggle: 'Generate Memory Space (per-issue almanac)', settingHint: 'On by default. Organizes threads, side tracks, and scraps into drawers you can pin, hide, or annotate.',
-        tocTitle: 'Letter outline', hlNav: 'Margin notes', deskTitle: 'Across the glass', deskSketch: 'Doodle', deskGame: 'Tic-tac-toe', deskPause: 'Still', deskPlay: 'Resume', deskHintSketch: 'Quietly sketching while you read', deskHintGame: 'Tap a square to play a move', deskWinAi: 'Three in a row — again?', deskWinMe: 'You got me', deskDraw: 'A quiet draw', deskJump: '↑ Checking that note',
+        tocTitle: 'Letter outline', hlNav: 'Margin notes', deskTitle: 'Across the glass', deskReset: 'Reset', deskHintGame: 'Tap a square to play a move', deskHintPlane: 'Click anywhere to glide a paper plane', deskPlaneCount: '{n} glides sent', deskWinAi: 'Three in a row — reset?', deskWinMe: 'You got me', deskDraw: 'A quiet draw', deskJump: '↑ Checking that note',
       },
       ja: {
         kicker: '01 · 記憶空間', srcCurated: '今期の年鑑スナップ', srcLocal: '今期記録から整理',
@@ -16658,7 +16687,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         st: { done: '完了', active: '進行中', paused: '小休止', pivoted: '方向転換' },
         sk: { quest: '寄り道', mood: 'その時の気分', spark: 'ひらめき', detour: '回り道' },
         settingLabel: '記憶空間', settingToggle: '記憶空間を生成する', settingHint: '既定でオン。本線・支線・小メモを整理します。',
-        tocTitle: '手紙の見出し', hlNav: '余白メモ', deskTitle: '画面越し', deskSketch: '落書き', deskGame: '三目並べ', deskPause: '静止', deskPlay: '動かす', deskHintSketch: '読んでいる間に静かに描いています', deskHintGame: 'マスをタップして一手どうぞ', deskWinAi: '揃いました、もう一回？', deskWinMe: 'あなたの勝ち', deskDraw: '引き分け', deskJump: '↑ そのメモへ',
+        tocTitle: '手紙の見出し', hlNav: '余白メモ', deskTitle: '画面越し', deskReset: 'リセット', deskHintGame: 'マスをタップして一手どうぞ', deskHintPlane: '好きな場所を押して紙飛行機を飛ばす', deskPlaneCount: '{n} 回飛ばしました', deskWinAi: '揃いました、もう一回？', deskWinMe: 'あなたの勝ち', deskDraw: '引き分け', deskJump: '↑ そのメモへ',
       },
       ko: {
         kicker: '01 · 기억 공간', srcCurated: '이번 호 연감', srcLocal: '기록에서 자동 정리',
@@ -16669,7 +16698,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         st: { done: '마무리', active: '진행 중', paused: '잠시 멈춤', pivoted: '선회' },
         sk: { quest: '곁가지', mood: '당시 상태', spark: '영감 조각', detour: '우회' },
         settingLabel: '기억 공간', settingToggle: '기억 공간 생성', settingHint: '기본 켜짐. 주선·지선·쪽지를 서랍으로 정리합니다.',
-        tocTitle: '편지 목차', hlNav: '여백 메모', deskTitle: '화면 너머', deskSketch: '낙서', deskGame: '틱택토', deskPause: '멈춤', deskPlay: '움직임', deskHintSketch: '읽는 동안 곁에서 조용히 끄적입니다', deskHintGame: '칸을 눌러 한 수 두세요', deskWinAi: '세 줄 완성!', deskWinMe: '당신 승리', deskDraw: '무승부', deskJump: '↑ 메모 확인',
+        tocTitle: '편지 목차', hlNav: '여백 메모', deskTitle: '화면 너머', deskReset: '초기화', deskHintGame: '칸을 눌러 한 수 두세요', deskHintPlane: '빈 곳을 눌러 종이비행기를 날려보세요', deskPlaneCount: '{n}번 날림', deskWinAi: '세 줄 완성!', deskWinMe: '당신 승리', deskDraw: '무승부', deskJump: '↑ 메모 확인',
       },
       es: {
         kicker: '01 · Memoria', srcCurated: 'Almanaque de la edición', srcLocal: 'Extraído de esta revisión',
@@ -16680,7 +16709,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         st: { done: 'Cerrado', active: 'Activo', paused: 'En pausa', pivoted: 'Giro' },
         sk: { quest: 'Desvío', mood: 'Estado', spark: 'Chispa', detour: 'Vuelta' },
         settingLabel: 'Memoria', settingToggle: 'Generar Espacio de Memoria', settingHint: 'Activo por defecto. Organiza líneas y notas en cajones.',
-        tocTitle: 'Índice', hlNav: 'Notas', deskTitle: 'Al otro lado', deskSketch: 'Trazo', deskGame: 'Tres en raya', deskPause: 'Quietud', deskPlay: 'Activar', deskHintSketch: 'Garabatea suavemente mientras lees', deskHintGame: 'Pulsa una casilla', deskWinAi: '¡Tres en línea!', deskWinMe: 'Ganaste', deskDraw: 'Empate', deskJump: '↑ Viendo la nota',
+        tocTitle: 'Índice', hlNav: 'Notas', deskTitle: 'Al otro lado', deskReset: 'Reiniciar', deskHintGame: 'Pulsa una casilla', deskHintPlane: 'Pulsa para lanzar un avión de papel', deskPlaneCount: '{n} vuelos', deskWinAi: '¡Tres en línea!', deskWinMe: 'Ganaste', deskDraw: 'Empate', deskJump: '↑ Viendo la nota',
       },
       fr: {
         kicker: '01 · Mémoire', srcCurated: 'Almanach du numéro', srcLocal: 'Issu de ce bilan',
@@ -16691,7 +16720,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         st: { done: 'Clos', active: 'En cours', paused: 'En pause', pivoted: 'Virage' },
         sk: { quest: 'Détour', mood: 'État', spark: 'Étincelle', detour: 'Crochet' },
         settingLabel: 'Mémoire', settingToggle: 'Générer l’Espace Mémoire', settingHint: 'Activé par défaut. Range fils et fragments en tiroirs.',
-        tocTitle: 'Plan', hlNav: 'Notes', deskTitle: 'Outre-écran', deskSketch: 'Esquisse', deskGame: 'Morpion', deskPause: 'Pause', deskPlay: 'Reprendre', deskHintSketch: 'Griffonne en silence pendant votre lecture', deskHintGame: 'Touchez une case', deskWinAi: 'Aligné !', deskWinMe: 'Bravo', deskDraw: 'Égalité', deskJump: '↑ Voir la note',
+        tocTitle: 'Plan', hlNav: 'Notes', deskTitle: 'Outre-écran', deskReset: 'Réinitialiser', deskHintGame: 'Touchez une case', deskHintPlane: 'Cliquez pour lancer un avion en papier', deskPlaneCount: '{n} lancers', deskWinAi: 'Aligné !', deskWinMe: 'Bravo', deskDraw: 'Égalité', deskJump: '↑ Voir la note',
       },
       de: {
         kicker: '01 · Erinnerung', srcCurated: 'Ausgaben-Almanach', srcLocal: 'Aus dieser Nachlese',
@@ -16702,7 +16731,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         st: { done: 'Abgeschlossen', active: 'Aktiv', paused: 'Pausiert', pivoted: 'Schwenk' },
         sk: { quest: 'Nebenpfad', mood: 'Stimmung', spark: 'Funke', detour: 'Umweg' },
         settingLabel: 'Erinnerung', settingToggle: 'Erinnerungsraum erstellen', settingHint: 'Standardmäßig aktiv. Ordnet Linien und Zettel.',
-        tocTitle: 'Gliederung', hlNav: 'Randnotizen', deskTitle: 'Hinter dem Glas', deskSketch: 'Skizze', deskGame: 'Tic-Tac-Toe', deskPause: 'Ruhe', deskPlay: 'Start', deskHintSketch: 'Skizziert leise, während du liest', deskHintGame: 'Klicke ein Feld an', deskWinAi: 'Drei in einer Reihe', deskWinMe: 'Gewonnen', deskDraw: 'Unentschieden', deskJump: '↑ Zur Notiz',
+        tocTitle: 'Gliederung', hlNav: 'Randnotizen', deskTitle: 'Hinter dem Glas', deskReset: 'Zurücksetzen', deskHintGame: 'Klicke ein Feld an', deskHintPlane: 'Klicke irgendwo für einen Papierflieger', deskPlaneCount: '{n} Flüge', deskWinAi: 'Drei in einer Reihe', deskWinMe: 'Gewonnen', deskDraw: 'Unentschieden', deskJump: '↑ Zur Notiz',
       },
       ru: {
         kicker: '01 · Память', srcCurated: 'Альманах выпуска', srcLocal: 'Собрано из разбора',
@@ -16713,7 +16742,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         st: { done: 'Завершено', active: 'В работе', paused: 'Пауза', pivoted: 'Поворот' },
         sk: { quest: 'Эпизод', mood: 'Состояние', spark: 'Искра', detour: 'Поворот' },
         settingLabel: 'Память', settingToggle: 'Создавать Пространство памяти', settingHint: 'Включено по умолчанию. Раскладывает линии и заметки.',
-        tocTitle: 'Оглавление', hlNav: 'Заметки', deskTitle: 'За стеклом', deskSketch: 'Набросок', deskGame: 'Крестики-нолики', deskPause: 'Пауза', deskPlay: 'Оживить', deskHintSketch: 'Тихо рисует, пока вы читаете', deskHintGame: 'Нажмите на клетку', deskWinAi: 'Три в ряд!', deskWinMe: 'Ваша победа', deskDraw: 'Ничья', deskJump: '↑ К заметке',
+        tocTitle: 'Оглавление', hlNav: 'Заметки', deskTitle: 'За стеклом', deskReset: 'Сброс', deskHintGame: 'Нажмите на клетку', deskHintPlane: 'Нажмите, чтобы запустить бумажный самолётик', deskPlaneCount: 'Запусков: {n}', deskWinAi: 'Три в ряд!', deskWinMe: 'Ваша победа', deskDraw: 'Ничья', deskJump: '↑ К заметке',
       },
       pt: {
         kicker: '01 · Memória', srcCurated: 'Almanaque da edição', srcLocal: 'Derivado desta revisão',
@@ -16724,7 +16753,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         st: { done: 'Fechado', active: 'Ativo', paused: 'Pausado', pivoted: 'Mudança' },
         sk: { quest: 'Desvio', mood: 'Estado', spark: 'Faísca', detour: 'Atalho' },
         settingLabel: 'Memória', settingToggle: 'Gerar Espaço de Memória', settingHint: 'Ativo por padrão. Organiza linhas e bilhetes em gavetas.',
-        tocTitle: 'Sumário', hlNav: 'Notas', deskTitle: 'Do outro lado', deskSketch: 'Rabisco', deskGame: 'Jogo da velha', deskPause: 'Parar', deskPlay: 'Ativar', deskHintSketch: 'Desenha em silêncio enquanto você lê', deskHintGame: 'Toque numa casa', deskWinAi: 'Três seguidas!', deskWinMe: 'Você venceu', deskDraw: 'Empate', deskJump: '↑ Vendo a nota',
+        tocTitle: 'Sumário', hlNav: 'Notas', deskTitle: 'Do outro lado', deskReset: 'Reiniciar', deskHintGame: 'Toque numa casa', deskHintPlane: 'Clique para lançar um avião de papel', deskPlaneCount: '{n} voos', deskWinAi: 'Três seguidas!', deskWinMe: 'Você venceu', deskDraw: 'Empate', deskJump: '↑ Vendo a nota',
       },
     }
     function memoryCopy(lang) { return MEMORY_UI[lang2(lang)] || MEMORY_UI.en }
@@ -17001,54 +17030,96 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
             ...hiddenItems.map(it => h('button', { key: it.id, type: 'button', className: 'mel-lt-btn', onClick: () => toggleHide(it.id) }, it.title + ' · ' + mui.restore)))) : null)
     }
 
-    const DESK_DOODLES = [
-      'M32,88 C62,56 96,108 134,74 C156,54 176,68 196,60',
-      'M48,42 L74,64 L112,38 L146,72 L176,46',
-      'M68,94 A34,34 0 1,1 136,94',
-      'M44,72 Q78,34 114,72 T184,72',
-    ]
+    function avalancheHashClient(seed) {
+      const input = String(seed ?? '')
+      let h = 0x811c9dc5
+      for (let i = 0; i < input.length; i += 1) {
+        h ^= input.charCodeAt(i)
+        h = Math.imul(h, 0x01000193)
+      }
+      h ^= input.length
+      h ^= h >>> 16
+      h = Math.imul(h, 0x85ebca6b)
+      h ^= h >>> 13
+      h = Math.imul(h, 0xc2b2ae35)
+      h ^= h >>> 16
+      return h >>> 0
+    }
+    function pickDeskGameClient(seed) {
+      const key = String(seed ?? '').trim() || 'melete-default'
+      const bucket = avalancheHashClient(key + '|desk-source') % 100
+      const builtin = (avalancheHashClient(key + '|desk-builtin') & 1) === 0 ? 'ttt' : 'plane'
+      return { source: bucket < 75 ? 'builtin' : 'ai', builtin, bucket }
+    }
+    function sanitizeGiftSvgClient(rawSvg) {
+      const input = typeof rawSvg === 'string' ? rawSvg.trim() : ''
+      if (!input || input.length > 4500) return ''
+      if (/<!--|<!\[CDATA\[|<\?|<!DOCTYPE|<script|<foreignObject|<style|<text|<tspan|<iframe|<object|<embed|<image|<use|<animate|<set|<link|\son[a-z]+\s*=|javascript:|data:|url\s*\(|https?:|\/\//i.test(input)) return ''
+      if (!/^<svg\b/i.test(input) || !/<\/svg>\s*$/i.test(input)) return ''
+      const vb = /viewBox\s*=\s*["'](-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)["']/i.exec(input)
+      if (!vb || Number(vb[3]) < 32 || Number(vb[4]) < 32) return ''
+      const allowed = new Set(['svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon'])
+      const tags = input.match(/<\/?([a-zA-Z][a-zA-Z0-9]*)\b/g) || []
+      if (tags.some(tg => !allowed.has(tg.replace(/^<\/?/, '').toLowerCase()))) return ''
+      const shapes = (input.match(/<(?:path|circle|ellipse|rect|line|polyline|polygon)\b/gi) || []).length
+      if (shapes < 2) return ''
+      return input.replace(/\b(fill|stroke)=(["'])(?:#(?:0{3}|0{6}|111|111111|222|222222|f{3}|f{6}|eee|eeeeee)|black|white)\2/gi, '$1=$2currentColor$2')
+    }
+    const DESK_GAME_CSP_CLIENT = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    function isSafeDeskGameClient(game) {
+      if (!game || typeof game !== 'object') return false
+      const html = typeof game.html === 'string' ? game.html.trim() : ''
+      if (!game.title || !html || html.length > 12000) return false
+      if (!/<(?:script|canvas|svg|button|div)\b/i.test(html)) return false
+      if (/https?:\/\/|(?<![:\w])\/\/[a-z0-9.-]+\.[a-z]{2,}|<(?:iframe|frame|object|embed|link|base|form|meta)\b|\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts|ActiveXObject|window\.top|window\.parent|parent\.window|top\.window|frameElement|document\.cookie|localStorage|sessionStorage|indexedDB)\b|\b(?:eval|Function|import)\s*\(/i.test(html)) return false
+      return true
+    }
+    function wrapDeskGameClient(html) {
+      const safeBody = String(html || '').trim()
+      const cspMeta = '<meta http-equiv="Content-Security-Policy" content="' + DESK_GAME_CSP_CLIENT + '">'
+      const baseStyle = '<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:system-ui,-apple-system,sans-serif;color:#2b2723;}@media(prefers-color-scheme:dark){html,body{color:#ece6dc;}}</style>'
+      if (/<!doctype|<html\b/i.test(safeBody)) {
+        if (/<head\b[^>]*>/i.test(safeBody)) return safeBody.replace(/<head\b[^>]*>/i, m => m + cspMeta + baseStyle)
+        return safeBody.replace(/<html\b[^>]*>/i, m => m + '<head>' + cspMeta + baseStyle + '</head>')
+      }
+      return '<!doctype html><html><head><meta charset="utf-8">' + cspMeta + baseStyle + '</head><body>' + safeBody + '</body></html>'
+    }
     const TTT_WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
+    const TTT_REST_POS = { x: 196, y: 2 }
     function tttWinner(board) {
       for (const [a, b, c] of TTT_WINS) if (board[a] && board[a] === board[b] && board[a] === board[c]) return board[a]
       return board.every(Boolean) ? 'draw' : ''
     }
-    function AiPresenceCorner({ lang, activeHl, modelLabel }) {
+    function AiPresenceCorner({ lang, activeHl, modelLabel, seed, customGame }) {
       const mui = memoryCopy(lang)
-      const [mode, setMode] = useState('sketch')
-      const [paused, setPaused] = useState(false)
-      const [pos, setPos] = useState({ x: 112, y: 66 })
-      const [doodleIdx, setDoodleIdx] = useState(0)
+      const assignment = pickDeskGameClient(seed)
+      const useCustom = assignment.source === 'ai' && isSafeDeskGameClient(customGame)
+      const kind = useCustom ? 'ai' : assignment.builtin
+      const [pos, setPos] = useState(TTT_REST_POS)
       const [board, setBoard] = useState(() => Array(9).fill(''))
       const [status, setStatus] = useState('')
+      const [plane, setPlane] = useState({ x: 38, y: 94, angle: -18, trail: [], count: 0 })
+      const [resetKey, setResetKey] = useState(0)
       const reduced = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
       const badge = modelLabel ? String(modelLabel).replace(/^.*\//, '').slice(0, 8) : 'AI'
 
       useEffect(() => {
-        if (typeof window === 'undefined' || activeHl < 0 || paused || reduced) return undefined
-        setPos({ x: 96, y: 12 })
-        const t = setTimeout(() => setPos({ x: 118, y: 74 }), 1700)
+        if (typeof window === 'undefined' || activeHl < 0 || reduced || kind === 'ai') return undefined
+        setPos({ x: 96, y: 2 })
+        const t = setTimeout(() => setPos(TTT_REST_POS), 1600)
         return () => clearTimeout(t)
-      }, [activeHl])
+      }, [activeHl, kind])
 
-      useEffect(() => {
-        if (typeof window === 'undefined' || paused || reduced || mode !== 'sketch') return undefined
-        const pts = [[46, 82], [92, 48], [142, 76], [176, 52], [116, 98], [72, 60]]
-        let step = 0
-        const id = setInterval(() => {
-          step += 1
-          const p = pts[step % pts.length]
-          setPos({ x: p[0], y: p[1] })
-          if (step % 4 === 0) setDoodleIdx(prev => (prev + 1) % DESK_DOODLES.length)
-        }, 2800)
-        return () => clearInterval(id)
-      }, [mode, paused, reduced])
+      const resetAll = () => {
+        setBoard(Array(9).fill(''))
+        setStatus('')
+        setPos(TTT_REST_POS)
+        setPlane({ x: 38, y: 94, angle: -18, trail: [], count: 0 })
+        setResetKey(k => k + 1)
+      }
 
       const playCell = idx => {
-        if (board[idx] || tttWinner(board)) {
-          setBoard(Array(9).fill(''))
-          setStatus('')
-          return
-        }
+        if (board[idx] || tttWinner(board)) return
         const next = board.slice()
         next[idx] = '×'
         const w1 = tttWinner(next)
@@ -17059,7 +17130,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         if (!empty.length) return
         const pick = empty.includes(4) ? 4 : empty[Math.floor((idx * 3 + empty.length) % empty.length)]
         const col = pick % 3, row = Math.floor(pick / 3)
-        setPos({ x: 46 + col * 62, y: 34 + row * 38 })
+        setPos({ x: 34 + col * 58, y: 36 + row * 36 })
         setTimeout(() => {
           setBoard(prev => {
             if (prev[pick] || tttWinner(prev)) return prev
@@ -17070,33 +17141,67 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
             else if (w2 === 'draw') setStatus(mui.deskDraw)
             return aiBoard
           })
-        }, reduced ? 80 : 560)
+          setPos(TTT_REST_POS)
+        }, reduced ? 80 : 520)
       }
 
-      const cap = activeHl >= 0 && !paused
-        ? mui.deskJump
-        : (mode === 'game' ? (status || mui.deskHintGame) : mui.deskHintSketch)
+      const launchPlane = e => {
+        const rect = e.currentTarget.getBoundingClientRect?.()
+        if (!rect || !rect.width || !rect.height) return
+        const tx = Math.max(18, Math.min(212, ((e.clientX - rect.left) / rect.width) * 230))
+        const ty = Math.max(18, Math.min(126, ((e.clientY - rect.top) / rect.height) * 144))
+        const angle = Math.round(Math.atan2(ty - plane.y, tx - plane.x) * (180 / Math.PI))
+        const mx = (plane.x + tx) / 2
+        const my = Math.max(12, Math.min(plane.y, ty) - 22)
+        const d = `M${Math.round(plane.x)},${Math.round(plane.y)} Q${Math.round(mx)},${Math.round(my)} ${Math.round(tx)},${Math.round(ty)}`
+        setPlane(prev => ({ x: tx, y: ty, angle, trail: [...prev.trail.slice(-2), d], count: prev.count + 1 }))
+        setPos({ x: Math.max(10, Math.min(200, tx - 14)), y: Math.max(4, Math.min(118, ty - 14)) })
+      }
 
-      return h('div', { className: 'mel-desk-pet', 'data-testid': 'ai-presence-corner' },
+      const cap = activeHl >= 0 && kind !== 'ai'
+        ? mui.deskJump
+        : (kind === 'ai'
+          ? (customGame.hint || customGame.title)
+          : (kind === 'plane'
+            ? (plane.count > 0 ? String(mui.deskPlaneCount || '{n}').replace('{n}', String(plane.count)) : mui.deskHintPlane)
+            : (status || mui.deskHintGame)))
+
+      return h('div', { className: 'mel-desk-pet', 'data-testid': 'ai-presence-corner', 'data-game-kind': kind },
         h('div', { className: 'mel-desk-pet-head' },
-          h('b', null, mui.deskTitle),
+          h('b', null, kind === 'ai' ? customGame.title : mui.deskTitle),
           h('div', { className: 'mel-desk-pet-tools' },
-            h('button', { type: 'button', onClick: () => { setMode(m => m === 'sketch' ? 'game' : 'sketch'); setStatus('') } },
-              mode === 'sketch' ? mui.deskGame : mui.deskSketch),
-            h('button', { type: 'button', onClick: () => setPaused(p => !p) }, paused ? mui.deskPlay : mui.deskPause))),
+            h('button', { type: 'button', onClick: resetAll }, mui.deskReset))),
         h('div', { className: 'mel-desk-stage' },
-          mode === 'sketch'
-            ? h('svg', { className: 'mel-desk-svg', viewBox: '0 0 230 144', 'aria-hidden': true },
-                h('path', { d: DESK_DOODLES[doodleIdx], fill: 'none', stroke: 'var(--lt-accent)', strokeWidth: 1.5, strokeLinecap: 'round', opacity: 0.42, strokeDasharray: '4 4' }),
-                h('circle', { cx: pos.x, cy: pos.y, r: 3, fill: 'var(--lt-accent)', opacity: 0.25 }))
-            : h('div', { className: 'mel-desk-ttt' },
-                ...board.map((cell, ci) => h('button', {
-                  key: ci, type: 'button',
-                  className: 'mel-desk-cell' + (cell === '○' ? ' is-ai' : cell === '×' ? ' is-me' : ''),
-                  onClick: () => playCell(ci),
-                  'aria-label': `cell-${ci + 1}`,
-                }, cell || ''))),
-          !paused && !reduced ? h('div', {
+          kind === 'ai'
+            ? h('iframe', {
+                key: 'ai-game-' + resetKey,
+                className: 'mel-desk-iframe',
+                sandbox: 'allow-scripts',
+                referrerPolicy: 'no-referrer',
+                title: customGame.title,
+                srcDoc: wrapDeskGameClient(customGame.html),
+              })
+            : (kind === 'plane'
+              ? h('div', { className: 'mel-desk-plane-stage' },
+                  h('svg', { className: 'mel-desk-svg', viewBox: '0 0 230 144', 'aria-hidden': true },
+                    ...plane.trail.map((d, ti) => h('path', { key: ti, d, fill: 'none', stroke: 'var(--lt-accent)', strokeWidth: 1.25, strokeDasharray: '4 4', opacity: 0.25 + ti * 0.16 })),
+                    h('g', {
+                      style: {
+                        transform: `translate(${Math.round(plane.x)}px, ${Math.round(plane.y)}px) rotate(${plane.angle}deg)`,
+                        transition: reduced ? 'none' : 'transform .68s cubic-bezier(.22,.61,.36,1)',
+                      },
+                    },
+                      h('path', { d: 'M-11,-5 L12,0 L-11,6 L-6,0 Z', fill: 'var(--cv-surface)', stroke: 'var(--lt-accent)', strokeWidth: 1.4, strokeLinejoin: 'round' }),
+                      h('path', { d: 'M-6,0 L12,0', stroke: 'var(--lt-accent)', strokeWidth: 1 }))),
+                  h('button', { type: 'button', className: 'mel-desk-plane-btn', 'aria-label': mui.deskHintPlane, onClick: launchPlane }))
+              : h('div', { className: 'mel-desk-ttt' },
+                  ...board.map((cell, ci) => h('button', {
+                    key: ci, type: 'button',
+                    className: 'mel-desk-cell' + (cell === '○' ? ' is-ai' : cell === '×' ? ' is-me' : ''),
+                    onClick: () => playCell(ci),
+                    'aria-label': `cell-${ci + 1}`,
+                  }, cell || '')))),
+          kind !== 'ai' && !reduced ? h('div', {
             className: 'mel-desk-cursor',
             style: { transform: `translate(${pos.x}px, ${pos.y}px)` },
             'aria-hidden': true,
@@ -17111,9 +17216,23 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
       const lui = letterCopy(lang)
       const mui = memoryCopy(lang)
       const [readPct, setReadPct] = useState(0)
+      const [hoverGift, setHoverGift] = useState(-1)
+      const [pinnedGift, setPinnedGift] = useState(-1)
       const letter = review?.aiLetter && (Array.isArray(review.aiLetter.blocks) && review.aiLetter.blocks.length || review.aiLetter.body)
         ? review.aiLetter
         : null
+      const gifts = Array.isArray(letter?.gifts)
+        ? letter.gifts.map(g => {
+            const svg = sanitizeGiftSvgClient(g?.svg)
+            return (g?.name && g?.why && svg) ? { ...g, svg } : null
+          }).filter(Boolean).slice(0, 4)
+        : []
+      const activeGiftIdx = hoverGift >= 0 && hoverGift < gifts.length
+        ? hoverGift
+        : (pinnedGift >= 0 && pinnedGift < gifts.length ? pinnedGift : -1)
+      const activeGift = activeGiftIdx >= 0 ? gifts[activeGiftIdx] : null
+      const activeGiftPhrase = activeGift?.quotePhrase || ''
+      const deskSeed = review?.meta?.id || ((review?.title || '') + '|' + (review?.meta?.createdAt || ''))
       useEffect(() => {
         if (typeof window === 'undefined' || !letter) return undefined
         const onScroll = () => {
@@ -17184,6 +17303,28 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
           h('q', null, activeObj.quote),
           activeObj.alt ? h('p', null, lui.altLabel + '：' + activeObj.alt) : null)
       }
+      const renderGiftsBlock = extraCls => {
+        if (!gifts.length) return null
+        return h('div', { className: 'mel-lt-gifts' + (extraCls ? ' ' + extraCls : ''), 'data-testid': 'ai-letter-gifts' },
+          h('div', { className: 'mel-lt-gift-grid' },
+            ...gifts.map((g, gi) => h('button', {
+              key: 'gf-' + gi,
+              type: 'button',
+              className: 'mel-lt-gift' + (activeGiftIdx === gi ? ' is-on' : ''),
+              'aria-pressed': pinnedGift === gi,
+              onMouseEnter: () => setHoverGift(gi),
+              onMouseLeave: () => setHoverGift(-1),
+              onFocus: () => setHoverGift(gi),
+              onBlur: () => setHoverGift(-1),
+              onClick: () => setPinnedGift(prev => prev === gi ? -1 : gi),
+            },
+              h('span', { className: 'mel-lt-gift-ico', 'aria-hidden': true, dangerouslySetInnerHTML: { __html: g.svg } }),
+              h('span', null, g.name)))),
+          activeGift ? h('div', { className: 'mel-lt-gift-pop', role: 'status' },
+            h('b', null, lui.giftPrefix + ' · ' + activeGift.name),
+            h('p', null, activeGift.why),
+            activeGift.quotePhrase ? h('q', null, '「' + activeGift.quotePhrase + '」') : null) : null)
+      }
       const colo = letter.colophon
       const roleText = colo?.writerRole === 'collaborator' ? lui.roleCollab : colo?.writerRole === 'reviewer-only' ? lui.roleReviewer : lui.roleUnknown
       const metaBits = [isPublicLetter ? lui.shieldPublic : lui.shieldFull, letter.toneTag || ''].filter(Boolean).join(' · ')
@@ -17202,24 +17343,25 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
               if (b.kind === 'aside') {
                 const hasAsideHl = activeObj && b.text && b.text.includes(activeObj.phrase)
                 return h(React.Fragment, { key: 'ltb-' + bi },
-                  h('aside', { className: 'mel-lt-aside' }, renderAnnotatedLine(b.text, hls, activeHl, onPickHl)),
+                  h('aside', { className: 'mel-lt-aside' }, renderAnnotatedLine(b.text, hls, activeHl, onPickHl, activeGiftPhrase)),
                   hasAsideHl ? inlineNote(activeHl) : null)
               }
               if (b.kind === 'quote') return h('blockquote', { key: 'ltb-' + bi, className: 'mel-lt-quote' },
-                h('p', null, b.text),
+                h('p', null, renderAnnotatedLine(b.text, hls, activeHl, onPickHl, activeGiftPhrase)),
                 b.note ? h('small', null, b.note) : null)
               if (b.kind === 'list') return h('ul', { key: 'ltb-' + bi, className: 'mel-lt-list' },
-                ...(b.items || []).map((item, ii) => h('li', { key: ii }, item)))
+                ...(b.items || []).map((item, ii) => h('li', { key: ii }, renderAnnotatedLine(item, hls, activeHl, onPickHl, activeGiftPhrase))))
               const hasActiveInside = activeObj && b.text && b.text.includes(activeObj.phrase)
               return h(React.Fragment, { key: 'ltb-' + bi },
-                h('p', { className: 'mel-lt-p' }, renderAnnotatedLine(b.text, hls, activeHl, onPickHl)),
+                h('p', { className: 'mel-lt-p' }, renderAnnotatedLine(b.text, hls, activeHl, onPickHl, activeGiftPhrase)),
                 hasActiveInside ? inlineNote(activeHl) : null)
             })),
           letter.closingQuestion ? h('div', { className: 'mel-lt-qbox' },
             h('small', null, lui.qLabel),
-            h('p', null, letter.closingQuestion)) : null,
+            h('p', null, renderAnnotatedLine(letter.closingQuestion, hls, activeHl, onPickHl, activeGiftPhrase))) : null,
           letter.signoff ? h('div', { className: 'mel-lt-sign' }, h('b', null, '— ' + letter.signoff)) : null,
-          letter.ps ? h('div', { className: 'mel-lt-ps' }, h('strong', null, 'P.S. '), letter.ps) : null,
+          letter.ps ? h('div', { className: 'mel-lt-ps' }, h('strong', null, 'P.S. '), renderAnnotatedLine(letter.ps, hls, activeHl, onPickHl, activeGiftPhrase)) : null,
+          renderGiftsBlock('mel-lt-gifts-inline'),
           colo ? h('footer', { className: 'mel-lt-colo' },
             h('strong', null, lui.coloTitle),
             colo.displayName || colo.modelId ? h('span', null, colo.displayName || colo.modelId) : null,
@@ -17270,7 +17412,8 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
                 h('div', { className: 'mel-lt-marg-head' }, h('small', null, lui.railKicker)),
                 h('p', null, lui.railIdle),
                 h('p', { style: { marginTop: 10, fontSize: 11.5, opacity: 0.85 } }, isPublicLetter ? lui.railPrivPublic : lui.railPrivFull)),
-          h(AiPresenceCorner, { lang, activeHl, modelLabel: colo?.displayName || colo?.modelId || '' })))
+          renderGiftsBlock(''),
+          h(AiPresenceCorner, { lang, activeHl, modelLabel: colo?.displayName || colo?.modelId || '', seed: deskSeed, customGame: letter.deskGame || null })))
     }
 
     function renderPortraitDialog(m, index, total, lang, ui, pui, ctx) {

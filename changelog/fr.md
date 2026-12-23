@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Lettre de l’IA en deux étapes (rédaction guidée par le rythme puis 3 à 4 cadeaux SVG minimalistes assainis sans icônes prédéfinies) ; colonne droite avec Notes en marge (pointillé froid) et cadeaux 2×2 (lueur chaude) ; « Outre-écran » fige un jeu par édition (75% morpion / avion en papier, 25% `<iframe>` isolé, Réinitialiser seul).
 - Base de développement passée en **Melete 2026.12.23 · Mneme Pro (`0.9.5`)** : structure en 5 étapes, plafond de 9 images et HTML statique sans scripts.
 - Allègement visuel et nuage de points précis : Plâtre retiré, `40 000` points transparents (identiques en rotation et au repos) et courbes conservés ; trois légendes retirées ; microvisualisations sur 01–04 ; étape 05 « Kaléidoscope » à palette harmonisée et blocs réservés à « Tout » ; bâtiments statiques masqués.
 - Correction de l’export public pour exclure les cartes d’auto-observation du squelette de mémoire local.

@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Carta de la IA ahora en dos fases (carta cercana guiada por ritmo primero, luego 3–4 regalos SVG minimalistas saneados sin iconos fijos); columna derecha combina Notas al margen (frío) y rejilla 2×2 de regalos (brillo cálido); «Al otro lado» fija un juego por edición (75% tres en raya / avión de papel, 25% `<iframe>` aislado, solo Reiniciar).
 - Base de desarrollo actualizada a **Melete 2026.12.23 · Mneme Pro (`0.9.5`)**: estructura de 5 pasos, límite de 9 imágenes y HTML estático sin scripts.
 - Alivio visual y nube de puntos precisa: se eliminó Yeso, quedan `40.000` puntos transparentes (idénticos al girar y en reposo) más curvas; tres textos auxiliares eliminados; microvisualizaciones en 01–04; paso 05 «Caleidoscopio» con paleta armonizada y bloques solo en «Todo»; edificios estáticos ocultos.
 - Se corrigió la exportación pública para excluir tarjetas de autoobservación del esqueleto de memoria local.
