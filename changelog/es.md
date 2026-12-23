@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## [Unreleased]
+
+- Base de desarrollo actualizada a **Melete 2026.12.23 · Mneme Pro (`0.9.5`)**: estructura de 5 pasos, límite de 9 imágenes y HTML estático sin scripts.
+- Alivio visual y nube de puntos precisa: se eliminó Yeso, quedan `40.000` puntos transparentes (idénticos al girar y en reposo) más curvas; tres textos auxiliares eliminados; microvisualizaciones en 01–04; paso 05 «Caleidoscopio» con paleta armonizada y bloques solo en «Todo»; edificios estáticos ocultos.
+- Se corrigió la exportación pública para excluir tarjetas de autoobservación del esqueleto de memoria local.
+
 ## 0.9.0 — 2026.12.21 · Prisma Max
 
 - Con suficiente material, la reflexión libre propone de 6 a 9 tarjetas en modo equilibrado y de 8 a 12 en avanzado. Las columnas se reorganizan según la altura real al expandir, filtrar o cambiar el tamaño.

@@ -1,5 +1,11 @@
 # Änderungsprotokoll
 
+## [Unreleased]
+
+- Entwicklungsstand auf **Melete 2026.12.23 · Mneme Pro (`0.9.5`)** angehoben: Fünf-Schritte-Struktur, 9-Bilder-Limit und statisches HTML ohne Skripte.
+- Visuelle Entlastung und präzise Punktwolke: Gips entfernt, transparente `40.000` Punkte (beim Drehen und im Stillstand identisch) und Höhenlinien behalten; drei Zusatztexte entfernt; Mikrovisualisierungen in 01–04; Schritt 05 „Kaleidoskop“ mit harmonisierter Palette und Blöcken nur unter „Alle“; statische Gebäude ausgeblendet.
+- Öffentlicher Export schließt Selbstbeobachtungs-Karten im lokalen Erinnerungsskelett strikt aus.
+
 ## 0.9.0 — 2026.12.21 · Prisma Max
 
 - Bei genügend Material umfasst der freie Rückblick 6–9 Karten im ausgewogenen und 8–12 im erweiterten Modus. Die Spalten ordnen sich nach realer Kartenhöhe beim Aufklappen, Filtern oder Anpassen der Größe neu an.
