@@ -4,6 +4,7 @@
 
 ### 中文
 
+- 修复「AI 的信」客户端 SVG 消毒误拦标准 `xmlns="http://www.w3.org/2000/svg"` 导致真实生成的 AI 小礼物全部不显示的问题；补齐 `.mel-lt-gift svg` 默认线稿描边样式；补齐九语 `emptyI` 文案并针对被跳过的 `I` 域给出明确人话说明。
 - 自适应并发与单域容错（零额外 token）：本地/单通道固定并发 `1`，云端默认 `5`、遇 `429` 自动降档 `5→2→1`；「01 记忆空间」前移第 1 波并发；单域（如 `S`）两次解析仍失败时跳过该域并保留其余已完成卡片；`02 协作复盘` 正面优先显示核心判断、`04 自画像` 展签更像签语且下方明确给出判断/机制/建议/边界、`05 自由复盘` 去重并统一口吻；修复报错原因与重试按钮、底部隐私锁图标排版。
 - 同步「AI 的信」新模块与界面：右栏并列「原话旁注」（冷色虚线）与 2×2 AI 礼物陈列（悬停/点击浮现理由并暖光点亮左栏句子，无多余眉标）；「隔屏同桌」每期按确定性哈希固定一个（75% 井字棋/纸飞机，25% 严格沙箱 `<iframe>` 微游戏，仅留「重置」），修正井字棋开局光标位置；同步两阶段 SVG 礼物消毒（无预置图库）与离线 HTML 静态礼物渲染。
 - 版本基线推进至 **Melete 2026.12.23 · Mneme Pro（`0.9.5` 开发版）**：同步五步复盘结构（记忆空间、协作复盘、AI 的信、双层自画像与写生台、自由复盘），共享 9 图分享上限与五步纯静态离线 HTML（安全内嵌雕塑 PNG）。
@@ -12,6 +13,7 @@
 
 ### English
 
+- Fixed `sanitizeGiftSvgClient` mistakenly rejecting standard `xmlns="http://www.w3.org/2000/svg"` (which hid every real AI-drawn gift SVG), added default line-art stroke styling for `.mel-lt-gift svg`, added missing 9-language `emptyI` copy, and clarified when domain `I` was skipped on a run.
 - Adaptive concurrency & single-domain resilience (zero extra tokens): `1` for local/sequential hosts, up to `5` for parallel cloud calls stepping down `5→2→1` on `429`; moved Memory Space into Wave 1; skips a single failed domain (e.g. `S`) while keeping completed cards. Step 02 leads with core judgments, Step 04 upper placards feel more like fortune slips while the lower dossier gives judgment/mechanism/suggestion/boundary, Step 05 deduplicates angles, and error/privacy-note layouts are tidied up.
 - Synced the updated Letter from AI module and UI: cool-dashed Margin Notes alongside a quiet 2×2 AI Gifts shelf (hover/click reveals the note and warms the matching sentence, no extra eyebrows); Across the glass pins one game per review (75% Tic-tac-toe or Paper Plane; 25% strict `allow-scripts` sandboxed `<iframe>` micro-game, Reset only) with the Tic-tac-toe cursor parked outside the top-right corner; synced two-stage SVG gift sanitization (no preset icons) and static offline HTML gift rendering.
 - Baseline advanced to **Melete 2026.12.23 · Mneme Pro (`0.9.5` develop)**: synced the five-step review structure (Memory Space, Collaboration, Letter from AI, two-layer Self-portrait with Sketch Stand, Free Review), the 9-image share cap, and zero-script 5-step static offline HTML with inline PNG sculpture previews.

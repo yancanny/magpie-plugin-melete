@@ -239,6 +239,7 @@ window.__ModuleLoader__.load({
   emptyH: '这一次，这个方向没有照出什么。',
   emptyA: '这一次，AI 这一侧没有照出什么。',
   emptyS: '这段时间的记录里，没看到和外面往来的痕迹。这一面只写出现过的，没看到就不写。',
+  emptyI: '这一次，这一面还没有整理出自我观察卡片。',
   "ultraSlide_fir-forest_title": "天山 · 雪岭云杉林",
   "ultraSlide_fir-forest_credit": "摄影：lwtt93（上海）· 许可：CC BY 2.0（需署名，可商用可演绎）",
   "ultraSlide_moon-bay_title": "喀纳斯 · 卧龙湾林海",
@@ -500,6 +501,7 @@ window.__ModuleLoader__.load({
   emptyH: 'This time, nothing in this direction came to light.',
   emptyA: 'This time, nothing on the AI side came to light.',
   emptyS: 'The records for this period show no traces of dealings with the outside. This side only writes what appeared; what wasn’t seen isn’t written.',
+  emptyI: 'No self-observation cards were organized for this review.',
   "ultraSlide_fir-forest_title": "Tianshan · Schrenk’s Spruce Forest",
   "ultraSlide_fir-forest_credit": "Photo: lwtt93 (Shanghai) · License: CC BY 2.0 (Attribution required, commercial & derivative allowed)",
   "ultraSlide_moon-bay_title": "Kanas · Moon Bay Forest",
@@ -749,6 +751,7 @@ window.__ModuleLoader__.load({
   emptyH: '今回は、この方向には何も映りませんでした。',
   emptyA: '今回は、AI側には何も映りませんでした。',
   emptyS: 'この期間の記録には、外とのやりとりの痕跡が見当たりませんでした。この面には現れたことだけを書き、見当たらなければ書きません。',
+  emptyI: '今回の振り返りでは、自己観察カードはまだ整理されていません。',
   "ultraSlide_fir-forest_title": "天山 · シュレンクオウヒの原生林",
   "ultraSlide_fir-forest_credit": "撮影：lwtt93（上海）· ライセンス：CC BY 2.0（表示義務、商用・改変可）",
   "ultraSlide_moon-bay_title": "カナス · 月亮湾の樹海",
@@ -998,6 +1001,7 @@ window.__ModuleLoader__.load({
   emptyH: 'Esta vez, este ámbito no reflejó nada.',
   emptyA: 'Esta vez, el lado de la IA no reflejó nada.',
   emptyS: 'En los registros de este periodo no se ve rastro de trato con el exterior. Este lado solo escribe lo que apareció; lo que no se vio, no se escribe.',
+  emptyI: 'No se organizaron tarjetas de autoobservación en esta revisión.',
   "ultraSlide_fir-forest_title": "Tianshan · Bosque de abetos de Schrenk",
   "ultraSlide_fir-forest_credit": "Fotografía: lwtt93 (Shanghái) · Licencia: CC BY 2.0 (Atribución requerida, comercial y obras derivadas permitidas)",
   "ultraSlide_moon-bay_title": "Kanas · Bosque de Moon Bay",
@@ -1247,6 +1251,7 @@ window.__ModuleLoader__.load({
   emptyH: 'Cette fois, rien n’est apparu dans cette direction.',
   emptyA: 'Cette fois, rien n’est apparu du côté de l’IA.',
   emptyS: 'Les traces de cette période ne montrent aucun échange avec l’extérieur. Cette face n’écrit que ce qui est apparu ; ce qui n’a pas été vu n’est pas écrit.',
+  emptyI: 'Aucune carte d’auto-observation n’a été organisée pour ce bilan.',
   "ultraSlide_fir-forest_title": "Tianshan · Forêt d’épicéas de Schrenk",
   "ultraSlide_fir-forest_credit": "Photo : lwtt93 (Shanghai) · Licence : CC BY 2.0 (Attribution requise, usage commercial et dérivés autorisés)",
   "ultraSlide_moon-bay_title": "Kanas · Forêt de Moon Bay",
@@ -1496,6 +1501,7 @@ window.__ModuleLoader__.load({
   emptyH: 'Diesmal hat sich in dieser Richtung nichts gezeigt.',
   emptyA: 'Diesmal hat sich auf Seiten der KI nichts gezeigt.',
   emptyS: 'In den Aufzeichnungen dieses Zeitraums finden sich keine Spuren von Austausch nach außen. Diese Seite schreibt nur, was vorkam; was nicht zu sehen war, wird nicht geschrieben.',
+  emptyI: 'Für diese Nachlese wurden keine Selbstbeobachtungskarten erstellt.',
   "ultraSlide_fir-forest_title": "Tianshan · Schrenk-Fichtenwald",
   "ultraSlide_fir-forest_credit": "Foto: lwtt93 (Shanghai) · Lizenz: CC BY 2.0 (Namensnennung, kommerziell & Bearbeitung erlaubt)",
   "ultraSlide_moon-bay_title": "Kanas · Wälder der Moon Bay",
@@ -1745,6 +1751,7 @@ window.__ModuleLoader__.load({
   emptyH: 'В этот раз в этом направлении ничего не проявилось.',
   emptyA: 'В этот раз со стороны ИИ ничего не проявилось.',
   emptyS: 'В записях за этот период нет следов обмена с внешним миром. Эта грань пишет только то, что было; чего не видно, того не пишет.',
+  emptyI: 'В этом разборе карточки самонаблюдения пока не собраны.',
   "ultraSlide_fir-forest_title": "Тянь-Шань · Еловый лес Шренка",
   "ultraSlide_fir-forest_credit": "Фото: lwtt93 (Шанхай) · Лицензия: CC BY 2.0 (С указанием автора, коммерческое и производное использование разрешено)",
   "ultraSlide_moon-bay_title": "Канас · Лесной залив Лунной бухты",
@@ -1994,6 +2001,7 @@ window.__ModuleLoader__.load({
   emptyH: 'Desta vez, esta vertente não refletiu nada.',
   emptyA: 'Desta vez, o lado da IA não refletiu nada.',
   emptyS: 'Nos registros deste período não há sinal de trato com o exterior. Este lado só escreve o que apareceu; o que não foi visto, não se escreve.',
+  emptyI: 'Nenhum cartão de auto-observação foi organizado nesta revisão.',
   "ultraSlide_fir-forest_title": "Tianshan · Floresta de abetos de Schrenk",
   "ultraSlide_fir-forest_credit": "Foto: lwtt93 (Xangai) · Licença: CC BY 2.0 (Atribuição necessária, uso comercial e derivados permitidos)",
   "ultraSlide_moon-bay_title": "Kanas · Bosque de Moon Bay",
@@ -2295,6 +2303,7 @@ window.__ModuleLoader__.load({
   "emptyH": "이번에는 이 방향에서 뚜렷한 장면이 잡히지 않았습니다.",
   "emptyA": "이번에는 AI 쪽에서 뚜렷한 장면이 잡히지 않았습니다.",
   "emptyS": "이 기간 기록에서는 바깥세상과의 오고감 흔적이 보이지 않았습니다. 이 영역은 실제 나타난 것만 적습니다.",
+  "emptyI": "이번 복기에서는 자기 관찰 카드를 정리하지 못했습니다.",
   "ultraSlide_fir-forest_title": "톈산 · 설령 가문비나무 숲",
   "ultraSlide_fir-forest_credit": "사진: lwtt93(상하이) · 라이선스: CC BY 2.0",
   "ultraSlide_moon-bay_title": "카나스 · 와룡만 숲바다",
@@ -5989,7 +5998,7 @@ body[data-ds-dark-theme] .mel-lt-btn.is-primary { color: #17191d !important; }
 .mel-lt-gift-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .mel-lt-gift { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 10px 6px !important; border-radius: 10px !important; border: 0 !important; background: transparent !important; color: var(--cv-muted) !important; cursor: pointer; transition: background .18s ease, color .18s ease, transform .18s ease; }
 .mel-lt-gift:hover, .mel-lt-gift.is-on { background: color-mix(in srgb, #e6a63f 14%, transparent) !important; color: var(--cv-ink) !important; transform: translateY(-1px); }
-.mel-lt-gift svg { display: block; width: 38px; height: 38px; color: currentColor; }
+.mel-lt-gift svg { display: block; width: 38px; height: 38px; color: currentColor; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .mel-lt-gift span { font-size: 10.5px; line-height: 1.3; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
 .mel-lt-gift-pop { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, #e6a63f 10%, transparent); border-left: 2px solid #d99429; font-size: 12px; line-height: 1.55; color: var(--cv-ink2); min-width: 0; }
 .mel-lt-gift-pop b { display: block; font-size: 11px; color: #a86c14; margin-bottom: 3px; font-weight: 650; }
@@ -17061,7 +17070,8 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
     function sanitizeGiftSvgClient(rawSvg) {
       const input = typeof rawSvg === 'string' ? rawSvg.trim() : ''
       if (!input || input.length > 4500) return ''
-      if (/<!--|<!\[CDATA\[|<\?|<!DOCTYPE|<script|<foreignObject|<style|<text|<tspan|<iframe|<object|<embed|<image|<use|<animate|<set|<link|\son[a-z]+\s*=|javascript:|data:|url\s*\(|https?:|\/\//i.test(input)) return ''
+      const withoutNs = input.replace(/\sxmlns\s*=\s*(["'])http:\/\/www\.w3\.org\/2000\/svg\1/gi, '')
+      if (/<!--|<!\[CDATA\[|<\?|<!DOCTYPE|<script|<foreignObject|<style|<text|<tspan|<iframe|<object|<embed|<image|<use|<animate|<set|<link|\son[a-z]+\s*=|javascript:|data:|url\s*\(|https?:|\/\//i.test(withoutNs)) return ''
       if (!/^<svg\b/i.test(input) || !/<\/svg>\s*$/i.test(input)) return ''
       const vb = /viewBox\s*=\s*["'](-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)["']/i.exec(input)
       if (!vb || Number(vb[3]) < 32 || Number(vb[4]) < 32) return ''
@@ -17864,7 +17874,11 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         }
         const leftWing = leftItems.length ? h('div', { className: 'mel-pc-wing mel-pc-wing-l' }, ...leftItems.map((item, i) => makePlacard(item, i * 2))) : null
         const rightWing = rightItems.length ? h('div', { className: 'mel-pc-wing mel-pc-wing-r' }, ...rightItems.map((item, i) => makePlacard(item, i * 2 + 1))) : null
-        const centerFooter = placards.length ? null : h('p', { className: 'mel-pc-empty' }, t('emptyI'))
+        const skippedI = Array.isArray(review?.skippedDomains) && review.skippedDomains.includes('I')
+        const emptyIText = skippedI
+          ? (lang2(lang) === 'zh' ? '这一节本次没能从模型整理出来，其余内容已为你保留。' : 'This section could not be organized on this run; the rest of your review was kept.')
+          : t('emptyI')
+        const centerFooter = placards.length ? null : h('p', { className: 'mel-pc-empty' }, emptyIText)
         portraitConstellation = h(SketchStand, {
           reviewId: review?.meta?.id || '',
           statueId: review?.statueId || '',
