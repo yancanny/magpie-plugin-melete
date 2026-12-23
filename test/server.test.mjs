@@ -33,7 +33,7 @@ test('share card data keeps both titles and the complete body in concise mode', 
   assert.equal(card.body, eventTitle + '\n\n等到证据再行动。');
   const legacy = normalizeCard({ title: '先做核对', body: '旧卡正文。' }, 1, 'H');
   assert.equal(legacy.body, '旧卡正文。');
-  assert.equal(Object.hasOwn(legacy, 'eventTitle'), false);
+  assert.equal(legacy.eventTitle, '');
 });
 
 test('authenticated API, idempotent single jobs, highlights toggle, export and isolated deletion', async () => {
