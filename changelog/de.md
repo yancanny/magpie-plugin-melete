@@ -1,5 +1,14 @@
 # Änderungsprotokoll
 
+## [Unreleased]
+
+- Paket und neun README-Dateien zeigen jetzt die Ausgabe Mneme Pro.
+- Adaptive Parallelität & Einzelbereich-Fallback (null Extra-Tokens): `1` lokal, bis `5` in der Cloud (`5→2→1` bei `429`); Erinnerung läuft in Welle 1 mit und ein einzelner Fehlschlag verwirft nicht mehr den Rest. Schritt 02 zeigt zuerst das Kernurteil, 04 schärft Schilder und Empfehlung, 05 vermeidet Dubletten und Fehler-/Schloss-Layout wurden bereinigt.
+- Brief der KI jetzt zweistufig (persönlicher Brief aus Rhythmus, dann 3–4 bereinigte Linien-SVG-Geschenke ohne Vorgabe-Icons); rechte Spalte kombiniert Randnotizen (kühl) und 2×2-Geschenke (warmes Hervorheben); „Hinter dem Glas“ wählt ein festes Spiel (75% Tic-Tac-Toe / Papierflieger, 25% isoliertes `<iframe>`-Minispiel, nur Zurücksetzen).
+- Entwicklungsstand auf **Melete 2026.12.23 · Mneme Pro (`0.9.5`)** angehoben: Fünf-Schritte-Struktur, 9-Bilder-Limit und statisches HTML ohne Skripte.
+- Visuelle Entlastung und präzise Punktwolke: Gips entfernt, transparente `40.000` Punkte (beim Drehen und im Stillstand identisch) und Höhenlinien behalten; drei Zusatztexte entfernt; Mikrovisualisierungen in 01–04; Schritt 05 „Kaleidoskop“ mit harmonisierter Palette und Blöcken nur unter „Alle“; statische Gebäude ausgeblendet.
+- Öffentlicher Export schließt Selbstbeobachtungs-Karten im lokalen Erinnerungsskelett strikt aus.
+
 ## 0.9.0 — 2026.12.21 · Prisma Max
 
 - Bei genügend Material umfasst der freie Rückblick 6–9 Karten im ausgewogenen und 8–12 im erweiterten Modus. Die Spalten ordnen sich nach realer Kartenhöhe beim Aufklappen, Filtern oder Anpassen der Größe neu an.

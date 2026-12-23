@@ -83,7 +83,7 @@
     if (s.job?.id) activeJobId = s.job.id;
     return {
       version: s.version || '',
-      release: s.release || '2026.12.21 · Prisma Max',
+      release: s.release || '2026.12.23 · Mneme Pro',
       packageName: s.packageName || 'magpie-plugin-melete',
       platform: s.platform || '',
       updateKey: s.updateKey,
@@ -107,6 +107,8 @@
         defaultDays: s.settings?.defaultDays ?? null,
         highlightsAndMaxims: s.settings?.highlightsAndMaxims !== false,
         enableFreeReview: s.settings?.enableFreeReview !== false,
+        enableAiLetter: s.settings?.enableAiLetter !== false,
+        enableMemorySpace: s.settings?.enableMemorySpace !== false,
         freeReviewMode: s.settings?.freeReviewMode || 'balanced',
         model: currentModel,
         provider: s.settings?.provider || '',
@@ -223,10 +225,27 @@
         const filename = String(bodyObj.filename || '').replace(/-DSH-/g, '-Magpie-');
         return jsonResp(await magpieApi('share/reveal', { method: 'POST', body: { filename } }));
       }
+      if (sub === 'sculptures' && method === 'GET') {
+        return jsonResp(await magpieApi('sculptures'));
+      }
+      if (sub.startsWith('asset/sculptures/') && method === 'GET') {
+        return rawFetch('/api/' + sub, { headers: { 'x-melete-token': token } });
+      }
+      if (sub === 'review/statue' && method === 'POST') {
+        return jsonResp(await magpieApi('review/statue', { method: 'POST', body: bodyObj }));
+      }
+      if (sub === 'review/memory' && method === 'POST') {
+        return jsonResp(await magpieApi('review/memory', { method: 'POST', body: bodyObj }));
+      }
       if (sub === 'export/review' && method === 'POST') {
-        const includeSelf = bodyObj.includeSelf === false ? '0' : '1';
-        const style = encodeURIComponent(bodyObj.style || '');
-        const res = await magpieApi(`export?id=${encodeURIComponent(bodyObj.id || '')}&hideProjects=${bodyObj.hideProjects ? '1' : '0'}&showVerifiedSources=${bodyObj.showVerifiedSources ? '1' : '0'}&includeSelf=${includeSelf}&style=${style}`);
+        const res = await magpieApi('export', { method: 'POST', body: {
+          id: bodyObj.id || '',
+          hideProjects: Boolean(bodyObj.hideProjects),
+          showVerifiedSources: Boolean(bodyObj.showVerifiedSources),
+          includeSelf: bodyObj.includeSelf !== false,
+          style: bodyObj.style || '',
+          ...(typeof bodyObj.sculpturePng === 'string' ? { sculpturePng: bodyObj.sculpturePng } : {}),
+        } });
         return jsonResp({ ok: true, filename: res.filename, includeSelf: bodyObj.includeSelf !== false });
       }
       return jsonResp({ error: 'not-found' }, 404);

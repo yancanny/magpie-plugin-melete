@@ -1,5 +1,14 @@
 # Historial de cambios
 
+## [Unreleased]
+
+- El paquete y los nueve README muestran la edición Mneme Pro.
+- Concurrencia adaptativa y tolerancia a fallos de un dominio (sin tokens extra): `1` en local y hasta `5` en la nube (`5→2→1` ante `429`); Memoria pasa a la ola 1 y un dominio fallido ya no descarta el resto. Paso 02 prioriza el juicio central, 04 refuerza etiquetas y consejo, 05 evita duplicados y se corrigen error/candado.
+- Carta de la IA ahora en dos fases (carta cercana guiada por ritmo primero, luego 3–4 regalos SVG minimalistas saneados sin iconos fijos); columna derecha combina Notas al margen (frío) y rejilla 2×2 de regalos (brillo cálido); «Al otro lado» fija un juego por edición (75% tres en raya / avión de papel, 25% `<iframe>` aislado, solo Reiniciar).
+- Base de desarrollo actualizada a **Melete 2026.12.23 · Mneme Pro (`0.9.5`)**: estructura de 5 pasos, límite de 9 imágenes y HTML estático sin scripts.
+- Alivio visual y nube de puntos precisa: se eliminó Yeso, quedan `40.000` puntos transparentes (idénticos al girar y en reposo) más curvas; tres textos auxiliares eliminados; microvisualizaciones en 01–04; paso 05 «Caleidoscopio» con paleta armonizada y bloques solo en «Todo»; edificios estáticos ocultos.
+- Se corrigió la exportación pública para excluir tarjetas de autoobservación del esqueleto de memoria local.
+
 ## 0.9.0 — 2026.12.21 · Prisma Max
 
 - Con suficiente material, la reflexión libre propone de 6 a 9 tarjetas en modo equilibrado y de 8 a 12 en avanzado. Las columnas se reorganizan según la altura real al expandir, filtrar o cambiar el tamaño.

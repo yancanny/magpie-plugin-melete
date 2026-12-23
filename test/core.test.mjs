@@ -129,7 +129,7 @@ test('verification enforces read evidence, user-only self domain, no intention =
     const html = exportHtml(r);
     assert(!html.includes('dsh-fixture-1'));
     assert(!html.includes('/tmp/fictitious'));
-    assert(html.includes('<details class="envelope">'));
+    assert(html.includes('id="domain-I"'));
     assert(html.includes('你在意信息是否站得住')); // Domain I included by default in sealed envelope
     const publicOnlyHtml = exportHtml(r, { includeSelf: false });
     assert(!publicOnlyHtml.includes('你在意信息是否站得住'));
