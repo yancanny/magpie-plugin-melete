@@ -3966,9 +3966,10 @@ body[data-ds-dark-theme] .mel-highlight {
   line-height: 1.7;
   margin-top: var(--sp-3);
   display: flex;
-  gap: var(--sp-2);
+  flex-direction: column;
+  gap: 8px;
   align-items: center;
-  flex-wrap: wrap;
+  text-align: center;
   font-size: var(--text-sm);
 }
 
@@ -15709,6 +15710,14 @@ ${markup}
       return { title: formatDimensionTheme(parent, lang) || parent, body: [method.q, ...(method.points || [])].filter(Boolean).join('\n') }
     }
     function collabSummary(m) {
+      const analysis = collabAnalysis(m)
+      if (analysis) {
+        const firstPara = analysis.split(/\n\s*\n/)[0].replace(/\s+/g, ' ').trim()
+        if (firstPara) {
+          const chars = [...firstPara]
+          return chars.length > 130 ? chars.slice(0, 128).join('').trim() + '…' : firstPara
+        }
+      }
       const share = stripCodeTicks(m?.shareLine || '').trim()
       if (share) return share
       const event = stripCodeTicks(m?.eventTitle || '').trim()
@@ -16982,8 +16991,6 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
                     : content,
                   hasQuote && beatOpen ? h('div', { className: 'mel-mem-quote' }, '「' + stripCodeTicks(b.evidence[0].quote) + '」') : null)
               })) : null,
-            th.linkedDims?.length && onJumpCollab ? h('div', { className: 'mel-mem-tools', style: { marginTop: 8 } },
-              ...th.linkedDims.map(dim => h('button', { key: dim, type: 'button', onClick: () => onJumpCollab(dim) }, dim + ' →'))) : null,
             itemTools(th.id)))) : null,
         drawers.length ? h('div', null,
           h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.drawers)),
@@ -19858,9 +19865,9 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                   setSnoozedUpdate(updateInfo.latest)
                   updateCache(updateKey + '.later', { version: updateInfo.latest, until: Date.now() + 86400000 })
                 } }, remindLater))) : null,
-            h('div', { className: 'mel-note' },
-              h(LockIcon),
-              h('span', null, t('privacyNote', { model: model || '—' }))))
+            h('div', { className: 'mel-note', style: { display: 'flex', alignItems: 'flex-start', justifyContent: 'center', gap: 6, textAlign: 'left', lineHeight: 1.55 } },
+              h('span', { style: { flex: '0 0 auto', marginTop: 2, display: 'inline-flex' } }, h(LockIcon)),
+              h('span', { style: { minWidth: 0 } }, t('privacyNote', { model: model || '—' }))))
 
           const rightPanel = h('div', { className: 'mel-home-right', role: 'region', 'aria-label': t('voicesTitle') },
             h('div', { className: 'mel-waterfall-window' },
