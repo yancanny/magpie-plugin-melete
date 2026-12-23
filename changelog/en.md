@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Added 4 zero-extra-token special cards with automatic odd-slot balancing in Step 02 (only when a section has an odd card count and real backing data): Unspoken rule / Replay (`H`), One-line contrast (`A`), and Open thread (`S`).
 - Fixed `sanitizeGiftSvgClient` mistakenly rejecting standard `xmlns="http://www.w3.org/2000/svg"` (which hid every real AI-drawn gift SVG), added default line-art stroke styling for `.mel-lt-gift svg`, added missing 9-language `emptyI` copy, and clarified when domain `I` was skipped on a run.
 - Adaptive concurrency & single-domain resilience (zero extra tokens): `1` for local/sequential hosts, up to `5` for parallel cloud calls stepping down `5→2→1` on `429`; moved Memory Space into Wave 1; skips a single failed domain (e.g. `S`) while keeping completed cards. Step 02 leads with core judgments, Step 04 upper placards feel more like fortune slips while the lower dossier gives judgment/mechanism/suggestion/boundary, Step 05 deduplicates angles, and error/privacy-note layouts are tidied up.
 - Upgraded Letter from AI to two-stage generation (human rhythm-aware letter first, then 3–4 sanitized minimalist SVG gifts with zero preset icons); right rail pairs cool-dashed Margin Notes with a quiet 2×2 AI Gifts shelf (hover/click warms the matching sentence, no extra eyebrows); Across the glass locks one game per review (75% Tic-tac-toe / Paper Plane, 25% sandboxed `<iframe>` micro-game, Reset only) with the Tic-tac-toe cursor parked outside the top-right corner.

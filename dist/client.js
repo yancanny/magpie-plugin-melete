@@ -6198,6 +6198,12 @@ body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
 .mel-cv-card.sp-tip { background: color-mix(in srgb, var(--cv-s) 16%, var(--cv-surface)); border-style: dashed; border-color: color-mix(in srgb, var(--cv-s) 42%, var(--cv-line)); }
 .mel-cv-card.sp-ask { background: color-mix(in srgb, var(--cv-h) 14%, var(--cv-surface)); border-style: dashed; border-color: color-mix(in srgb, var(--cv-h) 40%, var(--cv-line)); }
 .mel-cv-card.sp-guess { background: color-mix(in srgb, var(--cv-a) 16%, var(--cv-surface)); border-style: dashed; border-color: color-mix(in srgb, var(--cv-a) 42%, var(--cv-line)); }
+.mel-cv-card.sp-rule { background: color-mix(in srgb, var(--cv-h) 11%, var(--cv-surface)); border-style: dashed; border-color: color-mix(in srgb, var(--cv-h) 44%, var(--cv-line)); }
+.mel-cv-card.sp-contrast { background: color-mix(in srgb, var(--cv-a) 12%, var(--cv-surface)); border-style: dashed; border-color: color-mix(in srgb, var(--cv-a) 44%, var(--cv-line)); }
+.mel-cv-card.sp-pending { background: color-mix(in srgb, var(--cv-s) 12%, var(--cv-surface)); border-style: dashed; border-color: color-mix(in srgb, var(--cv-s) 42%, var(--cv-line)); }
+.mel-cv-pair { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 8px; font-size: 12.5px; line-height: 1.55; }
+.mel-cv-pair > div { padding: 6px 9px; border-radius: 9px; background: color-mix(in srgb, var(--cv-surface) 68%, transparent); border: 1px solid color-mix(in srgb, var(--cv-line) 75%, transparent); }
+.mel-cv-pair small { display: block; font-size: 10px; letter-spacing: .06em; color: var(--cv-subtle); margin-bottom: 2px; font-weight: 650; }
 .mel-cv-eyebrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; min-width: 0; }
 .mel-cv-rubric { min-width: 0; overflow-wrap: anywhere; text-align: left; font-size: 11.5px; font-weight: 650; color: var(--cv-muted); border-bottom: 1px dotted var(--cv-subtle); background: none; padding: 0 0 1px; cursor: help; }
 .mel-cv-pol { flex: none; font-size: 10.5px; font-weight: 650; padding: 2px 8px; border-radius: 999px; }
@@ -15745,7 +15751,7 @@ ${markup}
       const coord = (where.match(/[0-9a-f]{6,}/i) || [where])[0]
       return coord + '|' + model
     }
-    function assembleCollab(review, groups) {
+    function assembleCollab(review, groups, lang = 'zh') {
       const domains = ['H', 'A', 'S']
       const questions = domains.map(domain => ({ domain, text: String(review.chapterQuestions?.[domain] || '').trim() })).filter(item => item.text)
       questions.sort((a, b) => [...b.text].length - [...a.text].length)
@@ -15765,6 +15771,76 @@ ${markup}
           ? { kind: 'tip', domain: 'H', id: 'tip-H', text: [experiments[0].try, experiments[0].why, experiments[0].check].filter(Boolean).join('\n'), from: 'experiment' }
           : null
       const stored = review.motiveGuesses || {}
+      const buildSlotFiller = (domain, existingItems, review, lang) => {
+        if (!Array.isArray(existingItems) || existingItems.length % 2 === 0) return null
+        const isZh = lang2(lang) === 'zh'
+        const regs = existingItems.filter(it => it.kind === 'regular' && it.m)
+        const advice = Array.isArray(review.advice?.[domain]) ? review.advice[domain].filter(a => a && (a.title || a.body)) : []
+        const exps = domain === 'H' && Array.isArray(review.experiments) ? review.experiments.filter(e => e?.try) : []
+        const usedIds = new Set(existingItems.map(it => it.id))
+        const candidates = []
+        if (domain === 'H') {
+          const multiEv = regs.map(it => it.m).filter(m => Array.isArray(m.evidence) && m.evidence.length >= 2 && m.evidence[0]?.quote)
+            .sort((a, b) => (b.evidence.length || 0) - (a.evidence.length || 0))[0]
+          if (multiEv) {
+            const q = stripCodeTicks(multiEv.evidence[0].quote).slice(0, 88)
+            candidates.push({
+              kind: 'rule', domain: 'H', id: 'fill-rule-H',
+              title: isZh ? '你一直在守的隐形规矩' : 'An unspoken rule you keep',
+              summary: isZh ? `没写进固定提示词，但你在记录里重复守住了「${stripCodeTicks(multiEv.title || '')}」。` : `Not written as a fixed rule, yet you repeatedly enforced “${stripCodeTicks(multiEv.title || '')}”.`,
+              quote: q,
+              evidence: multiEv.evidence.slice(0, 2),
+              m: multiEv,
+            })
+          }
+          const replaySrc = advice[0] || (exps[0] ? { title: exps[0].try, body: [exps[0].why, exps[0].check].filter(Boolean).join(' · ') } : null)
+          if (replaySrc && !usedIds.has('tip-H')) {
+            const copyText = stripCodeTicks(replaySrc.title || replaySrc.body || '')
+            candidates.push({
+              kind: 'replay', domain: 'H', id: 'fill-replay-H',
+              title: isZh ? '如果重来一次' : 'If you ran it again',
+              summary: stripCodeTicks(replaySrc.body || replaySrc.title || '').slice(0, 120),
+              text: copyText,
+              evidence: (regs[0]?.m?.evidence || []).slice(0, 1),
+            })
+          }
+        } else if (domain === 'A') {
+          const sharp = regs.map(it => it.m).find(m => m.polarity === 'critical' && (m.judgment || m.counterHypothesis))
+            || regs.map(it => it.m).find(m => m.judgment && m.counterHypothesis)
+          if (sharp) {
+            candidates.push({
+              kind: 'contrast', domain: 'A', id: 'fill-contrast-A',
+              title: isZh ? '一句判词' : 'One-line contrast',
+              leftLabel: isZh ? '实证反差' : 'Observed gap',
+              leftText: stripCodeTicks(sharp.judgment || sharp.eventTitle || '').slice(0, 72),
+              rightLabel: isZh ? '公道话' : 'Fair reading',
+              rightText: stripCodeTicks(sharp.counterHypothesis || '').slice(0, 72),
+              evidence: (sharp.evidence || []).slice(0, 2),
+              m: sharp,
+            })
+          }
+        } else if (domain === 'S') {
+          const pendingCard = regs.map(it => it.m).find(m => /待验证|还没|未见下文|准备|草稿|Issue|PR|计划|尚未|pending|draft|not yet|unverified/i.test(`${m.eventTitle || ''} ${m.body || ''} ${m.judgment || ''}`))
+          if (pendingCard) {
+            candidates.push({
+              kind: 'pending', domain: 'S', id: 'fill-pending-S',
+              title: isZh ? '没拍到的下文' : 'Still open in the log',
+              summary: isZh ? `这段记录停在「${stripCodeTicks(pendingCard.eventTitle || pendingCard.title || '')}」，后来发没发、对方回没回，还没拍到后续。` : `The log pauses at “${stripCodeTicks(pendingCard.eventTitle || pendingCard.title || '')}” with no follow-up captured yet.`,
+              evidence: (pendingCard.evidence || []).slice(0, 2),
+              m: pendingCard,
+            })
+          } else if (advice[0]) {
+            candidates.push({
+              kind: 'pending', domain: 'S', id: 'fill-pending-S-adv',
+              title: isZh ? '对外留一张便签' : 'A note for external handoff',
+              summary: stripCodeTicks(advice[0].title || advice[0].body || '').slice(0, 120),
+              text: stripCodeTicks(advice[0].body || advice[0].title || ''),
+              evidence: (regs[0]?.m?.evidence || []).slice(0, 1),
+            })
+          }
+        }
+        return candidates[0] || null
+      }
       const sections = domains.map(domain => {
         const regulars = (groups[domain] || []).map((card, index) => ({ kind: 'regular', domain, id: domain + '-' + index, m: card }))
         const specials = []
@@ -15776,6 +15852,10 @@ ${markup}
         const queue = [...specials]
         regulars.forEach((card, index) => { items.push(card); if (index === 1 && queue.length) items.push(queue.shift()) })
         items.push(...queue)
+        if (items.length % 2 === 1) {
+          const filler = buildSlotFiller(domain, items, review, lang)
+          if (filler) { filler.isSlotFiller = true; items.push(filler) }
+        }
         return { domain, items }
       })
       return { sections, tip, ask }
@@ -15791,7 +15871,9 @@ ${markup}
       let seenRegular = 0
       let seenSpecial = 0
       items.forEach(item => {
-        if (item.kind === 'regular') {
+        if (item.isSlotFiller) {
+          visible.push(item)
+        } else if (item.kind === 'regular') {
           if (seenRegular < regBudget && visible.length < cap) { visible.push(item); seenRegular += 1 }
           else hidden.push(item)
         } else if (seenSpecial < specBudget && visible.length < cap) { visible.push(item); seenSpecial += 1 }
@@ -15838,7 +15920,7 @@ ${markup}
 
     function renderCollabSurface(ctx) {
       const { review, groups, lang, ui, metric, showRest, modalKey, recentUpdate } = ctx
-      const model = assembleCollab(review, groups)
+      const model = assembleCollab(review, groups, lang)
       const sections = metric === 'all' ? model.sections : model.sections.filter(section => section.domain === metric)
       const flat = sections.flatMap(section => section.items)
       const deck = splitDeck(flat, metric === 'all' ? 12 : Math.max(flat.length, 1))
@@ -15849,11 +15931,18 @@ ${markup}
       ctx.pageRef.current = deck.visible.concat(deck.hidden)
       const cardOf = item => {
         const regular = item.kind === 'regular'
-        const title = regular ? stripCodeTicks(item.m.title || '') : item.kind === 'guess' ? item.guess.title : item.kind === 'ask' ? item.text : ui.tipTitle
-        const summary = regular ? collabSummary(item.m) : item.kind === 'guess' ? (item.guess.summary || '') : item.kind === 'ask' ? ui.askRubric : item.text
-        const evidence = regular ? (item.m.evidence || []) : item.kind === 'guess' ? item.guess.evidence : (item.evidence || [])
+        const isFiller = item.kind === 'rule' || item.kind === 'replay' || item.kind === 'contrast' || item.kind === 'pending'
+        const isZhLocal = lang2(lang) === 'zh'
+        const fillerLabel = item.kind === 'rule' ? (isZhLocal ? '隐形规矩' : 'Unspoken rule')
+          : item.kind === 'replay' ? (isZhLocal ? '如果重来' : 'Replay')
+          : item.kind === 'contrast' ? (isZhLocal ? '一句判词' : 'Contrast')
+          : item.kind === 'pending' ? (isZhLocal ? '没拍到的下文' : 'Open thread')
+          : ''
+        const title = regular ? stripCodeTicks(item.m.title || '') : isFiller ? item.title : item.kind === 'guess' ? item.guess.title : item.kind === 'ask' ? item.text : ui.tipTitle
+        const summary = regular ? collabSummary(item.m) : isFiller ? (item.summary || '') : item.kind === 'guess' ? (item.guess.summary || '') : item.kind === 'ask' ? ui.askRubric : item.text
+        const evidence = regular ? (item.m.evidence || []) : isFiller ? (item.evidence || []) : item.kind === 'guess' ? item.guess.evidence : (item.evidence || [])
         const rubric = regular ? (String(item.m.dimension || '').toUpperCase().match(/^[HAS]\d+/)?.[0] || item.domain) : item.kind
-        const label = regular ? (formatDimensionTheme(item.m.dimension, lang) || item.domain) : item.kind === 'guess' ? ui.guessTitle : item.kind === 'ask' ? ui.askTitle : ui.tipTitle
+        const label = regular ? (formatDimensionTheme(item.m.dimension, lang) || item.domain) : isFiller ? fillerLabel : item.kind === 'guess' ? ui.guessTitle : item.kind === 'ask' ? ui.askTitle : ui.tipTitle
         const pos = regular && item.m.position && (item.m.position.left || item.m.position.right) ? item.m.position : null
         const shortGC = s => { const chars = [...String(s || '').trim()]; return chars.length > 18 ? chars.slice(0, 18).join('') + '…' : chars.join('') }
         const gainShort = regular && item.m.gain ? shortGC(item.m.gain) : ''
@@ -15870,7 +15959,12 @@ ${markup}
               h('i', { className: 'mel-cv-dot', 'data-dom': item.domain }), label),
             regular && item.domain === 'A' && ui.pol[item.m.polarity] ? h('span', { className: 'mel-cv-pol ' + item.m.polarity }, ui.pol[item.m.polarity]) : item.kind === 'guess' ? h('span', { className: 'mel-cv-note' }, ui.guessSub) : null),
           h('h3', null, title),
-          summary ? h('p', { className: 'mel-cv-summary' }, summary) : null,
+          item.kind === 'contrast'
+            ? h('div', { className: 'mel-cv-pair' },
+                item.leftText ? h('div', null, h('small', null, item.leftLabel), item.leftText) : null,
+                item.rightText ? h('div', null, h('small', null, item.rightLabel), item.rightText) : null)
+            : (summary ? h('p', { className: 'mel-cv-summary' }, summary) : null),
+          item.kind === 'rule' && item.quote ? h('p', { className: 'mel-cv-summary', style: { fontSize: 12.5, opacity: 0.85, fontStyle: 'italic' } }, '「' + item.quote + '」') : null,
           pos ? h('div', { className: 'mel-cv-microaxis', 'aria-hidden': true },
             h('div', { className: 'mel-cv-microaxis-lbls' }, h('span', null, pos.left || ''), h('span', null, pos.right || '')),
             h('div', { className: 'mel-cv-microaxis-line' }, h('i', { style: { left: PLACE_LEFT[pos.place] || '50%' } }))) : null,
@@ -15879,7 +15973,7 @@ ${markup}
             costShort ? h('span', null, h('b', null, '−'), costShort) : null) : null,
           h('div', { className: 'mel-cv-foot' },
             h('span', null, evidence.length ? ui.count(evidence.length) : ''),
-            item.kind === 'tip'
+            (item.kind === 'tip' || (item.kind === 'replay' && item.text))
               ? h('button', { type: 'button', className: 'mel-cv-copy', onClick: event => { event.stopPropagation(); ctx.onCopy(item.id, item.text) } }, ctx.tipCopied === item.id ? ui.copied : ui.copy)
               : h('b', null, ui.openBtn)))
       }
