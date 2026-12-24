@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.11 — 2026.12.25
+
+- Share panel polish: shortened the header to "Share This Review", removed the redundant subtitle, added primary button styling for the save action, and displayed the live card count in the Chinese save button.
+- Visual and copy refinement: added a subtle breathing vertical caret at the end of the AI letter P.S., removed the rounded left-border crescent on gift popovers, and updated "How to try" to "How to use".
+
 ## 0.9.10 — 2026.12.24 · Mneme Pro
 
 - Visual polish and cleanup: removed the leftover subtitle line in the `03 · Letter from AI` invite state and pruned 3 unused CSS rule blocks; fixed 10 rounded-corner left-border crescent artifacts across the plugin UI, share cards, modal quote blocks, and offline HTML export by squaring the accented left edge.

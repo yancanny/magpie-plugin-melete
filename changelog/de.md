@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## 0.9.11 — 2026.12.25
+
+- Teilen-Panel: Titel gekürzt, unnötigen Untertitel entfernt und einen klar erkennbaren Primärbutton-Stil für das Speichern ergänzt.
+- Feinschliff & Texte: dezenter atmender vertikaler Cursor am Ende des P.S. im KI-Brief, saubere Kanten bei Geschenk-Hinweisen und klarere Bezeichnungen.
+
 ## 0.9.10 — 2026.12.24 · Mneme Pro
 
 - Feinschliff und Aufräumen: Die verbliebene Zusatzzeile im Einladungszustand von `03 · Brief der KI` und 3 ungenutzte CSS-Blöcke wurden entfernt; 10 Halbmond-Kanten (dicker linker Rand an runder Ecke) in Plugin-UI, Share-Karten, Modal-Zitaten und Offline-HTML wurden begradigt.

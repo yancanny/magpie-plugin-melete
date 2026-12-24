@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.9.11 — 2026.12.25
+
+- Panel de compartir: título simplificado, subtítulo redundante eliminado y estilo de botón principal añadido para guardar las imágenes.
+- Detalles visuales y texto: se añadió un cursor vertical sutil al final de la posdata (P.S.) en la carta de la IA, se corrigió el borde curvo del aviso de regalo y se actualizó «Cómo probar».
+
 ## 0.9.10 — 2026.12.24 · Mneme Pro
 
 - Pulido visual y limpieza: se eliminó la línea residual en la invitación de `03 · Carta de la IA` y 3 bloques CSS sin uso; se corrigieron 10 defectos de esquina en media luna (borde izquierdo grueso sobre radio redondeado) en la interfaz, tarjetas de compartir, citas del modal y HTML sin conexión.

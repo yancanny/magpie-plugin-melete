@@ -252,8 +252,8 @@ window.__ModuleLoader__.load({
   'error.network-error': "连接插件服务失败，请稍后重试。",
   sharePostcardBtn: '分享我的复盘',
   exportReviewBtn: '导出这份复盘 (HTML)',
-  shareTitle: '分享这段时间',
-  shareSub: '默认已经做好，点一下就能保存',
+  shareTitle: '分享本次复盘',
+  shareSub: '',
   shareCopyImg: '⧉ 复制图片',
   shareSaveImg: '↓ 保存长图',
   shareCopyText: '✎ 复制文案',
@@ -514,8 +514,8 @@ window.__ModuleLoader__.load({
   'error.network-error': "Failed to connect to local plugin service. Please retry.",
   sharePostcardBtn: 'Share my debrief',
   exportReviewBtn: 'Export Review (HTML)',
-  shareTitle: 'Share This Period',
-  shareSub: 'Ready by default, save with a single click',
+  shareTitle: 'Share This Review',
+  shareSub: '',
   shareCopyImg: '⧉ Copy Image',
   shareSaveImg: '↓ Save long image',
   shareCopyText: '✎ Copy Text',
@@ -3875,6 +3875,41 @@ body[data-ds-dark-theme] .mel-highlight {
   transition: all var(--dur-fast);
 }
 
+.mel-btn-primary {
+  background: var(--cv-accent, #2f557a);
+  color: #ffffff;
+  border-color: transparent;
+  font-weight: 600;
+}
+.mel-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  background: var(--cv-accent, #2f557a);
+  color: #ffffff;
+}
+body[data-ds-dark-theme] .mel-btn-primary {
+  background: #ece7dc;
+  color: #14161b;
+  border-color: transparent;
+}
+body[data-ds-dark-theme] .mel-btn-primary:hover:not(:disabled) {
+  background: #f7f3ea;
+  color: #14161b;
+}
+.mel-ai-caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.08em;
+  border-radius: 999px;
+  background: var(--cv-accent, #345f8c);
+  margin-left: 4px;
+  vertical-align: -0.18em;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--cv-accent, #345f8c) 40%, transparent);
+  animation: melAiCaretPulse 1.15s cubic-bezier(.45, 0, .2, 1) infinite;
+}
+@keyframes melAiCaretPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: .22; transform: scaleY(.92); }
+}
 .mel-btn:hover {
   color: var(--ac);
   border-color: var(--ac);
@@ -6004,7 +6039,7 @@ body[data-ds-dark-theme] .mel-lt-btn.is-primary { color: #17191d !important; }
 .mel-lt-gift:hover, .mel-lt-gift.is-on { background: color-mix(in srgb, #e6a63f 14%, transparent) !important; color: var(--cv-ink) !important; transform: translateY(-1px); }
 .mel-lt-gift svg { display: block; width: 38px; height: 38px; color: currentColor; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .mel-lt-gift span { font-size: 10.5px; line-height: 1.3; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
-.mel-lt-gift-pop { margin-top: 8px; padding: 8px 10px; border-radius: 0 10px 10px 0; background: color-mix(in srgb, #e6a63f 10%, transparent); border-left: 2px solid #d99429; font-size: 12px; line-height: 1.55; color: var(--cv-ink2); min-width: 0; }
+.mel-lt-gift-pop { margin-top: 8px; padding: 9px 11px; border-radius: 10px; background: color-mix(in srgb, #e6a63f 10%, transparent); border: 1px solid color-mix(in srgb, #e6a63f 28%, transparent); font-size: 12px; line-height: 1.55; color: var(--cv-ink2); min-width: 0; }
 .mel-lt-gift-pop b { display: block; font-size: 11px; color: #a86c14; margin-bottom: 3px; font-weight: 650; }
 body[data-ds-dark-theme] .mel-lt-gift-pop b { color: #f0bf68; }
 .mel-lt-gift-pop p { margin: 0; overflow-wrap: anywhere; }
@@ -12511,10 +12546,10 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           usage: { title: '你的用法', sub: '怎么和 AI 分工' },
           ai: { title: 'AI 的表现', sub: '它的长处与失手' },
           society: { title: '社会互动', sub: '流向外界的回声' },
-          self: { title: '自我观察', sub: '写给自己的信' },
-          newworld: { title: '你的新世界', sub: '照完镜子，下一步试什么' },
+          self: { title: '自画像', sub: '展签与观察' },
+          newworld: { title: '你的新世界', sub: '下一步方法与工具' },
         },
-        saveAll: () => '↓ 保存长图',
+        saveAll: n => n ? '↓ 保存 ' + n + ' 张长图' : '↓ 保存长图',
         saveOne: '仅存当前页',
         saving: (i, n) => '正在保存 ' + i + '/' + n + '…',
         savedAll: n => '已保存 ' + n + ' 张图片到本机分享目录',
@@ -12531,7 +12566,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         adviceA: '风险防范',
         adviceS: '外部应对',
         adviceI: '健康与心理提示',
-        tryLabel: '怎么试',
+        tryLabel: '使用方法',
         activeDays: '活跃天数',
         longestStreak: '最长连续天数',
         tocTitle: '本组复盘目录',
@@ -12568,7 +12603,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         adviceA: 'Risk guardrails',
         adviceS: 'Working with others',
         adviceI: 'Health & wellbeing notes',
-        tryLabel: 'How to try',
+        tryLabel: 'How to use',
         activeDays: 'Active days',
         longestStreak: 'Longest streak',
         tocTitle: 'In this set',
@@ -15570,7 +15605,7 @@ ${markup}
             h('div', { className: 'mel-share-long', ref: stageRef }, ...pageSpecs.map((p, i) => renderPage(p, i))))),
         h('aside', { className: 'mel-share-side' },
           h('div', { className: 'mel-share-side-head' },
-            h('div', null, h('h2', null, t('shareTitle')), h('p', null, t('shareSub'))),
+            h('div', null, h('h2', null, t('shareTitle')), t('shareSub') ? h('p', null, t('shareSub')) : null),
             h('div', { style: { display: 'flex', gap: 6, alignItems: 'center' } },
               h('button', { type: 'button', className: 'mel-btn mel-btn-subtle mel-share-drawer-toggle', onClick: () => setDrawerOpen(v => !v) }, drawerOpen ? (isZh ? '收起 ▾' : 'Hide ▾') : (isZh ? '⚙ 选项与选卡 ▴' : '⚙ Options ▴')),
               h('button', { type: 'button', className: 'mel-btn mel-btn-subtle', onClick: onClose, title: t('back'), 'aria-label': t('back') }, '✕'))),
@@ -17483,7 +17518,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
             h('small', null, lui.qLabel),
             h('p', null, renderAnnotatedLine(letter.closingQuestion, hls, activeHl, onPickHl, activeGiftPhrase))) : null,
           letter.signoff ? h('div', { className: 'mel-lt-sign' }, h('b', null, '— ' + letter.signoff)) : null,
-          letter.ps ? h('div', { className: 'mel-lt-ps' }, h('strong', null, 'P.S. '), renderAnnotatedLine(letter.ps, hls, activeHl, onPickHl, activeGiftPhrase)) : null,
+          letter.ps ? h('div', { className: 'mel-lt-ps' }, h('strong', null, 'P.S. '), renderAnnotatedLine(letter.ps, hls, activeHl, onPickHl, activeGiftPhrase), h('span', { className: 'mel-ai-caret', 'aria-hidden': true })) : null,
           renderGiftsBlock('mel-lt-gifts-inline'),
           colo ? h('footer', { className: 'mel-lt-colo' },
             h('strong', null, lui.coloTitle),

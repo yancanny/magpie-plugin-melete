@@ -1,5 +1,10 @@
 # Notes de version
 
+## 0.9.11 — 2026.12.25
+
+- Panneau de partage : titre allégé, sous-titre superflu retiré et style de bouton principal ajouté pour l’enregistrement des images.
+- Finitions et textes : ajout d’un curseur vertical discret à la fin du P.S. de la lettre de l’IA, correction de la bordure gauche arrondie des cadeaux et formulation plus naturelle.
+
 ## 0.9.10 — 2026.12.24 · Mneme Pro
 
 - Finitions visuelles et nettoyage : suppression de la ligne résiduelle dans l’état d’invitation de `03 · Lettre de l’IA` et de 3 blocs CSS inutilisés ; correction de 10 défauts d’angle en croissant (bordure gauche épaisse sur coin arrondi) dans l’interface, les cartes de partage, les citations modales et l’export HTML hors ligne.

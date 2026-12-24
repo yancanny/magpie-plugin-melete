@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.11 — 2026.12.25
+
+### 中文
+
+- 分享面板与长图按钮优化：标题精简为「分享本次复盘」并去掉多余副标题；补上主按钮样式使「保存 N 张长图」实心突出，并动态显示张数。
+- 细节与用词打磨：「AI 的信」末尾（P.S. 后）新增柔和呼吸态竖条光标，移除礼物气泡左侧月牙边；「自我观察」「怎么试」等文案收口为「自画像」「使用方法」等更自然的书面语。
+
+### English
+
+- Share panel polish: shortened the header to "Share This Review", removed the redundant subtitle, added primary button styling for the save action, and displayed the live card count in the Chinese save button.
+- Visual and copy refinement: added a subtle breathing vertical caret at the end of the AI letter P.S., removed the rounded left-border crescent on gift popovers, and updated "How to try" to "How to use".
+
 ## 0.9.10 — 2026.12.24 · Mneme Pro
 
 ### 中文
