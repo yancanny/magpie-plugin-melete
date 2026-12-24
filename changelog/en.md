@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.10 — 2026.12.24 · Mneme Pro
+
+- Visual polish and cleanup: removed the leftover subtitle line in the `03 · Letter from AI` invite state and pruned 3 unused CSS rule blocks; fixed 10 rounded-corner left-border crescent artifacts across the plugin UI, share cards, modal quote blocks, and offline HTML export by squaring the accented left edge.
+
 ## 0.9.9 — 2026.12.24 · Mneme Pro
 
 - Reduced visual clutter in the review reader: removed the trailing metadata line on the `03 · Letter from AI` header and trimmed extra step subtitle separators; hid the `View full summary ↓` and `View coverage ↓` hints on the cover card (clicking the card still silently toggles the full summary); fixed the stray default button border on the modal dimension label; and styled `How it came about` as a matching soft card.

@@ -1,5 +1,9 @@
 # Notes de version
 
+## 0.9.10 — 2026.12.24 · Mneme Pro
+
+- Finitions visuelles et nettoyage : suppression de la ligne résiduelle dans l’état d’invitation de `03 · Lettre de l’IA` et de 3 blocs CSS inutilisés ; correction de 10 défauts d’angle en croissant (bordure gauche épaisse sur coin arrondi) dans l’interface, les cartes de partage, les citations modales et l’export HTML hors ligne.
+
 ## 0.9.9 — 2026.12.24 · Mneme Pro
 
 - L’encombrement visuel du lecteur a été réduit : suppression de la ligne superflue sur `03 · Lettre de l’IA` et des séparateurs en trop dans les sous-titres ; masquage des invites de résumé et de couverture sur la carte de couverture (cliquer sur la carte ouvre toujours le résumé) ; correction de la bordure parasite du libellé de dimension et mise en carte douce de `Comment cela arrive`.

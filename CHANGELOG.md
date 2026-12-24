@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.10 — 2026.12.24 · Mneme Pro
+
+### 中文
+
+- 细节视觉与代码清理：移除 `03 · AI 的信` 邀请态残留的冗余副标并清理 3 组未使用的旧样式；修复插件界面、分享卡片、弹窗引用块与离线 HTML 导出中共 10 处「圆角叠加左边粗线」导致的边角月牙瑕疵，统一改为左侧直角对齐。
+
+### English
+
+- Visual polish and cleanup: removed the leftover subtitle line in the `03 · Letter from AI` invite state and pruned 3 unused CSS rule blocks; fixed 10 rounded-corner left-border crescent artifacts across the plugin UI, share cards, modal quote blocks, and offline HTML export by squaring the accented left edge.
+
 ## 0.9.9 — 2026.12.24 · Mneme Pro
 
 ### 中文

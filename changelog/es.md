@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 0.9.10 — 2026.12.24 · Mneme Pro
+
+- Pulido visual y limpieza: se eliminó la línea residual en la invitación de `03 · Carta de la IA` y 3 bloques CSS sin uso; se corrigieron 10 defectos de esquina en media luna (borde izquierdo grueso sobre radio redondeado) en la interfaz, tarjetas de compartir, citas del modal y HTML sin conexión.
+
 ## 0.9.9 — 2026.12.24 · Mneme Pro
 
 - Se redujo el ruido visual en el lector de revisión: se eliminó la línea extra en la cabecera `03 · Carta de la IA` y los separadores sobrantes de los subtítulos; se ocultaron los avisos para ver el resumen y la cobertura en la portada (hacer clic en la tarjeta sigue desplegando el resumen); se corrigió el borde residual en la etiqueta de dimensión y se dio estilo de tarjeta suave a `Cómo ocurrió`.

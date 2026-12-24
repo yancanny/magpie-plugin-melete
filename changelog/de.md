@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## 0.9.10 — 2026.12.24 · Mneme Pro
+
+- Feinschliff und Aufräumen: Die verbliebene Zusatzzeile im Einladungszustand von `03 · Brief der KI` und 3 ungenutzte CSS-Blöcke wurden entfernt; 10 Halbmond-Kanten (dicker linker Rand an runder Ecke) in Plugin-UI, Share-Karten, Modal-Zitaten und Offline-HTML wurden begradigt.
+
 ## 0.9.9 — 2026.12.24 · Mneme Pro
 
 - Weniger visuelle Unruhe in der Nachlese: Die Zusatzzeile bei `03 · Brief der KI` und überflüssige Trennzeichen in den Schritt-Untertiteln wurden entfernt, die Hinweise für Zusammenfassung und Abdeckung auf der Deckkarte ausgeblendet (Klick auf die Karte öffnet die Zusammenfassung weiterhin), der störende Button-Rahmen am Dimensionslabel behoben und `Wie es dazu kam` als ruhige Karte gestaltet.
