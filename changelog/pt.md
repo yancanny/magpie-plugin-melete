@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 0.9.7 — 2026.12.24 · Mneme Pro
+
+- O emblema da Melete foi refinado com um master vetorial limpo (anéis duplos estritamente concêntricos, curvas Bézier suaves e `currentColor` transparente com adaptação claro/escuro), atualizando `icon-180.png`, a interface do plugin e a exportação HTML offline, removendo serrilhados e reduzindo ~20 KB no SVG incorporado.
+
 ## 0.9.6 — 2026.12.24 · Mneme Pro
 
 - Novo emblema da Melete (silhueta monocromática de perfil inspirada na escultura CC0 *Female Figure with Crane and Squirrel*), sincronizado na interface, no `icon-180.png` transparente, na capa de compartilhamento e no HTML offline.

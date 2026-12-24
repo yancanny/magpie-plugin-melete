@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.7 — 2026.12.24 · Mneme Pro
+
+- Refined the Melete emblem with a clean hand-drawn vector master (strictly concentric double rings, smooth Bézier curves, transparent `currentColor` for light/dark adaptation), updating `icon-180.png`, the plugin UI, and offline HTML export while removing jagged edges and trimming ~20 KB from inline SVG assets.
+
 ## 0.9.6 — 2026.12.24 · Mneme Pro
 
 - Introduced the new Melete emblem (a monochrome contemplative profile inspired by the CC0 sculpture *Female Figure with Crane and Squirrel*), synced across the plugin UI, transparent `icon-180.png`, share-deck cover, and offline HTML export with automatic light/dark adaptation.
