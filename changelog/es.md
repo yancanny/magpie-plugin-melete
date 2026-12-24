@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 0.9.9 — 2026.12.24 · Mneme Pro
+
+- Se redujo el ruido visual en el lector de revisión: se eliminó la línea extra en la cabecera `03 · Carta de la IA` y los separadores sobrantes de los subtítulos; se ocultaron los avisos para ver el resumen y la cobertura en la portada (hacer clic en la tarjeta sigue desplegando el resumen); se corrigió el borde residual en la etiqueta de dimensión y se dio estilo de tarjeta suave a `Cómo ocurrió`.
+
 ## 0.9.8 — 2026.12.24 · Mneme Pro
 
 - Se armonizaron las proporciones del emblema Melete en la interfaz, las imágenes para compartir y el HTML sin conexión: el emblema de cabecera ahora llena su espacio de `72px` (`52px` en pantallas estrechas) en lugar de `44px` dentro de `76px`, la portada pasa de `46px` a `54px`, el pie para compartir de `54px` a `48px` y la cabecera HTML de `38px` a `46px`.

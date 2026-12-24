@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.9 — 2026.12.24 · Mneme Pro
+
+### 中文
+
+- 精简复盘阅读界面视觉噪音：移除 `03 · AI 的信` 眉标后的冗余提示与五步副标题多余分隔词；封面卡隐藏「查看详细总评 ↓」和「查看覆盖范围 ↓」提示（点击封面大卡片仍可静默展开总评）；修复弹窗内维度标签的默认按钮多余边框，并将「机理说明」升级为统一的柔和卡片样式。
+
+### English
+
+- Reduced visual clutter in the review reader: removed the trailing metadata line on the `03 · Letter from AI` header and trimmed extra step subtitle separators; hid the `View full summary ↓` and `View coverage ↓` hints on the cover card (clicking the card still silently toggles the full summary); fixed the stray default button border on the modal dimension label; and styled `How it came about` as a matching soft card.
+
 ## 0.9.8 — 2026.12.24 · Mneme Pro
 
 ### 中文

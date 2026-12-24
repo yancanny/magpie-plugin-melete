@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## 0.9.9 — 2026.12.24 · Mneme Pro
+
+- Weniger visuelle Unruhe in der Nachlese: Die Zusatzzeile bei `03 · Brief der KI` und überflüssige Trennzeichen in den Schritt-Untertiteln wurden entfernt, die Hinweise für Zusammenfassung und Abdeckung auf der Deckkarte ausgeblendet (Klick auf die Karte öffnet die Zusammenfassung weiterhin), der störende Button-Rahmen am Dimensionslabel behoben und `Wie es dazu kam` als ruhige Karte gestaltet.
+
 ## 0.9.8 — 2026.12.24 · Mneme Pro
 
 - Die Proportionen des Melete-Emblems wurden in Plugin-UI, Share-Deck und Offline-HTML harmonisiert: Das Kopfzeilen-Emblem füllt nun seinen `72px`-Rahmen (`52px` schmal) statt `44px` in `76px`, das Review-Cover wächst von `46px` auf `54px`, die Share-Fußzeile sinkt von `54px` auf `48px` und das Offline-HTML-Symbol steigt von `38px` auf `46px`.

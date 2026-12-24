@@ -1,5 +1,9 @@
 # Notes de version
 
+## 0.9.9 — 2026.12.24 · Mneme Pro
+
+- L’encombrement visuel du lecteur a été réduit : suppression de la ligne superflue sur `03 · Lettre de l’IA` et des séparateurs en trop dans les sous-titres ; masquage des invites de résumé et de couverture sur la carte de couverture (cliquer sur la carte ouvre toujours le résumé) ; correction de la bordure parasite du libellé de dimension et mise en carte douce de `Comment cela arrive`.
+
 ## 0.9.8 — 2026.12.24 · Mneme Pro
 
 - Les proportions de l’emblème Melete ont été harmonisées dans l’interface, les cartes de partage et le HTML hors ligne : l’emblème d’en-tête remplit désormais son cadre de `72px` (`52px` sur écran étroit) au lieu de `44px` dans `76px`, la couverture passe de `46px` à `54px`, le pied de partage de `54px` à `48px` et l’en-tête HTML de `38px` à `46px`.

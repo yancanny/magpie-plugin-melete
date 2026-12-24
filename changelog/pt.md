@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 0.9.9 — 2026.12.24 · Mneme Pro
+
+- Reduzimos o ruído visual no leitor de revisão: removemos a linha extra em `03 · Carta da IA` e os separadores excedentes nos subtítulos; ocultamos os avisos de resumo e cobertura na capa (clicar no cartão ainda abre o resumo); corrigimos a borda sobrando no rótulo de dimensão e demos estilo de cartão suave a `Como isso aconteceu`.
+
 ## 0.9.8 — 2026.12.24 · Mneme Pro
 
 - As proporções do emblema Melete foram harmonizadas na interface, nos cartões de compartilhamento e no HTML offline: o emblema do cabeçalho agora preenche `72px` (`52px` em telas estreitas) em vez de `44px` dentro de `76px`, a capa vai de `46px` para `54px`, o rodapé de compartilhamento de `54px` para `48px` e o cabeçalho HTML de `38px` para `46px`.
