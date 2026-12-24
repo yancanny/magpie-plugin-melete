@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 0.9.6 — 2026.12.24 · Mneme Pro
+
+- Novo emblema da Melete (silhueta monocromática de perfil inspirada na escultura CC0 *Female Figure with Crane and Squirrel*), sincronizado na interface, no `icon-180.png` transparente, na capa de compartilhamento e no HTML offline.
+- Os registros agora abrem em `01 Espaço de memória` (com retorno automático para `02 Colaboração` quando não houver dados).
+- Limites do Espaço de memória ampliados para 4 linhas principais (até 8 etapas), 8 gavetas, 10 fragmentos e 6 pendências.
+- Gavetas e fragmentos agora usam cartões clicáveis de altura uniforme com modal de detalhes.
+- Removidas bordas grossas laterais em cartões arredondados, corrigido estouro do cabeçalho no HTML estreito e unificada a base da revisão livre com 4 acentos discretos.
+
 ## 0.9.5 — 2026.12.23 · Mneme Pro
 
 - Os registros agora têm cinco etapas. O Espaço de memória reúne linhas principais, projetos paralelos, notas e pendências com opções locais para fixar, ocultar e anotar.

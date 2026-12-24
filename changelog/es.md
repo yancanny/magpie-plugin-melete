@@ -1,5 +1,13 @@
 # Historial de cambios
 
+## 0.9.6 — 2026.12.24 · Mneme Pro
+
+- Nuevo emblema de Melete (silueta monocroma de perfil inspirada en la escultura CC0 *Female Figure with Crane and Squirrel*), sincronizado en la interfaz, `icon-180.png` transparente, portada de imágenes para compartir y HTML sin conexión.
+- El registro abre por defecto en `01 Espacio de memoria` (con retorno automático a `02 Colaboración` si no hay datos).
+- Se amplían los límites del Espacio de memoria a 4 hilos principales (8 hitos cada uno), 8 cajones, 10 fragmentos y 6 pendientes.
+- Cajones y fragmentos comparten tarjetas clicables de igual altura con modal de detalle (citas completas, fuentes y acciones locales).
+- Se eliminan los bordes gruesos unilaterales en tarjetas redondeadas, se corrige el desbordamiento de cabecera en HTML estrecho y la revisión libre adopta base unificada con 4 acentos sobrios.
+
 ## 0.9.5 — 2026.12.23 · Mneme Pro
 
 - El registro se organiza en cinco pasos. El Espacio de memoria reúne hilos principales, proyectos secundarios, apuntes y asuntos abiertos. Se pueden fijar, ocultar y anotar en el equipo.
