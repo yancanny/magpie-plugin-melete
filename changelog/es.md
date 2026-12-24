@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.9.12 — 2026.12.25
+
+- Capacidad ampliada en Revisión libre: la guía del prompt permite hasta 15 tarjetas cuando hay evidencia real (límite, no cuota) y la imagen larga admite hasta 5 tarjetas en vertical sin romper el diseño.
+- Se añadió el esquema JSON abierto `extraStats` con etiquetas `Local` / `AI Estimate`, explicación al pasar el cursor en el plugin y vista limpia en las imágenes compartidas.
+
 ## 0.9.11 — 2026.12.25
 
 - Panel de compartir: título simplificado, subtítulo redundante eliminado y estilo de botón principal añadido para guardar las imágenes.

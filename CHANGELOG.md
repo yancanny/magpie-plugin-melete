@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.12 — 2026.12.25
+
+### 中文
+
+- 自由复盘扩容：`cards` 提示词上限放宽至 15 张（强调有真实亮点才生成、不凑数），分享长图单页顺延拉长至最多 5 张卡片，不破坏原版式。
+- 新增「延伸统计」（`extraStats`）开放 JSON 协议与卡片渲染：插件端支持 `本机统计` / `AI 估算` 标签与悬停 `?` 查看统计口径，长图端保持精简不显示口径说明，旧复盘完全兼容。
+
+### English
+
+- Expanded Free Review capacity: prompt guidance allows up to 15 artifact cards when supported by real material (ceiling, not a quota), and share long-image pagination extends vertically to up to 5 cards per page without breaking layout.
+- Added the open `extraStats` JSON schema and card rendering: the plugin displays `Local` / `AI Estimate` badges with hover `?` methodology tooltips, while share images omit definition notes; legacy reviews remain fully compatible.
+
 ## 0.9.11 — 2026.12.25
 
 ### 中文

@@ -6379,6 +6379,21 @@ body[data-ds-dark-theme] .mel-cv-tip { background: #171d28; color: #edf2f7; bord
     /* Prisma Max 万花筒（无外层大容器，盲盒 3 选 1 布局） */
 .mel-kp-root, .mel-kp-root *, .mel-kp-root *::before, .mel-kp-root *::after { box-sizing: border-box; }
 .mel-kp-root { display: flex; flex-direction: column; gap: 15px; }
+/* === 延伸统计（零月牙 · 悬停口径提示） === */
+.mel-kp-extra { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.mel-kp-extra-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 2px; }
+.mel-kp-extra-head b { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--ac); }
+.mel-kp-extra-head span { font-size: 11px; color: var(--t3); }
+.mel-kp-extra-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.mel-kp-extra-card { position: relative; border-radius: 14px; padding: 14px 16px; border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 82%, transparent); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.mel-kp-extra-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mel-kp-extra-title { font-size: 13px; font-weight: 600; color: var(--t1); line-height: 1.35; }
+.mel-kp-extra-src { flex: none; font-size: 10px; font-weight: 500; padding: 1.5px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--t3); background: color-mix(in srgb, var(--page) 60%, transparent); }
+.mel-kp-extra-src.is-est { color: var(--ac); border-color: color-mix(in srgb, var(--ac) 32%, var(--line)); background: color-mix(in srgb, var(--ac) 10%, transparent); }
+.mel-kp-extra-metric { font-size: 17px; font-weight: 650; color: var(--t1); line-height: 1.3; }
+.mel-kp-extra-sum { margin: 0; font-size: 12px; line-height: 1.58; color: var(--t2); }
+.mel-kp-extra-q { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--line); font-size: 9.5px; color: var(--t3); margin-left: 5px; cursor: help; vertical-align: 1px; }
+
 .mel-kp-filters { display: flex; flex-wrap: wrap; gap: 6px; }
 .mel-kp-filters button { border: 1px solid var(--line); background: color-mix(in srgb,var(--paper) 62%,transparent); color: var(--t2); font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 99px; cursor: pointer; transition: all 160ms ease; }
 .mel-kp-filters button[aria-pressed="true"] { border-color: color-mix(in srgb,var(--ac) 52%,var(--line)); background: color-mix(in srgb,var(--ac) 16%,transparent); color: var(--t1); }
@@ -14427,8 +14442,42 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
             ? h('div', { className: 'mel-kp-masonry', ref: masonryRef }, ...visibleCards.map(c => h(KaleidoscopeCardReact, { key: c.type + '-' + allCards.indexOf(c), c, lang })))
             : h('div', { className: 'mel-kp-grid', 'data-layout': layout }, ...visibleCards.map((c, idx) => h(KaleidoscopeCardReact, { key: c.type + '-' + allCards.indexOf(c), c, spanClass: spans[idx], lang }))))
           : null,
+        filter === 'all' && data.extraStats?.length ? h(ExtraStatsReact, { items: data.extraStats, lang }) : null,
         filter === 'all' && data.memo ? h(MemoReact, { memo: data.memo, lang }) : null,
         h('p', { className: 'mel-free-attr' }, FL.attr + ' · ' + FL.exportNote))
+    }
+    function normalizeExtraStatsClient(rawList, cl) {
+      if (!Array.isArray(rawList)) return []
+      const out = []
+      for (let i = 0; i < rawList.length && out.length < 6; i++) {
+        const it = rawList[i]
+        if (!it || typeof it !== 'object' || Array.isArray(it)) continue
+        const title = cl(it.title || it.label || '').slice(0, 40)
+        const metric = cl(it.metric || it.value || '').slice(0, 48)
+        const summary = cl(it.summary || it.story || it.text || '').slice(0, 140)
+        if (!title || (!metric && !summary)) continue
+        const id = typeof it.id === 'string' ? it.id.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40) : 'stat-' + i
+        const source = it.source === 'local' || it.source === '本机统计' ? 'local' : 'ai-estimate'
+        const definition = cl(it.definition || it.note || '').slice(0, 160)
+        const visual = typeof it.visual === 'string' ? it.visual.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 28) : ''
+        out.push({ id: id || 'stat-' + i, title, source, ...(metric ? { metric } : {}), ...(summary ? { summary } : {}), ...(definition ? { definition } : {}), ...(visual ? { visual } : {}) })
+      }
+      return out
+    }
+    function ExtraStatsReact({ items, lang }) {
+      if (!Array.isArray(items) || !items.length) return null
+      const zh = String(lang || '').toLowerCase().startsWith('zh')
+      return h('div', { className: 'mel-kp-extra' },
+        h('div', { className: 'mel-kp-extra-head' },
+          h('b', null, zh ? '延伸统计' : 'Extended Stats'),
+          h('span', null, zh ? '悬停标有 ? 的标题可查看统计口径' : 'Hover titles with ? for methodology')),
+        h('div', { className: 'mel-kp-extra-grid' },
+          ...items.map((it, idx) => h('div', { key: (it.id || 'st') + '-' + idx, className: 'mel-kp-extra-card', title: it.definition || '' },
+            h('div', { className: 'mel-kp-extra-top' },
+              h('span', { className: 'mel-kp-extra-title' }, it.title, it.definition ? h('span', { className: 'mel-kp-extra-q', 'aria-label': it.definition, title: it.definition }, '?') : null),
+              h('span', { className: 'mel-kp-extra-src' + (it.source === 'ai-estimate' ? ' is-est' : '') }, it.source === 'local' ? (zh ? '本机统计' : 'Local') : (zh ? 'AI 估算' : 'AI Estimate'))),
+            it.metric ? h('div', { className: 'mel-kp-extra-metric' }, it.metric) : null,
+            it.summary ? h('p', { className: 'mel-kp-extra-sum' }, it.summary) : null))))
     }
     function normalizeFreeReviewClient(raw, sanitize = x => x) {
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
@@ -14449,6 +14498,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const seed = typeof raw.seed === 'string' ? cl(raw.seed).slice(0, 80) : ''
       const directionPrompts = (Array.isArray(raw.directionPrompts) ? raw.directionPrompts : []).map(x => cl(typeof x === 'string' ? x : '').slice(0, 32)).filter(Boolean).slice(0, 2)
       const cards = Array.isArray(raw.cards) ? raw.cards.map((c, i) => normalizeKpCardClient(c, cl, i)).filter(Boolean).slice(0, 16) : []
+      const extraStats = normalizeExtraStatsClient(raw.extraStats || raw.funStats, cl)
       let blocks = normalizeFreeBlockListClient(raw.blocks, cl)
       if (!cards.length && !blocks.length && !selfPortrait && !memo && (raw.body || raw.prose || raw.text)) {
         blocks = cl(raw.body || raw.prose || raw.text).split(/\n[ \t]*\n/).map(s => s.trim()).filter(Boolean).map(text => ({ type: 'prose', text }))
@@ -14480,7 +14530,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         ...(directionPrompts.length ? { directionPrompts } : {}),
         ...(tasteProfile ? { tasteProfile } : {}),
         ...(selfPortrait ? { selfPortrait } : {}),
-        ...(memo ? { memo } : {}),
+        ...(memo ? { memo } : {}), ...(extraStats.length ? { extraStats } : {}),
         blocks,
         ...(shareBlocks ? { shareBlocks } : {}),
         ...(profileCard ? { profileCard } : {}),
@@ -14498,7 +14548,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           const pages = []; let cur = []; let w = 0
           for (const it of list) {
             const iw = cW(it); const cap = pages.length === 0 ? 780 : 820
-            if (cur.length && (w + iw > cap || cur.length >= 3)) { pages.push(cur); cur = [it]; w = iw }
+            if (cur.length && (w + iw > cap || cur.length >= 5)) { pages.push(cur); cur = [it]; w = iw }
             else { cur.push(it); w += iw }
           }
           if (cur.length) pages.push(cur)

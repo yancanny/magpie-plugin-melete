@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.9.12 — 2026.12.25
+
+- Capacidade ampliada na Revisão livre: orientação de até 15 cartões quando houver evidência real (limite, não cota) e até 5 cartões na vertical por imagem longa sem quebrar o layout.
+- Adicionado o esquema JSON aberto `extraStats` com selos `Local` / `AI Estimate`, dica de método ao passar o mouse no plugin e visualização limpa nas imagens compartilhadas.
+
 ## 0.9.11 — 2026.12.25
 
 - Painel de compartilhamento: título simplificado, subtítulo redundante removido e estilo de botão principal adicionado para salvar as imagens.

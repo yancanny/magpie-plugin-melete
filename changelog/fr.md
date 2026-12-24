@@ -1,5 +1,10 @@
 # Notes de version
 
+## 0.9.12 — 2026.12.25
+
+- Capacité étendue pour le Bilan libre : jusqu’à 15 cartes lorsque les faits le justifient (plafond, pas quota) et jusqu’à 5 cartes à la verticale sur la page longue de partage sans casser la mise en page.
+- Ajout du schéma JSON ouvert `extraStats` avec badges `Local` / `AI Estimate`, infobulles de méthode au survol dans le plugin et rendu épuré dans les images partagées.
+
 ## 0.9.11 — 2026.12.25
 
 - Panneau de partage : titre allégé, sous-titre superflu retiré et style de bouton principal ajouté pour l’enregistrement des images.

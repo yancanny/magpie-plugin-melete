@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## 0.9.12 — 2026.12.25
+
+- Freier Rückblick erweitert: bis zu 15 Karten bei passendem Material (Obergrenze, kein Soll) und bis zu 5 Karten vertikal auf einer langen Teilen-Seite ohne Layoutbruch.
+- Offenes JSON-Schema `extraStats` mit `Local` / `AI Estimate`-Badges, Hover-Erläuterung im Plugin und kompakter Darstellung in Teilen-Bildern ergänzt.
+
 ## 0.9.11 — 2026.12.25
 
 - Teilen-Panel: Titel gekürzt, unnötigen Untertitel entfernt und einen klar erkennbaren Primärbutton-Stil für das Speichern ergänzt.

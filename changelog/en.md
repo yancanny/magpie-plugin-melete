@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.12 — 2026.12.25
+
+- Expanded Free Review capacity: prompt guidance allows up to 15 artifact cards when supported by real material (ceiling, not a quota), and share long-image pagination extends vertically to up to 5 cards per page without breaking layout.
+- Added the open `extraStats` JSON schema and card rendering: the plugin displays `Local` / `AI Estimate` badges with hover `?` methodology tooltips, while share images omit definition notes; legacy reviews remain fully compatible.
+
 ## 0.9.11 — 2026.12.25
 
 - Share panel polish: shortened the header to "Share This Review", removed the redundant subtitle, added primary button styling for the save action, and displayed the live card count in the Chinese save button.
