@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.6 — 2026.12.24 · Mneme Pro
+
+- Introduced the new Melete emblem (a monochrome contemplative profile inspired by the CC0 sculpture *Female Figure with Crane and Squirrel*), synced across the plugin UI, transparent `icon-180.png`, share-deck cover, and offline HTML export with automatic light/dark adaptation.
+- Review Records now opens on `01 Memory Space` by default (falling back to `02 Collaboration` when no memory data or local skeleton is available).
+- Memory Space caps are raised to 4 main threads (up to 8 beats each), 8 side drawers, 10 scraps, and 6 open ends while keeping the rule of only writing what is genuinely present.
+- Drawers and scraps now share clean equal-height clickable cards with a subtle chevron, opening a detail modal with full quotes, sources, and local pin/hide/note actions.
+- Removed thick single-side rounded "crescent" borders across plugin and offline HTML cards in favor of uniform 1px borders; fixed narrow-screen header overflow in offline HTML; Free Review cards share a unified base surface with a restrained 4-hue accent cycle, and the prompt adds a minimal "write like a real person" cue.
+
 ## 0.9.5 — 2026.12.23 · Mneme Pro
 
 - Review Records has five steps. Memory Space organizes main threads, side projects, scraps, and loose ends, with local pinning, hiding, and notes.

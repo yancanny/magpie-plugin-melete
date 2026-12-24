@@ -1,5 +1,13 @@
 # Änderungsprotokoll
 
+## 0.9.6 — 2026.12.24 · Mneme Pro
+
+- Neues Melete-Emblem (monochrome Profil-Silhouette nach der CC0-Skulptur *Female Figure with Crane and Squirrel*), abgeglichen in Plugin-UI, transparentem `icon-180.png`, Share-Deck-Cover und Offline-HTML.
+- Die Nachlese öffnet standardmäßig `01 Erinnerungsraum` (mit Fallback auf `02 Zusammenarbeit`).
+- Obergrenzen im Erinnerungsraum auf 4 Hauptlinien (je 8 Stationen), 8 Nebenfächer, 10 Notizen und 6 offene Enden erhöht.
+- Nebenfächer und Notizen nutzen nun gleich hohe klickbare Karten mit Detail-Modal für Zitate, Quellen und lokale Aktionen.
+- Dicke einseitige Rahmen auf abgerundeten Karten entfernt, schmalen HTML-Header-Überlauf behoben und freie Nachlese auf einheitlicher Basis mit 4 dezenten Akzentfarben harmonisiert.
+
 ## 0.9.5 — 2026.12.23 · Mneme Pro
 
 - Die Nachlese besteht aus fünf Schritten. Der Erinnerungsraum sammelt Hauptlinien, Nebenprojekte, Notizen und offene Enden, die sich lokal anpinnen, ausblenden und kommentieren lassen.

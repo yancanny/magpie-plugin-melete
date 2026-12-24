@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.9.6 — 2026.12.24 · Mneme Pro
+
+### 中文
+
+- 更换 Melete 新徽章（参照 CC0 雕塑《仕女与鹤、松鼠》头部沉思侧影），同步到插件界面、透明底 `icon-180.png`、分享长图封面与离线 HTML 导出，深浅色自适应。
+- 自画像没有展签卡片时，点云写生台始终居中显示；复盘原话锚词校验放宽至 2–14 字；某域返回卡片全部未通过核对时自动重试一次并记入未完成域；AI 的信小礼物第二阶段失败或为空时自动重试一次。
+- 复盘记录默认打开 `01 记忆空间`（无可用记忆骨架时回退 `02 协作复盘`）；记忆空间上限放宽为主线 4 条（节点 8 个）、支线 8 条、碎片 10 条、未完线头 6 条。
+- 档案盒（支线）与碎片（旁支小笺）统一改为等高可点击卡片，点击弹出详情弹窗查看完整原话、出处与本地钉住/隐藏/注脚。
+- 全局移除大圆角卡片的单边粗「月牙边」，统一等宽细描边，修复窄屏离线 HTML 顶栏溢出；自由复盘统一底盘并改用 4 个低饱和辅助色点缀，提示词补充「语言像真人写的。」
+
+### English
+
+- Introduced the new Melete emblem (a monochrome contemplative profile inspired by *Female Figure with Crane and Squirrel*, CC0 1.0), synced across plugin UI, transparent `icon-180.png`, share-deck cover, and offline HTML export.
+- Self-portrait sketch stand stays centered when no placards are present; quote anchor matching is relaxed to 2–14 chars; filtered-empty domains retry once before recording `skippedDomains`; Letter from AI retries Stage 2 gifts once on failure or empty output.
+- Review Records now opens on `01 Memory Space` by default (falling back to `02 Collaboration`); caps raised to 4 main threads (8 beats), 8 drawers, 10 scraps, and 6 open ends.
+- Drawers and scraps share equal-height clickable cards opening a detail modal with full quotes, sources, and local pin/hide/note actions.
+- Removed thick single-side rounded "crescent" borders in favor of uniform 1px borders, fixed narrow-screen HTML header overflow, unified Free Review cards with a 4-hue accent cycle, and added a "write like a real person" cue.
+
 ## 0.9.5 — 2026.12.23 · Mneme Pro
 
 ### 中文
