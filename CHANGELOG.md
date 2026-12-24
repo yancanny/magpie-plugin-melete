@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.8 — 2026.12.24 · Mneme Pro
+
+### 中文
+
+- 协调全端 Melete 徽章比例与留白：题头徽章由容器 `76px` 内置 `44px` 改为 `72px` 撑满容器（窄屏 `52px`），复盘封面徽章由 `46px` 调至 `54px`，分享长图页脚徽章由 `54px` 微收至 `48px`，离线 HTML 顶栏徽章由 `38px` 调至 `46px`，并轻融主题色以降低视觉负担。
+
+### English
+
+- Harmonized Melete emblem proportions across the plugin UI, share deck, and offline HTML export: the hero emblem now fills its `72px` slot (`52px` on narrow screens) instead of rendering at `44px` inside `76px`, the review cover emblem grew from `46px` to `54px`, the share footer emblem slimmed from `54px` to `48px`, and the offline HTML header mark rose from `38px` to `46px` with a calmer ink tint.
+
 ## 0.9.7 — 2026.12.24 · Mneme Pro
 
 ### 中文

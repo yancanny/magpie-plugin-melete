@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.8 — 2026.12.24 · Mneme Pro
+
+- Harmonized Melete emblem proportions across the plugin UI, share deck, and offline HTML export: the hero emblem now fills its `72px` slot (`52px` on narrow screens) instead of rendering at `44px` inside `76px`, the review cover emblem grew from `46px` to `54px`, the share footer emblem slimmed from `54px` to `48px`, and the offline HTML header mark rose from `38px` to `46px` with a calmer ink tint.
+
 ## 0.9.7 — 2026.12.24 · Mneme Pro
 
 - Refined the Melete emblem with a clean hand-drawn vector master (strictly concentric double rings, smooth Bézier curves, transparent `currentColor` for light/dark adaptation), updating `icon-180.png`, the plugin UI, and offline HTML export while removing jagged edges and trimming ~20 KB from inline SVG assets.

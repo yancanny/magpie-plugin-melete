@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 0.9.8 — 2026.12.24 · Mneme Pro
+
+- As proporções do emblema Melete foram harmonizadas na interface, nos cartões de compartilhamento e no HTML offline: o emblema do cabeçalho agora preenche `72px` (`52px` em telas estreitas) em vez de `44px` dentro de `76px`, a capa vai de `46px` para `54px`, o rodapé de compartilhamento de `54px` para `48px` e o cabeçalho HTML de `38px` para `46px`.
+
 ## 0.9.7 — 2026.12.24 · Mneme Pro
 
 - O emblema da Melete foi refinado com um master vetorial limpo (anéis duplos estritamente concêntricos, curvas Bézier suaves e `currentColor` transparente com adaptação claro/escuro), atualizando `icon-180.png`, a interface do plugin e a exportação HTML offline, removendo serrilhados e reduzindo ~20 KB no SVG incorporado.

@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## 0.9.8 — 2026.12.24 · Mneme Pro
+
+- Die Proportionen des Melete-Emblems wurden in Plugin-UI, Share-Deck und Offline-HTML harmonisiert: Das Kopfzeilen-Emblem füllt nun seinen `72px`-Rahmen (`52px` schmal) statt `44px` in `76px`, das Review-Cover wächst von `46px` auf `54px`, die Share-Fußzeile sinkt von `54px` auf `48px` und das Offline-HTML-Symbol steigt von `38px` auf `46px`.
+
 ## 0.9.7 — 2026.12.24 · Mneme Pro
 
 - Das Melete-Emblem wurde durch eine präzise Vektor-Masterdatei ersetzt (exakt konzentrische Doppelringe, weiche Bézier-Kurven, transparentes `currentColor` für Hell/Dunkel-Anpassung). `icon-180.png`, Plugin-UI und Offline-HTML-Export wurden aktualisiert, Treppeneffekte entfernt und eingebettete SVGs um rund 20 KB verschlankt.

@@ -1,5 +1,9 @@
 # Notes de version
 
+## 0.9.8 — 2026.12.24 · Mneme Pro
+
+- Les proportions de l’emblème Melete ont été harmonisées dans l’interface, les cartes de partage et le HTML hors ligne : l’emblème d’en-tête remplit désormais son cadre de `72px` (`52px` sur écran étroit) au lieu de `44px` dans `76px`, la couverture passe de `46px` à `54px`, le pied de partage de `54px` à `48px` et l’en-tête HTML de `38px` à `46px`.
+
 ## 0.9.7 — 2026.12.24 · Mneme Pro
 
 - L’emblème Melete a été affiné avec un master vectoriel propre (double anneau strictement concentrique, courbes de Bézier fluides et `currentColor` transparent adapté aux thèmes clair/sombre), mettant à jour `icon-180.png`, l’interface du plugin et l’export HTML hors ligne, tout en éliminant les crénelages et en allégeant les SVG intégrés d’environ 20 Ko.

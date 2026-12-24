@@ -2643,7 +2643,7 @@ window.__ModuleLoader__.load({
 .mel-postcard[data-theme="dark"] .pc-arch .star { opacity:.85; }
 .mel-postcard .pc-top { position:relative; display:flex; align-items:center; gap:18px; font-size:26px; color:var(--sub); letter-spacing:.08em; }
 .mel-postcard .pc-mark { width:56px; height:56px; display:flex; align-items:center; justify-content:center; font-family:var(--serif); flex:none; }
-.mel-postcard .pc-mark.pc-mark-muse { border:0 !important; background:transparent !important; color:var(--ac) !important; transform:none !important; writing-mode:horizontal-tb !important; border-radius:50% !important; }
+.mel-postcard .pc-mark.pc-mark-muse { width:48px; height:48px; border:0 !important; background:transparent !important; color:var(--ac) !important; transform:none !important; writing-mode:horizontal-tb !important; border-radius:50% !important; }
 .mel-postcard[data-style="greek"] .pc-mark { border:3px solid var(--ac); color:var(--ac); border-radius:50%; font-size:30px; }
 .mel-postcard[data-style="chinese"] .pc-mark { background:var(--ac); color:var(--paper); border-radius:8px; font-size:21px; line-height:1.05; writing-mode:vertical-rl; transform:rotate(-4deg); }
 .mel-postcard .pc-word { font-family:var(--serif); font-size:34px; font-weight:600; color:var(--ink); letter-spacing:.04em; }
@@ -3144,7 +3144,7 @@ body[data-ds-dark-theme] .mel[data-style=inca] {
 .mel-hero {
   display: flex;
   align-items: center;
-  gap: var(--sp-4);
+  gap: 14px;
   margin: var(--sp-2) 0 var(--sp-4);
 }
 
@@ -3178,12 +3178,14 @@ body[data-ds-dark-theme] .mel[data-style=inca] {
 
 .mel-emblem {
   flex: none;
-  width: 76px;
-  height: 76px;
+  width: 72px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: color-mix(in srgb, var(--t1) 88%, var(--ac));
 }
+.mel-emblem svg { width: 100%; height: 100%; display: block; }
 
 .mel-seal {
   width: 62px;
@@ -5113,6 +5115,7 @@ body[data-ds-dark-theme] .mel-orb-pop-desc { color: color-mix(in srgb, var(--t1,
 
 .mel[data-w=xs] .mel-domains { grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .mel[data-w=xs] .mel-hero { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.mel[data-w=xs] .mel-hero .mel-emblem { width: 52px; height: 52px; }
 .mel[data-w=xs] .mel-card.mel-cover { padding-right: var(--sp-4); }
 .mel[data-w=xs] .mel-card.mel-cover .mel-emblem { display: none; }
 .mel[data-w=xs] .mel-set { grid-template-columns: 1fr; gap: var(--sp-2); }
@@ -5797,7 +5800,7 @@ body[data-ds-dark-theme] .mel-stage, .mel-stage[data-theme="dark"] { --cv-surfac
 .mel-step-pill[aria-pressed="true"] { background: color-mix(in srgb, var(--cv-accent) 14%, var(--cv-surface)); color: var(--cv-ink); border-color: color-mix(in srgb, var(--cv-accent) 32%, transparent); box-shadow: none; }
 .mel .mel-stage .mel-cover-v2,
 body[data-ds-dark-theme] .mel .mel-stage .mel-cover-v2 { background: var(--cv-surface); border: 1px solid var(--cv-line); border-radius: 22px; box-shadow: none; overflow: hidden; min-width: 0; }
-.mel-stage .mel-cover-v2 .mel-emblem { width: 46px; height: 46px; max-width: 46px; overflow: visible; border: 0 !important; background: transparent; box-shadow: none; color: var(--cv-ink); }
+.mel-stage .mel-cover-v2 .mel-emblem { width: 54px; height: 54px; max-width: 54px; overflow: visible; border: 0 !important; background: transparent; box-shadow: none; color: var(--cv-ink); }
 body[data-ds-dark-theme] .mel-stage .mel-cover-v2 .mel-emblem { border-color: rgba(255,255,255,.12); color: var(--cv-ink2); }
 .mel-stage .mel-panel { min-width: 0; max-width: 100%; overflow-x: clip; }
 .mel-sketch-credits { padding-left: 18px; }
@@ -6295,7 +6298,7 @@ body[data-ds-dark-theme] .mel-cv-tip { background: #171d28; color: #edf2f7; bord
 .mel .mel-cover-v2 { position: relative; text-align: start; padding: 24px clamp(15px,4cqw,38px) 18px; }
 .mel .mel-cover-v2 .mel-cover-title { text-align: start; font-size: clamp(1.4rem, 4cqw, 2.7rem); text-wrap: balance; }
 .mel .mel-cover-v2 .mel-prelude { max-width: none; margin-inline: 0; text-align: start; }
-.mel .mel-cover-v2 .mel-emblem { display: grid; place-items: center; float: right; width: 46px; height: 46px; margin: 0 0 10px 14px; border: 0; border-radius: 50%; color: var(--ac); }
+.mel .mel-cover-v2 .mel-emblem { display: grid; place-items: center; float: right; width: 54px; height: 54px; margin: 0 0 10px 14px; border: 0; border-radius: 50%; color: var(--ac); }
 .mel-scope-link { display: block; margin-inline-start: auto; color: var(--ac); background: none; border: 0; cursor: pointer; font: inherit; font-size: .82rem; }
 .mel-scope-link:hover { text-decoration: underline; }
 .mel .mel-wrap-review .mel-domains { position: sticky; top: 0; z-index: 7; max-width: none; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 8px; padding: 8px 0; gap: 6px; background: color-mix(in srgb,var(--page) 88%,transparent); backdrop-filter: blur(10px); }
@@ -6984,7 +6987,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         h("path", { fill: "currentColor", fillRule: "evenodd", transform: "translate(627 627) scale(.965) translate(-627 -627)", d: MELETE_LOGO_PATH_D }))
     }
     function Emblem() {
-      return h("div", { className: "mel-emblem mel-emblem-muse" }, h(MeleteLogo, { size: 44 }))
+      return h("div", { className: "mel-emblem mel-emblem-muse" }, h(MeleteLogo, { size: "100%" }))
     }
 
     // ---------- 文明的建筑：用代码画出来的线描 ----------
@@ -15231,7 +15234,7 @@ ${markup}
           eye('sign:' + pageId),
           withOrnament ? h('div', { dangerouslySetInnerHTML: { __html: ornamentSvg(shareStyle, 896) } }) : null,
           h('div', { className: 'pc-sign-row' },
-            h('span', { className: 'pc-mark pc-mark-muse' }, h(MeleteLogo, { size: 54 })),
+            h('span', { className: 'pc-mark pc-mark-muse' }, h(MeleteLogo, { size: 48 })),
             h('span', { className: 'pc-word' }, 'Melete'),
             h('span', null, '· ' + t('shareSignature')),
             h('span', { className: 'pc-tag' }, `${String(pagePos(pageId)).padStart(2, '0')} / ${String(totalVisible).padStart(2, '0')}`))),
