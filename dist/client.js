@@ -71,9 +71,9 @@ window.__ModuleLoader__.load({
   ultraAllKicker: "方法库",
   ultraAllTitle: "工作流、Skill 与技巧",
   ultraKindAll: "全部",
-  ultraKindWorkflow: "工作流",
-  ultraKindSkill: "Skill",
-  ultraKindTechnique: "技巧",
+  ultraKindWorkflow: "Workflow 工作流",
+  ultraKindSkill: "Skill 技能",
+  ultraKindTechnique: "Technique 技巧",
   ultraTry: "怎么试",
   ultraPromptShow: "可以直接说的一段话",
   ultraCopy: "复制",
@@ -6032,6 +6032,8 @@ body[data-ds-dark-theme] .mel-lt-btn.is-primary { color: #17191d !important; }
 .mel-lt-hldot.is-on, .mel-lt-hldot:hover { border-color: var(--lt-accent) !important; background: var(--lt-hl-on) !important; color: var(--cv-ink) !important; }
 .mel-lt-marg { padding: 4px 0 12px; border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); min-width: 0; }
 .mel-lt-marg.is-idle { color: var(--cv-muted); }
+.mel-lt-gifts-hd { display: flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: .04em; color: var(--cv-muted); margin-bottom: 8px; }
+.mel-ai-ptr { width: 13px; height: 13px; flex: none; color: var(--cv-accent, #345f8c); transform: rotate(-6deg); opacity: .9; }
 .mel-lt-gifts { padding: 8px 0 12px; border-bottom: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); min-width: 0; }
 .mel-lt-gifts-inline { display: none; margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--lt-edge); border-bottom: 0; }
 .mel-lt-gift-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
@@ -15142,8 +15144,11 @@ ${markup}
       const pageSpecs = hasPortraitAnchor
         ? (() => {
             const out = pickedOther.slice()
-            const mid = Math.min(out.length, out.length === 8 ? 4 : Math.floor((out.length + 1) / 2))
-            out.splice(mid, 0, { id: 'self', available: true })
+            const letterIdx = out.findIndex(p => p.id === 'letter')
+            const freeIdx = out.findIndex(p => p.freePage)
+            const nwIdx = out.findIndex(p => p.id === 'newworld')
+            const insertAt = letterIdx >= 0 ? letterIdx + 1 : freeIdx >= 0 ? freeIdx : nwIdx >= 0 ? nwIdx : out.length
+            out.splice(insertAt, 0, { id: 'self', available: true })
             return out
           })()
         : pickedOther
@@ -17515,7 +17520,12 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
       }
       const renderGiftsBlock = extraCls => {
         if (!gifts.length) return null
+        const giftHd = String(lang || '').toLowerCase().startsWith('zh') ? 'AI 写信时顺带送上的礼物' : 'Gifts from AI with this letter'
         return h('div', { className: 'mel-lt-gifts' + (extraCls ? ' ' + extraCls : ''), 'data-testid': 'ai-letter-gifts' },
+          h('div', { className: 'mel-lt-gifts-hd' },
+            h('span', null, giftHd),
+            h('svg', { className: 'mel-ai-ptr', viewBox: '0 0 24 24', 'aria-hidden': true },
+              h('path', { d: 'M5 3.5l13 8.2c.9.6.6 2-.5 2.2l-5.6.9-2.8 4.9c-.5.9-1.9.7-2.1-.3L4.1 4.6c-.2-.9.6-1.6 1-1.1z', fill: 'currentColor' }))),
           h('div', { className: 'mel-lt-gift-grid' },
             ...gifts.map((g, gi) => h('button', {
               key: 'gf-' + gi,
@@ -18754,16 +18764,16 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
             }, saved ? '★' : '☆', ' ', h('span', null, saved ? U.saved : U.save)) : null),
           h('p', { className: 'mel-ultra-method-what' }, tx.what),
           tx.when ? h('div', { className: 'mel-ultra-try' },
-            h('span', { className: 'mel-ultra-label' }, lang === 'zh' ? '适用情境' : 'When to use'),
+            h('span', { className: 'mel-ultra-label' }, lang === 'zh' ? '场景示例' : 'Scenario'),
             h('p', { className: 'mel-ultra-try-text' }, tx.when)) : null,
           tx.prereq ? h('div', { className: 'mel-ultra-try' },
             h('span', { className: 'mel-ultra-label' }, lang === 'zh' ? '准备条件' : 'Prerequisites'),
             h('p', { className: 'mel-ultra-try-text' }, tx.prereq)) : null,
           h('div', { className: 'mel-ultra-try mel-ultra-howto' },
-            h('span', { className: 'mel-ultra-label' }, lang === 'zh' ? '怎么上手' : t('ultraTry')),
+            h('span', { className: 'mel-ultra-label' }, lang === 'zh' ? '使用方法' : 'How to use'),
             h('p', { className: 'mel-ultra-try-text' }, tx.try)),
           tx.check ? h('div', { className: 'mel-ultra-try mel-ultra-result' },
-            h('span', { className: 'mel-ultra-label' }, lang === 'zh' ? '如何判断结果' : 'How to judge the result'),
+            h('span', { className: 'mel-ultra-label' }, lang === 'zh' ? '作用' : 'Effect'),
             h('p', { className: 'mel-ultra-try-text' }, tx.check),
             tx.example ? h('p', { className: 'mel-ultra-example' }, tx.example) : null) : null,
           tx.prompt ? h('div', { className: 'mel-ultra-prompt' },

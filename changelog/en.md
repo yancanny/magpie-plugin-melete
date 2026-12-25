@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.13 — 2026.12.25
+
+- Aligned the default share deck order with plugin chapters: Overview → Memory Space → Your Usage → AI Performance → Society → AI Letter → Self-Portrait → Free Review → Your New World.
+- Added the "Gifts from AI with this letter" header and a subtle rounded pointer icon in the AI Letter gifts section.
+- Refined Your New World labels to "Scenario", "How to use", and "Effect" alongside bilingual Chinese kind labels.
+
 ## 0.9.12 — 2026.12.25
 
 - Expanded Free Review capacity: prompt guidance allows up to 15 artifact cards when supported by real material (ceiling, not a quota), and share long-image pagination extends vertically to up to 5 cards per page without breaking layout.

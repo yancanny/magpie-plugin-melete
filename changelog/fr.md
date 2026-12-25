@@ -1,5 +1,11 @@
 # Notes de version
 
+## 0.9.13 — 2026.12.25
+
+- Ordre par défaut du partage aligné sur les chapitres (Lettre de l’IA → Autoportrait → Bilan libre → Votre Nouveau Monde).
+- Ajout du titre et d’un petit pointeur arrondi dans la section des cadeaux de la lettre de l’IA.
+- Libellés de Votre Nouveau Monde simplifiés en « Scenario », « How to use » et « Effect ».
+
 ## 0.9.12 — 2026.12.25
 
 - Capacité étendue pour le Bilan libre : jusqu’à 15 cartes lorsque les faits le justifient (plafond, pas quota) et jusqu’à 5 cartes à la verticale sur la page longue de partage sans casser la mise en page.

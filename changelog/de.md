@@ -1,5 +1,11 @@
 # Änderungsprotokoll
 
+## 0.9.13 — 2026.12.25
+
+- Standardreihenfolge beim Teilen an die Plugin-Kapitel angepasst (KI-Brief → Selbstporträt → Freier Rückblick → Neue Welt).
+- Überschrift und dezentes Zeigersymbol im Geschenkbereich des KI-Briefs ergänzt.
+- Beschriftungen in „Deine Neue Welt“ klarer gefasst („Scenario“, „How to use“, „Effect“).
+
 ## 0.9.12 — 2026.12.25
 
 - Freier Rückblick erweitert: bis zu 15 Karten bei passendem Material (Obergrenze, kein Soll) und bis zu 5 Karten vertikal auf einer langen Teilen-Seite ohne Layoutbruch.

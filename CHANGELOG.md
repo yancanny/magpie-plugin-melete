@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.9.13 — 2026.12.25
+
+### 中文
+
+- 分享组图默认顺序对齐插件章节：`01 封面` → `02 记忆空间` → `03 你的用法` → `04 AI 的表现` → `05 社会互动` → `06 AI 的信` → `07 自画像` → `08 自由复盘` → `09 你的新世界`。
+- 「AI 的信」礼物区新增「AI 写信时顺带送上的礼物」小标题，并在标题右侧加入圆润小指针图标。
+- 「你的新世界」升级双语形态标签（`Workflow 工作流`、`Skill 技能`、`Technique 技巧`），并将卡片小标题收口为「场景示例」「使用方法」「作用」。
+
+### English
+
+- Aligned the default share deck order with plugin chapters: Overview → Memory Space → Your Usage → AI Performance → Society → AI Letter → Self-Portrait → Free Review → Your New World.
+- Added the "Gifts from AI with this letter" header and a subtle rounded pointer icon in the AI Letter gifts section.
+- Refined Your New World labels to "Scenario", "How to use", and "Effect" alongside bilingual Chinese kind labels.
+
 ## 0.9.12 — 2026.12.25
 
 ### 中文

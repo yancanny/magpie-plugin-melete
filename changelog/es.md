@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 0.9.13 — 2026.12.25
+
+- Orden predeterminado del mazo alineado con los capítulos del complemento (Carta de la IA → Autorretrato → Revisión libre → Tu Nuevo Mundo).
+- Añadido el encabezado «Gifts from AI with this letter» y un pequeño puntero redondeado en la sección de regalos.
+- Etiquetas de Tu Nuevo Mundo refinadas a «Scenario», «How to use» y «Effect».
+
 ## 0.9.12 — 2026.12.25
 
 - Capacidad ampliada en Revisión libre: la guía del prompt permite hasta 15 tarjetas cuando hay evidencia real (límite, no cuota) y la imagen larga admite hasta 5 tarjetas en vertical sin romper el diseño.
