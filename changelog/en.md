@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.15 — 2026.12.25
+
+- Share card 06 (AI Letter) now renders the full letter body, P.S. with the breathing vertical caret, the "Gifts from AI with this letter" heading, rounded pointer icon, and numbered gift cards.
+- Share card 07 (Self-Portrait) now displays both the 2-column placard wall and up to 4 lower dossier cards together; share card 04 (AI Performance) adds a curated Reflection quote bookmark card.
+- Removed the Concise/Full toggle from advanced share options in favor of a single unified long-image format, and added a 3-step horizontal stepper style plus sticky filter bars for Your New World.
+
 ## 0.9.14 — 2026.12.25
 
 - Added a local stats strip to 01 Memory Space (longest thread, top tool, peak month) with hover tooltips explaining methodology.

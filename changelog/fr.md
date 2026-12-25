@@ -1,5 +1,11 @@
 # Notes de version
 
+## 0.9.15 — 2026.12.25
+
+- La carte 06 (Lettre de l’IA) affiche désormais le texte complet, le P.S. avec curseur vertical, le titre des cadeaux, le pointeur arrondi et les cartes numérotées.
+- La carte 07 (Autoportrait) affiche à la fois le mur de cartels et jusqu’à 4 cartes inférieures ; la carte 04 ajoute une carte-signet de citation.
+- Suppression du sélecteur Concis/Complet dans les options avancées et ajout d’un stepper 3 étapes avec barre de filtres fixe dans Votre Nouveau Monde.
+
 ## 0.9.14 — 2026.12.25
 
 - Ajout d’une barre de statistiques locales dans 01 Espace mémoire avec infobulles au survol.

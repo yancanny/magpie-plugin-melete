@@ -1,5 +1,11 @@
 # Änderungsprotokoll
 
+## 0.9.15 — 2026.12.25
+
+- Teilen-Karte 06 (KI-Brief) zeigt nun den vollständigen Text, P.S. mit vertikalem Cursor, Geschenk-Überschrift, Zeigersymbol und nummerierte Geschenkkarten.
+- Teilen-Karte 07 (Selbstporträt) zeigt nun Schautafeln und bis zu 4 Detailkarten gemeinsam; Karte 04 ergänzt eine Zitat-Lesezeichenkarte.
+- Kompakt/Vollständig-Umschalter in den erweiterten Teilen-Optionen entfernt sowie 3-Schritte-Stepper und fixierte Filterleiste in „Deine Neue Welt“ ergänzt.
+
 ## 0.9.14 — 2026.12.25
 
 - Lokale Statistikleiste in 01 Erinnerungsraum mit Hover-Erläuterung ergänzt.

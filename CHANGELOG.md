@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.9.15 — 2026.12.25
+
+### 中文
+
+- 分享长图 `06 · AI 的信` 改为展示完整正文、`P.S.` 与末尾呼吸态竖条光标，并完整带上「AI 写信时顺带送上的礼物」、圆润小指针与编号礼物卡片。
+- 分享长图 `07 · 自画像` 改为同时展示上方双列展签墙与下方档案卡（上限 4 张）；`04 · AI 的表现` 新增「照见」书签小卡。
+- 移除分享面板高级选项里的「精简 / 完整」切换，统一默认展示标准长图；「你的新世界」新增无框 3 步流程条样式并保持筛选栏吸顶。
+
+### English
+
+- Share card 06 (AI Letter) now renders the full letter body, P.S. with the breathing vertical caret, the "Gifts from AI with this letter" heading, rounded pointer icon, and numbered gift cards.
+- Share card 07 (Self-Portrait) now displays both the 2-column placard wall and up to 4 lower dossier cards together; share card 04 (AI Performance) adds a curated Reflection quote bookmark card.
+- Removed the Concise/Full toggle from advanced share options in favor of a single unified long-image format, and added a 3-step horizontal stepper style plus sticky filter bars for Your New World.
+
 ## 0.9.14 — 2026.12.25
 
 ### 中文

@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 0.9.15 — 2026.12.25
+
+- La tarjeta 06 (Carta de la IA) muestra ahora el texto completo, P.S. con cursor vertical, título de regalos, puntero redondeado y tarjetas numeradas.
+- La tarjeta 07 (Autorretrato) muestra juntas la cuadrícula de fichas y hasta 4 tarjetas inferiores; la tarjeta 04 añade una cita destacada.
+- Eliminado el selector Compacto/Completo en opciones avanzadas de compartir y añadido el estilo de 3 pasos con barra de filtros fija en Tu Nuevo Mundo.
+
 ## 0.9.14 — 2026.12.25
 
 - Añadida una barra de estadísticas locales en 01 Espacio de memoria con información al pasar el cursor.

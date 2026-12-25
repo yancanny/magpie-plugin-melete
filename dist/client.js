@@ -6074,6 +6074,26 @@ body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
 .mel-mem { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 
 /* === 01 记忆空间本机统计条 / 封面 AI 估算 / 节律签 / 新世界详情抽屉（零月牙） === */
+
+/* === 书签小卡 / 分享信件礼物与光标 / 新世界 3 步流程条与吸顶筛选 === */
+.pc-quote-bookmark { margin: 12px 0; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 82%, transparent); display: flex; flex-direction: column; gap: 4px; }
+.pc-qb-mark { font-size: 9.5px; letter-spacing: .12em; color: var(--ac); font-weight: 600; }
+.pc-quote-bookmark q { quotes: none; font-family: "Songti SC", Georgia, serif; font-size: 15px; line-height: 1.5; color: var(--t1); }
+.pc-quote-bookmark small { font-size: 10px; color: var(--t3); }
+.pc-lt-gifts { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 8px; }
+.pc-lt-gifts-hd { display: flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: .04em; color: var(--t3); }
+.pc-lt-gift { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 90%, transparent); }
+.pc-lt-gift-ico { width: 30px; height: 30px; flex: none; color: var(--ac); }
+.pc-lt-gift-ico svg { width: 30px; height: 30px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pc-lt-gift-meta strong { display: block; font-size: 12.5px; font-weight: 600; color: var(--t1); }
+.pc-lt-gift-meta small { display: block; font-size: 11px; line-height: 1.5; color: var(--t2); margin-top: 2px; }
+.pc-lt-ps { margin-top: 10px; font-size: 12.5px; line-height: 1.65; color: var(--t2); }
+.mel-ultra-stepper { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px 0 12px; border-top: 1px solid var(--cv-line); border-bottom: 1px solid var(--cv-line); margin: 10px 0 12px; }
+.mel-ultra-stepper::before { content: ''; position: absolute; top: 24px; left: 17%; right: 17%; height: 1px; background: var(--cv-line); }
+.mel-ultra-step { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.mel-ultra-step i { width: 21px; height: 21px; border-radius: 50%; background: var(--cv-surface, #fff); border: 1px solid color-mix(in srgb, var(--cv-accent, #345f8c) 45%, var(--cv-line)); color: var(--cv-accent, #345f8c); font-style: normal; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.mel-ultra-step span { font-size: 11.5px; line-height: 1.38; color: var(--cv-ink); }
+.mel-ultra-filter-bar, .mel-ultra-tabs, .mel-ultra-filters { position: sticky; top: 0; z-index: 14; background: var(--cv-bg, var(--page)); padding-top: 8px; padding-bottom: 8px; }
 .mel-mem-local-stats { margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--cv-line); display: flex; flex-wrap: wrap; gap: 8px; }
 .mel-mem-lstat { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--cv-line); background: color-mix(in srgb, var(--cv-2) 70%, transparent); font-size: 11.5px; color: var(--cv-ink2); cursor: help; }
 .mel-mem-lstat b { color: var(--cv-muted); font-weight: 500; font-size: 10.5px; }
@@ -15556,6 +15576,10 @@ ${markup}
                 h('div', { className: 'pc-box-label' }, D.adviceA),
                 data.aAdvice.title ? h('h3', { className: 'pc-box-title' }, data.aAdvice.title) : null,
                 h('p', { className: 'pc-box-text' }, data.aAdvice.body)) : null,
+              h('div', { className: 'pc-quote-bookmark' },
+                h('span', { className: 'pc-qb-mark' }, isZh ? '照见' : 'Reflection'),
+                h('q', null, isZh ? '君子和而不同。' : 'Harmony does not mean sameness.'),
+                h('small', null, isZh ? '中国 · 《论语·子路》' : 'The Analects')),
               renderChapterGlossary(data.aCards, 'A'),
               data.aQuestion ? h('section', { className: `blk pc-q pc-q-compact${hiddenBlocks.has('q:A') ? ' off' : ''}` },
                 eye('q:A'), h('div', null, data.aQuestion)) : null),
@@ -15609,7 +15633,8 @@ ${markup}
           ]
         } else if (id === 'letter' && shareLetter) {
           const lui = letterCopy(lang)
-          const bodyParas = (shareLetter.blocks || []).filter(b => b.kind === 'p' || b.kind === 'quote').slice(0, 4)
+          const bodyParas = (shareLetter.blocks || []).filter(b => b.kind === 'p' || b.kind === 'quote' || b.kind === 'aside' || b.kind === 'h')
+          const shGifts = Array.isArray(shareLetter.gifts) ? shareLetter.gifts.filter(g => g && g.name) : []
           content = [
             renderInnerHead(id, idx, lui.kicker.replace(/^\d+\s*·\s*/, ''), shareLetter.dateLine || ''),
             h('div', { key: 'body', className: 'pc-body' },
@@ -15617,7 +15642,18 @@ ${markup}
                 h('span', { className: 'pc-lt-badge' }, shareLetter.scope === 'public' ? lui.shieldPublic : lui.shieldFull),
                 shareLetter.title ? h('h2', null, shareLetter.title) : null,
                 ...bodyParas.map((b, bi) => h('p', { key: bi }, b.kind === 'quote' ? '“' + b.text + '”' : b.text)),
-                shareLetter.signoff ? h('p', { className: 'pc-lt-sign' }, '— ' + shareLetter.signoff) : null)),
+                shareLetter.signoff ? h('p', { className: 'pc-lt-sign' }, '— ' + shareLetter.signoff) : null,
+                shareLetter.ps ? h('p', { className: 'pc-lt-ps' }, h('strong', null, 'P.S. '), shareLetter.ps, h('span', { className: 'mel-ai-caret', 'aria-hidden': true })) : null,
+                shGifts.length ? h('div', { className: 'pc-lt-gifts' },
+                  h('div', { className: 'pc-lt-gifts-hd' },
+                    h('span', null, isZh ? 'AI 写信时顺带送上的礼物' : 'Gifts from AI with this letter'),
+                    h('svg', { className: 'mel-ai-ptr', viewBox: '0 0 24 24', 'aria-hidden': true },
+                      h('path', { d: 'M5 3.5l13 8.2c.9.6.6 2-.5 2.2l-5.6.9-2.8 4.9c-.5.9-1.9.7-2.1-.3L4.1 4.6c-.2-.9.6-1.6 1-1.1z', fill: 'currentColor' }))),
+                  ...shGifts.map((g, gi) => h('div', { key: gi, className: 'pc-lt-gift' },
+                    g.svg ? h('span', { className: 'pc-lt-gift-ico', 'aria-hidden': true, dangerouslySetInnerHTML: { __html: g.svg } }) : null,
+                    h('div', { className: 'pc-lt-gift-meta' },
+                      h('strong', null, (['①', '②', '③', '④'][gi] || '') + ' ' + g.name),
+                      g.why ? h('small', null, g.why) : null)))) : null)),
             renderFooter(id, false),
           ]
         } else if (id === 'self') {
@@ -15630,7 +15666,8 @@ ${markup}
                 ...sharePlacards.map((pl, pi) => h('div', { key: pl.key || pi, className: 'pc-placard' },
                   h('small', null, pui.slots[pl.slot] || pl.slot),
                   h('b', null, pl.title),
-                  h('p', null, pl.blurb)))) : renderDomainCards((data.iCards || []).slice(0, 4), 'I'),
+                  h('p', null, pl.blurb)))) : null,
+              (data.iCards || []).length ? renderDomainCards((data.iCards || []).slice(0, 4), 'I') : null,
               data.iQuestion ? h('section', { className: `blk pc-q pc-q-compact${hiddenBlocks.has('q:I') ? ' off' : ''}` },
                 eye('q:I'), h('div', null, data.iQuestion)) : null,
               h('div', { className: 'pc-health-note' }, D.selfPrivateHint + ' ' + D.healthDisclaimer)),
@@ -15725,7 +15762,7 @@ ${markup}
               h('div', { className: 'mel-share-adv-body' },
                 seg(STYLE_IDS.map(id => [id, t(id)]), shareStyle, setShareStyle),
                 h('p', { className: 'mel-share-hint', style: { marginTop: -4 } }, STYLE_ENDONYM[shareStyle] || ''),
-                seg([[true, D.conciseMode], [false, D.fullMode]], concise, setConcise),
+
                 h('label', { className: 'mel-proj-toggle' },
                   h('input', { type: 'checkbox', checked: showMoments, onChange: e => setShowMoments(e.target.checked) }),
                   h('span', null, isZh ? '显示日期与当时现场切片' : 'Show dates & moment excerpts')),
@@ -18821,6 +18858,14 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
               onClick: event => { event.stopPropagation(); onToggleSaved(method.id) },
             }, saved ? '★' : '☆', ' ', h('span', null, saved ? U.saved : U.save)) : null),
           h('p', { className: 'mel-ultra-method-what' }, tx.what),
+          (() => {
+            const rawSteps = Array.isArray(method.steps) && method.steps.length >= 2 ? method.steps.slice(0, 3) : null
+            if (!rawSteps) return null
+            return h('div', { className: 'mel-ultra-stepper' },
+              ...rawSteps.map((st, si) => h('div', { key: si, className: 'mel-ultra-step' },
+                h('i', null, String(si + 1)),
+                h('span', null, String(st || '')))))
+          })(),
           tx.when ? h('div', { className: 'mel-ultra-try' },
             h('span', { className: 'mel-ultra-label' }, lang === 'zh' ? '场景示例' : 'Scenario'),
             h('p', { className: 'mel-ultra-try-text' }, tx.when)) : null,

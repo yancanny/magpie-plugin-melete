@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.9.15 — 2026.12.25
+
+- O cartão 06 (Carta da IA) agora exibe o texto completo, P.S. com cursor vertical, cabeçalho de presentes, ponteiro arredondado e cartões numerados.
+- O cartão 07 (Autorretrato) exibe agora o mural de placas e até 4 cartões inferiores juntos; o cartão 04 adiciona um cartão-marcador de citação.
+- Removido o alternador Compacto/Completo nas opções avançadas e adicionados o estilo de 3 passos e barra de filtros fixa em Seu Novo Mundo.
+
 ## 0.9.14 — 2026.12.25
 
 - Adicionada barra de estatísticas locais em 01 Espaço de memória com dicas ao passar o mouse.
