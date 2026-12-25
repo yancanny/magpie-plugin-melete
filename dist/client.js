@@ -5213,7 +5213,8 @@ body[data-ds-dark-theme] .mel-share-full { background: #0b0b0d; }
 }
 .mel-share-full .mel-postcard { box-shadow: 0 30px 80px rgba(0,0,0,.28); flex: none; }
 .mel-share-side {
-  display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 14px; overflow: hidden; min-height: 0;
+  display: flex; flex-direction: column; gap: 10px; padding: max(16px, var(--dsh-frame-top-clearance, 16px)) 18px 14px; overflow: hidden; min-height: 0;
+  -webkit-app-region: no-drag; position: relative; z-index: 2;
   border-left: 1px solid var(--border-subtle, rgba(127,127,127,.15));
   background: var(--dsw-alias-surface-panel, color-mix(in srgb, var(--base) 96%, #e9dfc8));
 }
@@ -5229,7 +5230,7 @@ body[data-ds-dark-theme] .mel-share-full { background: #0b0b0d; }
 .mel-share-adv summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--t2); user-select: none; }
 .mel-share-adv-body { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .mel-share-stage-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
-.mel-share-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: max(12px, var(--dsh-frame-top-clearance, 12px)) 76px 10px; border-bottom: 1px solid var(--border-subtle, rgba(127,127,127,.15)); background: color-mix(in srgb, var(--base) 90%, transparent); }
+.mel-share-tabs { -webkit-app-region: no-drag; position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: max(12px, var(--dsh-frame-top-clearance, 12px)) 76px 10px; border-bottom: 1px solid var(--border-subtle, rgba(127,127,127,.15)); background: color-mix(in srgb, var(--base) 90%, transparent); }
 .mel-share-tab { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border-subtle, rgba(127,127,127,.22)); background: transparent; color: var(--t2); font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .mel-share-tab[aria-selected="true"] { background: var(--ac); color: #fff; border-color: var(--ac); }
 .mel-share-tab.off { opacity: .48; text-decoration: line-through; }
@@ -5267,7 +5268,9 @@ body[data-ds-dark-theme] .mel-share-privacy-hit .blk-name { background: rgba(255
 body[data-ds-dark-theme] .mel-share-privacy-hit mark { background: color-mix(in srgb, var(--ac) 30%, transparent); }
 body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
 .mel-share-side > .mel-share-privacy { flex-shrink: 1; }
-.mel-share-side-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.mel-share-side-head { -webkit-app-region: no-drag; display: flex; justify-content: space-between; align-items: center; gap: 10px; position: relative; z-index: 3; }
+.mel-share-close { -webkit-app-region: no-drag; min-width: 34px; min-height: 34px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; color: var(--t1) !important; cursor: pointer; position: relative; z-index: 4; flex: none; }
+.mel-share-close:hover { background: color-mix(in srgb, var(--t1) 8%, transparent); }
 .mel-share-side-head h2 { margin: 0; font-size: 19px; font-weight: 600; }
 .mel-share-side-head p { margin: 4px 0 0; font-size: 12.5px; color: var(--t2); }
 .mel-share-side .mel-share-privacy { border: 1px solid var(--border-subtle, rgba(127,127,127,.15)); border-radius: 12px; max-height: 240px; padding: 10px 14px; flex: 0 1 auto; min-height: 0; overflow-y: auto; }
@@ -15214,7 +15217,7 @@ ${markup}
           setZoom(Math.max(0.28, Math.min(0.82, (el.clientWidth - 64) / 1080)))
         }
         fit()
-        const key = e => { if (e.key === 'Escape') onClose() }
+        const key = e => { if (e.key === 'Escape') { e.stopPropagation(); onClose() } }
         window.addEventListener('resize', fit)
         window.addEventListener('keydown', key)
         return () => {
@@ -15744,7 +15747,7 @@ ${markup}
             h('div', null, h('h2', null, t('shareTitle')), t('shareSub') ? h('p', null, t('shareSub')) : null),
             h('div', { style: { display: 'flex', gap: 6, alignItems: 'center' } },
               h('button', { type: 'button', className: 'mel-btn mel-btn-subtle mel-share-drawer-toggle', onClick: () => setDrawerOpen(v => !v) }, drawerOpen ? (isZh ? '收起 ▾' : 'Hide ▾') : (isZh ? '⚙ 选项与选卡 ▴' : '⚙ Options ▴')),
-              h('button', { type: 'button', className: 'mel-btn mel-btn-subtle', onClick: onClose, title: t('back'), 'aria-label': t('back') }, '✕'))),
+              h('button', { type: 'button', className: 'mel-btn mel-btn-subtle mel-share-close', onClick: onClose, title: t('back'), 'aria-label': t('back') }, '✕'))),
           h('div', { className: 'mel-share-side-scroll' },
             seg([['light', t('shareLight')], ['dark', t('shareDark')]], theme, setTheme),
             currentDomainCards.length > 1 ? h('div', { className: 'mel-share-picker' },

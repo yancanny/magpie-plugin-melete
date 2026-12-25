@@ -1,5 +1,9 @@
 # 更新日志
 
+## 0.9.17 — 2026.12.25
+
+- 修复分享面板右上角关闭按钮（`✕`）点不开的问题：为右侧栏补上 Electron 顶部标题栏安全边距（`--dsh-frame-top-clearance`）与 `-webkit-app-region: no-drag`，放大并加深关闭按钮可点击区域；`Escape` 关闭时同步阻止事件冒泡。
+
 ## 0.9.16 — 2026.12.25
 
 - 对齐 DSH 后端能力：`lib/free-review.mjs` 补上 `normalizeExtraStats`，`lib/review.mjs` 同步自由复盘 15 张上限防填表规则与 `extraStats` 延伸统计生成提示。

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.17 — 2026.12.25
+
+### 中文
+
+- 修复分享面板右上角关闭按钮（`✕`）点不开的问题：为右侧栏补上 Electron 顶部标题栏安全边距（`--dsh-frame-top-clearance`）与 `-webkit-app-region: no-drag`，放大并加深关闭按钮可点击区域；`Escape` 关闭时同步阻止事件冒泡。
+
+### English
+
+- Fixed an issue where the top-right close button (`✕`) in the Share panel could not be clicked on desktop: added top frame clearance (`--dsh-frame-top-clearance`) and `-webkit-app-region: no-drag` to the right sidebar and tab bar, enlarged and darkened the close button target, and stopped Escape event propagation.
+
 ## 0.9.16 — 2026.12.25
 
 ### 中文
