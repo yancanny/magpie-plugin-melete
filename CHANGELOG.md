@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.9.14 — 2026.12.25
+
+### 中文
+
+- 「01 记忆空间」新增本机统计条（`年度最长战线`、`你的 AI 劳模`、`最密月份`），鼠标悬停可查看统计口径。
+- 「你的新世界」卡片新增来源标签（`本期经历` / `场景示例`）与可点击的「查看详情 →」侧滑抽屉，完整展示介绍、场景示例、使用方法、提示词、作用、适用范围与参考来源。
+- 分享长图升级：封面新增「AI 协作复盘」胶囊与可选 1 行「AI 估算」摘要条；记忆空间页新增节律小标签；自画像页回退档案卡上限收紧为 4 张并优化双列展签框；新世界页升级双语形态标签。
+
+### English
+
+- Added a local stats strip to 01 Memory Space (longest thread, top tool, peak month) with hover tooltips explaining methodology.
+- Added source badges (This review / Example) and a clickable "Details →" slide-over drawer to Your New World cards showing overview, scenario, usage, prompt, effect, compatibility, and source.
+- Upgraded share images: added an "AI Debrief" badge and optional 1-line "AI Estimate" strip on the cover, rhythm pills on Memory Space, a 4-card cap for fallback Self-Portrait dossier cards with a crisp 2-column placard grid, and bilingual kind labels on Your New World.
+
 ## 0.9.13 — 2026.12.25
 
 ### 中文

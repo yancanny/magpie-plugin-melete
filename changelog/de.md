@@ -1,5 +1,11 @@
 # Änderungsprotokoll
 
+## 0.9.14 — 2026.12.25
+
+- Lokale Statistikleiste in 01 Erinnerungsraum mit Hover-Erläuterung ergänzt.
+- Herkunfts-Badges und ein seitliches Detailpanel („Details →“) für Karten in „Deine Neue Welt“ hinzugefügt.
+- Teilen-Bilder verbessert: KI-Badge und optionale Schätzungszeile auf dem Cover, Rhythmus-Tags im Erinnerungsraum sowie 4-Karten-Limit beim Selbstporträt.
+
 ## 0.9.13 — 2026.12.25
 
 - Standardreihenfolge beim Teilen an die Plugin-Kapitel angepasst (KI-Brief → Selbstporträt → Freier Rückblick → Neue Welt).

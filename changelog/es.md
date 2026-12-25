@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 0.9.14 — 2026.12.25
+
+- Añadida una barra de estadísticas locales en 01 Espacio de memoria con información al pasar el cursor.
+- Añadidas etiquetas de origen y un panel deslizable «Details →» en las tarjetas de Tu Nuevo Mundo.
+- Mejoradas las imágenes compartidas con insignia de revisión de IA, franja opcional de estimación en portada, etiquetas de ritmo en memoria y límite de 4 tarjetas en autorretrato.
+
 ## 0.9.13 — 2026.12.25
 
 - Orden predeterminado del mazo alineado con los capítulos del complemento (Carta de la IA → Autorretrato → Revisión libre → Tu Nuevo Mundo).

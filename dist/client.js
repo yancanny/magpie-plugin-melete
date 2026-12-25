@@ -6072,6 +6072,33 @@ body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
 
 /* Step 01: Memory Space — calm drawer archive */
 .mel-mem { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+/* === 01 记忆空间本机统计条 / 封面 AI 估算 / 节律签 / 新世界详情抽屉（零月牙） === */
+.mel-mem-local-stats { margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--cv-line); display: flex; flex-wrap: wrap; gap: 8px; }
+.mel-mem-lstat { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--cv-line); background: color-mix(in srgb, var(--cv-2) 70%, transparent); font-size: 11.5px; color: var(--cv-ink2); cursor: help; }
+.mel-mem-lstat b { color: var(--cv-muted); font-weight: 500; font-size: 10.5px; }
+.mel-mem-lstat strong { color: var(--cv-ink); font-weight: 600; }
+.pc-ai-pill { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; background: color-mix(in srgb, var(--ac) 14%, transparent); color: var(--ac); margin-left: 8px; vertical-align: middle; }
+.pc-est-strip { margin-top: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb, var(--ac) 6%, transparent); display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--t2); }
+.pc-est-strip strong { color: var(--t1); font-weight: 600; }
+.pc-est-tag { flex: none; font-size: 10px; font-weight: 600; padding: 1.5px 7px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ac) 32%, var(--line)); color: var(--ac); }
+.pc-rhythm-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.pc-rhythm-pill { font-size: 10.5px; padding: 2.5px 9px; border-radius: 999px; background: color-mix(in srgb, var(--ac) 11%, transparent); color: var(--ac); font-weight: 600; }
+.pc-placards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pc-placard { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; background: color-mix(in srgb, var(--paper) 88%, transparent); }
+.pc-placard small { color: #a88540; font-weight: 600; }
+.mel-ultra-origin { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 500; background: color-mix(in srgb, #b88a2e 14%, transparent); color: #946d20; }
+.mel-ultra-origin.is-scene { background: color-mix(in srgb, var(--cv-muted) 14%, transparent); color: var(--cv-muted); }
+.mel-ultra-detail-btn { border: 0; background: transparent; color: var(--cv-accent, #345f8c); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; padding: 2px 4px; margin-left: auto; }
+.mel-ultra-detail-btn:hover { text-decoration: underline; }
+.mel-ultra-drawer-mask { position: fixed; inset: 0; z-index: 120; background: rgba(15, 17, 21, .42); display: flex; justify-content: flex-end; }
+.mel-ultra-drawer { width: min(460px, 100vw); height: 100%; background: var(--cv-surface, #fff); color: var(--cv-ink, #1f1e1b); border-left: 1px solid var(--cv-line, rgba(0,0,0,.1)); display: flex; flex-direction: column; overflow: hidden; }
+.mel-ultra-drawer-head { padding: 20px 22px 14px; border-bottom: 1px solid var(--cv-line, rgba(0,0,0,.1)); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.mel-ultra-drawer-head h3 { margin: 6px 0 0; font-size: 18px; line-height: 1.35; font-weight: 600; }
+.mel-ultra-drawer-close { border: 1px solid var(--cv-line, rgba(0,0,0,.12)); background: transparent; color: var(--cv-muted, #666); width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 16px; line-height: 1; }
+.mel-ultra-drawer-body { padding: 18px 22px 30px; overflow: auto; display: flex; flex-direction: column; gap: 16px; font-size: 13px; line-height: 1.7; color: var(--cv-ink2, #444); }
+.mel-ultra-drawer-sec b { display: block; font-size: 10.5px; font-weight: 600; color: var(--cv-muted, #777); letter-spacing: .05em; margin-bottom: 5px; }
+.mel-ultra-drawer-quote { padding: 11px 13px; border-radius: 10px; background: var(--cv-2, rgba(0,0,0,.04)); color: var(--cv-ink, #1f1e1b); font-size: 12.6px; line-height: 1.65; }
 .mel-mem-hero { padding: 22px 24px; border-radius: 16px; background: var(--cv-surface); border: 1px solid var(--cv-line); }
 .mel-mem-kicker { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .mel-mem-kicker span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--lt-accent); font-weight: 700; }
@@ -12588,7 +12615,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         longestStreak: '最长连续天数',
         tocTitle: '本组复盘目录',
         showSources: '显示已核实来源',
-        kindLabels: { workflow: '工作流', skill: 'Skill', technique: '技巧' },
+        kindLabels: { workflow: 'Workflow 工作流', skill: 'Skill 技能', technique: 'Technique 技巧', template: 'Template 模板', tool: 'Tool 工具' },
       },
       en: {
         filePrefix: 'Melete',
@@ -15434,7 +15461,7 @@ ${markup}
                 h('span', { className: 'pc-range' }, data.coverSubtitleDate || data.range)),
               h('div', { className: `blk pc-cover${hiddenBlocks.has('cover') ? ' off' : ''}` },
                 eye('cover'),
-                h('div', { className: 'pc-kicker' }, volNumeral(idx) + ' · ' + D.pages.overview.title),
+                h('div', { className: 'pc-kicker' }, volNumeral(idx) + ' · ' + D.pages.overview.title, h('span', { className: 'pc-ai-pill' }, isZh ? 'AI 协作复盘' : 'AI Debrief')),
                 editable('headline', data.headline, '…', 'headline'),
                 data.coverSubtitleDate ? h('p', { className: 'pc-cover-date' }, data.coverSubtitleDate) : null,
                 data.coverEpigraph ? h('p', { className: 'pc-cover-epigraph' }, data.coverEpigraph) : null,
@@ -15443,7 +15470,14 @@ ${markup}
               statCards.length ? h('section', { className: `blk${hiddenBlocks.has('nums') ? ' off' : ''}` },
                 eye('nums'),
                 h('div', { className: 'pc-nums-4' },
-                  ...statCards.map(([n, label], i) => h('div', { key: i, className: 'pc-num' }, h('b', null, nf.format(Number(n) || 0)), h('span', null, label))))) : null,
+                  ...statCards.map(([n, label], i) => h('div', { key: i, className: 'pc-num' }, h('b', null, nf.format(Number(n) || 0)), h('span', null, label)))),
+                (() => {
+                  const est = (review?.freeReview?.extraStats || []).find(x => x && x.source === 'ai-estimate' && (x.metric || x.summary))
+                  if (!est) return null
+                  return h('div', { className: 'pc-est-strip' },
+                    h('span', null, h('strong', null, est.title), est.metric ? ' · ' + est.metric : ''),
+                    h('span', { className: 'pc-est-tag' }, isZh ? 'AI 估算' : 'AI Estimate'))
+                })()) : null,
               data.monthlyPulse ? h('section', { className: `blk pc-pulse-box${hiddenBlocks.has('pulse') ? ' off' : ''}` },
                 eye('pulse'),
                 h('div', { className: 'pc-pulse-head' },
@@ -15550,7 +15584,17 @@ ${markup}
           content = [
             renderInnerHead(id, idx, mui.kicker.replace(/^\d+\s*·\s*/, ''), memData.headline || mui.srcCurated),
             h('div', { key: 'body', className: 'pc-body' },
-              memData.lead ? h('p', { className: 'pc-summary', style: { marginBottom: 16 } }, memData.lead) : null,
+              memData.lead ? h('p', { className: 'pc-summary', style: { marginBottom: 12 } }, memData.lead) : null,
+              (() => {
+                const pills = []
+                if (data.anchorTime) pills.push((isZh ? '峰值 ' : 'Peak ') + data.anchorTime)
+                const mp = data.monthlyPulse?.counts
+                if (Array.isArray(mp) && mp.some(v => v > 0)) {
+                  let bi = 0; for (let i = 1; i < mp.length; i++) if (mp[i] > mp[bi]) bi = i
+                  pills.push(isZh ? ('最密 ' + (bi + 1) + ' 月') : ('Busiest M' + (bi + 1)))
+                }
+                return pills.length ? h('div', { className: 'pc-rhythm-pills' }, ...pills.map((tx, pi) => h('span', { key: pi, className: 'pc-rhythm-pill' }, tx))) : null
+              })(),
               ...mThreads.map(th => h('div', { key: th.id, className: 'pc-mem-box' },
                 h('h3', null, th.title),
                 th.summary ? h('p', null, th.summary) : null,
@@ -15586,7 +15630,7 @@ ${markup}
                 ...sharePlacards.map((pl, pi) => h('div', { key: pl.key || pi, className: 'pc-placard' },
                   h('small', null, pui.slots[pl.slot] || pl.slot),
                   h('b', null, pl.title),
-                  h('p', null, pl.blurb)))) : renderDomainCards(data.iCards, 'I'),
+                  h('p', null, pl.blurb)))) : renderDomainCards((data.iCards || []).slice(0, 4), 'I'),
               data.iQuestion ? h('section', { className: `blk pc-q pc-q-compact${hiddenBlocks.has('q:I') ? ' off' : ''}` },
                 eye('q:I'), h('div', null, data.iQuestion)) : null,
               h('div', { className: 'pc-health-note' }, D.selfPrivateHint + ' ' + D.healthDisclaimer)),
@@ -17171,7 +17215,19 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
                 h('path', { d: ridgeLine, fill: 'none', stroke: 'var(--lt-accent)', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', vectorEffect: 'non-scaling-stroke' })),
               peakIdx >= 0 ? h('i', { 'aria-hidden': true, style: { position: 'absolute', width: 6, height: 6, borderRadius: '50%', background: 'var(--lt-accent)', left: (ridgePts[peakIdx][0] / 240 * 100) + '%', top: (ridgePts[peakIdx][1] / 44 * 100) + '%', transform: 'translate(-50%, -50%)' } }) : null),
             h('div', { className: 'mel-mem-ridge-months' },
-              ...monthly.map((_, mi) => h('span', { key: mi }, String(mi + 1))))) : null),
+              ...monthly.map((_, mi) => h('span', { key: mi }, String(mi + 1))))) : null,
+          (() => {
+            const isZhMem = String(lang || '').toLowerCase().startsWith('zh')
+            const items = []
+            if (threads.length) items.push({ k: isZhMem ? '年度最长战线' : 'Longest thread', v: threads.length + (isZhMem ? ' 条主线' : ' threads'), def: isZhMem ? '本机统计：本期归纳出的长期主线数量' : 'Local stat: curated main threads' })
+            const topCap = Array.isArray(review?.tooling?.byCapability) ? review.tooling.byCapability[0] : null
+            if (topCap && (topCap.cap || topCap.name)) items.push({ k: isZhMem ? '你的 AI 劳模' : 'Top tool', v: String(topCap.cap || topCap.name) + (topCap.calls ? ' ×' + topCap.calls : ''), def: isZhMem ? '本机统计：本期调用次数最多的工具类别' : 'Local stat: most invoked capability' })
+            const peakM = peakIdx >= 0 ? (peakIdx + 1) : 0
+            if (peakM) items.push({ k: isZhMem ? '最密月份' : 'Peak month', v: isZhMem ? peakM + ' 月' : 'M' + peakM, def: isZhMem ? '本机统计：按活跃记录分布统计' : 'Local stat: month with highest activity' })
+            return items.length ? h('div', { className: 'mel-mem-local-stats' },
+              ...items.map((it, ii) => h('span', { key: ii, className: 'mel-mem-lstat', title: it.def },
+                h('b', null, it.k), h('strong', null, it.v)))) : null
+          })()),
         threads.length ? h('div', null,
           h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.threads)),
           ...threads.map(th => h('article', { key: th.id, className: 'mel-mem-thread' },
@@ -18738,6 +18794,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       function UltraMethodCard({ t, lang, method, scope, fromTitle, onExplore, saved = false, onToggleSaved }) {
         const [open, setOpen] = useState(false)
         const [copied, setCopied] = useState(false)
+        const [drawerOpen, setDrawerOpen] = useState(false)
         const timer = useRef(0)
         const copyBtn = useRef(null)
         useEffect(() => () => clearTimeout(timer.current), [])
@@ -18756,6 +18813,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           fromTitle ? h('p', { className: 'mel-ultra-from' }, t('ultraFromMirror', { title: fromTitle })) : null,
           h('header', { className: 'mel-ultra-method-head' },
             h('span', { className: `mel-ultra-kind is-${method.kind}` }, t(ULTRA_KIND_KEY[method.kind])),
+            h('span', { className: 'mel-ultra-origin' + (fromTitle ? '' : ' is-scene') }, lang.startsWith('zh') ? (fromTitle ? '本期经历' : '场景示例') : (fromTitle ? 'This review' : 'Example')),
             h('h3', { className: 'mel-ultra-method-title' }, tx.title),
             onToggleSaved ? h('button', {
               type: 'button', className: 'mel-ultra-save' + (saved ? ' is-saved' : ''),
@@ -18809,8 +18867,26 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                 target: '_blank',
                 rel: 'noopener noreferrer',
               }, t('ultraVisitLink'))),
-            h('button', { type: 'button', className: 'mel-ultra-filter', onClick: () => onExplore(tx.title) },
-              lang.startsWith('zh') ? '找类似方法' : 'Find related methods')))
+            h('div', { style: { display: 'flex', alignItems: 'center', gap: 10 } },
+              h('button', { type: 'button', className: 'mel-ultra-filter', onClick: () => onExplore(tx.title) },
+                lang.startsWith('zh') ? '找类似方法' : 'Find related methods'),
+              h('button', { type: 'button', className: 'mel-ultra-detail-btn', onClick: () => setDrawerOpen(true) },
+                lang.startsWith('zh') ? '查看详情 →' : 'Details →'))),
+          drawerOpen ? h('div', { className: 'mel-ultra-drawer-mask', onClick: e => { if (e.target === e.currentTarget) setDrawerOpen(false) } },
+            h('div', { className: 'mel-ultra-drawer', role: 'dialog', 'aria-modal': true },
+              h('div', { className: 'mel-ultra-drawer-head' },
+                h('div', null,
+                  h('span', { className: `mel-ultra-kind is-${method.kind}` }, t(ULTRA_KIND_KEY[method.kind])),
+                  h('h3', null, tx.title)),
+                h('button', { type: 'button', className: 'mel-ultra-drawer-close', 'aria-label': lang.startsWith('zh') ? '关闭' : 'Close', onClick: () => setDrawerOpen(false) }, '×')),
+              h('div', { className: 'mel-ultra-drawer-body' },
+                h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '介绍' : 'Overview'), h('div', null, tx.what)),
+                tx.when ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '场景示例' : 'Scenario'), h('div', null, tx.when)) : null,
+                tx.try ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '使用方法' : 'How to use'), h('div', null, tx.try)) : null,
+                tx.prompt ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '可直接发送的话' : 'Prompt'), h('div', { className: 'mel-ultra-drawer-quote' }, tx.prompt)) : null,
+                tx.check ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '作用' : 'Effect'), h('div', null, tx.check)) : null,
+                method.source?.compatibility ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '适用范围' : 'Compatibility'), h('div', null, method.source.compatibility)) : null,
+                h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '参考来源' : 'Source'), h('div', null, method.source.name))))) : null)
       }
 
       function UltraView({ t, lang, lastReview, reviews = [], latestReviewId = '', focusReviewId = '', savedMethods = [], onToggleSaved }) {

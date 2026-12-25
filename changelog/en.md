@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.14 — 2026.12.25
+
+- Added a local stats strip to 01 Memory Space (longest thread, top tool, peak month) with hover tooltips explaining methodology.
+- Added source badges (This review / Example) and a clickable "Details →" slide-over drawer to Your New World cards showing overview, scenario, usage, prompt, effect, compatibility, and source.
+- Upgraded share images: added an "AI Debrief" badge and optional 1-line "AI Estimate" strip on the cover, rhythm pills on Memory Space, a 4-card cap for fallback Self-Portrait dossier cards with a crisp 2-column placard grid, and bilingual kind labels on Your New World.
+
 ## 0.9.13 — 2026.12.25
 
 - Aligned the default share deck order with plugin chapters: Overview → Memory Space → Your Usage → AI Performance → Society → AI Letter → Self-Portrait → Free Review → Your New World.

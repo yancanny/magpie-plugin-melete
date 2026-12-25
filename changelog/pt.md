@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.9.14 — 2026.12.25
+
+- Adicionada barra de estatísticas locais em 01 Espaço de memória com dicas ao passar o mouse.
+- Adicionados selos de origem e painel lateral «Details →» nos cartões de Seu Novo Mundo.
+- Imagens compartilhadas aprimoradas com selo AI Debrief, faixa opcional de estimativa na capa, selos de ritmo na memória e limite de 4 cartões no autorretrato.
+
 ## 0.9.13 — 2026.12.25
 
 - Ordem padrão do compartilhamento alinhada aos capítulos do plugin (Carta da IA → Autorretrato → Revisão livre → Seu Novo Mundo).

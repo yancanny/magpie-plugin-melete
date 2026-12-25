@@ -1,5 +1,11 @@
 # Notes de version
 
+## 0.9.14 — 2026.12.25
+
+- Ajout d’une barre de statistiques locales dans 01 Espace mémoire avec infobulles au survol.
+- Ajout des badges d’origine et d’un tiroir latéral « Details → » sur les cartes de Votre Nouveau Monde.
+- Amélioration des images partagées : badge d’analyse IA, bandeau d’estimation optionnel en couverture, pastilles de rythme en mémoire et limite de 4 cartes pour l’autoportrait.
+
 ## 0.9.13 — 2026.12.25
 
 - Ordre par défaut du partage aligné sur les chapitres (Lettre de l’IA → Autoportrait → Bilan libre → Votre Nouveau Monde).
