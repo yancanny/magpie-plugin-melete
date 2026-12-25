@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.16 — 2026.12.25
+
+### 中文
+
+- 对齐 DSH 后端能力：`lib/free-review.mjs` 补上 `normalizeExtraStats`，`lib/review.mjs` 同步自由复盘 15 张上限防填表规则与 `extraStats` 延伸统计生成提示。
+
+### English
+
+- Aligned backend parity with DSH: added `normalizeExtraStats` to `lib/free-review.mjs`, and updated `lib/review.mjs` with the 15-card Free Review ceiling guardrail and `extraStats` prompt guidance.
+
 ## 0.9.15 — 2026.12.25
 
 ### 中文

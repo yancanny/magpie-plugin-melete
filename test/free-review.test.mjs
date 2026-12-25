@@ -174,9 +174,10 @@ test('regression: polish isolates self_letter/I domain, marks freeReviewSource=p
     methodIdeas: [{ name: '方法建议', why: '保留原文且不变外链', try: '先试一次', url: 'https://example.com/magpie-method' }],
   };
   const built = buildPolishPrompt({ review, language: 'zh', enabled: false, freeReview: true });
-  assert.match(built.prompt, /6–9 张/);
+  assert.match(built.prompt, /最多 15 张/);
+  assert.match(built.prompt, /extraStats/);
   const flagship = buildPolishPrompt({ review, enabled: false, freeReviewMode: 'flagship' });
-  assert.match(flagship.prompt, /8–12 张/);
+  assert.match(flagship.prompt, /最多 15 张/);
   for (const [result, expected] of [[built, 12], [flagship, 16]]) {
     const menu = result.prompt.match(/优先从 (stamp.+?customDiagram) 中挑/)[1].split('/');
     assert.equal(new Set(menu).size, expected);

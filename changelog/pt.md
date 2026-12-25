@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 0.9.16 — 2026.12.25
+
+- Aligned backend parity with DSH: added `normalizeExtraStats` to `lib/free-review.mjs`, and updated `lib/review.mjs` with the 15-card Free Review ceiling guardrail and `extraStats` prompt guidance.
+
 ## 0.9.15 — 2026.12.25
 
 - O cartão 06 (Carta da IA) agora exibe o texto completo, P.S. com cursor vertical, cabeçalho de presentes, ponteiro arredondado e cartões numerados.

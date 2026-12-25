@@ -1,5 +1,9 @@
 # Список изменений
 
+## 0.9.16 — 2026.12.25
+
+- Aligned backend parity with DSH: added `normalizeExtraStats` to `lib/free-review.mjs`, and updated `lib/review.mjs` with the 15-card Free Review ceiling guardrail and `extraStats` prompt guidance.
+
 ## 0.9.15 — 2026.12.25
 
 - Карточка 06 (Письмо ИИ) теперь показывает полный текст, P.S. с вертикальным курсором, заголовок подарков, указатель и нумерованные карточки подарков.

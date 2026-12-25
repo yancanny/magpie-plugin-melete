@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.16 — 2026.12.25
+
+- Aligned backend parity with DSH: added `normalizeExtraStats` to `lib/free-review.mjs`, and updated `lib/review.mjs` with the 15-card Free Review ceiling guardrail and `extraStats` prompt guidance.
+
 ## 0.9.15 — 2026.12.25
 
 - Share card 06 (AI Letter) now renders the full letter body, P.S. with the breathing vertical caret, the "Gifts from AI with this letter" heading, rounded pointer icon, and numbered gift cards.
