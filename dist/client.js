@@ -765,7 +765,7 @@ window.__ModuleLoader__.load({
   sharePostcardBtn: '私の振り返りをシェア',
   exportReviewBtn: 'この振り返りを書き出す (HTML)',
   shareTitle: 'この期間を共有',
-  shareSub: 'すでに準備完了、ワンクリックで保存できます',
+  shareSub: '',
   shareCopyImg: '⧉ 画像をコピー',
   shareSaveImg: '↓ 縦長画像を保存',
   shareCopyText: '✎ 投稿文をコピー',
@@ -1015,7 +1015,7 @@ window.__ModuleLoader__.load({
   sharePostcardBtn: 'Compartir mi balance',
   exportReviewBtn: 'Exportar balance (HTML)',
   shareTitle: 'Compartir este período',
-  shareSub: 'Listo por defecto, guarda con un clic',
+  shareSub: '',
   shareCopyImg: '⧉ Copiar imagen',
   shareSaveImg: '↓ Guardar imagen larga',
   shareCopyText: '✎ Copiar texto',
@@ -1265,7 +1265,7 @@ window.__ModuleLoader__.load({
   sharePostcardBtn: 'Partager mon bilan',
   exportReviewBtn: 'Exporter le bilan (HTML)',
   shareTitle: 'Partager cette période',
-  shareSub: 'Prêt par défaut, enregistrez en un clic',
+  shareSub: '',
   shareCopyImg: '⧉ Copier l’image',
   shareSaveImg: '↓ Enregistrer l’image longue',
   shareCopyText: '✎ Copier le texte',
@@ -1515,7 +1515,7 @@ window.__ModuleLoader__.load({
   sharePostcardBtn: 'Meinen Rückblick teilen',
   exportReviewBtn: 'Rückblick exportieren (HTML)',
   shareTitle: 'Diesen Zeitraum teilen',
-  shareSub: 'Standardmäßig fertig, mit einem Klick speichern',
+  shareSub: '',
   shareCopyImg: '⧉ Bild kopieren',
   shareSaveImg: '↓ Langbild speichern',
   shareCopyText: '✎ Text kopieren',
@@ -1765,7 +1765,7 @@ window.__ModuleLoader__.load({
   sharePostcardBtn: 'Поделиться моим разбором',
   exportReviewBtn: 'Экспортировать обзор (HTML)',
   shareTitle: 'Поделиться этим периодом',
-  shareSub: 'Всё готово, сохранение в один клик',
+  shareSub: '',
   shareCopyImg: '⧉ Скопировать изображение',
   shareSaveImg: '↓ Сохранить длинное изображение',
   shareCopyText: '✎ Скопировать текст',
@@ -2015,7 +2015,7 @@ window.__ModuleLoader__.load({
   sharePostcardBtn: 'Compartilhar minha reflexão',
   exportReviewBtn: 'Exportar reflexão (HTML)',
   shareTitle: 'Compartilhar este período',
-  shareSub: 'Pronto por padrão, salve com um clique',
+  shareSub: '',
   shareCopyImg: '⧉ Copiar imagem',
   shareSaveImg: '↓ Salvar imagem longa',
   shareCopyText: '✎ Copiar texto',
@@ -2317,7 +2317,7 @@ window.__ModuleLoader__.load({
   "sharePostcardBtn": "복기 공유하기",
   "exportReviewBtn": "이 복기 내보내기 (HTML)",
   "shareTitle": "이 시간 공유하기",
-  "shareSub": "기본 레이아웃이 준비되어 있어 한 번 클릭하면 저장됩니다",
+  "shareSub": "",
   "shareCopyImg": "⧉ 이미지 복사",
   "shareSaveImg": "↓ 긴 이미지 저장",
   "shareCopyText": "✎ 문구 복사",
@@ -2588,315 +2588,378 @@ window.__ModuleLoader__.load({
     // 深色里降低饱和度、去掉发光和大面积纯色，避免刺眼。
     // 明信片样式只有这一份：页面预览、长图、HTML 导出共用
     const POSTCARD_CSS = `
-.mel-postcard { width:1080px; position:relative; overflow:hidden; box-sizing:border-box; border-radius:32px; color:var(--ink); background:var(--paper); font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans','Segoe UI','Microsoft YaHei',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
-.mel-postcard *, .mel-postcard *::before, .mel-postcard *::after { box-sizing:border-box; }
-.mel-postcard[data-style="greek"] { --ac:#2f5f8f; --ac2:#b0683e; --gold:#b8913f; --serif:'Iowan Old Style','Palatino','Georgia','Songti SC','Noto Serif CJK SC',serif; }
-.mel-postcard[data-style="chinese"] { --ac:#b4392a; --ac2:#2d6f7e; --gold:#a8843c; --serif:'Songti SC','STSong','Noto Serif CJK SC','Kaiti SC',serif; }
-.mel-postcard[data-theme="light"] { --ink:#1f1d1a; --sub:#5f5a52; --faint:#968f83; --line:rgba(70,50,20,.16); --card:rgba(255,255,255,.55); --dA:#2f7a74; }
-.mel-postcard[data-theme="light"][data-style="greek"] { --paper:#f6f1e6; --sky1:#d4e3ef; --sky2:#ebeff0; --sky3:#f6f1e6; }
-.mel-postcard[data-theme="light"][data-style="chinese"] { --paper:#f5ecdb; --sky1:#eadcc2; --sky2:#f1e6d1; --sky3:#f5ecdb; }
-.mel-postcard[data-theme="dark"] { --ink:#f4efe6; --sub:#d2cabd; --faint:#aaa294; --line:rgba(255,255,255,.16); --card:rgba(255,255,255,.06); --dA:#94d0c7; }
-.mel-postcard[data-theme="dark"][data-style="greek"] { --ac:#9dc0e6; --ac2:#e0a27c; --gold:#e3c27a; --paper:#10141d; --sky1:#060a14; --sky2:#0d1424; --sky3:#10141d; }
-.mel-postcard[data-theme="dark"][data-style="chinese"] { --ac:#e8a294; --ac2:#93c7cf; --gold:#e0bf7c; --paper:#14110e; --sky1:#090807; --sky2:#13100d; --sky3:#14110e; }
+.mel-postcard {
+  width: 430px; max-width: 100%; min-height: 760px; position: relative; overflow: hidden;
+  box-sizing: border-box; border-radius: 22px; display: flex; flex-direction: column; justify-content: space-between;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--line);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  --serif: 'Songti SC', 'STSong', 'Iowan Old Style', 'Palatino', Georgia, 'Noto Serif CJK SC', serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.mel-postcard *, .mel-postcard *::before, .mel-postcard *::after { box-sizing: border-box; }
+.mel-postcard[data-theme="light"] {
+  --paper: #fcfaf5; --soft: #f2ede3; --card: #ffffff; --tint: #f5f3ee;
+  --ink: #22201c; --ink-2: #524d45; --sub: #524d45; --muted: #8a8377; --faint: #8a8377;
+  --line: rgba(34,32,28,.09); --ac: #3c658f; --ac-soft: rgba(60,101,143,.10);
+  --warm: #a86443; --warm-soft: rgba(168,100,67,.10); --sage: #3d7564; --sage-soft: rgba(61,117,100,.10);
+  --gold: #a88540; --gold-soft: rgba(168,133,64,.12); --dA: #3d7564;
+  --wm: rgba(60,101,143,.055); --stamp: rgba(168,100,67,.40); --hl-bg: rgba(230,166,63,.20); --hl-badge: #a86c14;
+}
+.mel-postcard[data-theme="dark"] {
+  --paper: #161a20; --soft: #1c2129; --card: #212630; --tint: #232833;
+  --ink: #ece8e0; --ink-2: #c2bdb4; --sub: #c2bdb4; --muted: #88909c; --faint: #88909c;
+  --line: rgba(255,255,255,.088); --ac: #82a9d2; --ac-soft: rgba(130,169,210,.16);
+  --warm: #d4906e; --warm-soft: rgba(212,144,110,.15); --sage: #73b29f; --sage-soft: rgba(115,178,159,.15);
+  --gold: #dfc07d; --gold-soft: rgba(223,192,125,.14); --dA: #73b29f;
+  --wm: rgba(130,169,210,.065); --stamp: rgba(212,144,110,.44); --hl-bg: rgba(242,190,99,.20); --hl-badge: #f0bf68;
+}
+.mel-postcard[data-style="chinese"][data-theme="light"] { --ac: #9b3f33; --ac-soft: rgba(155,63,51,.10); --wm: rgba(155,63,51,.055); }
+.mel-postcard[data-style="chinese"][data-theme="dark"] { --ac: #dfa093; --ac-soft: rgba(223,160,147,.16); --wm: rgba(223,160,147,.065); }
+.mel-postcard[data-style="babylonian"][data-theme="light"] { --ac: #314f90; --ac-soft: rgba(49,79,144,.10); }
+.mel-postcard[data-style="babylonian"][data-theme="dark"] { --ac: #9fb7eb; --ac-soft: rgba(159,183,235,.16); }
+.mel-postcard[data-style="indian"][data-theme="light"] { --ac: #a25224; --ac-soft: rgba(162,82,36,.10); }
+.mel-postcard[data-style="indian"][data-theme="dark"] { --ac: #e5a982; --ac-soft: rgba(229,169,130,.16); }
+.mel-postcard[data-style="egyptian"][data-theme="light"] { --ac: #825b19; --ac-soft: rgba(130,91,25,.10); }
+.mel-postcard[data-style="egyptian"][data-theme="dark"] { --ac: #e2be74; --ac-soft: rgba(226,190,116,.16); }
+.mel-postcard[data-style="roman"][data-theme="light"] { --ac: #822b3d; --ac-soft: rgba(130,43,61,.10); }
+.mel-postcard[data-style="roman"][data-theme="dark"] { --ac: #df98a6; --ac-soft: rgba(223,152,166,.16); }
+.mel-postcard[data-style="maya"][data-theme="light"] { --ac: #266f56; --ac-soft: rgba(38,111,86,.10); }
+.mel-postcard[data-style="maya"][data-theme="dark"] { --ac: #72c4a6; --ac-soft: rgba(114,196,166,.16); }
+.mel-postcard[data-style="inca"][data-theme="light"] { --ac: #923530; --ac-soft: rgba(146,53,48,.10); }
+.mel-postcard[data-style="inca"][data-theme="dark"] { --ac: #e3938d; --ac-soft: rgba(227,147,141,.16); }
 
-.mel-postcard[data-style="babylonian"] { --ac:#2b4a94; --ac2:#b8862b; --gold:#c09434; --serif:'Iowan Old Style','Palatino','Georgia','Songti SC','Noto Serif CJK SC',serif; }
-.mel-postcard[data-theme="light"][data-style="babylonian"] { --paper:#f4ecda; --sky1:#dcc9a2; --sky2:#ece0c6; --sky3:#f4ecda; }
-.mel-postcard[data-theme="dark"][data-style="babylonian"] { --ac:#a8bff0; --ac2:#e6c27a; --gold:#ebcd86; --paper:#0c0f1d; --sky1:#060814; --sky2:#0c1122; --sky3:#0c0f1d; }
-.mel-postcard[data-style="indian"] { --ac:#b0501a; --ac2:#2c7a63; --gold:#c2902e; --serif:'Iowan Old Style','Palatino','Georgia','Kohinoor Devanagari','Songti SC',serif; }
-.mel-postcard[data-theme="light"][data-style="indian"] { --paper:#f6ece1; --sky1:#efcdb6; --sky2:#f3e2d3; --sky3:#f6ece1; }
-.mel-postcard[data-theme="dark"][data-style="indian"] { --ac:#f3ad7e; --ac2:#86d1ba; --gold:#efc477; --paper:#140d14; --sky1:#0b0610; --sky2:#180e1a; --sky3:#140d14; }
-.mel-postcard[data-style="egyptian"] { --ac:#8a5d0e; --ac2:#1f7f79; --gold:#b38a2e; --serif:'Iowan Old Style','Palatino','Georgia','Songti SC','Noto Serif CJK SC',serif; }
-.mel-postcard[data-theme="light"][data-style="egyptian"] { --paper:#f6eedb; --sky1:#e9d29c; --sky2:#f1e4c2; --sky3:#f6eedb; }
-.mel-postcard[data-theme="dark"][data-style="egyptian"] { --ac:#ecc56f; --ac2:#7bd3ca; --gold:#ecc56f; --paper:#100d08; --sky1:#090704; --sky2:#15110a; --sky3:#100d08; }
-.mel-postcard[data-style="roman"] { --ac:#8b2135; --ac2:#8a6a2a; --gold:#b08d3c; --serif:'Baskerville','Iowan Old Style','Palatino','Georgia','Songti SC',serif; }
-.mel-postcard[data-theme="light"][data-style="roman"] { --paper:#f6efe9; --sky1:#e6c9ba; --sky2:#f0e2d8; --sky3:#f6efe9; }
-.mel-postcard[data-theme="dark"][data-style="roman"] { --ac:#ee98a6; --ac2:#dcc084; --gold:#e3c27a; --paper:#130c0e; --sky1:#0b0608; --sky2:#170d10; --sky3:#130c0e; }
-.mel-postcard[data-style="maya"] { --ac:#1b7a5a; --ac2:#c68a2c; --gold:#c68a2c; --serif:'Iowan Old Style','Palatino','Georgia','Songti SC',serif; }
-.mel-postcard[data-theme="light"][data-style="maya"] { --paper:#f5f0e6; --sky1:#cde4d8; --sky2:#e5efe8; --sky3:#f5f0e6; }
-.mel-postcard[data-theme="dark"][data-style="maya"] { --ac:#62cba3; --ac2:#e5b35c; --gold:#e5b35c; --paper:#0b1410; --sky1:#060d0a; --sky2:#0b1410; --sky3:#0f1a15; }
-.mel-postcard[data-style="inca"] { --ac:#9c2e28; --ac2:#c89628; --gold:#d9a532; --serif:'Baskerville','Iowan Old Style','Palatino','Georgia','Songti SC',serif; }
-.mel-postcard[data-theme="light"][data-style="inca"] { --paper:#f7efe6; --sky1:#e8cbbe; --sky2:#f3e3db; --sky3:#f7efe6; }
-.mel-postcard[data-theme="dark"][data-style="inca"] { --ac:#f2857e; --ac2:#ecc468; --gold:#ecc468; --paper:#140c0b; --sky1:#0d0605; --sky2:#140c0b; --sky3:#1c100e; }
+.mel-postcard.is-soft { background: var(--soft); }
+.mel-postcard.is-center { background: color-mix(in srgb, var(--soft) 86%, var(--ac)); border-color: color-mix(in srgb, var(--ac) 24%, var(--line)); }
+.mel-postcard.pc-hidden-sheet { display: none !important; }
+.mel-postcard.is-dragging { opacity: .45; transform: scale(.97); }
+.mel-postcard.is-over { outline: 2px dashed var(--ac); outline-offset: 4px; }
 
-.mel-postcard[data-style="babylonian"] .pc-mark { background:var(--ac); color:var(--paper); border-radius:10px; font-size:30px; }
-.mel-postcard[data-style="egyptian"] .pc-mark { width:40px; height:64px; border:3px solid var(--ac); color:var(--ac); border-radius:20px; font-size:28px; }
-.mel-postcard[data-style="indian"] .pc-mark { border:5px double var(--ac); color:var(--ac); border-radius:50%; font-size:30px; }
-.mel-postcard[data-style="roman"] .pc-mark { border:3px solid var(--ac); color:var(--ac); border-radius:4px; font-size:32px; }
-.mel-postcard[data-style="maya"] .pc-mark { border:3px solid var(--ac); color:var(--ac); border-radius:14px; font-size:26px; }
-.mel-postcard[data-style="inca"] .pc-mark { border:4px double var(--ac); color:var(--ac); border-radius:8px; font-size:30px; }
-.mel-postcard[data-style="babylonian"] .pc-no, .mel-postcard[data-style="egyptian"] .pc-no { letter-spacing:-2px; font-size:24px; }
+.mel-postcard .pc-wm { position: absolute; right: -36px; top: -30px; width: 150px; height: 150px; color: var(--wm); pointer-events: none; z-index: 0; }
+.mel-postcard .pc-inner { position: relative; z-index: 1; padding: 30px 26px 20px; display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.mel-postcard .pc-eyebrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 10.5px; letter-spacing: .08em; color: var(--muted); margin-bottom: 20px; }
+.mel-postcard .pc-eyebrow b { color: var(--ac); font-weight: 600; white-space: nowrap; }
+.mel-postcard .pc-eyebrow span { font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+.mel-postcard .pc-body { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 16px; min-width: 0; }
+.mel-postcard .pc-body.is-centered { justify-content: center; }
 
-.mel-postcard .pc-hero { position:relative; height:1240px; padding:92px 92px 0; background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 55%,var(--sky3) 100%); overflow:hidden; }
-.mel-postcard .pc-glow { position:absolute; inset:0; pointer-events:none; background:radial-gradient(60% 40% at 82% 16%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%),radial-gradient(70% 50% at 10% 100%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 70%); }
-.mel-postcard .pc-arch { position:absolute; left:0; right:0; bottom:-6px; width:1080px; height:760px; }
-.mel-postcard .pc-arch .g { fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-width:2.2; }
-.mel-postcard .pc-arch .a1 { stroke:var(--ac); opacity:.82; }
-.mel-postcard .pc-arch .a2 { stroke:var(--ac2); opacity:.5; }
-.mel-postcard .pc-arch .thin { stroke-width:1.3; }
-.mel-postcard .pc-arch .deco { display:none; }
-.mel-postcard .pc-orb circle, .mel-postcard .pc-orb path { fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
-.mel-postcard .pc-orb .sun circle, .mel-postcard .pc-orb .sun path { stroke:var(--gold); }
-.mel-postcard .pc-orb .moon circle, .mel-postcard .pc-orb .moon path { stroke:var(--gold); }
-.mel-postcard .pc-orb .halo { opacity:.3; stroke-dasharray:2 6; }
-.mel-postcard[data-theme="light"] .pc-orb .moon, .mel-postcard[data-theme="dark"] .pc-orb .sun { display:none; }
-.mel-postcard .pc-arch .star { fill:var(--gold); opacity:0; }
-.mel-postcard[data-theme="dark"] .pc-arch .star { opacity:.85; }
-.mel-postcard .pc-top { position:relative; display:flex; align-items:center; gap:18px; font-size:26px; color:var(--sub); letter-spacing:.08em; }
-.mel-postcard .pc-mark { width:56px; height:56px; display:flex; align-items:center; justify-content:center; font-family:var(--serif); flex:none; }
-.mel-postcard .pc-mark.pc-mark-muse { width:42px; height:42px; border:0 !important; background:transparent !important; color:var(--ac) !important; transform:none !important; writing-mode:horizontal-tb !important; border-radius:50% !important; }
-.mel-postcard[data-style="greek"] .pc-mark { border:3px solid var(--ac); color:var(--ac); border-radius:50%; font-size:30px; }
-.mel-postcard[data-style="chinese"] .pc-mark { background:var(--ac); color:var(--paper); border-radius:8px; font-size:21px; line-height:1.05; writing-mode:vertical-rl; transform:rotate(-4deg); }
-.mel-postcard .pc-word { font-family:var(--serif); font-size:34px; font-weight:600; color:var(--ink); letter-spacing:.04em; }
-.mel-postcard .pc-range { margin-left:auto; font-variant-numeric:tabular-nums; }
-.mel-postcard .pc-cover { position:relative; margin-top:120px; }
-.mel-postcard .pc-kicker { font-size:26px; letter-spacing:.32em; color:var(--ac); margin-bottom:28px; }
-.mel-postcard .headline { margin:0; font-family:var(--serif); font-weight:600; font-size:88px; line-height:1.22; letter-spacing:.01em; color:var(--ink); text-wrap:balance; outline:none; }
+/* Cover 01 */
+.mel-postcard .pc-cover-kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.mel-postcard .pc-ai-pill { display: inline-flex; align-items: center; padding: 2.5px 9px; border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: .06em; background: var(--ac-soft); color: var(--ac); }
+.mel-postcard .pc-cover-sub-kicker { font-size: 11px; color: var(--muted); }
+.mel-postcard .pc-stamp-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.mel-postcard .pc-stamp { align-self: flex-start; border: 1px solid var(--stamp); color: var(--stamp); border-radius: 5px; padding: 2px 8px; font-size: 9.5px; letter-spacing: .14em; transform: rotate(-3.5deg); font-family: var(--mono); }
+.mel-postcard .pc-sticker { display: inline-flex; align-items: center; padding: 2.5px 9px; border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: .03em; background: var(--warm-soft); color: var(--warm); border: 1px dashed color-mix(in srgb, var(--warm) 36%, transparent); transform: rotate(-1.2deg); }
+.mel-postcard .pc-sticker.sage { background: var(--sage-soft); color: var(--sage); border-color: color-mix(in srgb, var(--sage) 36%, transparent); transform: rotate(1.2deg); }
+.mel-postcard .pc-title-xl { font-family: var(--serif); font-size: 31px; line-height: 1.26; margin: 2px 0; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; outline: none; }
+.mel-postcard .pc-cover-epigraph { margin: -8px 0 0; font-family: var(--serif); font-size: 13px; color: var(--muted); line-height: 1.5; }
+.mel-postcard .pc-sub { margin: 0; font-size: 13.6px; line-height: 1.82; color: var(--ink-2); overflow-wrap: anywhere; outline: none; }
+.mel-postcard .pc-kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.mel-postcard .pc-kpi-row > div { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 13px 6px; text-align: center; min-width: 0; }
+.mel-postcard .pc-kpi-row b { display: block; font-size: 20px; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+.mel-postcard .pc-kpi-row small { font-size: 10px; color: var(--muted); margin-top: 3px; display: block; line-height: 1.3; }
+.mel-postcard .pc-est-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0 0; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); line-height: 1.45; }
+.mel-postcard .pc-est-strip strong { color: var(--ink-2); font-weight: 600; }
+.mel-postcard .pc-est-tag { flex: none; font-size: 9.5px; font-weight: 600; padding: 1.5px 7px; border-radius: 999px; background: var(--warm-soft); color: var(--warm); }
+.mel-postcard .pc-viz-box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; }
+.mel-postcard .pc-viz-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 10.5px; color: var(--muted); margin-bottom: 10px; }
+.mel-postcard .pc-dots24 { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2.5px; align-items: end; height: 32px; }
+.mel-postcard .pc-dots24 i { display: block; border-radius: 99px; background: var(--ac); }
+.mel-postcard .pc-axis { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); font-family: var(--mono); margin-top: 5px; opacity: .78; }
+.mel-postcard .pc-recent-note { padding: 9px 12px; border-radius: 10px; background: var(--soft); border: 1px dashed var(--line); font-size: 11px; color: var(--muted); line-height: 1.5; }
+.mel-postcard .pc-source-note { margin: 4px 0 0; font-size: 9.5px; line-height: 1.5; color: var(--muted); opacity: .78; }
 
-.mel-postcard .pc-body { position:relative; padding:40px 92px 0; display:flex; flex-direction:column; gap:96px; }
-.mel-postcard .pc-h { display:flex; align-items:center; gap:22px; margin-bottom:44px; }
-.mel-postcard .pc-no { font-family:var(--serif); font-size:30px; color:var(--ac); min-width:44px; }
-.mel-postcard .pc-t { font-size:27px; letter-spacing:.24em; color:var(--sub); white-space:nowrap; font-weight:500; }
-.mel-postcard .pc-rule { flex:1; height:2px; background:linear-gradient(90deg,var(--line),transparent); }
+/* Section Head */
+.mel-postcard .pc-sec-head { margin-bottom: 2px; }
+.mel-postcard .pc-sec-title { font-family: var(--serif); font-size: 20px; line-height: 1.34; margin: 0 0 6px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.mel-postcard .pc-sec-lead { margin: 0; font-size: 12.6px; line-height: 1.72; color: var(--ink-2); overflow-wrap: anywhere; }
 
-.mel-postcard .pc-nums { display:grid; grid-template-columns:repeat(2,1fr); gap:0; border-top:2px solid var(--line); }
-.mel-postcard .pc-num { padding:44px 8px 40px; border-bottom:2px solid var(--line); }
-.mel-postcard .pc-num:nth-child(odd) { padding-right:40px; border-right:2px solid var(--line); }
-.mel-postcard .pc-num:nth-child(even) { padding-left:48px; }
-.mel-postcard .pc-num b { display:block; font-family:var(--serif); font-weight:600; font-size:132px; line-height:.95; letter-spacing:-.02em; color:var(--ac); font-variant-numeric:lining-nums tabular-nums; }
-.mel-postcard .pc-num span { display:block; margin-top:18px; font-size:30px; color:var(--sub); letter-spacing:.06em; }
+/* Memory 02 */
+.mel-postcard .pc-ridge { width: 100%; height: 68px; display: block; }
+.mel-postcard .pc-rhythm-pills { display: inline-flex; gap: 5px; flex-wrap: wrap; }
+.mel-postcard .pc-r-pill { font-style: normal; font-size: 9.5px; padding: 1.5px 7px; border-radius: 999px; background: var(--ac-soft); color: var(--ac); font-weight: 600; white-space: nowrap; }
+.mel-postcard .pc-tl { display: flex; flex-direction: column; gap: 12px; }
+.mel-postcard .pc-tl-node { display: flex; gap: 11px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px; min-width: 0; }
+.mel-postcard .pc-tl-no { flex: none; font-family: var(--mono); font-size: 10.5px; color: var(--ac); font-weight: 700; padding-top: 2px; }
+.mel-postcard .pc-tl-body { flex: 1; min-width: 0; }
+.mel-postcard .pc-tl-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.mel-postcard .pc-tl-body strong { display: block; font-size: 13.5px; line-height: 1.42; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.mel-postcard .pc-tl-body p { margin: 4px 0 0; font-size: 12.2px; line-height: 1.68; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-tl-beats { list-style: none; margin: 9px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 7px; }
+.mel-postcard .pc-tl-beats li { display: flex; gap: 8px; align-items: flex-start; font-size: 11.4px; line-height: 1.52; color: var(--ink-2); min-width: 0; }
+.mel-postcard .pc-tl-bidx { flex: none; width: 15px; height: 15px; margin-top: 2px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ac) 45%, var(--line)); color: var(--ac); font-family: var(--mono); font-size: 8.8px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.mel-postcard .pc-tl-btext { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mel-postcard .pc-tl-btext b { color: var(--ink); font-weight: 600; margin-right: 5px; }
+.mel-postcard .pc-tl-bdate { font-family: var(--mono); font-size: 9.5px; color: var(--muted); margin-right: 5px; }
+.mel-postcard .pc-scraps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mel-postcard .pc-scrap-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mel-postcard .pc-scraps-grid > .pc-scrap-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.mel-postcard .pc-scrap-tag { align-self: flex-start; font-size: 9.5px; font-weight: 600; padding: 1.5px 7px; border-radius: 999px; background: var(--ac-soft); color: var(--ac); }
+.mel-postcard .pc-scrap-card.is-mood .pc-scrap-tag { background: var(--warm-soft); color: var(--warm); }
+.mel-postcard .pc-scrap-card strong { font-size: 12.2px; line-height: 1.38; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.mel-postcard .pc-scrap-card p { margin: 0; font-size: 11.2px; line-height: 1.56; color: var(--muted); overflow-wrap: anywhere; }
 
-.mel-postcard .pc-pracs { display:flex; flex-direction:column; }
-.mel-postcard .pc-prac { display:flex; gap:34px; align-items:baseline; padding:34px 0; border-top:2px solid var(--line); }
-.mel-postcard .pc-prac:last-child { border-bottom:2px solid var(--line); }
-.mel-postcard .pc-prac i { font-style:normal; font-family:var(--serif); font-size:34px; color:var(--ac); min-width:54px; }
-.mel-postcard .pc-prac p { margin:0; font-family:var(--serif); font-size:46px; line-height:1.45; }
+/* Domain cards 03 / 04 / 05 (square left accent edge = zero crescent!) */
+.mel-postcard .pc-sig-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+.mel-postcard .pc-sig-dots { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.mel-postcard .pc-sig-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ac); }
+.mel-postcard .pc-sig-dot.positive { background: var(--sage); }
+.mel-postcard .pc-sig-dot.mixed { background: var(--gold); }
+.mel-postcard .pc-sig-dot.critical { background: var(--warm); }
+.mel-postcard .pc-sig-dots small { font-size: 10.5px; color: var(--muted); margin-left: 4px; }
+.mel-postcard .pc-mcard { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--ac); border-radius: 0 14px 14px 0; padding: 15px 16px; min-width: 0; }
+.mel-postcard .pc-mcard.warm { border-left-color: var(--warm); }
+.mel-postcard .pc-mcard.sage { border-left-color: var(--sage); }
+.mel-postcard .pc-m-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.mel-postcard .pc-tag-pill { display: inline-flex; align-items: center; padding: 2px 8.5px; border-radius: 999px; font-size: 10px; font-weight: 600; background: var(--ac-soft); color: var(--ac); }
+.mel-postcard .pc-tag-pill.warm { background: var(--warm-soft); color: var(--warm); }
+.mel-postcard .pc-tag-pill.sage { background: var(--sage-soft); color: var(--sage); }
+.mel-postcard .pc-date-tag { font-family: var(--mono); font-size: 9.8px; padding: 1.5px 6px; border-radius: 5px; background: var(--soft); color: var(--muted); font-variant-numeric: tabular-nums; }
+.mel-postcard .pc-dim-code { font-family: var(--mono); font-size: 9.5px; color: var(--muted); opacity: .78; }
+.mel-postcard .pc-word-tag { font-size: 10px; color: var(--muted); }
+.mel-postcard .pc-mcard h4 { margin: 0 0 6px; font-size: 14.6px; font-weight: 600; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
+.mel-postcard .pc-m-story { margin: 0 0 10px; font-size: 12.6px; line-height: 1.72; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-spec { margin: 8px 0 10px; }
+.mel-postcard .pc-spec-rail { position: relative; height: 5px; border-radius: 99px; background: var(--soft); }
+.mel-postcard .pc-spec-rail i { position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%; background: var(--ac); border: 2px solid var(--card); transform: translate(-50%, -50%); }
+.mel-postcard .pc-mcard.warm .pc-spec-rail i { background: var(--warm); }
+.mel-postcard .pc-mcard.sage .pc-spec-rail i { background: var(--sage); }
+.mel-postcard .pc-spec-lbl { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); margin-top: 5px; gap: 8px; }
+.mel-postcard .pc-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.mel-postcard .pc-pills span { font-size: 10.6px; line-height: 1.4; padding: 3px 8px; border-radius: 999px; overflow-wrap: anywhere; }
+.mel-postcard .pc-pills .ok { background: var(--sage-soft); color: var(--sage); }
+.mel-postcard .pc-pills .no { background: var(--warm-soft); color: var(--warm); }
+.mel-postcard .pc-moment-chip { margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); display: flex; gap: 8px; align-items: flex-start; min-width: 0; }
+.mel-postcard .pc-moment-chip span { flex: none; font-size: 9.5px; font-weight: 600; letter-spacing: .04em; color: var(--muted); padding-top: 2px; white-space: nowrap; }
+.mel-postcard .pc-moment-chip p { margin: 0; font-size: 11.6px; line-height: 1.54; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-quote-bookmark { margin-top: 2px; padding: 12px 15px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.mel-postcard .pc-qb-mark { font-size: 9.5px; letter-spacing: .12em; color: var(--ac); font-weight: 600; }
+.mel-postcard .pc-quote-bookmark q { font-family: var(--serif); font-size: 14px; line-height: 1.55; color: var(--ink); quotes: none; }
+.mel-postcard .pc-quote-bookmark small { font-size: 10.5px; color: var(--muted); }
+.mel-postcard .pc-mini-note { padding: 11px 13px; border-radius: 12px; background: var(--warm-soft); border: 1px solid color-mix(in srgb, var(--warm) 20%, transparent); }
+.mel-postcard .pc-mini-note small { display: block; font-size: 9.8px; color: var(--warm); font-weight: 600; margin-bottom: 3px; letter-spacing: .04em; }
+.mel-postcard .pc-mini-note p { margin: 0; font-size: 12px; line-height: 1.62; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-caps-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.mel-postcard .pc-cap-pill { padding: 4px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 10.6px; color: var(--ink-2); }
+.mel-postcard .pc-cap-pill b { color: var(--ac); margin-left: 5px; font-family: var(--mono); }
+.mel-postcard .pc-q-strip { padding: 14px 12px; text-align: center; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); font-family: var(--serif); font-size: 14.5px; line-height: 1.58; color: var(--ink); overflow-wrap: anywhere; }
 
-.mel-postcard .pc-lines { position:relative; padding:56px 20px 60px; text-align:center; }
-.mel-postcard .pc-lines::before, .mel-postcard .pc-lines::after { content:''; position:absolute; left:34%; right:34%; height:2px; background:linear-gradient(90deg,transparent,var(--ac),transparent); }
-.mel-postcard .pc-lines::before { top:0; } .mel-postcard .pc-lines::after { bottom:0; }
-.mel-postcard .pc-lines div { margin:0 0 22px; font-family:var(--serif); font-size:64px; line-height:1.55; letter-spacing:.02em; color:var(--ink); outline:none; text-wrap:balance; }
-.mel-postcard .pc-lines div:last-child { margin-bottom:0; }
-.mel-postcard .pc-moment { position:relative; margin:0; padding:30px 0 10px 64px; border-left:6px solid var(--ac); font-family:var(--serif); font-size:56px; line-height:1.55; outline:none; }
-.mel-postcard .pc-quote { position:absolute; right:-6px; top:-70px; font-family:Georgia,'Times New Roman',serif; font-size:240px; line-height:1; color:color-mix(in srgb,var(--ac) 22%,transparent); pointer-events:none; }
+/* AI Letter 06 */
+.mel-postcard .pc-lt-title { font-family: var(--serif); font-size: 20px; line-height: 1.32; margin: 0 0 8px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.mel-postcard .pc-lt-prose { display: flex; flex-direction: column; gap: 9px; }
+.mel-postcard .pc-lt-p { margin: 0; font-family: var(--serif); font-size: 12.7px; line-height: 1.82; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-lt-h { margin: 6px 0 0; font-family: var(--serif); font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.mel-postcard .pc-lt-mq { margin: 2px 0; padding: 8px 11px; border-left: 2.5px solid var(--warm); background: var(--warm-soft); border-radius: 0 8px 8px 0; font-family: var(--serif); font-size: 12.2px; line-height: 1.62; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-lt-aside { margin: 0; font-size: 11.6px; line-height: 1.64; color: var(--muted); border-left: 2px solid var(--line); padding-left: 10px; overflow-wrap: anywhere; }
+.mel-postcard .pc-lt-list { margin: 0; padding-left: 18px; font-size: 12.2px; line-height: 1.68; color: var(--ink-2); }
+.mel-postcard .pc-lt-div { text-align: center; color: var(--muted); letter-spacing: .32em; font-size: 10.5px; margin: 2px 0; }
+.mel-postcard .pc-lt-sign { margin: 6px 0 0; text-align: right; font-family: var(--serif); font-size: 12.5px; color: var(--muted); }
+.mel-postcard .pc-lt-ps { margin: 6px 0 0; font-size: 12px; line-height: 1.64; color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
+.mel-postcard .pc-lt-hl { background: var(--hl-bg); border-radius: 4px; padding: 0 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; color: var(--ink); }
+.mel-postcard .pc-gift-badge { display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: var(--hl-badge); margin: 0 2px; font-style: normal; vertical-align: baseline; }
+.mel-postcard .pc-ai-caret { display: inline-block; width: 3px; height: 1.12em; border-radius: 999px; background: var(--ac); margin-left: 5px; vertical-align: -0.2em; box-shadow: 0 0 8px color-mix(in srgb, var(--ac) 45%, transparent); animation: pcCaretPulse 1.15s cubic-bezier(.45,0,.2,1) infinite; }
+@keyframes pcCaretPulse { 0%, 100% { opacity: 1; transform: scaleY(1); } 50% { opacity: .24; transform: scaleY(.92); } }
+.mel-postcard .pc-lt-gifts { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-top: 13px; border-top: 1px dashed var(--line); }
+.mel-postcard .pc-lt-gifts-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10.5px; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
+.mel-postcard .pc-lt-ptr { width: 15px; height: 15px; color: var(--ac); flex: none; opacity: .85; transform: rotate(-6deg); }
+.mel-postcard .pc-lt-gift { display: flex; align-items: flex-start; gap: 11px; padding: 11px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.mel-postcard .pc-lt-gift-art { width: 34px; height: 34px; flex: none; color: var(--ac); display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.mel-postcard .pc-lt-gift-art svg { width: 32px; height: 32px; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mel-postcard .pc-lt-gift-meta { flex: 1; min-width: 0; }
+.mel-postcard .pc-lt-gift-meta strong { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.38; }
+.mel-postcard .pc-lt-gift-meta small { display: block; font-size: 11.2px; color: var(--muted); line-height: 1.52; margin-top: 2px; overflow-wrap: anywhere; }
 
-.mel-postcard .pc-split { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:80px; }
-.mel-postcard .pc-split::before { content:''; position:absolute; left:50%; top:6px; bottom:6px; width:2px; background:var(--line); }
-.mel-postcard .pc-split h4 { margin:0 0 22px; font-size:28px; font-weight:500; letter-spacing:.16em; color:var(--sub); }
-.mel-postcard .pc-split .ai h4 { color:var(--dA); }
-.mel-postcard .pc-split p { margin:0 0 18px; font-family:var(--serif); font-size:40px; line-height:1.45; }
+/* Self Portrait 07 */
+.mel-postcard .pc-statue-stage { height: 256px; display: flex; align-items: center; justify-content: center; margin: 2px auto 6px; width: 100%; }
+.mel-postcard .pc-statue-img { max-height: 248px; max-width: 92%; width: auto; height: auto; display: block; object-fit: contain; filter: drop-shadow(0 12px 22px rgba(24,36,52,.13)); }
+.mel-postcard .pc-statue-dark { display: none; }
+.mel-postcard[data-theme="dark"] .pc-statue-light { display: none; }
+.mel-postcard[data-theme="dark"] .pc-statue-dark { display: block; filter: drop-shadow(0 12px 26px rgba(0,0,0,.48)); }
+.mel-postcard .pc-statue-placard { text-align: center; margin: 0 auto 10px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); width: 100%; }
+.mel-postcard .pc-statue-placard strong { display: block; font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: .04em; }
+.mel-postcard .pc-statue-placard span { display: block; font-size: 10px; color: var(--muted); margin-top: 3px; letter-spacing: .02em; }
+.mel-postcard .pc-trait-wall-hd { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--muted); margin: 2px 0 -6px; }
+.mel-postcard .pc-trait-wall-hd span { color: var(--ac); font-weight: 600; letter-spacing: .05em; }
+.mel-postcard .pc-trait-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; text-align: left; }
+/* Square pinned edge avoids curved-border crescent artifact */
+.mel-postcard .pc-trait-card { position: relative; padding: 11px 12px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.mel-postcard .pc-trait-card.side-l { border-radius: 10px 0 0 10px; border-right: 2px solid var(--gold); }
+.mel-postcard .pc-trait-card.side-r { border-radius: 0 10px 10px 0; border-left: 2px solid var(--gold); }
+.mel-postcard .pc-trait-pin { position: absolute; top: 14px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.mel-postcard .pc-trait-card.side-l .pc-trait-pin { right: -3.5px; }
+.mel-postcard .pc-trait-card.side-r .pc-trait-pin { left: -3.5px; }
+.mel-postcard .pc-trait-card small { display: block; font-size: 9.5px; color: var(--gold); font-weight: 600; letter-spacing: .04em; margin-bottom: 4px; }
+.mel-postcard .pc-trait-card strong { display: block; font-size: 12px; line-height: 1.38; color: var(--ink); font-weight: 600; margin-bottom: 4px; overflow-wrap: anywhere; }
+.mel-postcard .pc-trait-card p { margin: 0; font-size: 10.6px; line-height: 1.54; color: var(--muted); overflow-wrap: anywhere; }
+.mel-postcard .pc-trait-wall > .pc-trait-card:last-child:nth-child(odd) { grid-column: 1 / -1; border-radius: 10px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+.mel-postcard .pc-trait-wall > .pc-trait-card:last-child:nth-child(odd) .pc-trait-pin { display: none; }
+.mel-postcard .pc-self-cards { display: flex; flex-direction: column; gap: 11px; text-align: left; }
+.mel-postcard .pc-self-card { padding: 14px 15px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.mel-postcard .pc-self-card h4 { font-size: 14.4px; font-weight: 600; color: var(--ink); margin: 0 0 6px; line-height: 1.38; overflow-wrap: anywhere; }
+.mel-postcard .pc-sig-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.mel-postcard .pc-sig-tags span { font-size: 10.2px; color: var(--ac); background: var(--ac-soft); padding: 2px 8px; border-radius: 999px; }
+.mel-postcard .pc-health-note { padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--line); background: var(--soft); font-size: 10.2px; line-height: 1.55; color: var(--muted); }
 
-.mel-postcard .pc-ainote { display:flex; gap:30px; align-items:flex-start; padding:48px 52px; border-radius:30px; background:var(--card); border:2px solid color-mix(in srgb,var(--dA) 40%,transparent); }
-.mel-postcard .pc-ainote i { flex:none; width:64px; height:64px; border-radius:50%; border:3px solid var(--dA); color:var(--dA); display:flex; align-items:center; justify-content:center; font-style:normal; font-size:32px; }
-.mel-postcard .pc-ainote div { font-size:40px; line-height:1.6; outline:none; }
+/* Free Review 08 (single-column vertical extension) */
+.mel-postcard .pc-palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.mel-postcard .pc-palette div { height: 34px; border-radius: 9px; }
+.mel-postcard .pc-stamp-cloud { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+.mel-postcard .pc-kw { padding: 4px 11px; border-radius: 99px; font-size: 10.8px; font-weight: 600; background: var(--ac-soft); color: var(--ac); }
+.mel-postcard .pc-kw.alt { background: var(--warm-soft); color: var(--warm); transform: rotate(-1.5deg); }
+.mel-postcard .pc-kw.sage { background: var(--sage-soft); color: var(--sage); transform: rotate(1.5deg); }
+.mel-postcard .pc-kp-wrap { display: flex; flex-direction: column; gap: 12px; }
+.mel-postcard .pc-kp-taste, .mel-postcard .pc-kp-card, .mel-postcard .pc-kp-memo, .mel-postcard .pc-kp-portrait { padding: 14px 15px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; gap: 8px; min-width: 0; color: var(--ink); }
+.mel-postcard .pc-kp-stamp { text-align: center; padding: 16px 14px; border-style: dashed; }
+.mel-postcard .pc-kp-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.mel-postcard .pc-kp-kicker { font-size: 10px; font-weight: 650; letter-spacing: .06em; color: var(--ac); }
+.mel-postcard .pc-kp-health-badge { display: inline-flex; align-items: center; padding: 1.5px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 500; color: var(--muted); background: var(--soft); border: 1px solid var(--line); white-space: nowrap; }
+.mel-postcard .pc-kp-health-note { margin: 2px 0 0; font-size: 10px; line-height: 1.48; color: var(--muted); }
+.mel-postcard .pc-kp-h { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.38; color: var(--ink); overflow-wrap: anywhere; }
+.mel-postcard .pc-kp-p { margin: 0; font-size: 12px; line-height: 1.62; color: var(--ink-2); overflow-wrap: anywhere; white-space: pre-line; }
+.mel-postcard .pc-kp-quote { margin: 2px 0; font-family: var(--serif); font-size: 15px; line-height: 1.48; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.mel-postcard .pc-kp-date { align-self: flex-start; padding: 1.5px 7px; border-radius: 5px; font-family: var(--mono); font-size: 9.5px; background: var(--soft); color: var(--muted); }
+.mel-postcard .pc-kp-grid3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mel-postcard .pc-kp-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mel-postcard .pc-kp-grid3 > .pc-kp-cell:last-child:nth-child(odd),
+.mel-postcard .pc-kp-grid2 > .pc-kp-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.mel-postcard .pc-kp-cell { padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--soft); min-width: 0; }
+.mel-postcard .pc-kp-cell b { display: block; font-size: 10px; color: var(--ac); margin-bottom: 3px; }
+.mel-postcard .pc-kp-cell p, .mel-postcard .pc-kp-cell span { margin: 0; font-size: 11px; line-height: 1.48; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-kp-svg { display: block; width: 100%; height: auto; }
+.mel-postcard .kp-mm-line { fill: none; stroke: var(--ac); stroke-width: 1.8; opacity: .65; }
+.mel-postcard .kp-mm-node rect { fill: var(--soft); stroke: var(--ac); stroke-width: 1.4; }
+.mel-postcard .kp-mm-node text { fill: var(--ink); font-size: 11px; }
+.mel-postcard .mel-kp-flow-bg { fill: var(--card); }
+.mel-postcard .pc-kp-svg text[fill="var(--t2)"] { fill: var(--muted); }
+.mel-postcard .pc-kp-bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 3px 0 6px; }
+.mel-postcard .pc-kp-bar i { display: block; height: 100%; background: var(--ac); }
+.mel-postcard .pc-kp-pills { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.mel-postcard .pc-kp-pills li { padding: 7px 10px; border-radius: 8px; background: var(--soft); font-size: 11.4px; line-height: 1.48; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-kp-tl { margin: 0; padding: 0 0 0 12px; border-left: 2px solid var(--ac); list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 11.4px; line-height: 1.52; color: var(--ink-2); }
+.mel-postcard .pc-kp-tl b { color: var(--ink); margin-right: 5px; }
+.mel-postcard .pc-kp-split { display: flex; height: 24px; border-radius: 7px; overflow: hidden; }
+.mel-postcard .pc-kp-split span { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: var(--ink); }
+.mel-postcard .pc-kp-split span:first-child { background: var(--ac-soft); }
+.mel-postcard .pc-kp-split span:last-child { background: var(--warm-soft); }
+.mel-postcard .pc-kp-dm { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.mel-postcard .pc-kp-dm i { display: block; aspect-ratio: 1; border-radius: 3px; background: var(--soft); }
+.mel-postcard .pc-kp-dm i.hot { background: var(--ac); }
+.mel-postcard .pc-kp-dm i.mid { background: var(--ac-soft); }
+.mel-postcard .pc-kp-spec { position: relative; height: 5px; border-radius: 99px; margin: 10px 6px 20px; background: linear-gradient(90deg, var(--ac), var(--sage)); }
+.mel-postcard .pc-kp-spec span { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 11px; height: 11px; border-radius: 99px; background: var(--ink); border: 2px solid var(--card); }
+.mel-postcard .pc-kp-spec em { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: 9.5px; color: var(--muted); }
+.mel-postcard .pc-kp-frames { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+.mel-postcard .pc-kp-mini { position: relative; height: 68px; border-radius: 9px; border: 1px solid var(--line); background: var(--soft); padding: 8px; display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+.mel-postcard .pc-kp-mini .l { height: 4px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 20%, transparent); }
+.mel-postcard .pc-kp-mini .qr { position: absolute; top: 7px; right: 7px; width: 16px; height: 16px; border-radius: 3px; border: 1.5px solid var(--ac); }
+.mel-postcard .pc-kp-list { font-size: 11px; line-height: 1.5; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
+.mel-postcard .pc-kp-list b { color: var(--ink); }
+.mel-postcard .pc-kp-portrait-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.mel-postcard .pc-kp-portrait-kicker { font-size: 10px; font-weight: 650; color: var(--warm); display: flex; align-items: center; gap: 6px; }
+.mel-postcard .pc-kp-portrait-tag { padding: 1px 7px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--warm) 40%, transparent); font-size: 9.5px; }
+.mel-postcard .pc-kp-portrait-inspired { font-size: 9.5px; color: var(--muted); }
+.mel-postcard .pc-kp-portrait-body { display: flex; flex-direction: column; gap: 10px; }
+.mel-postcard .pc-kp-portrait-svg { margin: 0 auto; width: 112px; height: 112px; padding: 6px; border-radius: 10px; border: 1px dashed var(--line); background: var(--soft); display: flex; align-items: center; justify-content: center; }
+.mel-postcard .pc-kp-portrait-svg svg { width: 100%; height: 100%; display: block; color: var(--ink); }
+.mel-postcard .pc-kp-portrait-h { margin: 0 0 4px; font-family: var(--serif); font-size: 15px; color: var(--ink); }
+.mel-postcard .pc-kp-portrait-text { display: flex; flex-direction: column; gap: 6px; font-family: var(--serif); font-size: 12.2px; line-height: 1.66; color: var(--ink-2); }
+.mel-postcard .pc-kp-portrait-text p { margin: 0; }
+.mel-postcard .pc-kp-portrait-ev { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.mel-postcard .pc-kp-portrait-ev span { padding: 2px 7px; border-radius: 5px; background: var(--soft); font-size: 10px; color: var(--muted); }
+.mel-postcard .pc-kp-portrait-sign { text-align: right; font-size: 10.5px; color: var(--muted); font-style: italic; margin-top: 4px; }
+.mel-postcard .pc-kp-memo { position: relative; border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; background: var(--gold-soft); }
+.mel-postcard .pc-kp-memo-clip { display: none; }
+.mel-postcard .pc-kp-memo-kicker { font-size: 10px; font-weight: 650; letter-spacing: .06em; color: var(--gold); }
+.mel-postcard .pc-kp-memo-h { margin: 0; font-family: var(--serif); font-size: 14px; color: var(--ink); }
+.mel-postcard .pc-kp-memo-text { display: flex; flex-direction: column; gap: 5px; font-family: var(--serif); font-size: 12px; line-height: 1.64; color: var(--ink-2); }
+.mel-postcard .pc-kp-memo-text p { margin: 0; }
+.mel-postcard .pc-kp-memo-moment { padding: 7px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); font-size: 11px; line-height: 1.48; }
+.mel-postcard .pc-kp-memo-mk { display: block; font-size: 9.5px; color: var(--muted); margin-bottom: 2px; font-weight: 600; }
+.mel-postcard .pc-kp-memo-moment blockquote { margin: 0; color: var(--ink-2); }
+.mel-postcard .pc-kp-memo-moment small { display: block; font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+.mel-postcard .pc-kp-memo-sign { text-align: right; font-size: 10.5px; color: var(--muted); }
+.mel-postcard .pc-fr-card { padding: 14px 15px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.mel-postcard .pc-fr-kicker { font-size: 10px; letter-spacing: .06em; font-weight: 600; color: var(--ac); margin-bottom: 4px; }
+.mel-postcard .pc-fr-kicker.alt { color: var(--warm); }
+.mel-postcard .pc-fr-kicker.sage { color: var(--sage); }
+.mel-postcard .pc-fr-card h4 { margin: 0 0 7px; font-size: 14px; font-weight: 600; line-height: 1.38; color: var(--ink); overflow-wrap: anywhere; }
+.mel-postcard .pc-fr-claims { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 5px; font-size: 12px; line-height: 1.62; color: var(--ink-2); }
+.mel-postcard .pc-domino-list { display: flex; flex-direction: column; gap: 7px; }
+.mel-postcard .pc-domino-row { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 8px; font-size: 11.8px; line-height: 1.56; align-items: start; }
+.mel-postcard .pc-domino-row b { font-size: 9.8px; font-weight: 600; text-align: center; padding: 2px 5px; border-radius: 6px; background: var(--warm-soft); color: var(--warm); }
+.mel-postcard .pc-domino-row span { color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-free-p { margin: 0; font-size: 12.2px; line-height: 1.68; color: var(--ink-2); white-space: pre-line; overflow-wrap: anywhere; }
+.mel-postcard .pc-free-h { margin: 4px 0 0; font-family: var(--serif); font-size: 15px; line-height: 1.34; color: var(--ink); }
+.mel-postcard .pc-free-quote { margin: 0; padding: 10px 12px; border-left: 3px solid var(--ac); border-radius: 0 10px 10px 0; background: var(--card); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: var(--serif); font-size: 12.4px; line-height: 1.58; color: var(--ink); }
+.mel-postcard .pc-free-quote p { margin: 0; }
+.mel-postcard .pc-free-quote cite { display: block; margin-top: 4px; font-style: normal; font-size: 10px; color: var(--muted); }
+.mel-postcard .pc-free-callout { padding: 11px 13px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 12px; line-height: 1.6; color: var(--ink-2); }
+.mel-postcard .pc-free-k { font-size: 10px; font-weight: 600; color: var(--ac); margin-bottom: 4px; }
+.mel-postcard .pc-free-callout p { margin: 0; }
+.mel-postcard .pc-free-list { padding: 11px 13px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 12px; line-height: 1.58; }
+.mel-postcard .pc-free-list ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+.mel-postcard .pc-free-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mel-postcard .pc-free-pair-col { padding: 10px 11px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-size: 11.6px; line-height: 1.55; }
+.mel-postcard .pc-free-pair-col p { margin: 0; }
+.mel-postcard .pc-free-tl { padding: 11px 13px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+.mel-postcard .pc-free-tl ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 11.6px; line-height: 1.54; }
+.mel-postcard .pc-free-tl li { display: flex; gap: 8px; align-items: baseline; }
+.mel-postcard .pc-free-tl-w { flex: none; font-weight: 600; color: var(--ac); font-family: var(--mono); font-size: 10.5px; }
+.mel-postcard .pc-free-div { border: 0; border-top: 1px dashed var(--line); margin: 4px 0; }
+.mel-postcard .pc-free-profile { padding: 12px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+.mel-postcard .pc-free-profile-grid { display: flex; flex-direction: column; gap: 6px; font-size: 11.8px; line-height: 1.52; }
+.mel-postcard .pc-free-profile-item b { color: var(--ac); margin-right: 6px; }
+.mel-postcard .pc-extra-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.mel-postcard .pc-extra-grid > .pc-extra-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.mel-postcard .pc-extra-card { padding: 11px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mel-postcard .pc-extra-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.mel-postcard .pc-extra-top strong { font-size: 10.8px; font-weight: 600; color: var(--muted); line-height: 1.35; }
+.mel-postcard .pc-extra-src { flex: none; font-size: 8.8px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: var(--ac-soft); color: var(--ac); white-space: nowrap; }
+.mel-postcard .pc-extra-src.is-est { background: var(--warm-soft); color: var(--warm); }
+.mel-postcard .pc-extra-metric { font-family: var(--serif); font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.28; overflow-wrap: anywhere; }
+.mel-postcard .pc-extra-sum { margin: 0; font-size: 10.8px; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-next-ai-note { padding: 14px 15px; border-radius: 14px; background: color-mix(in srgb, var(--ac-soft) 55%, var(--card)); border: 1px dashed color-mix(in srgb, var(--ac) 34%, var(--line)); text-align: left; }
+.mel-postcard .pc-nan-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+.mel-postcard .pc-nan-head span { font-size: 10.5px; font-weight: 600; color: var(--ac); letter-spacing: .04em; }
+.mel-postcard .pc-nan-head small { font-size: 9.5px; color: var(--muted); }
+.mel-postcard .pc-next-ai-note p { margin: 0; font-size: 12.2px; line-height: 1.68; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-nan-sign { margin-top: 7px; font-size: 10.4px; color: var(--muted); text-align: right; }
 
-.mel-postcard .pc-dial { display:flex; gap:56px; align-items:center; }
-.mel-postcard .pc-dial svg { flex:none; }
-.mel-postcard .pc-dial p { margin:0; font-size:34px; line-height:1.7; color:var(--sub); }
-.mel-postcard .pc-dial p b { display:block; font-family:var(--serif); font-size:52px; line-height:1.3; color:var(--ink); }
+/* New World 09 (micro-cards over soft paper base) */
+.mel-postcard .pc-big-q { font-family: var(--serif); font-size: 19.5px; line-height: 1.44; margin: 0 0 2px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.mel-postcard .pc-nw-list { display: flex; flex-direction: column; gap: 13px; }
+.mel-postcard .pc-sh-item { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 15px 16px 13px; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.mel-postcard .pc-nw-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 10.5px; }
+.mel-postcard .pc-kind-pill { padding: 2px 8px; border-radius: 6px; font-weight: 600; background: var(--ac-soft); color: var(--ac); font-size: 10px; }
+.mel-postcard .pc-origin-tag { padding: 2px 8px; border-radius: 6px; font-weight: 500; font-size: 10px; background: var(--gold-soft); color: var(--gold); }
+.mel-postcard .pc-origin-tag.hypothetical { background: var(--tint); color: var(--muted); }
+.mel-postcard .pc-sh-item h4 { margin: 0; font-size: 15px; line-height: 1.36; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.mel-postcard .pc-sh-why { margin: 0; font-size: 12px; line-height: 1.68; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-sh-steps { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--tint); border: 1px solid var(--line); font-size: 11.4px; color: var(--ink); }
+.mel-postcard .pc-sh-steps span { display: inline-flex; align-items: center; gap: 7px; }
+.mel-postcard .pc-sh-steps i { flex: none; width: 17px; height: 17px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ac) 45%, var(--line)); color: var(--ac); font-style: normal; font-size: 9.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.mel-postcard .pc-sh-list { margin: 0; padding-left: 15px; font-size: 11.6px; line-height: 1.62; color: var(--ink-2); display: flex; flex-direction: column; gap: 3px; }
+.mel-postcard .pc-sh-usage { background: var(--ac-soft); border-radius: 10px; padding: 10px 12px; font-size: 11.4px; line-height: 1.62; color: var(--ink); overflow-wrap: anywhere; }
+.mel-postcard .pc-sh-usage b { display: block; font-size: 9.6px; color: var(--muted); font-weight: 600; margin-bottom: 3px; letter-spacing: .04em; }
+.mel-postcard .pc-sh-effect { font-size: 11.2px; color: var(--sage); padding-top: 8px; border-top: 1px dashed var(--line); line-height: 1.5; }
+.mel-postcard .pc-sh-effect b { color: var(--muted); font-weight: 500; margin-right: 5px; }
 
-.mel-postcard .pc-q { position:relative; padding:72px 40px; text-align:center; }
-.mel-postcard .pc-q::before, .mel-postcard .pc-q::after { content:''; position:absolute; left:30%; right:30%; height:2px; background:linear-gradient(90deg,transparent,var(--ac),transparent); }
-.mel-postcard .pc-q::before { top:0; } .mel-postcard .pc-q::after { bottom:0; }
-.mel-postcard .pc-q div { font-family:var(--serif); font-size:58px; line-height:1.5; outline:none; }
+/* Card Footer & Dynamic Promo Footer */
+.mel-postcard .pc-foot { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 14px 26px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); flex: none; }
+.mel-postcard .pc-brand { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink-2); font-size: 12px; }
+.mel-postcard .pc-brand svg { height: 19px; width: 19px; color: var(--ac); display: block; flex: none; }
+.mel-postcard .pc-num { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.mel-postcard .pc-promo-foot { position: relative; z-index: 2; margin: 0; padding: 10px 14px 14px; text-align: center; font-size: 9.7px; line-height: 1.52; color: var(--muted); background: color-mix(in srgb, var(--soft) 55%, var(--paper)); border-top: 1px dashed var(--line); text-wrap: balance; }
+.mel-postcard .pc-promo-foot a { color: var(--ink-2); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ac) 55%, transparent); text-underline-offset: 2px; }
 
-.mel-postcard .pc-sign { position:relative; margin-top:auto; padding:64px 92px 72px; color:var(--faint); }
-.mel-postcard .pc-orn { display:block; margin:0 auto 40px; color:color-mix(in srgb,var(--ac) 55%,transparent); }
-.mel-postcard .pc-sign-row { display:flex; align-items:center; flex-wrap:wrap; gap:18px; font-size:26px; }
-.mel-postcard .pc-sign-row .pc-word { font-size:30px; }
-.mel-postcard .pc-tag { margin-left:auto; color:var(--ac); letter-spacing:.04em; }
-
-/* Multi-page adaptive-height guardrails and multilingual elastic layout */
-.mel-postcard.pc-page { min-height:1350px; display:flex; flex-direction:column; background-image:radial-gradient(68% 36% at 88% 8%,color-mix(in srgb,var(--gold) 15%,transparent),transparent 68%),radial-gradient(60% 34% at 10% 92%,color-mix(in srgb,var(--ac) 11%,transparent),transparent 65%); }
-.mel-postcard.pc-page .pc-body { flex:1 0 auto; gap:56px; padding:44px 80px 0; }
-.mel-postcard .pc-contour { position:absolute; right:-40px; top:-10px; width:640px; height:320px; opacity:.14; pointer-events:none; fill:none; stroke:var(--ac); stroke-width:2; }
-.mel-postcard .pc-hero.pc-hero-compact { height:auto; min-height:760px; padding:76px 80px 72px; }
-.mel-postcard .pc-hero.pc-hero-compact .pc-arch { height:520px; opacity:.55; }
-.mel-postcard .pc-hero.pc-hero-compact .pc-cover { margin-top:72px; }
-.mel-postcard .pc-hero.pc-hero-compact .headline { font-size:74px; line-height:1.22; overflow-wrap:anywhere; }
-.mel-postcard .pc-summary { margin:28px 0 0; font-size:34px; line-height:1.58; color:var(--sub); max-width:900px; overflow-wrap:anywhere; outline:none; }
-
-.mel-postcard .pc-inner-head { position:relative; padding:64px 80px 44px; background:linear-gradient(180deg,var(--sky1) 0%,var(--sky3) 100%); border-bottom:2px solid var(--line); overflow:hidden; }
-.mel-postcard .pc-inner-orb { position:absolute; right:64px; top:120px; width:112px; height:112px; opacity:.55; pointer-events:none; }
-.mel-postcard .pc-inner-top { position:relative; display:flex; align-items:center; flex-wrap:wrap; gap:16px; font-size:24px; color:var(--sub); letter-spacing:.06em; }
-.mel-postcard .pc-page-no { margin-left:auto; font-family:var(--serif); font-size:28px; color:var(--ac); font-variant-numeric:tabular-nums; }
-.mel-postcard .pc-inner-title-row { position:relative; margin-top:34px; display:flex; align-items:baseline; flex-wrap:wrap; gap:20px; }
-.mel-postcard .pc-vol { font-family:var(--serif); font-size:34px; color:var(--ac); letter-spacing:.06em; flex:none; }
-.mel-postcard .pc-inner-title { margin:0; font-family:var(--serif); font-size:66px; line-height:1.18; font-weight:600; color:var(--ink); overflow-wrap:anywhere; }
-.mel-postcard .pc-inner-sub { position:relative; margin:16px 0 0; font-size:30px; line-height:1.45; color:var(--sub); overflow-wrap:anywhere; }
-.mel-postcard .pc-dir-bar { position:relative; margin-top:26px; display:flex; flex-wrap:wrap; gap:18px 26px; font-size:25px; }
-.mel-postcard .pc-dir-dot { display:inline-flex; align-items:center; gap:8px; color:var(--faint); opacity:.52; }
-.mel-postcard .pc-dir-dot.hit { color:var(--ac); opacity:1; font-weight:600; }
-
-.mel-postcard .pc-nums-4 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; border-top:2px solid var(--line); }
-.mel-postcard .pc-nums-4 .pc-num { padding:34px 12px 30px; border-bottom:2px solid var(--line); }
-.mel-postcard .pc-nums-4 .pc-num:nth-child(odd) { padding-right:32px; border-right:2px solid var(--line); }
-.mel-postcard .pc-nums-4 .pc-num:nth-child(even) { padding-left:36px; }
-.mel-postcard .pc-nums-4 .pc-num b { font-size:96px; line-height:1.02; }
-.mel-postcard .pc-nums-4 .pc-num span { font-size:26px; margin-top:12px; overflow-wrap:anywhere; }
-
-.mel-postcard .pc-pulse-box { padding:34px 40px; border-radius:24px; background:var(--card); border:2px solid var(--line); }
-.mel-postcard .pc-pulse-head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:14px; margin-bottom:20px; font-size:24px; color:var(--sub); }
-.mel-postcard .pc-pulse-head b { color:var(--ink); font-weight:600; }
-.mel-postcard .pc-toc { display:flex; flex-wrap:wrap; gap:14px; }
-.mel-postcard .pc-toc-pill { padding:12px 22px; border-radius:999px; border:2px solid var(--line); background:var(--card); font-size:24px; color:var(--sub); }
-.mel-postcard .pc-toc-pill b { color:var(--ac); font-family:var(--serif); margin-right:8px; }
-
-.mel-postcard .pc-cards { display:grid; grid-template-columns:1fr; gap:30px; }
-.mel-postcard .pc-card { position:relative; overflow:hidden; padding:40px 44px; border-radius:26px; background:var(--card); border:2px solid var(--line); display:flex; flex-direction:column; gap:18px; min-width:0; }
-.mel-postcard .pc-card.pc-card-lead { padding:48px 48px 44px; border-top:6px solid var(--ac); background:color-mix(in srgb,var(--ac) 6%,var(--card)); }
-.mel-postcard .pc-lead-q { position:absolute; right:26px; top:-22px; font-family:Georgia,'Times New Roman',serif; font-size:190px; line-height:1; color:var(--ac); opacity:.13; pointer-events:none; user-select:none; }
-.mel-postcard .pc-card-kicker { position:relative; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:26px; color:var(--ac); letter-spacing:.06em; }
-.mel-postcard .pc-card-date { font-size:24px; color:var(--faint); font-variant-numeric:tabular-nums; letter-spacing:.04em; }
-.mel-postcard .pc-card-title { position:relative; margin:0; font-family:var(--serif); font-size:46px; line-height:1.28; font-weight:600; color:var(--ink); overflow-wrap:anywhere; outline:none; }
-.mel-postcard .pc-card.pc-card-lead .pc-card-title { font-size:54px; line-height:1.24; }
-.mel-postcard .pc-card-body { position:relative; margin:0; font-size:35px; line-height:1.62; color:var(--sub); overflow-wrap:anywhere; outline:none; white-space:pre-line; }
-.mel-postcard .pc-moment-strip { position:relative; margin-top:4px; padding:18px 24px; border-radius:0 16px 16px 0; border-left:5px solid var(--ac); background:color-mix(in srgb,var(--ac) 7%,transparent); font-size:28px; line-height:1.52; color:var(--ink); overflow-wrap:anywhere; }
-.mel-postcard .pc-moment-strip.ai-moment { border-left-color:var(--dA); background:color-mix(in srgb,var(--dA) 8%,transparent); }
-.mel-postcard .pc-moment-tag { display:inline-block; margin-right:12px; font-size:22px; font-weight:600; color:var(--ac); letter-spacing:.06em; }
-.mel-postcard .pc-moment-strip.ai-moment .pc-moment-tag { color:var(--dA); }
-.mel-postcard .pc-hl { background:color-mix(in srgb,var(--gold) 28%,transparent); color:var(--ink); padding:2px 8px; border-radius:8px; font-weight:500; }
-.mel-postcard .pc-card-meta { display:flex; flex-wrap:wrap; gap:12px; margin-top:4px; }
-.mel-postcard .pc-term { padding:8px 18px; border-radius:999px; font-size:24px; background:color-mix(in srgb,var(--ac) 12%,transparent); color:var(--ac); overflow-wrap:anywhere; }
-.mel-postcard .pc-src-tag { padding:8px 18px; border-radius:999px; font-size:24px; background:color-mix(in srgb,var(--dA) 14%,transparent); color:var(--dA); overflow-wrap:anywhere; }
-
-.mel-postcard .pc-glossary { padding:34px 42px; border-radius:24px; background:var(--card); border:2px dashed var(--line); display:flex; flex-direction:column; gap:16px; }
-.mel-postcard .pc-glossary-item { font-size:29px; line-height:1.55; color:var(--sub); overflow-wrap:anywhere; }
-.mel-postcard .pc-glossary-item b { color:var(--ac); font-weight:600; margin-right:10px; }
-
-.mel-postcard .pc-caps { display:flex; flex-wrap:wrap; gap:14px; }
-.mel-postcard .pc-cap { padding:16px 26px; border-radius:18px; background:var(--card); border:2px solid var(--line); font-size:28px; color:var(--ink); }
-.mel-postcard .pc-cap span { color:var(--ac); font-family:var(--serif); font-weight:600; margin-left:10px; font-variant-numeric:tabular-nums; }
-.mel-postcard .pc-box { padding:38px 44px; border-radius:26px; background:var(--card); border:2px solid color-mix(in srgb,var(--ac) 34%,transparent); }
-.mel-postcard .pc-box.ai-box { border-color:color-mix(in srgb,var(--dA) 42%,transparent); }
-.mel-postcard .pc-box-label { font-size:26px; letter-spacing:.14em; color:var(--ac); font-weight:600; margin-bottom:14px; }
-.mel-postcard .pc-box.ai-box .pc-box-label { color:var(--dA); }
-.mel-postcard .pc-box-title { margin:0 0 12px; font-family:var(--serif); font-size:38px; color:var(--ink); overflow-wrap:anywhere; }
-.mel-postcard .pc-box-text { margin:0; font-size:32px; line-height:1.6; color:var(--sub); overflow-wrap:anywhere; outline:none; }
-.mel-postcard .pc-health-note { padding:24px 32px; border-radius:18px; border:2px dashed color-mix(in srgb,var(--ac2) 55%,transparent); font-size:26px; line-height:1.55; color:var(--sub); }
-
-.mel-postcard .pc-methods { display:flex; flex-direction:column; gap:28px; }
-.mel-postcard .pc-method { padding:40px 44px; border-radius:26px; background:var(--card); border:2px solid var(--line); display:flex; flex-direction:column; gap:16px; }
-.mel-postcard .pc-method-top { display:flex; align-items:center; flex-wrap:wrap; gap:14px; }
-.mel-postcard .pc-method-kind { padding:8px 18px; border-radius:999px; font-size:24px; font-weight:600; background:color-mix(in srgb,var(--ac) 14%,transparent); color:var(--ac); }
-.mel-postcard .pc-method-title { margin:0; font-family:var(--serif); font-size:44px; line-height:1.28; color:var(--ink); overflow-wrap:anywhere; }
-.mel-postcard .pc-method-near { margin:0; font-size:31px; line-height:1.55; color:var(--ac2); overflow-wrap:anywhere; }
-.mel-postcard .pc-method-try { margin:0; font-size:31px; line-height:1.6; color:var(--sub); overflow-wrap:anywhere; }
-.mel-postcard .pc-method-src { font-size:24px; color:var(--faint); overflow-wrap:anywhere; }
-.mel-postcard .pc-q-compact { padding:44px 36px; }
-.mel-postcard .pc-q-compact div { font-size:44px; line-height:1.45; overflow-wrap:anywhere; }
-.mel-postcard .pc-source-note { margin:36px 80px 0; font-size:22px; line-height:1.5; color:var(--faint); overflow-wrap:anywhere; }
-.mel-postcard .pc-cover-date { margin:14px 0 0; font-size:28px; color:var(--ac); letter-spacing:.04em; font-variant-numeric:tabular-nums; }
-.mel-postcard .pc-cover-epigraph { margin:16px 0 0; font-family:var(--serif); font-size:36px; line-height:1.38; color:var(--ink); overflow-wrap:anywhere; }
-.mel-postcard .pc-promo-foot { margin:24px 80px 44px; padding-top:20px; border-top:1px dashed var(--line); font-size:22px; line-height:1.55; color:var(--sub); overflow-wrap:anywhere; }
-.mel-postcard .pc-promo-foot a { color:var(--ac); text-decoration:underline; text-underline-offset:4px; }
-.mel-postcard .pc-free-h { margin:8px 0 0; font-family:var(--serif); font-size:44px; line-height:1.3; color:var(--ink); overflow-wrap:anywhere; }
-.mel-postcard .pc-free-p { margin:0; font-size:34px; line-height:1.68; color:var(--ink); white-space:pre-line; overflow-wrap:anywhere; }
-.mel-postcard .pc-free-quote { margin:0; padding:24px 32px; border-left:6px solid var(--ac); border-radius:0 18px 18px 0; background:var(--card); border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
-.mel-postcard .pc-free-quote p { margin:0; font-family:var(--serif); font-size:36px; line-height:1.55; color:var(--ink); overflow-wrap:anywhere; }
-.mel-postcard .pc-free-quote cite { display:block; margin-top:12px; font-style:normal; font-size:24px; color:var(--sub); }
-.mel-postcard .pc-free-callout { padding:26px 32px; border-radius:20px; background:var(--card); border:2px solid color-mix(in srgb,var(--ac) 34%,var(--line)); }
-.mel-postcard .pc-free-k { font-size:24px; font-weight:600; color:var(--ac); letter-spacing:.06em; margin-bottom:10px; }
-.mel-postcard .pc-free-callout p { margin:0; font-size:32px; line-height:1.62; color:var(--sub); white-space:pre-line; overflow-wrap:anywhere; }
-.mel-postcard .pc-free-list { padding:26px 32px; border-radius:20px; background:var(--card); border:2px solid var(--line); }
-.mel-postcard .pc-free-list ul { margin:0; padding-left:34px; display:flex; flex-direction:column; gap:14px; }
-.mel-postcard .pc-free-list li { font-size:32px; line-height:1.58; color:var(--ink); overflow-wrap:anywhere; }
-.mel-postcard .pc-free-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
-.mel-postcard .pc-free-pair-col { padding:24px 28px; border-radius:20px; background:var(--card); border:2px solid var(--line); }
-.mel-postcard .pc-free-pair-col p { margin:0; font-size:30px; line-height:1.58; color:var(--ink); overflow-wrap:anywhere; }
-.mel-postcard .pc-free-tl { padding:26px 32px; border-radius:20px; background:var(--card); border:2px solid var(--line); }
-.mel-postcard .pc-free-tl ol { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:14px; }
-.mel-postcard .pc-free-tl li { display:flex; gap:18px; align-items:baseline; font-size:31px; line-height:1.56; color:var(--ink); overflow-wrap:anywhere; }
-.mel-postcard .pc-free-tl-w { flex:0 0 auto; font-weight:600; color:var(--ac); font-variant-numeric:tabular-nums; }
-.mel-postcard .pc-free-div { border:0; border-top:2px dashed var(--line); margin:8px 0; }
-.mel-postcard .pc-free-profile { padding:28px 34px; border-radius:22px; background:color-mix(in srgb,var(--ac) 7%,var(--card)); border:2px solid color-mix(in srgb,var(--ac) 30%,var(--line)); }
-.mel-postcard .pc-free-profile-grid { display:flex; flex-direction:column; gap:14px; }
-.mel-postcard .pc-free-profile-item { font-size:30px; line-height:1.55; color:var(--ink); overflow-wrap:anywhere; }
-.mel-postcard .pc-free-profile-item b { color:var(--ac); margin-right:12px; }
-.mel-postcard .pc-free-attr { margin:6px 0 0; font-size:23px; color:var(--faint); }
-.mel-postcard .pc-kp-wrap { display:flex; flex-direction:column; gap:20px; }
-.mel-postcard .pc-kp-taste,.mel-postcard .pc-kp-card { padding:24px 26px; border-radius:20px; border:1.5px solid color-mix(in srgb,var(--ac) 34%,var(--line)); background:color-mix(in srgb,var(--paper) 92%,transparent); display:flex; flex-direction:column; gap:10px; }
-.mel-postcard .pc-kp-stamp { border-style:dashed; border-width:2px; }
-.mel-postcard .pc-kp-kicker { font-size:19px; font-weight:700; letter-spacing:.08em; color:var(--ac); }
-.mel-postcard .pc-kp-h { margin:0; font-size:29px; font-weight:700; line-height:1.32; color:var(--ink); }
-.mel-postcard .pc-kp-p { margin:0; font-size:24px; line-height:1.58; color:var(--t2); }
-.mel-postcard .pc-kp-quote { margin:4px 0; font-size:32px; line-height:1.45; color:var(--ink); font-family:var(--font-display); }
-.mel-postcard .pc-kp-date { align-self:flex-start; padding:3px 10px; border-radius:6px; font-size:18px; background:color-mix(in srgb,var(--ink) 8%,transparent); color:var(--t2); }
-.mel-postcard .pc-kp-grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-.mel-postcard .pc-kp-grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-.mel-postcard .pc-kp-cell { padding:14px 16px; border-radius:12px; border:1px solid var(--line); background:color-mix(in srgb,var(--page) 60%,transparent); }
-.mel-postcard .pc-kp-cell b { display:block; font-size:18px; color:var(--ac); margin-bottom:4px; }
-.mel-postcard .pc-kp-cell p,.mel-postcard .pc-kp-cell span { margin:0; font-size:20px; line-height:1.45; color:var(--ink); }
-.mel-postcard .pc-kp-svg { display:block; width:100%; height:auto; }
-.mel-postcard .pc-kp-bar { height:9px; border-radius:99px; background:color-mix(in srgb,var(--ink) 12%,transparent); overflow:hidden; margin:4px 0 8px; }
-.mel-postcard .pc-kp-bar i { display:block; height:100%; background:var(--ac); }
-.mel-postcard .pc-kp-pills { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
-.mel-postcard .pc-kp-pills li { padding:11px 14px; border-radius:10px; background:color-mix(in srgb,var(--page) 56%,transparent); font-size:21px; color:var(--ink); }
-.mel-postcard .pc-kp-tl { margin:0; padding:0 0 0 18px; border-left:2px solid var(--ac); list-style:none; display:flex; flex-direction:column; gap:10px; font-size:21px; color:var(--t2); }
-.mel-postcard .pc-kp-tl b { color:var(--ink); margin-right:8px; }
-.mel-postcard .pc-kp-portrait { padding:26px 28px; border-radius:14px; border:1.5px solid color-mix(in srgb,var(--ac) 32%,var(--line)); background:color-mix(in srgb,#fcf9f2 94%,var(--paper)); color:#222831; box-shadow:0 12px 30px rgba(0,0,0,.08); display:flex; flex-direction:column; gap:14px; position:relative; }
-.mel-postcard.dark .pc-kp-portrait, .mel-postcard[data-theme="dark"] .pc-kp-portrait { background:#191d24; color:#efeae0; border-color:rgba(255,157,114,.32); }
-.mel-postcard .pc-kp-portrait-top { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-.mel-postcard .pc-kp-portrait-kicker { font-size:18px; font-weight:700; letter-spacing:.08em; color:#a1412a; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-.mel-postcard.dark .pc-kp-portrait-kicker, .mel-postcard[data-theme="dark"] .pc-kp-portrait-kicker { color:#ff9d72; }
-.mel-postcard .pc-kp-portrait-tag { padding:2px 9px; border-radius:99px; border:1px solid currentColor; font-size:15px; font-weight:600; opacity:.85; }
-.mel-postcard .pc-kp-portrait-inspired { font-size:16px; opacity:.72; }
-.mel-postcard .pc-kp-portrait-body { display:flex; flex-direction:column; gap:16px; }
-.mel-postcard .pc-kp-portrait-body.has-svg { display:grid; grid-template-columns:220px minmax(0,1fr); gap:20px; align-items:start; }
-.mel-postcard .pc-kp-portrait-svg { margin:0; padding:10px; border-radius:10px; border:1px dashed rgba(161,65,42,.35); background:rgba(161,65,42,.04); aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; }
-.mel-postcard .pc-kp-portrait-svg svg { width:100%; height:100%; display:block; color:currentColor; }
-.mel-postcard .pc-kp-portrait-h { margin:0 0 8px; font-size:30px; font-family:var(--font-display,Georgia,serif); line-height:1.3; }
-.mel-postcard .pc-kp-portrait-text { display:flex; flex-direction:column; gap:10px; font-family:var(--font-display,Georgia,serif); font-size:23px; line-height:1.68; }
-.mel-postcard .pc-kp-portrait-text p { margin:0; }
-.mel-postcard .pc-kp-portrait-ev { margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; }
-.mel-postcard .pc-kp-portrait-ev span { padding:4px 10px; border-radius:6px; border:1px solid rgba(161,65,42,.24); font-size:17px; opacity:.85; }
-.mel-postcard .pc-kp-portrait-sign { margin-top:10px; text-align:right; font-size:19px; font-style:italic; opacity:.82; }
-.mel-postcard .pc-kp-portrait-msg { padding:14px 18px; border-radius:10px; border:1px dashed rgba(161,65,42,.4); background:rgba(161,65,42,.06); display:flex; flex-direction:column; gap:6px; }
-.mel-postcard .pc-kp-portrait-msg-k { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:16px; }
-.mel-postcard .pc-kp-portrait-msg-k b { color:#a1412a; }
-.mel-postcard.dark .pc-kp-portrait-msg-k b, .mel-postcard[data-theme="dark"] .pc-kp-portrait-msg-k b { color:#ff9d72; }
-.mel-postcard .pc-kp-portrait-msg-k span { opacity:.68; }
-.mel-postcard .pc-kp-portrait-msg p { margin:0; font-size:20px; line-height:1.58; }
-.mel-postcard .pc-kp-colophon { margin-top:4px; padding-top:12px; border-top:1px dashed rgba(34,40,49,.22); font-size:16px; opacity:.86; display:flex; flex-direction:column; gap:8px; }
-.mel-postcard.dark .pc-kp-colophon, .mel-postcard[data-theme="dark"] .pc-kp-colophon { border-top-color:rgba(239,234,224,.22); }
-.mel-postcard .pc-kp-colo-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-weight:700; letter-spacing:.04em; }
-.mel-postcard .pc-kp-colo-head small { font-weight:500; opacity:.74; }
-.mel-postcard .pc-kp-colo-grid { margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 16px; }
-.mel-postcard .pc-kp-colo-grid > div { display:flex; gap:8px; min-width:0; }
-.mel-postcard .pc-kp-colo-grid dt { font-weight:600; opacity:.68; white-space:nowrap; }
-.mel-postcard .pc-kp-colo-grid dd { margin:0; overflow-wrap:anywhere; }
-.mel-postcard .pc-kp-colo-part { display:flex; flex-direction:column; gap:5px; }
-.mel-postcard .pc-kp-colo-part > span { font-weight:600; opacity:.68; }
-.mel-postcard .pc-kp-colo-tags { display:flex; flex-wrap:wrap; gap:6px; }
-.mel-postcard .pc-kp-colo-tags em { font-style:normal; padding:2px 8px; border-radius:99px; border:1px solid currentColor; opacity:.82; font-size:15px; }
-.mel-postcard .pc-kp-memo { position:relative; padding:24px 28px 22px 32px; border-radius:0 10px 10px 0; border:1px solid rgba(161,116,42,.34); border-left:5px solid #c27b2a; background:#fdf6e7; color:#2b261e; display:flex; flex-direction:column; gap:10px; }
-.mel-postcard.dark .pc-kp-memo, .mel-postcard[data-theme="dark"] .pc-kp-memo { background:#211f1b; color:#efe6d4; border-color:rgba(218,165,86,.35); border-left-color:#e0a352; }
-.mel-postcard .pc-kp-memo-clip { position:absolute; top:-10px; right:26px; width:24px; height:44px; color:#9c6b27; opacity:.82; }
-.mel-postcard.dark .pc-kp-memo-clip, .mel-postcard[data-theme="dark"] .pc-kp-memo-clip { color:#e0a352; }
-.mel-postcard .pc-kp-memo-kicker { font-size:17px; font-weight:700; letter-spacing:.08em; color:#9c6b27; }
-.mel-postcard.dark .pc-kp-memo-kicker, .mel-postcard[data-theme="dark"] .pc-kp-memo-kicker { color:#e0a352; }
-.mel-postcard .pc-kp-memo-h { margin:0; font-size:27px; font-family:var(--font-display,Georgia,serif); line-height:1.34; }
-.mel-postcard .pc-kp-memo-text { display:flex; flex-direction:column; gap:8px; font-family:var(--font-display,Georgia,serif); font-size:23px; line-height:1.68; }
-.mel-postcard .pc-kp-memo-text p { margin:0; }
-.mel-postcard .pc-kp-memo-moment { padding:10px 14px; border-radius:0 8px 8px 0; border-left:3px solid rgba(156,107,39,.55); background:rgba(156,107,39,.08); display:flex; flex-direction:column; gap:4px; }
-.mel-postcard .pc-kp-memo-mk { font-size:15px; font-weight:700; opacity:.78; }
-.mel-postcard .pc-kp-memo-moment blockquote { margin:0; font-size:19px; line-height:1.5; }
-.mel-postcard .pc-kp-memo-moment small { font-size:15px; opacity:.68; }
-.mel-postcard .pc-kp-memo-sign { text-align:right; font-size:19px; font-style:italic; opacity:.82; }
-.mel-postcard .pc-kp-dm { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:7px; }
-.mel-postcard .pc-kp-dm i { display:block; aspect-ratio:1; border-radius:5px; background:color-mix(in srgb,var(--ink) 10%,transparent); }
-.mel-postcard .pc-kp-dm i.hot { background:var(--ac); }
-.mel-postcard .pc-kp-dm i.mid { background:color-mix(in srgb,var(--ac) 30%,transparent); }
-.mel-postcard .pc-kp-spec { position:relative; height:7px; border-radius:99px; margin:16px 10px 30px; background:linear-gradient(90deg,var(--ac),#9ad4c4); }
-.mel-postcard .pc-kp-spec span { position:absolute; top:50%; transform:translate(-50%,-50%); width:18px; height:18px; border-radius:99px; background:var(--ink); border:2px solid var(--paper); }
-.mel-postcard .pc-kp-spec em { position:absolute; top:22px; left:50%; transform:translateX(-50%); white-space:nowrap; font-style:normal; font-size:16px; color:var(--ink); }
-.mel-postcard .pc-kp-split { display:flex; height:38px; border-radius:10px; overflow:hidden; }
-.mel-postcard .pc-kp-split span { display:flex; align-items:center; justify-content:center; font-size:19px; font-weight:700; color:var(--ink); }
-.mel-postcard .pc-kp-split span:first-child { background:color-mix(in srgb,var(--ac) 38%,var(--paper)); }
-.mel-postcard .pc-kp-split span:last-child { background:color-mix(in srgb,#8ea3e8 30%,var(--paper)); }
-.mel-postcard .pc-kp-frames { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; }
-.mel-postcard .pc-kp-mini { position:relative; height:112px; border-radius:12px; border:1px solid var(--line); background:color-mix(in srgb,var(--page) 72%,transparent); padding:12px; display:flex; flex-direction:column; justify-content:center; gap:8px; }
-.mel-postcard .pc-kp-mini .l { height:7px; border-radius:4px; background:color-mix(in srgb,var(--ink) 20%,transparent); }
-.mel-postcard .pc-kp-mini .qr { position:absolute; top:10px; right:10px; width:28px; height:28px; border-radius:5px; border:2px solid var(--ac); background:repeating-conic-gradient(color-mix(in srgb,var(--ac) 75%,transparent) 0 25%,transparent 0 50%) 50%/9px 9px; }
+/* Interactive edit/hide controls (removed on export clone) */
+.mel-postcard .blk { position: relative; border-radius: 10px; outline: 1.5px dashed transparent; outline-offset: 5px; transition: outline-color .15s; }
+.mel-postcard .blk:hover { outline-color: color-mix(in srgb, var(--ac) 34%, transparent); }
+.mel-postcard .eye { position: absolute; top: -10px; right: -8px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: var(--ink); color: var(--paper); font-size: 11px; cursor: pointer; opacity: 0; transition: opacity .15s; z-index: 4; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mel-postcard .blk:hover .eye { opacity: .9; }
+.mel-postcard .blk.off > *:not(.eye) { display: none; }
+.mel-postcard .blk.off { height: 20px; outline: 1.5px dashed var(--line); outline-offset: 0; }
+.mel-postcard .blk.off .eye { opacity: 1; top: -1px; right: 2px; }
 `
 
     const CSS = `
@@ -5202,93 +5265,125 @@ body[data-ds-dark-theme] .mel-share-cta span {
 
 /* ---------- 分享：全屏 ---------- */
 .mel-share-full {
-  position: fixed; inset: 0; z-index: 10000; display: grid; grid-template-columns: minmax(0, 1fr) 380px;
-  background: color-mix(in srgb, var(--dsw-alias-bg-base, #f4efe4) 92%, #000);
-  animation: melFadeIn 180ms ease; font-family: var(--font-body); color: var(--t1);
+  --sh-host: #f0ede7; --sh-side: #fbf8f2; --sh-side-card: #f3efe7; --sh-ink: #1e1d1a; --sh-muted: #706a61; --sh-line: rgba(30,29,26,.10);
+  --sh-ac: #3c658f; --sh-ac-soft: rgba(60,101,143,.10); --sh-pri-bg: #2f557a; --sh-pri-fg: #ffffff;
+  position: fixed; inset: 0; z-index: 10000; display: grid; grid-template-columns: minmax(0, 1fr) 312px;
+  background: var(--sh-host); color: var(--sh-ink); animation: melFadeIn 180ms ease; font-family: var(--font-body);
 }
-body[data-ds-dark-theme] .mel-share-full { background: #0b0b0d; }
+.mel-share-full[data-share-theme="dark"] {
+  --sh-host: #0d0f13; --sh-side: #14161b; --sh-side-card: #1b1e25; --sh-ink: #ece8e0; --sh-muted: #8d939e; --sh-line: rgba(255,255,255,.09);
+  --sh-ac: #82a9d2; --sh-ac-soft: rgba(130,169,210,.16); --sh-pri-bg: #ece7dc; --sh-pri-fg: #14161b;
+}
+.mel-share-stage-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; overflow: hidden; }
+.mel-share-tabs {
+  -webkit-app-region: no-drag; position: relative; z-index: 2; display: flex; align-items: center; gap: 7px;
+  overflow-x: auto; flex: none; padding: max(12px, var(--dsh-frame-top-clearance, 12px)) 20px 12px;
+  border-bottom: 1px solid var(--sh-line); background: var(--sh-host);
+}
+.mel-share-tab {
+  border: 1px solid var(--sh-line); background: transparent; color: var(--sh-muted); border-radius: 999px;
+  padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; flex: none;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.mel-share-tab:hover { color: var(--sh-ink); border-color: color-mix(in srgb, var(--sh-ac) 32%, var(--sh-line)); }
+.mel-share-tab[aria-selected="true"] { background: var(--sh-ac-soft); color: var(--sh-ac); border-color: color-mix(in srgb, var(--sh-ac) 40%, transparent); font-weight: 600; }
+.mel-share-tab.off { opacity: .45; text-decoration: line-through; }
 .mel-share-full .mel-share-stage {
-  overflow-y: auto; overflow-x: hidden; display: flex; justify-content: center; align-items: flex-start;
-  padding: 48px 40px 80px; background: radial-gradient(80% 60% at 50% 0%, color-mix(in srgb, var(--ac) 10%, transparent), transparent 70%);
+  flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 30px 26px 72px;
+  display: flex; justify-content: center; align-items: flex-start; background: var(--sh-host);
 }
-.mel-share-full .mel-postcard { box-shadow: 0 30px 80px rgba(0,0,0,.28); flex: none; }
+.mel-share-full .mel-share-long { width: 100%; display: flex; justify-content: center; align-items: flex-start; }
+.mel-share-full .mel-share-long.mode-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 290px)); justify-content: center; align-content: start; align-items: start;
+  gap: 20px; padding: 0 0 40px;
+}
+.mel-share-full .mel-postcard { box-shadow: 0 20px 50px rgba(0,0,0,.20); flex: none; }
+.mel-share-full[data-share-theme="dark"] .mel-postcard { box-shadow: 0 22px 54px rgba(0,0,0,.44); }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard { width: 100%; height: 440px; min-height: 0; overflow: hidden; cursor: grab; display: flex; flex-direction: column; }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-inner { flex: 1; min-height: 0; overflow: hidden; padding: 20px 18px 14px; display: flex; flex-direction: column; }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-eyebrow { margin-bottom: 12px; font-size: 9.5px; }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-body { flex: 1; min-height: 0; justify-content: flex-start; overflow: hidden; gap: 10px; mask-image: linear-gradient(to bottom, #000 76%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%); }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-foot { padding: 11px 18px; flex: none; margin-top: 0; position: relative; z-index: 2; }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-promo-foot { display: none; }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-title-xl { font-size: 22px; line-height: 1.26; }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-sec-title { font-size: 16.5px; }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-lt-title { font-size: 16.5px; }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-big-q { font-size: 15.5px; }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-statue-stage { height: 150px; }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-statue-img { max-height: 146px; }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .eye { display: none !important; }
+
 .mel-share-side {
-  display: flex; flex-direction: column; gap: 10px; padding: max(16px, var(--dsh-frame-top-clearance, 16px)) 18px 14px; overflow: hidden; min-height: 0;
-  -webkit-app-region: no-drag; position: relative; z-index: 2;
-  border-left: 1px solid var(--border-subtle, rgba(127,127,127,.15));
-  background: var(--dsw-alias-surface-panel, color-mix(in srgb, var(--base) 96%, #e9dfc8));
+  background: var(--sh-side); border-left: 1px solid var(--sh-line); display: flex; flex-direction: column;
+  height: 100%; min-height: 0; overflow: hidden; -webkit-app-region: no-drag; position: relative; z-index: 3; color: var(--sh-ink);
 }
+.mel-share-side-head {
+  -webkit-app-region: no-drag; flex: none; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: max(20px, var(--dsh-frame-top-clearance, 20px)) 20px 14px; position: relative; z-index: 4;
+}
+.mel-share-side-head h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--sh-ink); }
+.mel-share-close {
+  -webkit-app-region: no-drag; width: 32px; height: 32px; padding: 0 !important; border-radius: 999px !important;
+  border: 1px solid var(--sh-line) !important; background: transparent !important; color: var(--sh-ink) !important;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; cursor: pointer; flex: none;
+}
+.mel-share-close:hover { background: var(--sh-side-card) !important; }
 .mel-share-side-scroll {
-  flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 2px 4px 12px 0;
+  flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 4px 20px 16px; display: flex; flex-direction: column; gap: 13px;
 }
 .mel-share-side-scroll > * { flex-shrink: 0; }
-.mel-share-side-foot {
-  flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; padding-top: 10px;
-  border-top: 1px solid var(--border-subtle, rgba(127,127,127,.15));
+.mel-sh-seg { display: flex; padding: 3px; border-radius: 999px; background: var(--sh-side-card); border: 1px solid var(--sh-line); gap: 2px; }
+.mel-sh-seg button { flex: 1; border: 0; background: transparent; color: var(--sh-muted); border-radius: 999px; padding: 6.5px 8px; font: inherit; font-size: 12.5px; cursor: pointer; }
+.mel-sh-seg button[aria-pressed="true"] { background: var(--sh-ac-soft); color: var(--sh-ink); font-weight: 600; }
+.mel-sh-box { padding: 11px 13px; border-radius: 12px; background: var(--sh-side-card); border: 1px solid var(--sh-line); font-size: 12px; line-height: 1.55; color: var(--sh-muted); }
+.mel-sh-box strong { display: block; color: var(--sh-ink); font-size: 12px; margin-bottom: 4px; font-weight: 600; }
+.mel-sh-toggle { display: flex; align-items: center; gap: 8px; font-size: 12.2px; color: var(--sh-ink); cursor: pointer; padding: 3.5px 0; line-height: 1.4; }
+.mel-sh-toggle input { accent-color: var(--sh-ac); }
+.mel-share-side .mel-share-privacy {
+  border: 1px solid var(--sh-line); border-radius: 12px; padding: 10px 13px; background: var(--sh-side-card);
+  color: var(--sh-ink); max-height: 220px; overflow-y: auto; font-size: 12px; line-height: 1.5;
 }
-.mel-share-adv { border: 1px solid var(--border-subtle, rgba(127,127,127,.15)); border-radius: 12px; padding: 8px 12px; }
-.mel-share-adv summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--t2); user-select: none; }
-.mel-share-adv-body { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-.mel-share-stage-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
-.mel-share-tabs { -webkit-app-region: no-drag; position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: max(12px, var(--dsh-frame-top-clearance, 12px)) 76px 10px; border-bottom: 1px solid var(--border-subtle, rgba(127,127,127,.15)); background: color-mix(in srgb, var(--base) 90%, transparent); }
-.mel-share-tab { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border-subtle, rgba(127,127,127,.22)); background: transparent; color: var(--t2); font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-.mel-share-tab[aria-selected="true"] { background: var(--ac); color: #fff; border-color: var(--ac); }
-.mel-share-tab.off { opacity: .48; text-decoration: line-through; }
-body[data-ds-dark-theme] .mel-share-tabs { background: #111114; border-bottom-color: rgba(255,255,255,.08); }
-body[data-ds-dark-theme] .mel-share-tab { color: #c7c0b4; border-color: rgba(255,255,255,.14); }
-body[data-ds-dark-theme] .mel-share-tab[aria-selected="true"] { color: #111; }
-.mel-share-picker { border: 1px solid var(--border-subtle, rgba(127,127,127,.15)); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; }
-.mel-share-picker-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; color: var(--t2); }
-.mel-share-picker label { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; color: var(--t1); cursor: pointer; line-height: 1.4; }
-.mel-share-warn { padding: 8px 11px; border-radius: 10px; font-size: 12px; line-height: 1.45; background: color-mix(in srgb, var(--ac2, #b0683e) 12%, transparent); color: var(--t1); border: 1px solid color-mix(in srgb, var(--ac2, #b0683e) 32%, transparent); }
-.mel-share-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mel-share-side .mel-share-privacy li, .mel-share-side .mel-share-privacy-hit .why { color: var(--sh-muted); }
+.mel-share-side .mel-share-privacy-hit { border-top-color: var(--sh-line); }
+.mel-share-side .mel-share-privacy-hit .blk-name { background: color-mix(in srgb, var(--sh-ink) 8%, transparent); color: var(--sh-ink); }
+.mel-share-adv { border: 1px solid var(--sh-line); border-radius: 12px; padding: 9px 12px; background: transparent; }
+.mel-share-adv summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--sh-muted); user-select: none; }
+.mel-share-adv-body { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.mel-sh-style-btn { border: 1px solid var(--sh-line); background: transparent; color: var(--sh-muted); border-radius: 999px; padding: 5px 4px; font: inherit; font-size: 11px; cursor: pointer; text-align: center; }
+.mel-sh-style-btn.is-on { background: var(--sh-ac-soft); color: var(--sh-ac); border-color: color-mix(in srgb, var(--sh-ac) 40%, transparent); font-weight: 600; }
+.mel-share-picker { border: 1px solid var(--sh-line); border-radius: 12px; padding: 10px 12px; background: var(--sh-side-card); display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; }
+.mel-share-picker-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--sh-ink); }
+.mel-share-picker label { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; color: var(--sh-muted); cursor: pointer; line-height: 1.4; }
+.mel-share-hint { margin: 0; font-size: 11.2px; color: var(--sh-muted); line-height: 1.52; }
+.mel-share-side-foot {
+  flex: none; padding: 14px 20px 20px; border-top: 1px solid var(--sh-line); display: flex; flex-direction: column; gap: 9px; background: var(--sh-side);
+}
+.mel-sh-btn-pri {
+  width: 100%; border: 0; border-radius: 12px; padding: 11px 14px; font: inherit; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; background: var(--sh-pri-bg); color: var(--sh-pri-fg); display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.mel-sh-btn-pri:disabled { opacity: .6; cursor: default; }
+.mel-sh-btn-sec {
+  width: 100%; border: 1px solid var(--sh-line); border-radius: 12px; padding: 10px 14px; font: inherit; font-size: 13px; font-weight: 500;
+  cursor: pointer; background: transparent; color: var(--sh-ink); display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.mel-sh-btn-sec:hover { background: var(--sh-side-card); }
+.mel-sh-btn-sec:disabled { opacity: .6; cursor: default; }
+.mel-share-side .mel-share-toast-box { padding: 0; min-height: 0; font-size: 11.5px; color: var(--sh-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .mel-share-drawer-toggle { display: none; }
+.mel-share-stage [data-ph]:empty::before { content: attr(data-ph); color: var(--sh-muted); }
+@media (max-width: 1120px) {
+  .mel-share-full .mel-share-long.mode-grid { grid-template-columns: repeat(2, minmax(0, 290px)); }
+}
 @media (max-width: 860px) {
   .mel-share-full { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
-  .mel-share-full.drawer-open { grid-template-rows: minmax(180px, 32vh) minmax(0, 68vh); }
-  .mel-share-side { border-left: 0; border-top: 1px solid var(--border-subtle, rgba(127,127,127,.15)); padding: 10px 14px 12px; gap: 8px; }
-  .mel-share-side-head p { display: none; }
-  .mel-share-side-head h2 { font-size: 15px; }
-  .mel-share-drawer-toggle { display: inline-flex; }
+  .mel-share-full.drawer-open { grid-template-rows: minmax(180px, 34vh) minmax(0, 66vh); }
+  .mel-share-side { border-left: 0; border-top: 1px solid var(--sh-line); }
+  .mel-share-side-head { padding: 12px 16px 10px; }
+  .mel-share-drawer-toggle { display: inline-flex; font-size: 11.5px !important; padding: 4px 10px !important; border-radius: 999px !important; border: 1px solid var(--sh-line) !important; background: transparent !important; color: var(--sh-ink) !important; }
   .mel-share-full:not(.drawer-open) .mel-share-side-scroll { display: none; }
-  .mel-share-side-foot { border-top: 0; padding-top: 2px; gap: 6px; }
-  .mel-share-side-foot .mel-share-hint { display: none; }
-  .mel-share-side .mel-share-actions { grid-template-columns: 1.5fr 1fr 1fr; gap: 6px; }
-  .mel-share-side .mel-share-actions .mel-btn { padding: 9px 8px; font-size: 12.5px; }
-  .mel-share-actions-row { display: contents; }
-  .mel-share-tabs { padding-left: 16px; padding-right: 16px; }
-}
-.mel-share-side-head { flex: 0 0 auto; margin-bottom: 2px; }
-/* 深色模式：侧栏和隐私提醒用深色底，不再出现刺眼的米白块 */
-body[data-ds-dark-theme] .mel-share-side { background: #141417; border-left-color: rgba(255,255,255,.08); }
-body[data-ds-dark-theme] .mel-share-side .mel-share-privacy { background: color-mix(in srgb, var(--ac) 7%, #1b1b20); border-color: rgba(255,255,255,.09); color: #e6e0d6; }
-body[data-ds-dark-theme] .mel-share-privacy li, body[data-ds-dark-theme] .mel-share-privacy-hit .why { color: #bdb6aa; }
-body[data-ds-dark-theme] .mel-share-privacy-hit { border-top-color: rgba(255,255,255,.08); }
-body[data-ds-dark-theme] .mel-share-privacy-hit .blk-name { background: rgba(255,255,255,.08); color: #e6e0d6; }
-body[data-ds-dark-theme] .mel-share-privacy-hit mark { background: color-mix(in srgb, var(--ac) 30%, transparent); }
-body[data-ds-dark-theme] .mel-share-side .mel-share-hint { color: #9a948a; }
-.mel-share-side > .mel-share-privacy { flex-shrink: 1; }
-.mel-share-side-head { -webkit-app-region: no-drag; display: flex; justify-content: space-between; align-items: center; gap: 10px; position: relative; z-index: 3; }
-.mel-share-close { -webkit-app-region: no-drag; min-width: 34px; min-height: 34px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; color: var(--t1) !important; cursor: pointer; position: relative; z-index: 4; flex: none; }
-.mel-share-close:hover { background: color-mix(in srgb, var(--t1) 8%, transparent); }
-.mel-share-side-head h2 { margin: 0; font-size: 19px; font-weight: 600; }
-.mel-share-side-head p { margin: 4px 0 0; font-size: 12.5px; color: var(--t2); }
-.mel-share-side .mel-share-privacy { border: 1px solid var(--border-subtle, rgba(127,127,127,.15)); border-radius: 12px; max-height: 240px; padding: 10px 14px; flex: 0 1 auto; min-height: 0; overflow-y: auto; }
-.mel-share-side .mel-share-hint { margin: 0; font-size: 12px; color: var(--t3); }
-.mel-share-side .mel-share-actions { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 0; border: 0; background: none; }
-.mel-share-side .mel-share-actions .mel-btn { padding: 11px 14px; font-size: 14px; justify-content: center; display: flex; }
-.mel-share-side .mel-share-toast-box { padding: 0; min-height: 20px; }
-.mel-share-stage [data-ph]:empty::before { content: attr(data-ph); color: var(--faint, #999); }
-.mel-postcard .blk { position: relative; border-radius: 18px; outline: 3px dashed transparent; outline-offset: 16px; transition: outline-color .15s; }
-.mel-postcard .blk:hover { outline-color: color-mix(in srgb, var(--ac) 35%, transparent); }
-.mel-postcard .eye { position: absolute; top: -32px; right: -32px; width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--ink); color: var(--paper); font-size: 28px; cursor: pointer; opacity: 0; transition: opacity .15s; z-index: 3; display: flex; align-items: center; justify-content: center; }
-.mel-postcard .blk:hover .eye { opacity: 1; }
-.mel-postcard .blk.off > *:not(.eye) { display: none; }
-.mel-postcard .blk.off { height: 34px; outline: 3px dashed var(--line); outline-offset: 0; }
-.mel-postcard .blk.off .eye { opacity: 1; top: -13px; right: 0; }
-@media (max-width: 860px) {
-  .mel-share-side .mel-share-actions { grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .mel-share-side .mel-share-actions .mel-btn { padding: 8px 5px; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+  .mel-share-side-foot { padding: 10px 16px 14px; border-top: 0; }
+  .mel-share-full .mel-share-long.mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 
 /* ===== 主页左右分栏与瀑布流卡片 ===== */
@@ -5891,8 +5986,8 @@ body[data-ds-dark-theme] .mel-stage, .mel-stage[data-theme="dark"] { --pl-bg: #1
   transition: border-color .16s, background .16s, box-shadow .16s, transform .16s;
 }
 body[data-ds-dark-theme] .mel-placard { box-shadow: 0 4px 16px rgba(0,0,0,.28) !important; }
-.mel-pc-wing-l .mel-placard { text-align: right; border-right: 2px solid var(--pl-brass) !important; }
-.mel-pc-wing-r .mel-placard { text-align: left; border-left: 2px solid var(--pl-brass) !important; }
+.mel-pc-wing-l .mel-placard { text-align: right; }
+.mel-pc-wing-r .mel-placard { text-align: left; }
 .mel-placard:hover, .mel-placard.is-active {
   background: var(--pl-bg-on) !important;
   border-color: var(--pl-brass) !important;
@@ -5963,7 +6058,7 @@ body[data-ds-dark-theme] .mel-stage .mel-scope-details {
   border-radius: 16px;
   box-shadow: none;
 }
-.mel-stage .mel-domain-advice { margin-top: 18px; padding: 18px 20px; border-top: 2px solid color-mix(in srgb, var(--pf-accent) 55%, var(--cv-line-strong)) !important; }
+.mel-stage .mel-domain-advice { margin-top: 18px; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--pf-accent) 26%, var(--cv-line)) !important; }
 .mel-stage .mel-advice-head h2, .mel-stage .mel-qcard h2 { color: var(--cv-ink) !important; margin: 4px 0 0; }
 .mel-stage .mel-advice-count, .mel-stage .mel-scope-details > summary, .mel-stage .mel-scope-details > p { color: var(--cv-muted) !important; }
 .mel-stage .mel-advice-item { background: var(--cv-2) !important; border: 1px solid var(--cv-line) !important; border-radius: 12px; padding: 13px 15px; }
@@ -6114,15 +6209,6 @@ body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
 .mel-mem-lstat { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--cv-line); background: color-mix(in srgb, var(--cv-2) 70%, transparent); font-size: 11.5px; color: var(--cv-ink2); cursor: help; }
 .mel-mem-lstat b { color: var(--cv-muted); font-weight: 500; font-size: 10.5px; }
 .mel-mem-lstat strong { color: var(--cv-ink); font-weight: 600; }
-.pc-ai-pill { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; background: color-mix(in srgb, var(--ac) 14%, transparent); color: var(--ac); margin-left: 8px; vertical-align: middle; }
-.pc-est-strip { margin-top: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb, var(--ac) 6%, transparent); display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--t2); }
-.pc-est-strip strong { color: var(--t1); font-weight: 600; }
-.pc-est-tag { flex: none; font-size: 10px; font-weight: 600; padding: 1.5px 7px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ac) 32%, var(--line)); color: var(--ac); }
-.pc-rhythm-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.pc-rhythm-pill { font-size: 10.5px; padding: 2.5px 9px; border-radius: 999px; background: color-mix(in srgb, var(--ac) 11%, transparent); color: var(--ac); font-weight: 600; }
-.pc-placards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.pc-placard { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; background: color-mix(in srgb, var(--paper) 88%, transparent); }
-.pc-placard small { color: #a88540; font-weight: 600; }
 .mel-ultra-origin { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 500; background: color-mix(in srgb, #b88a2e 14%, transparent); color: #946d20; }
 .mel-ultra-origin.is-scene { background: color-mix(in srgb, var(--cv-muted) 14%, transparent); color: var(--cv-muted); }
 .mel-ultra-detail-btn { border: 0; background: transparent; color: var(--cv-accent, #345f8c); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; padding: 2px 4px; margin-left: auto; }
@@ -6185,7 +6271,7 @@ body[data-ds-dark-theme] .mel-ultra-drawer-mask { background: rgba(5, 7, 12, .68
 .mel-pf-clue-bar { position: relative; height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--cv-line-strong) 70%, transparent); }
 .mel-pf-clue-bar > i { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: color-mix(in srgb, var(--pf-accent) 65%, transparent); }
 .mel-pf-clue-bar > b { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--pf-accent); transform: translate(-50%, -50%); }
-.mel-pf-card { background: color-mix(in srgb, var(--cv-surface) 82%, var(--cv-2)) !important; border: 0 !important; border-top: 1.5px solid color-mix(in srgb, var(--pf-accent) 26%, transparent) !important; box-shadow: none !important; }
+.mel-pf-card { background: color-mix(in srgb, var(--cv-surface) 82%, var(--cv-2)) !important; border: 1px solid color-mix(in srgb, var(--pf-accent) 22%, var(--cv-line)) !important; box-shadow: none !important; }
 .mel-pf-med-inline { margin: 12px 0 0; font-size: 11.5px; color: var(--cv-subtle); text-align: center; }
 .mel-scope-quiet { margin-top: 10px; font-size: 11.5px; color: var(--cv-subtle); }
 .mel-scope-quiet > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; list-style: none; }
@@ -6272,40 +6358,35 @@ body[data-ds-dark-theme] .mel-mem-modal-bg { background: rgba(5, 7, 12, .76); --
 .mel-mem-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
 .mel-mem-tools button { font-size: 11px !important; padding: 2px 8px !important; border-radius: 999px !important; border: 1px solid var(--cv-line) !important; background: var(--cv-2) !important; color: var(--cv-muted) !important; cursor: pointer; }
 .mel-mem-tools button.is-on, .mel-mem-tools button:hover { border-color: var(--lt-accent) !important; color: var(--lt-accent) !important; }
-.mel-mem-note { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: var(--lt-aside); font-size: 12px; color: var(--cv-ink); border-left: 2px solid var(--lt-accent); }
+.mel-mem-note { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: var(--lt-aside); font-size: 12px; color: var(--cv-ink); border: 1px solid color-mix(in srgb, var(--lt-accent) 28%, transparent); }
 .mel-mem-note-form { display: flex; gap: 6px; margin-top: 8px; }
 .mel-mem-note-form input { flex: 1; min-width: 0; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--cv-line-strong); background: var(--cv-surface); color: var(--cv-ink); font-size: 12px; }
 .mel-mem-open { display: flex; flex-direction: column; gap: 8px; }
 .mel-mem-oe { padding: 11px 14px; border-radius: 12px; background: var(--cv-2); border: 1px dashed var(--cv-line-strong); font-size: 13px; color: var(--cv-ink2); }
 @media (max-width: 660px) { .mel-mem-drawers { grid-template-columns: 1fr; } }
 
-/* Share deck v2: 9-image Moments grid extras */
-.pc-mem-swim { padding: 14px 16px; border-radius: 14px; background: var(--p-card); border: 1px solid var(--p-line); margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
-.pc-mem-swim-months { display: grid; grid-template-columns: repeat(12, 1fr); margin-left: 140px; font-size: 13px; color: var(--p-sub); opacity: .75; text-align: center; font-variant-numeric: tabular-nums; }
-.pc-mem-swim-row { display: grid; grid-template-columns: 128px 1fr; gap: 12px; align-items: center; }
-.pc-mem-swim-row span { font-size: 16px; font-weight: 600; color: var(--p-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pc-mem-swim-track { position: relative; height: 12px; border-radius: 999px; background: rgba(128,128,128,.12); }
-.pc-mem-swim-bar { position: absolute; top: 2px; height: 8px; border-radius: 999px; opacity: .82; min-width: 10px; }
-.pc-mem-box { padding: 20px 24px; border-radius: 18px; background: var(--p-card); border: 1px solid var(--p-line); margin-bottom: 14px; }
-.pc-mem-box-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-.pc-mem-box h3 { margin: 0; font-size: 27px; color: var(--p-ink); display: flex; align-items: center; gap: 10px; }
-.pc-mem-box h3 i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-.pc-mem-box p { margin: 0; font-size: 21px; line-height: 1.5; color: var(--p-sub); }
-.pc-mem-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.pc-mem-pills span { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; font-size: 17px; background: rgba(128,128,128,.10); color: var(--p-ink); }
-.pc-mem-beats { list-style: none; margin: 14px 0 0; padding: 0 0 0 18px; border-left: 2px solid var(--p-ac); display: flex; flex-direction: column; gap: 10px; font-size: 21px; color: var(--p-ink); }
-.pc-anchor-sculp { display: flex; align-items: center; justify-content: center; margin: 8px auto 16px; max-height: 360px; }
-.pc-anchor-sculp img { max-height: 340px; max-width: 72%; object-fit: contain; display: block; }
-.pc-placards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.pc-placard { padding: 18px 20px; border-radius: 14px; background: var(--p-card); border: 1px solid var(--p-line); border-top: 4px solid var(--p-ac2, var(--p-ac)); }
-.pc-placard small { display: block; font-size: 17px; color: var(--p-ac2, var(--p-ac)); font-weight: 700; margin-bottom: 4px; letter-spacing: .04em; }
-.pc-placard b { display: block; font-size: 25px; color: var(--p-ink); margin-bottom: 6px; line-height: 1.3; }
-.pc-placard p { margin: 0; font-size: 20px; line-height: 1.48; color: var(--p-sub); }
-.pc-lt-card { padding: 28px 34px; border-radius: 20px; background: var(--p-card); border: 1px solid var(--p-line); border-top: 5px solid var(--p-ac); }
-.pc-lt-card h2 { margin: 0 0 14px; font-size: 38px; line-height: 1.28; color: var(--p-ink); }
-.pc-lt-card p { margin: 0 0 16px; font-size: 24px; line-height: 1.68; color: var(--p-ink); }
-.pc-lt-card .pc-lt-sign { text-align: right; font-weight: 700; color: var(--p-ac); margin-top: 20px; margin-bottom: 0; font-size: 24px; }
-.pc-lt-badge { display: inline-block; font-size: 18px; padding: 4px 12px; border-radius: 999px; background: var(--p-soft, rgba(160,120,60,.14)); color: var(--p-ac); margin-bottom: 14px; font-weight: 600; }
+/* Share deck styles live in POSTCARD_CSS */
+.mel-fr-health-badge { display: inline-flex; align-items: center; padding: 1.5px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; letter-spacing: .02em; color: var(--t3, #8e9bae); background: color-mix(in srgb, var(--t3, #8e9bae) 10%, transparent); border: 1px solid color-mix(in srgb, var(--t3, #8e9bae) 26%, transparent); white-space: nowrap; }
+.mel-fr-health-note { margin: 6px 0 0; font-size: 11px; line-height: 1.5; color: var(--t3, #8e9bae); }
+.mel-postcard .pc-kp-health-badge { align-self: flex-end; display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--sub); background: color-mix(in srgb, var(--sub) 10%, transparent); border: 1px solid color-mix(in srgb, var(--sub) 26%, transparent); }
+.mel-postcard .pc-kp-health-note { margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: var(--sub); opacity: .82; }
+.mel-postcard .pc-kp-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.mel-kp-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.mel-kp-extra-q { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; padding: 0 !important; border-radius: 50% !important; border: 1px solid color-mix(in srgb, var(--line) 90%, transparent) !important; background: transparent !important; font-size: 10px !important; line-height: 1 !important; color: var(--t3) !important; margin-left: 5px; cursor: pointer; vertical-align: 1px; transition: border-color .15s ease, color .15s ease, background .15s ease; }
+.mel-kp-extra-q:hover, .mel-kp-extra-q:focus-visible { border-color: var(--ac) !important; color: var(--ac) !important; background: color-mix(in srgb, var(--ac) 10%, transparent) !important; outline: none; }
+.mel-kp-extra-tip { position: fixed; z-index: 10050; max-width: min(300px, calc(100vw - 24px)); padding: 10px 13px; border-radius: 11px; background: #ffffff; color: #1f242c; border: 1px solid rgba(15,23,42,.12); box-shadow: 0 14px 36px rgba(0,0,0,.22); font-size: 12px; line-height: 1.55; pointer-events: auto; }
+body[data-ds-dark-theme] .mel-kp-extra-tip { background: #1d222b; color: #edf2f7; border-color: rgba(255,255,255,.16); box-shadow: 0 14px 36px rgba(0,0,0,.45); }
+.mel-kp-extra-tip b { display: block; font-size: 11.5px; font-weight: 650; margin-bottom: 3px; color: #a86c14; }
+body[data-ds-dark-theme] .mel-kp-extra-tip b { color: #f0bf68; }
+.mel-mem-vbeats { list-style: none; margin: 14px 0 0; padding: 2px 0 2px 22px; position: relative; display: flex; flex-direction: column; gap: 13px; }
+.mel-mem-vbeats::before { content: ''; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 1.5px; border-radius: 999px; background: color-mix(in srgb, var(--th-color, var(--lt-accent)) 32%, var(--cv-line)); }
+.mel-mem-vbeat { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.mel-mem-vglyph { position: absolute; left: -22px; top: 3px; width: 12px; text-align: center; font-size: 9.5px; line-height: 1; color: var(--th-color, var(--lt-accent)); background: var(--cv-surface); }
+.mel-mem-vhead { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.mel-mem-vhead small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--cv-subtle); }
+.mel-mem-vhead strong { font-size: 13.5px; font-weight: 650; color: var(--cv-ink); }
+.mel-mem-vnote { font-size: 12.8px; line-height: 1.62; color: var(--cv-ink2); margin: 0; }
+.mel-mem-vquote { margin: 2px 0 0; padding: 6px 11px; border-radius: 0 8px 8px 0; border-left: 2px solid color-mix(in srgb, var(--th-color, var(--lt-accent)) 45%, var(--cv-line)); background: color-mix(in srgb, var(--cv-2) 78%, transparent); font-size: 12px; line-height: 1.56; color: var(--cv-muted); }
 .mel-lt-marg { padding: 4px 0 12px; border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); min-width: 0; }
 .mel-lt-marg.is-idle { color: var(--cv-muted); }
 .mel-lt-marg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -6314,7 +6395,7 @@ body[data-ds-dark-theme] .mel-mem-modal-bg { background: rgba(5, 7, 12, .76); --
 .mel-lt-marg-where { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: var(--cv-muted); margin-bottom: 6px; overflow-wrap: anywhere; }
 .mel-lt-marg p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--cv-muted); overflow-wrap: anywhere; }
 .mel-lt-marg-inline { display: none; margin: 8px 0 4px; }
-.mel-lt-invite { max-width: 680px; margin: 0 auto; padding: clamp(26px, 4cqw, 46px); border-radius: 18px; background: var(--lt-bg); border: 1px solid var(--lt-edge); border-top: 3px solid var(--lt-accent); text-align: left; }
+.mel-lt-invite { max-width: 680px; margin: 0 auto; padding: clamp(26px, 4cqw, 46px); border-radius: 18px; background: var(--lt-bg); border: 1px solid color-mix(in srgb, var(--lt-accent) 28%, var(--lt-edge)); text-align: left; }
 .mel-lt-invite h2 { margin: 8px 0 10px; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: clamp(21px, 2.5vw, 27px); color: var(--cv-ink); }
 .mel-lt-invite p { margin: 0 0 14px; font-size: 14px; line-height: 1.75; color: var(--cv-muted); text-wrap: pretty; }
 .mel-lt-err { margin-top: 10px; font-size: 12.5px; color: var(--cv-warn); }
@@ -6326,7 +6407,7 @@ body[data-ds-dark-theme] .mel-mem-modal-bg { background: rgba(5, 7, 12, .76); --
   .mel-pc-wing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 0; text-align: left; }
   .mel-pc-wing-l { padding-right: 0; text-align: left; }
   .mel-pc-wing-r { padding-left: 0; }
-  .mel-pc-wing-l .mel-placard, .mel-pc-wing-r .mel-placard { text-align: left; border-right: 1px solid var(--pl-line) !important; border-left: 2px solid var(--pl-brass) !important; }
+  .mel-pc-wing-l .mel-placard, .mel-pc-wing-r .mel-placard { text-align: left; }
   .mel-pc-wing-l .mel-pl-head { justify-content: flex-start; }
   .mel-placard::before, .mel-placard::after { display: none; }
 }
@@ -6542,7 +6623,7 @@ body[data-ds-dark-theme] .mel-cv-tip { background: #171d28; color: #edf2f7; bord
 .mel-kp-masonry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .mel-kp-masonry { position: relative; }
 .mel-kp-masonry > .mel-kp-card { position: absolute; inset-inline: 0; min-width: 0; }
-.mel-kp-card { --kt: 140,120,100; --kc: var(--ac); --mx: 50%; --my: 50%; position: relative; overflow: hidden; border-radius: 18px; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--kc) 22%, var(--line)); background: linear-gradient(155deg, color-mix(in srgb, var(--kc) 4%, var(--paper)), var(--paper) 64%); box-shadow: 0 2px 10px rgba(0,0,0,.05); gap: 8px; display: flex; flex-direction: column; transition: transform 180ms ease, border-color 180ms ease; }
+.mel-kp-card { --kt: 140,120,100; --kc: var(--ac); --mx: 50%; --my: 50%; position: relative; overflow: hidden; border-radius: 18px; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--kc) 20%, var(--line)); background: var(--paper); box-shadow: 0 2px 10px rgba(0,0,0,.04); gap: 8px; display: flex; flex-direction: column; transition: transform 180ms ease, border-color 180ms ease; }
 .mel-kp-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; background: radial-gradient(360px circle at var(--mx) var(--my), color-mix(in srgb, var(--kc, var(--ac)) 10%, transparent), transparent 62%); transition: opacity 220ms ease; }
 .mel-kp-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--kc) 42%, var(--line)); }
 .mel-kp-card:hover::after { opacity: 1; }
@@ -6669,7 +6750,7 @@ body[data-ds-dark-theme] .mel-cv-tip { background: #171d28; color: #edf2f7; bord
 .mel-kp-memo-text { display: flex; flex-direction: column; gap: 7px; font-family: var(--font-display, Georgia, serif); font-size: 14px; line-height: 1.72; color: var(--memo-ink); }
 .mel-kp-memo-text p { margin: 0; overflow-wrap: anywhere; }
 .mel-kp-memo-toggle { align-self: flex-start; border: 1px solid var(--memo-line); background: var(--memo-tint); color: var(--memo-accent); font: inherit; font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 99px; cursor: pointer; }
-.mel-kp-memo-moment { padding: 9px 12px; border-radius: 8px; border-left: 2.5px solid var(--memo-accent); background: var(--memo-tint); display: flex; flex-direction: column; gap: 4px; }
+.mel-kp-memo-moment { padding: 9px 12px; border-radius: 0 8px 8px 0; border-left: 2.5px solid var(--memo-accent); background: var(--memo-tint); display: flex; flex-direction: column; gap: 4px; }
 .mel-kp-memo-moment blockquote { margin: 0; font-size: 13px; line-height: 1.56; color: var(--memo-ink); overflow-wrap: anywhere; }
 .mel-kp-memo-moment small { font-size: 11px; opacity: .72; }
 .mel-kp-memo-sign { text-align: right; font-size: 12px; font-style: italic; opacity: .82; }
@@ -7088,15 +7169,6 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 }
 .mel-ts-phase { margin: 16px 0 4px; font-size: 15px; font-weight: 500; color: var(--t1); }
 .mel-ts-stats { margin: 2px 0 0; font-size: 12.5px; color: var(--t2); font-variant-numeric: tabular-nums; }
-.mel-ts-substage { color: var(--ac); }
-.mel-ts-source-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 560px; margin: 12px auto 0; padding: 0; list-style: none; }
-.mel-ts-source-chips li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; line-height: 1.3; color: var(--t3); background: color-mix(in srgb, var(--card) 70%, transparent); }
-.mel-ts-source-chips li[data-s="running"] { color: var(--ac); border-color: color-mix(in srgb, var(--ac) 55%, var(--line)); font-weight: 600; }
-.mel-ts-source-chips li[data-s="done"] { color: var(--t1); }
-.mel-ts-source-chips li[data-s="failed"] { color: #b3261e; border-color: color-mix(in srgb, #b3261e 45%, var(--line)); }
-.mel-source-icon { display: inline-flex; width: 13px; justify-content: center; flex: 0 0 auto; font-size: 12px; line-height: 1; color: var(--t3); opacity: .7; }
-.mel-ts-source-chips li[data-s="running"] .mel-source-icon { color: var(--ac); opacity: 1; animation: mel-stage-write 1.15s ease-in-out infinite; }
-.mel-ts-source-chips li[data-s="done"] .mel-source-icon { color: #56bf7a; opacity: 1; font-weight: 700; }
 .mel-ts-domains { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 580px; margin: 14px auto 0; padding: 0; list-style: none; }
 .mel-ts-domains li { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 11.5px; line-height: 1.3; color: var(--t3); background: color-mix(in srgb, var(--card) 78%, transparent); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 520px) { .mel-ts-domains { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 320px; } }
@@ -8021,7 +8093,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         const cast = LIFE_CAST[style] || LIFE_CAST.greek
         const figures = Array.from(svg.querySelectorAll('.crit[data-i]'), el => {
           const [kind, , x, y, scale] = cast[Number(el.dataset.i)]
-          return { el, kind, originalX: x, x, y, scale, dx: 0, dy: 0, vx: 0, vy: 0, phase: 0, face: 1 }
+          return { el, kind, x, y, scale, dx: 0, dy: 0, vx: 0, vy: 0, phase: 0, face: 1 }
         })
         let mouse = null, raf = 0, last = 0
         const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value))
@@ -8030,25 +8102,6 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           f.el.setAttribute('transform', `translate(${f.x} ${f.y})`)
           f.el.firstElementChild.setAttribute('transform', `scale(${f.scale})`)
         }
-        const fitFigures = () => {
-          const bounds = svg.getBoundingClientRect()
-          const matrix = svg.getScreenCTM()
-          if (!matrix || !bounds.width || !bounds.height) return
-          const inverse = matrix.inverse()
-          const left = new DOMPoint(bounds.left, bounds.top).matrixTransform(inverse).x
-          const right = new DOMPoint(bounds.right, bounds.top).matrixTransform(inverse).x
-          figures.forEach(home)
-          for (const figure of figures) {
-            figure.x = bounds.width < 640 && right - left < 1200
-              ? left + figure.originalX / 1200 * (right - left)
-              : figure.originalX
-            figure.el.setAttribute("transform", `translate(${figure.x} ${figure.y})`)
-          }
-        }
-        fitFigures()
-        let observer = null
-        if (typeof ResizeObserver === "undefined") window.addEventListener("resize", fitFigures)
-        else { observer = new ResizeObserver(fitFigures); observer.observe(svg) }
         const step = now => {
           raf = 0
           const dt = Math.min(2, (now - last) / (1000 / 60))
@@ -8119,8 +8172,6 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           window.removeEventListener('blur', reset)
           document.removeEventListener('visibilitychange', reset)
           motion.removeEventListener('change', reset)
-          if (observer) observer.disconnect()
-          else window.removeEventListener('resize', fitFigures)
           reset()
         }
       }, [interactiveLife, style])
@@ -13146,23 +13197,23 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 
     const MELETE_SKILL_URL = 'https://github.com/yancanny/melete-skill'
     const FREE_LABELS = {
-      zh: { tab: '自由复盘', sub: '由你选用的 AI 自由书写的回顾', cardHeading: '这一段里的你', attr: '由你选用的 AI 生成', adv: '高级', toggle: '启用 AI 自由复盘', hint: '默认开启；关闭或生成失败时不留空页、不影响常规报告。', privacyTitle: '隐私与内容说明', privacyLine1: '仅使用公开三域（你的用法 / AI 的表现 / 社会互动）的脱敏事件与精选短原话，绝不包含「自我观察」。', privacyLine2: '为了保留真实的品味与语气，卡片中可能会出现公开对话里的短原话；外发前请顺手核对。', privacyLine3: '关闭或生成失败时不会留空页，不影响常规报告。', exportNote: '自由复盘不含自我观察，但可能引用公开对话里的短原话，外发前请顺手核对。', summaryShow: '查看详细总评 ↓', summaryHide: '收起详细总评 ↑', tasteKicker: '这一段里的你 · 先说底色', tasteHeading: '品味、喜好和怎么拍板', filterAll: '全部', filterVisual: '图解与互动', filterQuote: '原话与反差', filterSharp: '直白短评',
+      zh: { tab: '自由复盘', sub: '由你选用的 AI 自由书写的回顾', cardHeading: '这一段里的你', attr: '由你选用的 AI 生成', adv: '高级', toggle: '启用 AI 自由复盘', hint: '默认开启；关闭或生成失败时不留空页、不影响常规报告。', privacyTitle: '隐私与内容说明', privacyLine1: '基于本期脱敏记录生成；可能包含短原话及对状态、情绪或健康的猜测（均标明为猜测；健康内容标注「非医疗诊断」，请以医生诊断为准）。', privacyLine2: '为了保留真实的品味与语气，卡片中可能会出现对话里的短原话；外发前请顺手核对。', privacyLine3: '关闭或生成失败时不会留空页，不影响常规报告。', exportNote: '自由复盘可能引用脱敏短原话或包含状态/情绪/健康猜测，外发前请顺手核对隐私内容。', summaryShow: '查看详细总评 ↓', summaryHide: '收起详细总评 ↑', tasteKicker: '这一段里的你 · 先说底色', tasteHeading: '品味、喜好和怎么拍板', filterAll: '全部', filterVisual: '图解与互动', filterQuote: '原话与反差', filterSharp: '直白短评',
         spKicker: 'AI 小传 · 当期执笔', spHeading: '我眼中的自己', spInspiredBy: '本期灵感', spMsgUser: '写给未来的你', spMsgNextAi: '写给下一位 AI', spMsgBoth: '留给以后的留言', spMsgNote: '仅作当期作品保存，由你决定是否转交。', spCopy: '复制留言', spCopied: '已复制', spIdentityTitle: 'AI 落款', spModel: '模型', spModelId: '原始 ID', spVersion: '版本', spProvider: '提供方', spHost: '宿主', spDate: '日期', spBasis: '来源', spBasisResponse: '实际返回', spBasisHost: '宿主所选', spBasisPlatform: '仅知平台', spBasisUnknown: '未确认', spRole: '执笔角色', spRoleCollab: '共同参与者', spRoleReviewer: '仅负责复盘', spRoleUnknown: '未确认', spParticipants: '历史参与者', spIdentityHidden: '已按当前分享设置隐藏模型身份', memoKicker: '便笺 · 留给你几句话', memoHeading: '一件想单独说起的小事', memoMoment: '当时的瞬间' },
-      en: { tab: 'Free reflection', sub: 'Written freely by the AI you chose', cardHeading: 'Snapshot from this period', attr: 'Generated by the AI you chose', adv: 'Advanced', toggle: 'Enable AI free reflection', hint: 'On by default. Turning it off or a failure never blocks the standard report.', privacyTitle: 'Privacy & content note', privacyLine1: 'Uses only redacted events and curated short quotes from the three public domains. Never includes Self-Observation.', privacyLine2: 'Short quotes from public chats may appear to keep voice and taste concrete. Check before sharing publicly.', privacyLine3: 'Turning this off or a failure never leaves a blank tab or blocks the standard report.', exportNote: 'Free reflection excludes Self-Observation, but may quote short lines from public chats. Review before sharing.', summaryShow: 'Read full overview ↓', summaryHide: 'Hide overview ↑', tasteKicker: 'From this period · Baseline', tasteHeading: 'Taste, preferences, and how you decide', filterAll: 'All', filterVisual: 'Diagrams & interactive', filterQuote: 'Quotes & twists', filterSharp: 'Candid notes',
+      en: { tab: 'Free reflection', sub: 'Written freely by the AI you chose', cardHeading: 'Snapshot from this period', attr: 'Generated by the AI you chose', adv: 'Advanced', toggle: 'Enable AI free reflection', hint: 'On by default. Turning it off or a failure never blocks the standard report.', privacyTitle: 'Privacy & content note', privacyLine1: 'Generated from this period’s redacted records. May include short quotes and guesses about mood or health (marked as guesses; health notes carry a non-medical-advice badge—rely on a clinician’s diagnosis).', privacyLine2: 'Short quotes from chats may appear to keep voice and taste concrete. Check before sharing publicly.', privacyLine3: 'Turning this off or a failure never leaves a blank tab or blocks the standard report.', exportNote: 'Free reflection may quote short lines or include mood/health guesses. Review before sharing.', summaryShow: 'Read full overview ↓', summaryHide: 'Hide overview ↑', tasteKicker: 'From this period · Baseline', tasteHeading: 'Taste, preferences, and how you decide', filterAll: 'All', filterVisual: 'Diagrams & interactive', filterQuote: 'Quotes & twists', filterSharp: 'Candid notes',
         spKicker: 'AI sketch · This writer', spHeading: 'How I see myself here', spInspiredBy: 'Prompts drawn', spMsgUser: 'A note for future you', spMsgNextAi: 'A note for the next AI', spMsgBoth: 'A note for later', spMsgNote: 'Saved as part of this issue; you decide whether to pass it on.', spCopy: 'Copy note', spCopied: 'Copied', spIdentityTitle: 'AI signature', spModel: 'Model', spModelId: 'Raw ID', spVersion: 'Version', spProvider: 'Provider', spHost: 'Host', spDate: 'Date', spBasis: 'Source', spBasisResponse: 'Returned by call', spBasisHost: 'Host selected', spBasisPlatform: 'Platform only', spBasisUnknown: 'Unverified', spRole: 'Role', spRoleCollab: 'Collaborator', spRoleReviewer: 'Reviewer only', spRoleUnknown: 'Unverified', spParticipants: 'Recorded participants', spIdentityHidden: 'Model identity hidden by share setting', memoKicker: 'Memo · A quick note to you', memoHeading: 'One small thing worth mentioning', memoMoment: 'That moment' },
-      ja: { tab: '自由振り返り', sub: '選択した AI による自由記述の振り返り', cardHeading: 'この期間のあなた', attr: '選択した AI によって生成', adv: '詳細設定', toggle: 'AI 自由振り返りを有効にする', hint: '既定でオン。オフや生成失敗時も通常の報告はそのまま表示されます。', privacyTitle: 'プライバシーと内容について', privacyLine1: '公開3領域の匿名化済み出来事と短い引用のみを使用し、「自己観察」は一切含めません。', privacyLine2: '口調と美意識を残すため公開会話の短い引用が入る場合があります。公開前にご確認ください。', privacyLine3: 'オフまたは生成失敗時も空ページは残らず、通常レポートに影響しません。', exportNote: '自己観察は含まれませんが、公開会話の短い引用が入る場合があります。', summaryShow: '詳細総評を見る ↓', summaryHide: '詳細総評を閉じる ↑', tasteKicker: 'この期間のあなた · 輪郭', tasteHeading: '好み・美意識・決め方', filterAll: 'すべて', filterVisual: '図解と操作', filterQuote: '引用と対比', filterSharp: '率直メモ',
+      ja: { tab: '自由振り返り', sub: '選択した AI による自由記述の振り返り', cardHeading: 'この期間のあなた', attr: '選択した AI によって生成', adv: '詳細設定', toggle: 'AI 自由振り返りを有効にする', hint: '既定でオン。オフや生成失敗時も通常の報告はそのまま表示されます。', privacyTitle: 'プライバシーと内容について', privacyLine1: '匿名化済みの記録をもとに生成され、短い引用や状態・気分・健康に関する推測を含む場合があります（推測と明記し、健康内容は「非医療診断」表示）。', privacyLine2: '口調と美意識を残すため会話の短い引用が入る場合があります。公開前にご確認ください。', privacyLine3: 'オフまたは生成失敗時も空ページは残らず、通常レポートに影響しません。', exportNote: '短い引用や状態・健康に関する推測が含まれる場合があります。公開前にご確認ください。', summaryShow: '詳細総評を見る ↓', summaryHide: '詳細総評を閉じる ↑', tasteKicker: 'この期間のあなた · 輪郭', tasteHeading: '好み・美意識・決め方', filterAll: 'すべて', filterVisual: '図解と操作', filterQuote: '引用と対比', filterSharp: '率直メモ',
         spKicker: 'AI 小伝 · 今回の執筆', spHeading: 'わたしが見た自分', spInspiredBy: '今回のお題', spMsgUser: '未来のあなたへ', spMsgNextAi: '次の AI へ', spMsgBoth: 'あとで読むための伝言', spMsgNote: 'この号の作品として保存されます。引き継ぐかはあなたが決められます。', spCopy: '伝言をコピー', spCopied: 'コピーしました', spIdentityTitle: 'AI 落款', spModel: 'モデル', spModelId: '元 ID', spVersion: '版', spProvider: '提供元', spHost: 'ホスト', spDate: '日付', spBasis: '根拠', spBasisResponse: '実応答', spBasisHost: 'ホスト選択', spBasisPlatform: 'プラットフォームのみ', spBasisUnknown: '未確認', spRole: '立場', spRoleCollab: '共同参加者', spRoleReviewer: '振り返り担当のみ', spRoleUnknown: '未確認', spParticipants: '記録された参加者', spIdentityHidden: '共有設定によりモデル情報を非表示にしました', memoKicker: 'メモ · あなたへのひとこと', memoHeading: 'ひとつだけ話しておきたいこと', memoMoment: 'その場面' },
-      ko: { tab: '자유 복기', sub: '선택한 AI가 자유롭게 쓴 회고', cardHeading: '이 시기의 단면', attr: '선택한 AI가 생성함', adv: '고급', toggle: 'AI 자유 복기 사용', hint: '기본 켜짐. 끄거나 생성에 실패해도 일반 보고서에는 영향이 없습니다.', privacyTitle: '개인정보 및 내용 안내', privacyLine1: '공개 3개 영역의 비식별 사건과 짧은 인용만 사용하며 「자기 관찰」은 포함하지 않습니다.', privacyLine2: '취향과 말투를 살리기 위해 공개 대화의 짧은 인용이 포함될 수 있습니다. 공유 전 확인하세요.', privacyLine3: '끄거나 실패해도 빈 페이지가 남지 않고 일반 보고서는 그대로 유지됩니다.', exportNote: '자기 관찰은 제외되지만 공개 대화의 짧은 인용이 포함될 수 있습니다.', summaryShow: '상세 총평 보기 ↓', summaryHide: '상세 총평 접기 ↑', tasteKicker: '이 시기의 단면 · 바탕', tasteHeading: '취향, 선호, 결정 방식', filterAll: '전체', filterVisual: '도해와 상호작용', filterQuote: '원문과 대비', filterSharp: '직설 메모',
+      ko: { tab: '자유 복기', sub: '선택한 AI가 자유롭게 쓴 회고', cardHeading: '이 시기의 단면', attr: '선택한 AI가 생성함', adv: '고급', toggle: 'AI 자유 복기 사용', hint: '기본 켜짐. 끄거나 생성에 실패해도 일반 보고서에는 영향이 없습니다.', privacyTitle: '개인정보 및 내용 안내', privacyLine1: '비식별 기록을 바탕으로 생성되며 짧은 인용이나 상태·감정·건강 추측이 포함될 수 있습니다(추측임을 명시하고 건강 내용은 「비의료 진단」 배지 표시).', privacyLine2: '취향과 말투를 살리기 위해 대화의 짧은 인용이 포함될 수 있습니다. 공유 전 확인하세요.', privacyLine3: '끄거나 실패해도 빈 페이지가 남지 않고 일반 보고서는 그대로 유지됩니다.', exportNote: '짧은 인용이나 상태·건강 추측이 포함될 수 있습니다. 공유 전에 확인해 주세요.', summaryShow: '상세 총평 보기 ↓', summaryHide: '상세 총평 접기 ↑', tasteKicker: '이 시기의 단면 · 바탕', tasteHeading: '취향, 선호, 결정 방식', filterAll: '전체', filterVisual: '도해와 상호작용', filterQuote: '원문과 대비', filterSharp: '직설 메모',
         spKicker: 'AI 소전 · 이번 필자', spHeading: '내가 보는 나', spInspiredBy: '뽑은 영감', spMsgUser: '미래의 당신에게', spMsgNextAi: '다음 AI에게', spMsgBoth: '훗날을 위한 메모', spMsgNote: '이 호의 작품으로 보관됩니다. 전달 여부는 당신이 정합니다.', spCopy: '메모 복사', spCopied: '복사됨', spIdentityTitle: 'AI 서명', spModel: '모델', spModelId: '원본 ID', spVersion: '버전', spProvider: '제공사', spHost: '호스트', spDate: '날짜', spBasis: '출처', spBasisResponse: '응답 반환', spBasisHost: '호스트 선택', spBasisPlatform: '플랫폼만 확인', spBasisUnknown: '미확인', spRole: '역할', spRoleCollab: '공동 참여자', spRoleReviewer: '복기 전담', spRoleUnknown: '미확인', spParticipants: '기록된 참여자', spIdentityHidden: '공유 설정에 따라 모델 정보가 숨겨졌습니다', memoKicker: '쪽지 · 건네는 몇 줄', memoHeading: '따로 말하고 싶은 작은 순간', memoMoment: '그 순간' },
-      es: { tab: 'Reflexión libre', sub: 'Escrita libremente por la IA que elegiste', cardHeading: 'Instantánea de este período', attr: 'Generado por la IA que elegiste', adv: 'Avanzado', toggle: 'Activar reflexión libre con IA', hint: 'Activa por defecto. Desactivarla o un fallo no bloquea el informe normal.', privacyTitle: 'Privacidad y contenido', privacyLine1: 'Solo usa hechos anonimizados y citas breves de los tres dominios públicos; nunca incluye Autoobservación.', privacyLine2: 'Pueden aparecer citas breves para conservar tu tono y criterio. Revisa antes de compartir.', privacyLine3: 'Desactivarla o un fallo nunca deja una página vacía ni bloquea el informe.', exportNote: 'Excluye Autoobservación, pero puede incluir citas breves de chats públicos.', summaryShow: 'Ver resumen completo ↓', summaryHide: 'Ocultar resumen ↑', tasteKicker: 'Este período · Base', tasteHeading: 'Gusto, preferencias y decisiones', filterAll: 'Todo', filterVisual: 'Diagramas', filterQuote: 'Citas y giros', filterSharp: 'Notas directas',
+      es: { tab: 'Reflexión libre', sub: 'Escrita libremente por la IA que elegiste', cardHeading: 'Instantánea de este período', attr: 'Generado por la IA que elegiste', adv: 'Avanzado', toggle: 'Activar reflexión libre con IA', hint: 'Activa por defecto. Desactivarla o un fallo no bloquea el informe normal.', privacyTitle: 'Privacidad y contenido', privacyLine1: 'Se genera desde registros anonimizados y puede incluir citas breves o conjeturas sobre ánimo o salud (marcadas como suposiciones y con aviso de no diagnóstico médico).', privacyLine2: 'Pueden aparecer citas breves para conservar tu tono y criterio. Revisa antes de compartir.', privacyLine3: 'Desactivarla o un fallo nunca deja una página vacía ni bloquea el informe.', exportNote: 'Puede incluir citas breves o conjeturas de ánimo/salud. Revisa antes de compartir.', summaryShow: 'Ver resumen completo ↓', summaryHide: 'Ocultar resumen ↑', tasteKicker: 'Este período · Base', tasteHeading: 'Gusto, preferencias y decisiones', filterAll: 'Todo', filterVisual: 'Diagramas', filterQuote: 'Citas y giros', filterSharp: 'Notas directas',
         spKicker: 'Semblanza IA · Autor', spHeading: 'Cómo me veo aquí', spInspiredBy: 'Pistas', spMsgUser: 'Para ti en el futuro', spMsgNextAi: 'Para la próxima IA', spMsgBoth: 'Nota para más adelante', spMsgNote: 'Guardada como parte de esta entrega; tú decides si la pasas.', spCopy: 'Copiar nota', spCopied: 'Copiado', spIdentityTitle: 'Firma de la IA', spModel: 'Modelo', spModelId: 'ID original', spVersion: 'Versión', spProvider: 'Proveedor', spHost: 'Anfitrión', spDate: 'Fecha', spBasis: 'Fuente', spBasisResponse: 'Devuelto en llamada', spBasisHost: 'Elegido en anfitrión', spBasisPlatform: 'Solo plataforma', spBasisUnknown: 'Sin confirmar', spRole: 'Rol', spRoleCollab: 'Colaborador', spRoleReviewer: 'Solo revisor', spRoleUnknown: 'Sin confirmar', spParticipants: 'Participantes', spIdentityHidden: 'Identidad del modelo ocultada al compartir', memoKicker: 'Nota breve · Para ti', memoHeading: 'Un pequeño momento aparte', memoMoment: 'Ese momento' },
-      fr: { tab: 'Réflexion libre', sub: 'Rédigée librement par l’IA que vous avez choisie', cardHeading: 'Instantané de cette période', attr: 'Généré par l’IA que vous avez choisie', adv: 'Avancé', toggle: 'Activer la réflexion libre IA', hint: 'Activé par défaut. Désactivé ou en échec, le bilan standard reste intact.', privacyTitle: 'Confidentialité et contenu', privacyLine1: 'Utilise uniquement des faits anonymisés et de courtes citations des trois domaines publics, jamais l’Auto-observation.', privacyLine2: 'De brèves citations peuvent apparaître pour garder votre ton concret. Vérifiez avant de partager.', privacyLine3: 'Désactiver ou une erreur ne laisse aucune page vide ni ne bloque le rapport.', exportNote: 'Exclut l’Auto-observation, mais peut citer de courts passages publics.', summaryShow: 'Voir la synthèse complète ↓', summaryHide: 'Masquer la synthèse ↑', tasteKicker: 'Cette période · Socle', tasteHeading: 'Goût, préférences et décisions', filterAll: 'Tout', filterVisual: 'Schémas', filterQuote: 'Citations', filterSharp: 'Notes directes',
+      fr: { tab: 'Réflexion libre', sub: 'Rédigée librement par l’IA que vous avez choisie', cardHeading: 'Instantané de cette période', attr: 'Généré par l’IA que vous avez choisie', adv: 'Avancé', toggle: 'Activer la réflexion libre IA', hint: 'Activé par défaut. Désactivé ou en échec, le bilan standard reste intact.', privacyTitle: 'Confidentialité et contenu', privacyLine1: 'Générée à partir de journaux anonymisés ; peut inclure de courtes citations ou des hypothèses sur l’humeur ou la santé (indiquées comme telles, avec mention non médicale).', privacyLine2: 'De brèves citations peuvent apparaître pour garder votre ton concret. Vérifiez avant de partager.', privacyLine3: 'Désactiver ou une erreur ne laisse aucune page vide ni ne bloque le rapport.', exportNote: 'Peut citer de courts passages ou des hypothèses d’humeur/santé. Vérifiez avant de publier.', summaryShow: 'Voir la synthèse complète ↓', summaryHide: 'Masquer la synthèse ↑', tasteKicker: 'Cette période · Socle', tasteHeading: 'Goût, préférences et décisions', filterAll: 'Tout', filterVisual: 'Schémas', filterQuote: 'Citations', filterSharp: 'Notes directes',
         spKicker: 'Notice IA · Auteur', spHeading: 'Comment je me vois', spInspiredBy: 'Pistes tirées', spMsgUser: 'Pour vous plus tard', spMsgNextAi: 'Pour la prochaine IA', spMsgBoth: 'Mot pour la suite', spMsgNote: 'Conservé dans ce numéro ; libre à vous de le transmettre.', spCopy: 'Copier le mot', spCopied: 'Copié', spIdentityTitle: 'Signature IA', spModel: 'Modèle', spModelId: 'ID brut', spVersion: 'Version', spProvider: 'Fournisseur', spHost: 'Hôte', spDate: 'Date', spBasis: 'Source', spBasisResponse: 'Renvoyé par l’appel', spBasisHost: 'Choisi par l’hôte', spBasisPlatform: 'Plateforme seule', spBasisUnknown: 'Non vérifié', spRole: 'Rôle', spRoleCollab: 'Collaborateur', spRoleReviewer: 'Relecteur seul', spRoleUnknown: 'Non vérifié', spParticipants: 'Participants', spIdentityHidden: 'Identité du modèle masquée par le partage', memoKicker: 'Mémo · Quelques lignes', memoHeading: 'Un petit détail à part', memoMoment: 'Ce moment' },
-      de: { tab: 'Freier Rückblick', sub: 'Frei verfasst von der von dir gewählten KI', cardHeading: 'Momentaufnahme dieser Zeit', attr: 'Erstellt von der von dir gewählten KI', adv: 'Erweitert', toggle: 'KI-Freirückblick aktivieren', hint: 'Standardmäßig an. Ausgeschaltet oder bei Fehler bleibt der Bericht unberührt.', privacyTitle: 'Datenschutz & Inhalt', privacyLine1: 'Nutzt nur bereinigte Ereignisse und kurze Zitate der drei öffentlichen Bereiche; niemals Selbstbeobachtung.', privacyLine2: 'Kurze Zitate können für konkreten Ton erscheinen. Vor dem Teilen kurz prüfen.', privacyLine3: 'Ausschalten oder Fehler erzeugen nie leere Seiten.', exportNote: 'Ohne Selbstbeobachtung, kann aber kurze Zitate aus öffentlichen Chats enthalten.', summaryShow: 'Volle Übersicht ↓', summaryHide: 'Übersicht ausblenden ↑', tasteKicker: 'Dieser Zeitraum · Grundton', tasteHeading: 'Geschmack, Vorlieben & Entscheidungen', filterAll: 'Alle', filterVisual: 'Diagramme', filterQuote: 'Zitate & Brüche', filterSharp: 'Klartext',
+      de: { tab: 'Freier Rückblick', sub: 'Frei verfasst von der von dir gewählten KI', cardHeading: 'Momentaufnahme dieser Zeit', attr: 'Erstellt von der von dir gewählten KI', adv: 'Erweitert', toggle: 'KI-Freirückblick aktivieren', hint: 'Standardmäßig an. Ausgeschaltet oder bei Fehler bleibt der Bericht unberührt.', privacyTitle: 'Datenschutz & Inhalt', privacyLine1: 'Aus bereinigten Einträgen erstellt; kann kurze Zitate sowie Vermutungen zu Stimmung oder Gesundheit enthalten (als Vermutung markiert, mit Hinweis „Keine medizinische Diagnose“).', privacyLine2: 'Kurze Zitate können für konkreten Ton erscheinen. Vor dem Teilen kurz prüfen.', privacyLine3: 'Ausschalten oder Fehler erzeugen nie leere Seiten.', exportNote: 'Kann kurze Zitate oder Stimmungs-/Gesundheitsvermutungen enthalten. Vor dem Teilen prüfen.', summaryShow: 'Volle Übersicht ↓', summaryHide: 'Übersicht ausblenden ↑', tasteKicker: 'Dieser Zeitraum · Grundton', tasteHeading: 'Geschmack, Vorlieben & Entscheidungen', filterAll: 'Alle', filterVisual: 'Diagramme', filterQuote: 'Zitate & Brüche', filterSharp: 'Klartext',
         spKicker: 'KI-Skizze · Verfasser', spHeading: 'Wie ich mich hier sehe', spInspiredBy: 'Impulse', spMsgUser: 'An dich später', spMsgNextAi: 'An die nächste KI', spMsgBoth: 'Notiz für später', spMsgNote: 'Teil dieser Ausgabe; du entscheidest über die Weitergabe.', spCopy: 'Notiz kopieren', spCopied: 'Kopiert', spIdentityTitle: 'KI-Signatur', spModel: 'Modell', spModelId: 'Roh-ID', spVersion: 'Version', spProvider: 'Anbieter', spHost: 'Host', spDate: 'Datum', spBasis: 'Quelle', spBasisResponse: 'Aus Antwort', spBasisHost: 'Im Host gewählt', spBasisPlatform: 'Nur Plattform', spBasisUnknown: 'Ungeklärt', spRole: 'Rolle', spRoleCollab: 'Mitwirkend', spRoleReviewer: 'Nur Rückblick', spRoleUnknown: 'Ungeklärt', spParticipants: 'Beteiligte', spIdentityHidden: 'Modellidentität beim Teilen ausgeblendet', memoKicker: 'Notiz · Kurz für dich', memoHeading: 'Ein kleiner Moment dazwischen', memoMoment: 'Dieser Moment' },
-      ru: { tab: 'Свободный разбор', sub: 'Свободный текст, созданный выбранным вами ИИ', cardHeading: 'Штрихи этого периода', attr: 'Создано выбранным вами ИИ', adv: 'Дополнительно', toggle: 'Включить свободный разбор ИИ', hint: 'Включено по умолчанию. Отключение или сбой не мешают обычному отчёту.', privacyTitle: 'Приватность и содержание', privacyLine1: 'Используются только очищенные события и короткие цитаты из трёх публичных разделов — без «Самонаблюдения».', privacyLine2: 'Короткие цитаты сохраняют живой тон. Проверьте перед публикацией.', privacyLine3: 'Отключение или ошибка не оставляют пустую страницу.', exportNote: 'Без «Самонаблюдения», но возможны короткие цитаты из публичных диалогов.', summaryShow: 'Полный обзор ↓', summaryHide: 'Скрыть обзор ↑', tasteKicker: 'Этот период · Основа', tasteHeading: 'Вкус, предпочтения и решения', filterAll: 'Все', filterVisual: 'Схемы', filterQuote: 'Цитаты', filterSharp: 'Прямые заметки',
+      ru: { tab: 'Свободный разбор', sub: 'Свободный текст, созданный выбранным вами ИИ', cardHeading: 'Штрихи этого периода', attr: 'Создано выбранным вами ИИ', adv: 'Дополнительно', toggle: 'Включить свободный разбор ИИ', hint: 'Включено по умолчанию. Отключение или сбой не мешают обычному отчёту.', privacyTitle: 'Приватность и содержание', privacyLine1: 'Создаётся из очищенных записей; может содержать короткие цитаты и предположения о настроении или здоровье (помечены как догадки, со значком «Не меддиагноз»).', privacyLine2: 'Короткие цитаты сохраняют живой тон. Проверьте перед публикацией.', privacyLine3: 'Отключение или ошибка не оставляют пустую страницу.', exportNote: 'Возможны короткие цитаты и предположения о настроении/здоровье. Проверьте перед публикацией.', summaryShow: 'Полный обзор ↓', summaryHide: 'Скрыть обзор ↑', tasteKicker: 'Этот период · Основа', tasteHeading: 'Вкус, предпочтения и решения', filterAll: 'Все', filterVisual: 'Схемы', filterQuote: 'Цитаты', filterSharp: 'Прямые заметки',
         spKicker: 'Очерк ИИ · Автор', spHeading: 'Как я вижу себя здесь', spInspiredBy: 'Темы-подсказки', spMsgUser: 'Тебе в будущем', spMsgNextAi: 'Следующему ИИ', spMsgBoth: 'Записка на потом', spMsgNote: 'Хранится как часть выпуска; передавать ли дальше — решаете вы.', spCopy: 'Скопировать', spCopied: 'Скопировано', spIdentityTitle: 'Подпись ИИ', spModel: 'Модель', spModelId: 'Исходный ID', spVersion: 'Версия', spProvider: 'Провайдер', spHost: 'Хост', spDate: 'Дата', spBasis: 'Источник', spBasisResponse: 'Из ответа', spBasisHost: 'Выбрано в хосте', spBasisPlatform: 'Только платформа', spBasisUnknown: 'Не подтверждено', spRole: 'Роль', spRoleCollab: 'Участник', spRoleReviewer: 'Только разбор', spRoleUnknown: 'Не подтверждено', spParticipants: 'Участники', spIdentityHidden: 'Идентичность модели скрыта настройкой', memoKicker: 'Записка · Пара строк', memoHeading: 'Небольшой момент отдельно', memoMoment: 'Тот момент' },
-      pt: { tab: 'Reflexão livre', sub: 'Escrita livremente pela IA que você escolheu', cardHeading: 'Retrato deste período', attr: 'Gerado pela IA que você escolheu', adv: 'Avançado', toggle: 'Ativar reflexão livre por IA', hint: 'Ativo por padrão. Desativar ou falhar não bloqueia o relatório padrão.', privacyTitle: 'Privacidade e conteúdo', privacyLine1: 'Usa apenas eventos anonimizados e citações curtas dos três domínios públicos; nunca inclui Auto-observação.', privacyLine2: 'Citações curtas podem aparecer para preservar seu tom. Revise antes de compartilhar.', privacyLine3: 'Desativar ou falhar nunca deixa página em branco nem bloqueia o relatório.', exportNote: 'Exclui Auto-observação, mas pode citar trechos curtos públicos.', summaryShow: 'Ver resumo completo ↓', summaryHide: 'Ocultar resumo ↑', tasteKicker: 'Deste período · Base', tasteHeading: 'Gosto, preferências e decisões', filterAll: 'Tudo', filterVisual: 'Diagramas', filterQuote: 'Citações', filterSharp: 'Notas diretas',
+      pt: { tab: 'Reflexão livre', sub: 'Escrita livremente pela IA que você escolheu', cardHeading: 'Retrato deste período', attr: 'Gerado pela IA que você escolheu', adv: 'Avançado', toggle: 'Ativar reflexão livre por IA', hint: 'Ativo por padrão. Desativar ou falhar não bloqueia o relatório padrão.', privacyTitle: 'Privacidade e conteúdo', privacyLine1: 'Gerada a partir de registros anonimizados; pode conter citações curtas e suposições sobre humor ou saúde (marcadas como suposições, com selo de não diagnóstico médico).', privacyLine2: 'Citações curtas podem aparecer para preservar seu tom. Revise antes de compartilhar.', privacyLine3: 'Desativar ou falhar nunca deixa página em branco nem bloqueia o relatório.', exportNote: 'Pode citar trechos curtos ou suposições de humor/saúde. Revise antes de publicar.', summaryShow: 'Ver resumo completo ↓', summaryHide: 'Ocultar resumo ↑', tasteKicker: 'Deste período · Base', tasteHeading: 'Gosto, preferências e decisões', filterAll: 'Tudo', filterVisual: 'Diagramas', filterQuote: 'Citações', filterSharp: 'Notas diretas',
         spKicker: 'Perfil IA · Autor', spHeading: 'Como me vejo aqui', spInspiredBy: 'Ideias sorteadas', spMsgUser: 'Para você no futuro', spMsgNextAi: 'Para a próxima IA', spMsgBoth: 'Recado para depois', spMsgNote: 'Guardado nesta edição; você decide se repassa.', spCopy: 'Copiar recado', spCopied: 'Copiado', spIdentityTitle: 'Assinatura IA', spModel: 'Modelo', spModelId: 'ID bruto', spVersion: 'Versão', spProvider: 'Provedor', spHost: 'Host', spDate: 'Data', spBasis: 'Fonte', spBasisResponse: 'Retornado', spBasisHost: 'Escolhido no host', spBasisPlatform: 'Só plataforma', spBasisUnknown: 'Não verificado', spRole: 'Papel', spRoleCollab: 'Colaborador', spRoleReviewer: 'Só revisor', spRoleUnknown: 'Não verificado', spParticipants: 'Participantes', spIdentityHidden: 'Identidade do modelo ocultada no compartilhamento', memoKicker: 'Bilhete · Algumas linhas', memoHeading: 'Um pequeno detalhe à parte', memoMoment: 'Esse momento' },
     }
     const SP_FORM_LABELS_CLIENT = {
@@ -13817,7 +13868,11 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
             c.moment.source ? h('small', null, c.moment.source) : null) : null,
           c.sign ? h('div', { className: 'pc-kp-memo-sign' }, `— ${c.sign}`) : null)
       }
-      const kids = [c.kicker ? h('div', { key: 'k', className: 'pc-kp-kicker' }, c.kicker) : null]
+      const kids = [
+        (c.kicker || c.hasHealthCue) ? h('div', { key: 'k', className: 'pc-kp-head-row' },
+          c.kicker ? h('div', { className: 'pc-kp-kicker' }, c.kicker) : h('span', null),
+          c.hasHealthCue ? h('span', { className: 'pc-kp-health-badge' }, String(lang || '').toLowerCase().startsWith('zh') ? '非医疗诊断' : 'Not medical advice') : null) : null,
+      ]
       if (c.type === 'stamp') {
         kids.push(h('p', { key: 'q', className: 'pc-kp-quote' }, `“${c.text}”`), c.note ? h('p', { key: 'n', className: 'pc-kp-p' }, c.note) : null, c.date ? h('span', { key: 'd', className: 'pc-kp-date' }, c.date) : null)
       } else if (c.type === 'note') {
@@ -13828,10 +13883,10 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           h('svg', { key: 's', className: 'pc-kp-svg', viewBox: '0 0 520 156' },
             ...leftN.map((n, i) => { const y = Math.round(78 + (i - (leftN.length - 1) / 2) * 48); return h('path', { key: 'pl' + i, d: `M220,78 C178,78 166,${y} 126,${y}`, fill: 'none', stroke: 'var(--ac)', strokeWidth: 2.2 }) }),
             ...rightN.map((n, i) => { const y = Math.round(78 + (i - (rightN.length - 1) / 2) * 48); return h('path', { key: 'pr' + i, d: `M300,78 C342,78 354,${y} 394,${y}`, fill: 'none', stroke: 'var(--ac)', strokeWidth: 2.2 }) }),
-            ...leftN.map((n, i) => { const y = Math.round(78 + (i - (leftN.length - 1) / 2) * 48); return h('g', { key: 'gl' + i }, h('rect', { x: 14, y: y - 16, width: 112, height: 32, rx: 10, fill: '#181722', stroke: 'var(--ac)', strokeWidth: 1.5 }), h('text', { x: 70, y: y + 4, textAnchor: 'middle', fill: '#f4efe9', fontSize: 12 }, n.label.slice(0, 12))) }),
-            ...rightN.map((n, i) => { const y = Math.round(78 + (i - (rightN.length - 1) / 2) * 48); return h('g', { key: 'gr' + i }, h('rect', { x: 394, y: y - 16, width: 112, height: 32, rx: 10, fill: '#181722', stroke: 'var(--ac)', strokeWidth: 1.5 }), h('text', { x: 450, y: y + 4, textAnchor: 'middle', fill: '#f4efe9', fontSize: 12 }, n.label.slice(0, 12))) }),
-            h('circle', { cx: 260, cy: 78, r: 40, fill: '#181722', stroke: 'var(--ac)', strokeWidth: 2 }),
-            h('text', { x: 260, y: 83, textAnchor: 'middle', fill: '#f4efe9', fontSize: 13 }, c.center.slice(0, 8))),
+            ...leftN.map((n, i) => { const y = Math.round(78 + (i - (leftN.length - 1) / 2) * 48); return h('g', { key: 'gl' + i }, h('rect', { x: 14, y: y - 16, width: 112, height: 32, rx: 10, fill: 'var(--soft)', stroke: 'var(--ac)', strokeWidth: 1.5 }), h('text', { x: 70, y: y + 4, textAnchor: 'middle', fill: 'var(--ink)', fontSize: 12 }, n.label.slice(0, 12))) }),
+            ...rightN.map((n, i) => { const y = Math.round(78 + (i - (rightN.length - 1) / 2) * 48); return h('g', { key: 'gr' + i }, h('rect', { x: 394, y: y - 16, width: 112, height: 32, rx: 10, fill: 'var(--soft)', stroke: 'var(--ac)', strokeWidth: 1.5 }), h('text', { x: 450, y: y + 4, textAnchor: 'middle', fill: 'var(--ink)', fontSize: 12 }, n.label.slice(0, 12))) }),
+            h('circle', { cx: 260, cy: 78, r: 40, fill: 'var(--ac-soft)', stroke: 'var(--ac)', strokeWidth: 2 }),
+            h('text', { x: 260, y: 83, textAnchor: 'middle', fill: 'var(--ink)', fontSize: 13 }, c.center.slice(0, 8))),
           h('div', { key: 'l', className: 'pc-kp-grid2' }, ...nodes.map((n, i) => h('div', { key: i, className: 'pc-kp-cell' }, h('b', null, n.label), h('span', null, n.detail)))))
       } else if (c.type === 'modeMeter') {
         kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
@@ -13973,7 +14028,13 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const [palAll, setPalAll] = useState(false)
       const [mnSel, setMnSel] = useState(c.notes?.[0]?.id ?? 1)
       const cls = `mel-kp-card${spanClass ? ' ' + spanClass : ''}`
-      const head = [c.kicker ? h('div', { key: 'k', className: 'mel-kp-kicker' }, c.kicker) : null, c.title && c.type !== 'stamp' ? h('h3', { key: 't', className: 'mel-kp-title' }, c.title) : null]
+      const isZhCard = String(lang || '').toLowerCase().startsWith('zh')
+      const head = [
+        (c.kicker || c.hasHealthCue) ? h('div', { key: 'kh', className: 'mel-kp-head-row' },
+          c.kicker ? h('div', { key: 'k', className: 'mel-kp-kicker' }, c.kicker) : h('span', null),
+          c.hasHealthCue ? h('span', { className: 'mel-fr-health-badge' }, isZhCard ? '非医疗诊断' : 'Not medical advice') : null) : null,
+        c.title && c.type !== 'stamp' ? h('h3', { key: 't', className: 'mel-kp-title' }, c.title) : null,
+      ]
       if (c.type === 'stamp') {
         return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'stamp', onPointerMove: kpCardGlow }, head[0], h('p', { className: 'mel-kp-quote' }, `“${c.text}”`), c.note ? h('p', { className: 'mel-kp-body' }, c.note) : null, c.date ? h('span', { className: 'mel-kp-date' }, c.date) : null)
       }
@@ -14586,19 +14647,60 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       return out
     }
     function ExtraStatsReact({ items, lang }) {
+      const [tip, setTip] = useState(null)
+      useEffect(() => {
+        if (!tip || typeof document === 'undefined') return undefined
+        const onKey = e => { if (e.key === 'Escape') setTip(null) }
+        const onDown = e => { if (!e.target?.closest?.('.mel-kp-extra-q, .mel-kp-extra-tip')) setTip(null) }
+        const onScroll = () => setTip(null)
+        document.addEventListener('keydown', onKey)
+        document.addEventListener('pointerdown', onDown)
+        window.addEventListener('scroll', onScroll, true)
+        return () => {
+          document.removeEventListener('keydown', onKey)
+          document.removeEventListener('pointerdown', onDown)
+          window.removeEventListener('scroll', onScroll, true)
+        }
+      }, [tip])
       if (!Array.isArray(items) || !items.length) return null
       const zh = String(lang || '').toLowerCase().startsWith('zh')
+      const showTip = (it, e) => {
+        if (!it.definition) return
+        const r = e.currentTarget?.getBoundingClientRect?.()
+        if (!r) return
+        const vw = typeof window !== 'undefined' ? window.innerWidth : 1024
+        const vh = typeof window !== 'undefined' ? window.innerHeight : 768
+        const left = Math.max(12, Math.min(vw - 312, r.left + r.width / 2 - 150))
+        const top = r.top > 110 ? Math.max(12, r.top - 10) : Math.min(vh - 96, r.bottom + 8)
+        setTip({ title: it.title, def: it.definition, left, top, above: r.top > 110 })
+      }
       return h('div', { className: 'mel-kp-extra' },
         h('div', { className: 'mel-kp-extra-head' },
           h('b', null, zh ? '延伸统计' : 'Extended Stats'),
-          h('span', null, zh ? '悬停标有 ? 的标题可查看统计口径' : 'Hover titles with ? for methodology')),
+          h('span', null, zh ? '悬停或点击标有 ? 的标题查看统计口径' : 'Hover or click ? for methodology')),
         h('div', { className: 'mel-kp-extra-grid' },
-          ...items.map((it, idx) => h('div', { key: (it.id || 'st') + '-' + idx, className: 'mel-kp-extra-card', title: it.definition || '' },
+          ...items.map((it, idx) => h('div', { key: (it.id || 'st') + '-' + idx, className: 'mel-kp-extra-card' },
             h('div', { className: 'mel-kp-extra-top' },
-              h('span', { className: 'mel-kp-extra-title' }, it.title, it.definition ? h('span', { className: 'mel-kp-extra-q', 'aria-label': it.definition, title: it.definition }, '?') : null),
+              h('span', { className: 'mel-kp-extra-title' },
+                it.title,
+                it.definition ? h('button', {
+                  type: 'button',
+                  className: 'mel-kp-extra-q',
+                  'aria-label': it.definition,
+                  onMouseEnter: e => showTip(it, e),
+                  onMouseLeave: () => setTip(null),
+                  onFocus: e => showTip(it, e),
+                  onBlur: () => setTip(null),
+                  onClick: e => { e.stopPropagation(); if (tip?.title === it.title) setTip(null); else showTip(it, e) },
+                }, '?') : null),
               h('span', { className: 'mel-kp-extra-src' + (it.source === 'ai-estimate' ? ' is-est' : '') }, it.source === 'local' ? (zh ? '本机统计' : 'Local') : (zh ? 'AI 估算' : 'AI Estimate'))),
             it.metric ? h('div', { className: 'mel-kp-extra-metric' }, it.metric) : null,
-            it.summary ? h('p', { className: 'mel-kp-extra-sum' }, it.summary) : null))))
+            it.summary ? h('p', { className: 'mel-kp-extra-sum' }, it.summary) : null))),
+        tip ? mountLayer(h('div', {
+          className: 'mel-kp-extra-tip',
+          role: 'tooltip',
+          style: { left: tip.left + 'px', top: tip.top + 'px', transform: tip.above ? 'translateY(-100%)' : 'none' },
+        }, h('b', null, tip.title), tip.def)) : null)
     }
     function normalizeFreeReviewClient(raw, sanitize = x => x) {
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
@@ -14815,28 +14917,29 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const projs = collectProjects(review)
       const sourceNames = exportSourceNames(review || {})
       const clean = s => cleanPrivacy(withoutSourceNames(s, sourceNames), projs, { hideProjects, lang })
+      const stripMd = s => String(s || '')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/`([^`\n]+)`/g, '$1')
+        .replace(/^>+\s*/gm, '')
+        .replace(/^#{1,6}\s+/gm, '')
+        .replace(/\s+/g, ' ')
+        .trim()
 
       const coverMeta = buildCoverMetaClient(review, lang)
-      let headline = ''
-      if (userEdits.headline !== undefined) {
-        headline = clean(userEdits.headline)
-      } else {
-        headline = coverMeta.title || safeDefaultCover
-      }
+      const headline = userEdits.headline !== undefined
+        ? clean(userEdits.headline)
+        : (coverMeta.title || safeDefaultCover)
       const coverSubtitleDate = coverMeta.subtitleDate || clean(review?.meta?.range || '')
       const rawEpigraph = share.headline || review?.title || ''
       const coverEpigraph = canUseSummary && rawEpigraph && clean(rawEpigraph) !== headline ? clean(rawEpigraph) : ''
       const selectedFree = selectFreeReviewForExportClient(review, { includeSelf })
       const freeReview = selectedFree ? normalizeFreeReviewClient(selectedFree, clean) : null
-      if (freeReview?.selfPortrait && selectedFree?.selfPortrait?.modelIdentity) {
-        const rawId = selectedFree.selfPortrait.modelIdentity
-        if (showVerifiedSources) {
-          const preserved = normalizeModelIdentityClient(rawId, s => cleanPrivacy(s, projs, { hideProjects, lang }))
+      if (freeReview?.selfPortrait) {
+        if (selectedFree?.selfPortrait?.modelIdentity && showVerifiedSources) {
+          const preserved = normalizeModelIdentityClient(selectedFree.selfPortrait.modelIdentity, s => cleanPrivacy(s, projs, { hideProjects, lang }))
           if (preserved) freeReview.selfPortrait.modelIdentity = preserved
         } else {
-          const minimal = normalizeModelIdentityClient({ ...(rawId.generatedAt ? { generatedAt: rawId.generatedAt } : {}), ...(rawId.writerRole ? { writerRole: rawId.writerRole } : {}), basis: 'unknown' }, x => x)
-          if (minimal) freeReview.selfPortrait.modelIdentity = minimal
-          else delete freeReview.selfPortrait.modelIdentity
+          delete freeReview.selfPortrait.modelIdentity
         }
       }
       const freePages = freeReview ? paginateFreeReviewClient(freeReview) : []
@@ -14867,33 +14970,77 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         else if (Array.isArray(rawStats.models) && rawStats.models.length > 0) modelsCount = rawStats.models.length
       }
 
+      const DIM_SPECTRUM_ZH = {
+        H1: ['每步都看', '整段托管'],
+        H2: ['直接用', '先验收'],
+        H3: ['自己扛着', '交出去做'],
+        H4: ['拿答案走', '弄懂再走'],
+        H5: ['随手使唤', '定好分工'],
+        A1: ['顺着你的话', '拿证据顶回'],
+        A2: ['各说各话', '言行对账'],
+        A3: ['擅自扩权', '守住边界'],
+        A4: ['一味附和', '有理反驳'],
+        A5: ['原地打转', '往前推一步'],
+        S1: ['AI 顺手定', '你亲自定'],
+        S2: ['凭印象写', '回原件核'],
+        S3: ['顾着自己', '顾及对方'],
+        S4: ['关门单干', '接住反馈'],
+        S5: ['各自孤岛', '连成一线'],
+      }
+      const shortClause = (s, maxC) => {
+        const t = stripMd(clean(s))
+        if (!t) return ''
+        const seg = t.split(/[。！？；;.!?\n]/)[0].trim()
+        return seg.length <= maxC ? seg : seg.slice(0, maxC).trim()
+      }
+
       const normalizeCard = (m, idx, prefix) => {
-        const title = clean(m?.title || '')
-        const eventTitle = clean(m?.eventTitle || '')
-        const body = clean(m?.body || m?.seen || '')
+        const title = stripMd(clean(m?.title || ''))
+        const eventTitle = stripMd(clean(m?.eventTitle || ''))
+        const body = stripMd(clean(m?.body || m?.seen || ''))
         if (!title && !body) return null
-        const hl = clean(m?.highlight || '')
-        const rawShare = clean(m?.shareLine || '')
+        const hl = stripMd(clean(m?.highlight || ''))
+        const rawShare = stripMd(clean(m?.shareLine || ''))
         const shareLine = eventTitle && rawShare.startsWith(eventTitle) ? rawShare.slice(eventTitle.length).trim() : rawShare
         const glossary = Array.isArray(m?.glossary)
-          ? m.glossary.map(g => ({ term: clean(g?.term || ''), definition: clean(g?.definition || '') })).filter(g => g.term && g.definition)
+          ? m.glossary.map(g => ({ term: stripMd(clean(g?.term || '')), definition: stripMd(clean(g?.definition || '')) })).filter(g => g.term && g.definition)
           : []
-        const terms = glossary.map(g => g.term).slice(0, 2)
+        const terms = glossary.map(g => g.term).slice(0, 3)
         const analysisBody = eventTitle && body.startsWith(eventTitle) ? body.slice(eventTitle.length).trim() : body
+        const shareStory = shareLine || (hl && hl.length >= 12 ? hl : conciseSentence(analysisBody || body, isZh ? 78 : 150))
+        const dimCode = clean(m?.dimension || '')
+        const dimDir = (dimCode.toUpperCase().match(/^([HASI]\d)/) || [''])[1]
+        const polarity = ['positive', 'mixed', 'critical'].includes(m?.polarity) ? m.polarity : ''
+        const pairLabels = isZh ? DIM_SPECTRUM_ZH[dimDir] : null
+        const specPos = typeof m?.spectrumPos === 'number' && Number.isFinite(m.spectrumPos)
+          ? Math.max(10, Math.min(90, Math.round(m.spectrumPos)))
+          : (polarity === 'positive' ? 80 : polarity === 'critical' ? 28 : polarity === 'mixed' ? 54 : (pairLabels ? 72 : null))
+        const gainText = shortClause(m?.gain || (polarity === 'positive' ? m?.judgment : ''), isZh ? 22 : 42)
+        const costText = shortClause(m?.cost || (polarity === 'critical' ? m?.judgment : m?.counterHypothesis), isZh ? 22 : 42)
+        const maxim = m?.maxim && m.maxim.text ? { text: stripMd(clean(m.maxim.text)), from: stripMd(clean(m.maxim.from || '')) } : null
         const shortBody = shareLine || (hl && hl.length >= 12 && analysisBody.includes(hl) ? hl : conciseSentence(analysisBody, isZh ? 68 : 130))
         const displayBody = eventTitle
           ? (concise ? (shortBody && shortBody !== eventTitle ? `${eventTitle}\n\n${shortBody}` : eventTitle) : (analysisBody ? `${eventTitle}\n\n${analysisBody}` : eventTitle))
           : (concise ? shortBody : body)
         return {
           id: prefix + '-' + idx,
-          dimension: clean(m?.dimension || ''),
+          dimension: dimCode,
+          dimDir,
           eventTitle,
           title,
           body: displayBody,
           fullBody: body,
+          shareStory,
           shareDate: clean(extractCardDate(m, isZh)),
-          shareMoment: extractCardMoment(m, clean, isZh),
+          shareMoment: stripMd(extractCardMoment(m, clean, isZh)),
           highlight: !concise && hl && body.includes(hl) ? hl : '',
+          polarity,
+          specLeft: pairLabels ? pairLabels[0] : '',
+          specRight: pairLabels ? pairLabels[1] : '',
+          specPos: pairLabels ? specPos : null,
+          gain: gainText,
+          cost: costText,
+          maxim,
           terms,
           glossary,
           verifiedSources: prefix === 'A' ? verifiedSourceLabels(m) : [],
@@ -14914,18 +15061,18 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const firstAdvice = domain => {
         const item = Array.isArray(review?.advice?.[domain]) ? review.advice[domain].find(x => x && (x.body || x.title)) : null
         if (!item) return null
-        return { title: clean(item.title || ''), body: clean(item.body || '') }
+        return { title: stripMd(clean(item.title || '')), body: stripMd(clean(item.body || '')) }
       }
       const hAdvice = firstAdvice('H')
       const aAdvice = firstAdvice('A')
       const sAdvice = firstAdvice('S')
       const iAdvice = includeSelf ? firstAdvice('I') : null
 
-      const hQuestion = clean(review?.chapterQuestions?.H || '')
-      const aQuestion = clean(review?.chapterQuestions?.A || '')
-      const sQuestion = clean(review?.chapterQuestions?.S || '')
-      const iQuestion = includeSelf ? clean(review?.chapterQuestions?.I || '') : ''
-      const rawNoteToAi = clean(review?.ai_side?.note_to_ai || '')
+      const hQuestion = stripMd(clean(review?.chapterQuestions?.H || ''))
+      const aQuestion = stripMd(clean(review?.chapterQuestions?.A || ''))
+      const sQuestion = stripMd(clean(review?.chapterQuestions?.S || ''))
+      const iQuestion = includeSelf ? stripMd(clean(review?.chapterQuestions?.I || '')) : ''
+      const rawNoteToAi = stripMd(clean(review?.ai_side?.note_to_ai || ''))
       const noteToAi = concise ? conciseSentence(rawNoteToAi, isZh ? 96 : 180) : rawNoteToAi
 
       const outerMirrors = [...rawH, ...rawS]
@@ -14947,9 +15094,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 
       let moment = userEdits.moment !== undefined ? clean(userEdits.moment) : undefined
       if (moment === undefined) {
-        if (share.moment) {
-          moment = clean(share.moment)
-        } else {
+        if (share.moment) moment = clean(share.moment)
+        else {
           const m = outerMirrors.find(x => x.body)
           const first = m ? String(m.body).split(/(?<=[。！？!?])|\n/)[0] : ''
           moment = first ? clean(firstPerson(first)) : ''
@@ -14978,8 +15124,14 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const rawRhythm = review?.meta?.rhythm || review?.meta?.rhythmDetail?.shichen_12
       const hasRhythm = Array.isArray(rawRhythm) && rawRhythm.length === 12 && rawRhythm.some(v => v > 0)
       const rhythm = hasRhythm ? rawRhythm : null
+      const rawHours24 = review?.meta?.rhythmDetail?.hours_24
+      const hours24 = Array.isArray(rawHours24) && rawHours24.length === 24 && rawHours24.some(v => Number(v) > 0)
+        ? rawHours24.map(v => Math.max(0, Number(v) || 0))
+        : (rhythm ? Array.from({ length: 24 }, (_, hr) => Math.max(0, Number(rhythm[Math.floor(((hr + 1) % 24) / 2)]) || 0)) : null)
       const rawMonthly = review?.meta?.rhythmDetail?.monthly_intensity
-      const monthlyPulse = Array.isArray(rawMonthly) && rawMonthly.length === 12 && rawMonthly.some(v => v > 0) ? rawMonthly : null
+      const monthlyPulse = Array.isArray(rawMonthly) && rawMonthly.length === 12 && rawMonthly.some(v => Number(v) > 0)
+        ? rawMonthly.map(v => Math.max(0, Number(v) || 0))
+        : null
       const anchorTime = clean(review?.meta?.rhythmDetail?.anchor_moment || review?.meta?.rhythmDetail?.peak_window || '')
 
       const rawTopCaps = Array.isArray(rawStats?.topCapabilities) ? rawStats.topCapabilities : []
@@ -14990,69 +15142,75 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
             .slice(0, 3)
             .map(([cap, info]) => ({ cap, calls: Number(info?.calls || 0) }))
 
-      const matched = ultraNearMethods(review, 6, includeSelf).map(x => x.m)
+      const BILINGUAL_KIND = isZh
+        ? { workflow: 'Workflow 工作流', skill: 'Skill 技能', technique: 'Technique 技巧', template: 'Template 模板', tool: 'Tool 工具' }
+        : { workflow: 'Workflow', skill: 'Skill', technique: 'Technique', template: 'Template', tool: 'Tool' }
+
+      const matchedEntries = ultraNearMethods(review, 6, includeSelf)
+      const hasMatched = matchedEntries.length > 0
       const fallbackMethods = ['workflow', 'skill', 'technique'].map(k => ULTRA_METHODS.find(m => m.kind === k)).filter(Boolean)
-      const methodPool = (matched.length ? matched : fallbackMethods).map(m => {
-        const mt = ultraMethodText(m, lang)
-        return {
-          id: m.id,
-          kind: m.kind,
-          title: mt.title || '',
-          near: mt.near || mt.what || '',
-          tryText: mt.try || '',
-          sourceName: m.source?.name || '',
-        }
-      })
+      const poolFromLibrary = (hasMatched ? matchedEntries.map(x => ({ m: x.m, fromMirror: x.from?.title || '' })) : fallbackMethods.map(m => ({ m, fromMirror: '' })))
+        .map(({ m, fromMirror }) => {
+          const mt = ultraMethodText(m, lang)
+          const rawSteps = Array.isArray(m.steps) && m.steps.length >= 2 ? m.steps.map(x => stripMd(clean(x))).filter(Boolean).slice(0, 3) : []
+          return {
+            id: m.id,
+            kind: m.kind,
+            kindLabel: BILINGUAL_KIND[m.kind] || m.kind,
+            origin: fromMirror ? 'real' : 'hypothetical',
+            title: stripMd(clean(mt.title || '')),
+            why: stripMd(clean(mt.near || mt.what || '')),
+            steps: rawSteps,
+            highlights: mt.when ? [stripMd(clean(mt.when))] : [],
+            usage: stripMd(clean(mt.try || mt.prompt || '')),
+            effect: stripMd(clean(mt.check || mt.example || '')),
+            sourceName: m.source?.name || '',
+          }
+        })
+      const aiIdeas = Array.isArray(review?.methodIdeas)
+        ? review.methodIdeas.filter(idea => idea?.name && idea?.why).slice(0, 3).map((idea, idx) => ({
+            id: 'ai-idea-' + idx,
+            kind: 'workflow',
+            kindLabel: BILINGUAL_KIND[idea.kind] || BILINGUAL_KIND.workflow,
+            origin: 'real',
+            title: stripMd(clean(idea.name)),
+            why: stripMd(clean(idea.why)),
+            steps: Array.isArray(idea.steps) ? idea.steps.map(x => stripMd(clean(x))).filter(Boolean).slice(0, 3) : [],
+            highlights: [],
+            usage: stripMd(clean(idea.try || '')),
+            effect: stripMd(clean(idea.effect || '')),
+            sourceName: '',
+          }))
+        : []
+      const methodPool = [...aiIdeas, ...poolFromLibrary.filter(p => !aiIdeas.some(a => a.title === p.title))]
 
       return {
-        autoPicked,
-        hideProjects,
-        includeSelf,
-        hasSelfAvailable,
-        projectCount: projs.size,
-        headline,
-        coverSubtitleDate,
-        coverEpigraph,
-        footerYear: coverMeta.footerYear,
-        freeReview,
-        freePages,
-        summary,
-        lines,
-        range,
-        recentStats,
-        hasStats,
-        sessions,
-        userMessages,
-        toolCalls,
-        activeDays,
-        longestStreak,
-        modelsCount,
-        practices,
-        moment,
-        splitMine,
-        splitAi,
-        aiNote,
-        question,
-        hasRhythm,
-        rhythm,
-        monthlyPulse,
-        anchorTime,
-        topCapabilities,
-        hCards,
-        aCards,
-        sCards,
-        iCards,
-        hAdvice,
-        aAdvice,
-        sAdvice,
-        iAdvice,
-        hQuestion,
-        aQuestion,
-        sQuestion,
-        iQuestion,
-        noteToAi,
-        methodPool,
+        autoPicked, hideProjects, includeSelf, hasSelfAvailable, projectCount: projs.size,
+        headline, coverSubtitleDate, coverEpigraph, footerYear: coverMeta.footerYear,
+        freeReview, freePages, summary, lines, range, recentStats, hasStats,
+        sessions, userMessages, toolCalls, activeDays, longestStreak, modelsCount,
+        practices, moment, splitMine, splitAi, aiNote, question,
+        hasRhythm, rhythm, hours24, monthlyPulse, anchorTime, topCapabilities,
+        hCards, aCards, sCards, iCards, hAdvice, aAdvice, sAdvice, iAdvice,
+        hQuestion, aQuestion, sQuestion, iQuestion, noteToAi, methodPool,
       }
+    }
+
+    function generateRidgeSvg(monthly) {
+      if (!Array.isArray(monthly) || monthly.length !== 12 || !monthly.some(v => Number(v) > 0)) return ''
+      const vals = monthly.map(v => Math.max(0, Number(v) || 0))
+      const max = Math.max(1, ...vals)
+      const pts = vals.map((v, i) => {
+        const x = 12 + (i * (268 - 12)) / 11
+        const y = 62 - (v / max) * 48
+        return [x, y]
+      })
+      let peakIdx = 0
+      for (let i = 1; i < vals.length; i++) if (vals[i] > vals[peakIdx]) peakIdx = i
+      const line = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')
+      const area = line + ' L268.0,66 L12.0,66 Z'
+      const pk = pts[peakIdx]
+      return `<path d="${area}" fill="var(--ac-soft)"/><path d="${line}" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pk[0].toFixed(1)}" cy="${pk[1].toFixed(1)}" r="4" fill="var(--ac)"/>`
     }
 
     function generateDialSvg(rhythm, style, theme) {
@@ -15129,14 +15287,15 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       return clone
     }
 
-    async function renderCardToCanvas(cardEl, scale = 2) {
+    async function renderCardToCanvas(cardEl, scale = 2.5) {
       const clone = exportClone(cardEl)
+      clone.classList.remove('pc-hidden-sheet', 'is-dragging', 'is-over')
       const probe = document.createElement('div')
-      probe.style.cssText = 'position:fixed;left:-20000px;top:0;width:1080px;visibility:hidden;pointer-events:none'
+      probe.style.cssText = 'position:fixed;left:-20000px;top:0;width:430px;visibility:hidden;pointer-events:none'
       probe.appendChild(clone)
       document.body.appendChild(probe)
-      const w = 1080
-      const hgt = Math.ceil(clone.getBoundingClientRect().height) || 1350
+      const w = 430
+      const hgt = Math.ceil(clone.getBoundingClientRect().height) || 760
       document.body.removeChild(probe)
       const safeCss = POSTCARD_CSS.replace(/]]>/g, ']]]]><![CDATA[>')
       const svgXml = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${hgt}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml"><style><![CDATA[${safeCss}]]></style>${new XMLSerializer().serializeToString(clone)}</div></foreignObject></svg>`
@@ -15149,8 +15308,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       })
       const k = scale
       const canvas = document.createElement('canvas')
-      canvas.width = w * k
-      canvas.height = hgt * k
+      canvas.width = Math.round(w * k)
+      canvas.height = Math.round(hgt * k)
       const c2 = canvas.getContext('2d')
       c2.scale(k, k)
       c2.drawImage(img, 0, 0, w, hgt)
@@ -15159,21 +15318,24 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 
     function generatePostcardHtml(cardEls, lang) {
       const list = (Array.isArray(cardEls) ? cardEls : [cardEls]).filter(Boolean)
+      const theme = list[0]?.getAttribute?.('data-theme') === 'dark' ? 'dark' : 'light'
+      const bg = theme === 'dark' ? '#0d0f13' : '#f0ede7'
+      const fg = theme === 'dark' ? '#ece8e0' : '#1e1d1a'
       const markup = list.map(el => exportClone(el).outerHTML).join('\n')
       const title = lang && !lang.startsWith('zh') ? 'Melete · My AI debrief' : 'Melete · 我的 AI 复盘'
       return `<!doctype html>
-<html lang="${escapeAttr(lang || 'zh')}">
+<html lang="${escapeAttr(lang || 'zh')}" data-theme="${theme}">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <style>
 ${POSTCARD_CSS}
-html,body{margin:0;background:#111;color:#eee;}
-body{display:flex;flex-direction:column;align-items:center;gap:36px;padding:32px 16px;}
-.mel-postcard{max-width:100%;}
-@media (max-width:1120px){body{padding:12px 0;gap:20px;} .mel-postcard{border-radius:0;}}
+html,body{margin:0;background:${bg};color:${fg};}
+body{display:flex;flex-direction:column;align-items:center;gap:28px;padding:32px 16px;}
+.mel-postcard{max-width:100%;box-shadow:0 20px 50px rgba(0,0,0,.20);}
+@media (max-width:480px){body{padding:12px 0;gap:18px;} .mel-postcard{border-radius:0;}}
 </style>
 </head>
 <body>
@@ -15182,6 +15344,18 @@ ${markup}
 </html>`
     }
     function escapeAttr(s) { return String(s).replace(/[&"<>]/g, c => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' })[c]) }
+
+    function paintSketchToDataUrl(mesh, { size = 480, yaw = 0, pitch = 0, dark = false, dpr = 2 } = {}) {
+      if (!mesh || typeof document === 'undefined') return ''
+      try {
+        const cvs = document.createElement('canvas')
+        cvs.width = size * dpr
+        cvs.height = size * dpr
+        paintSketch(cvs, mesh, { yaw, pitch, dark, slices: false, width: size, height: size, dpr })
+        const url = cvs.toDataURL('image/png')
+        return url.startsWith('data:image/png;base64,iVBORw0KGgo') && url.length <= 1800000 ? url : ''
+      } catch { return '' }
+    }
 
     function captureSculpturePng() {
       if (typeof document === 'undefined') return ''
@@ -15199,26 +15373,31 @@ ${markup}
       const dark = document.body.hasAttribute('data-ds-dark-theme') || document.body.getAttribute('data-theme') === 'dark'
       const [shareStyle, setShareStyle] = useState(STYLE_IDS.includes(style) ? style : 'greek')
       const [theme, setTheme] = useState(dark ? 'dark' : 'light')
+      const [viewMode, setViewMode] = useState('single')
       const [userEdits, setUserEdits] = useState({})
       const [localHideProjects, setLocalHideProjects] = useState(hideProjects)
       const [showVerifiedSources, setShowVerifiedSources] = useState(Boolean(shareDefaults.shareShowVerifiedSources))
       const [includeSelf, setIncludeSelf] = useState(shareDefaults.shareIncludeSelf !== false)
       const [includeMemory, setIncludeMemory] = useState(true)
       const [includeLetter, setIncludeLetter] = useState(true)
-      const [sculpturePng, setSculpturePng] = useState(() => captureSculpturePng())
-      const [concise, setConcise] = useState(true)
+      const [statuePair, setStatuePair] = useState(() => {
+        const live = captureSculpturePng()
+        return { light: live && !dark ? live : '', dark: live && dark ? live : '', item: null }
+      })
+      const [concise] = useState(true)
       const [showMoments, setShowMoments] = useState(shareDefaults.shareShowMoments !== false)
       const [drawerOpen, setDrawerOpen] = useState(false)
       const [hiddenBlocks, setHiddenBlocks] = useState(() => new Set())
       const [excludedCards, setExcludedCards] = useState(() => new Set())
       const [methodOffset, setMethodOffset] = useState(0)
+      const [pageOrder, setPageOrder] = useState(['overview', 'memory', 'usage', 'ai', 'society', 'letter', 'self', 'free', 'newworld'])
       const [activePageId, setActivePageId] = useState('overview')
-      const [activeHeight, setActiveHeight] = useState(1350)
+      const [dragId, setDragId] = useState('')
+      const [overId, setOverId] = useState('')
       const [toast, setToast] = useState('')
       const [revealFilename, setRevealFilename] = useState('')
       const [busy, setBusy] = useState(false)
       const [progressText, setProgressText] = useState('')
-      const [zoom, setZoom] = useState(0.55)
       const stageRef = useRef(null)
       const pageRefs = useRef({})
       const hideProj = onToggleHideProjects ? hideProjects : localHideProjects
@@ -15226,84 +15405,103 @@ ${markup}
 
       const data = buildShareData(review, lang, userEdits, { hideProjects: hideProj, includeSelf, concise, showVerifiedSources })
       const D = shareDeckText(lang)
-      const savedText = key => toolName === 'Magpie'
-        ? (/^zh/.test(lang) ? '已保存到 Magpie 的导出目录' : 'Saved to the Magpie export folder')
-        : t(key)
-      const P = privacyText(lang)
       const isZh = (lang || '').startsWith('zh')
       const toolName = review?.meta?.edition || (REPO_URL.includes('agy-plugin-melete') ? 'Antigravity' : 'DSH')
-
+      const savedText = key => toolName === 'Magpie'
+        ? (isZh ? '已保存到 Magpie 的导出目录' : 'Saved to the Magpie export folder')
+        : t(key)
+      const P = privacyText(lang)
       const FL = freeLabelsOf(lang)
-      const SHARE_MAX_PAGES = 9
+      const mui = memoryCopy(lang)
+      const lui = letterCopy(lang)
+      const pui = portraitCopy(lang)
+
+      // Load active .mesh.gz and render crisp 2x transparent light + dark PNGs directly on offscreen canvas
+      useEffect(() => {
+        if (!includeSelf || typeof fetch !== 'function' || typeof DecompressionStream === 'undefined') return undefined
+        let stop = false
+        ;(async () => {
+          let items = SKETCH_FALLBACK
+          try {
+            const cat = await api('/sculptures')
+            if (Array.isArray(cat?.items) && cat.items.length) items = cat.items
+          } catch {}
+          if (stop || !items.length) return
+          const seed = review?.meta?.id || ((review?.title || '') + '|' + (review?.meta?.createdAt || ''))
+          const savedId = review?.meta?.statueId || ''
+          const statue = items.find(it => it.id === savedId) || items[hashSketch(seed) % items.length]
+          if (!statue?.file) return
+          try {
+            const res = await fetch('/melete/asset/sculptures/' + statue.file)
+            if (!res.ok) return
+            const buf = await res.arrayBuffer()
+            const raw = new Uint8Array(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+            if (stop) return
+            const mesh = decodeSketchMesh(raw)
+            const yaw = ((statue.yaw0Degrees || statue.frontOffsetDegrees || 0) * Math.PI) / 180
+            const lightUrl = paintSketchToDataUrl(mesh, { size: 480, yaw, pitch: 0, dark: false, dpr: 2 })
+            const darkUrl = paintSketchToDataUrl(mesh, { size: 480, yaw, pitch: 0, dark: true, dpr: 2 })
+            if (!stop && (lightUrl || darkUrl)) setStatuePair({ light: lightUrl, dark: darkUrl, item: statue })
+          } catch {}
+        })()
+        return () => { stop = true }
+      }, [includeSelf, review?.meta?.id, review?.meta?.statueId])
+
       const memData = includeMemory ? deriveMemoryClient(review, lang) : null
       const shareLetter = includeLetter && review?.aiLetter && Array.isArray(review.aiLetter.blocks) && review.aiLetter.blocks.length && (includeSelf || review.aiLetter.scope === 'public')
         ? review.aiLetter : null
-      const sharePlacards = includeSelf ? deriveMuseumPlacards(review, data.iCards, lang).slice(0, 4) : []
+      // Full portraitTraits wall (up to 8 museum placards) + up to 4 self dossier cards
+      const sharePlacards = includeSelf ? deriveMuseumPlacards(review, data.iCards, lang).slice(0, 8) : []
       const hasPortraitAnchor = includeSelf && (sharePlacards.length > 0 || data.iCards.length > 0 || Boolean(data.iAdvice) || Boolean(data.iQuestion))
-      const rawNonAnchor = [
-        { id: 'overview', available: true },
-        { id: 'memory', available: Boolean(memData && (memData.threads.length || memData.drawers.length || memData.scraps.length)) },
-        { id: 'usage', available: data.hCards.length > 0 || Boolean(data.hAdvice) || Boolean(data.hQuestion) || data.topCapabilities.length > 0 },
-        { id: 'ai', available: data.aCards.length > 0 || Boolean(data.noteToAi) || Boolean(data.aAdvice) || Boolean(data.aQuestion) },
-        { id: 'society', available: data.sCards.length > 0 || Boolean(data.sAdvice) || Boolean(data.sQuestion) },
-        { id: 'letter', available: Boolean(shareLetter) },
-        ...(data.freePages || []).map((fp, idx) => ({ id: 'free-' + (idx + 1), freePage: fp, available: true })),
-        { id: 'newworld', available: data.methodPool.length > 0 },
-      ].filter(p => p.available)
-      const maxOther = hasPortraitAnchor ? SHARE_MAX_PAGES - 1 : SHARE_MAX_PAGES
-      let pickedOther = rawNonAnchor.slice(0, maxOther)
-      if (rawNonAnchor.length > maxOther) {
-        // Reserve overview + closing method card when available, trimming overflow free pages first.
-        const head = rawNonAnchor.filter(p => !p.freePage && p.id !== 'newworld')
-        const tail = rawNonAnchor.filter(p => p.id === 'newworld')
-        const freeRoom = Math.max(0, maxOther - head.length - tail.length)
-        const freePicked = rawNonAnchor.filter(p => p.freePage).slice(0, freeRoom)
-        pickedOther = [...head, ...freePicked, ...tail].slice(0, maxOther)
-      }
-      const pageSpecs = hasPortraitAnchor
-        ? (() => {
-            const out = pickedOther.slice()
-            const letterIdx = out.findIndex(p => p.id === 'letter')
-            const freeIdx = out.findIndex(p => p.freePage)
-            const nwIdx = out.findIndex(p => p.id === 'newworld')
-            const insertAt = letterIdx >= 0 ? letterIdx + 1 : freeIdx >= 0 ? freeIdx : nwIdx >= 0 ? nwIdx : out.length
-            out.splice(insertAt, 0, { id: 'self', available: true })
-            return out
-          })()
-        : pickedOther
+      const frObj = data.freeReview
+      const hasFreeReview = Boolean(frObj && ((frObj.cards && frObj.cards.length) || (frObj.blocks && frObj.blocks.length) || frObj.tasteProfile || frObj.selfPortrait || frObj.memo || (frObj.extraStats && frObj.extraStats.length)))
 
-      const activeSpec = pageSpecs.find(p => p.id === activePageId) || pageSpecs[0]
-      const currentId = activeSpec ? activeSpec.id : 'overview'
+      const availMap = {
+        overview: true,
+        memory: Boolean(memData && (memData.threads.length || memData.drawers.length || memData.scraps.length)),
+        usage: data.hCards.length > 0 || Boolean(data.hAdvice) || Boolean(data.hQuestion) || data.topCapabilities.length > 0,
+        ai: data.aCards.length > 0 || Boolean(data.noteToAi) || Boolean(data.aAdvice) || Boolean(data.aQuestion),
+        society: data.sCards.length > 0 || Boolean(data.sAdvice) || Boolean(data.sQuestion),
+        letter: Boolean(shareLetter),
+        self: hasPortraitAnchor,
+        free: hasFreeReview,
+        newworld: data.methodPool.length > 0,
+      }
+      const pageSpecs = pageOrder.filter(id => availMap[id]).map(id => ({ id })).slice(0, 9)
+      const visiblePages = pageSpecs.filter(p => !hiddenBlocks.has('page:' + p.id))
+      const totalVisible = visiblePages.length || pageSpecs.length
+      const currentId = pageSpecs.some(p => p.id === activePageId) ? activePageId : (pageSpecs[0]?.id || 'overview')
+      const lastVisiblePageId = visiblePages.length ? visiblePages[visiblePages.length - 1].id : (pageSpecs[pageSpecs.length - 1]?.id || '')
+      const pagePos = id => {
+        const i = visiblePages.findIndex(p => p.id === id)
+        return i >= 0 ? i + 1 : Math.max(1, pageSpecs.findIndex(p => p.id === id) + 1)
+      }
+
+      const pageLabel = id => {
+        if (id === 'overview') return isZh ? '封面' : 'Cover'
+        if (id === 'memory') return mui.kicker.replace(/^\d+\s*·\s*/, '')
+        if (id === 'usage') return isZh ? '你的用法' : ((D.pages.usage || {}).title || 'Usage')
+        if (id === 'ai') return isZh ? 'AI 的表现' : ((D.pages.ai || {}).title || 'AI')
+        if (id === 'society') return isZh ? '社会互动' : ((D.pages.society || {}).title || 'Society')
+        if (id === 'letter') return lui.kicker.replace(/^\d+\s*·\s*/, '')
+        if (id === 'self') return isZh ? '自画像' : ((D.pages.self || {}).title || 'Self')
+        if (id === 'free') return FL.tab
+        if (id === 'newworld') return isZh ? '你的新世界' : ((D.pages.newworld || {}).title || 'New World')
+        return id
+      }
 
       useEffect(() => {
         const panel = document.getElementById('melete-agy-panel')
         const prevOverflow = panel ? panel.style.overflow : ''
         const prevScroll = panel ? panel.scrollTop : 0
         if (panel) { panel.scrollTop = 0; panel.style.overflow = 'hidden' }
-        const fit = () => {
-          const el = stageRef.current
-          if (!el) return
-          setZoom(Math.max(0.28, Math.min(0.82, (el.clientWidth - 64) / 1080)))
-        }
-        fit()
         const key = e => { if (e.key === 'Escape') { e.stopPropagation(); onClose() } }
-        window.addEventListener('resize', fit)
         window.addEventListener('keydown', key)
         return () => {
-          window.removeEventListener('resize', fit)
           window.removeEventListener('keydown', key)
           if (panel) { panel.style.overflow = prevOverflow; panel.scrollTop = prevScroll }
         }
       }, [])
-
-      useEffect(() => {
-        const heights = pageSpecs
-          .filter(p => !hiddenBlocks.has('page:' + p.id))
-          .map(p => pageRefs.current[p.id])
-          .filter(Boolean)
-          .map(el => Math.round(el.scrollHeight || el.getBoundingClientRect().height || 1350))
-        if (heights.length) setActiveHeight(heights.reduce((sum, h) => sum + h, 0) + 28 * (heights.length - 1))
-      }, [currentId, shareStyle, theme, includeSelf, concise, hideProj, showVerifiedSources, hiddenBlocks, excludedCards, methodOffset, userEdits])
 
       const showToast = (msg, filename = '') => {
         setToast(msg)
@@ -15337,44 +15535,26 @@ ${markup}
             setProgressText(D.saving(i + 1, targets.length))
             const el = pageRefs.current[targets[i].id]
             if (!el) continue
-            pages.push(await renderCardToCanvas(el, 1))
+            pages.push(await renderCardToCanvas(el, 2.5))
           }
           if (!pages.length) throw new Error(isZh ? '没有可保存的页面' : 'Nothing to save')
           let lastFilename = ''
           for (let ci = 0; ci < pages.length; ci++) {
-            // 每页单独导出为一张高清 PNG，图片数量与分享页严格一致，避免拼接超长图导致压缩失真。
-            const data = pages[ci].toDataURL('image/png')
-            if (!data.startsWith('data:image/png;base64,') || data.length > 10000000) {
-              throw new Error(isZh ? `无法生成第 ${ci + 1} 页图片` : `Could not render page ${ci + 1}`)
+            const imgData = pages[ci].toDataURL('image/png')
+            if (!imgData.startsWith('data:image/png;base64,') || imgData.length > 10000000) {
+              throw new Error(isZh ? `无法生成第 ${ci + 1} 张长图` : `Could not render image ${ci + 1}`)
             }
             const filename = buildShareFilename({ review, lang, toolName, stamp: ts, index: pages.length > 1 ? ci + 1 : undefined, ext: 'png' })
-            await api('/share/save', { filename, data, isBase64: true })
+            await api('/share/save', { filename, data: imgData, isBase64: true })
             lastFilename = filename
           }
-          showToast(pages.length > 1 ? (isZh ? `已保存 ${pages.length} 张图片` : `Saved ${pages.length} images`) : savedText('shareSavedImgToast'), lastFilename)
+          showToast(pages.length > 1 ? (isZh ? `已保存 ${pages.length} 张长图` : `Saved ${pages.length} images`) : savedText('shareSavedImgToast'), lastFilename)
         } catch (err) {
           showToast(err.message || String(err))
         } finally {
           setProgressText('')
           setBusy(false)
         }
-      }
-
-      const saveCurrentImage = async () => {
-        if (busy) return
-        const el = pageRefs.current[currentId]
-        if (!el) return
-        setBusy(true)
-        try {
-          const idx = Math.max(1, pageSpecs.findIndex(p => p.id === currentId) + 1)
-          const canvas = await renderCardToCanvas(el)
-          const dataUrl = canvas.toDataURL('image/png')
-          const filename = buildShareFilename({ review, lang, toolName, stamp: stampNow(), index: idx, ext: 'png' })
-          await api('/share/save', { filename, data: dataUrl, isBase64: true })
-          showToast(savedText('shareSavedImgToast'), filename)
-        } catch (err) {
-          showToast(err.message || String(err))
-        } finally { setBusy(false) }
       }
 
       const revealBtnLabel = () => {
@@ -15387,8 +15567,7 @@ ${markup}
         if (busy) return
         setBusy(true)
         try {
-          const livePng = sculpturePng || captureSculpturePng()
-          if (livePng && !sculpturePng) setSculpturePng(livePng)
+          const livePng = (theme === 'dark' ? statuePair.dark : statuePair.light) || statuePair.light || statuePair.dark || captureSculpturePng()
           const res = await api('/export/review', {
             id: review?.meta?.id,
             hideProjects: hideProj,
@@ -15399,9 +15578,7 @@ ${markup}
           })
           const filename = res?.filename || `Melete-Review-${review?.meta?.id || ''}.html`
           const selfTip = includeSelf && data.hasSelfAvailable
-            ? (isZh
-              ? '（含自我观察信封，公开分享前请留意隐私，健康内容以医生诊断为准）'
-              : ' (Includes sealed Self-observation; mind privacy before sharing and consult a doctor for health matters)')
+            ? (isZh ? '（含自画像观察，外发前请留意隐私，健康相关内容以医生诊断为准）' : ' (Includes Self-observation; mind privacy and consult a doctor for health matters)')
             : ''
           showToast(savedText('shareExportedToast') + selfTip, filename)
         } catch (err) {
@@ -15409,123 +15586,77 @@ ${markup}
         } finally { setBusy(false) }
       }
 
+      const reorderPages = (fromId, toId, after) => {
+        if (!fromId || !toId || fromId === toId) return
+        setPageOrder(prev => {
+          const next = prev.slice()
+          const fi = next.indexOf(fromId)
+          if (fi < 0) return prev
+          const [item] = next.splice(fi, 1)
+          const ti = next.indexOf(toId)
+          if (ti < 0) return prev
+          next.splice(after ? ti + 1 : ti, 0, item)
+          return next
+        })
+      }
+
       const nf = (() => { try { return new Intl.NumberFormat(lang || undefined) } catch { return new Intl.NumberFormat() } })()
-      const eye = id => h('button', { type: 'button', className: 'eye', title: t('shareHideBlockHint'), onClick: () => toggleBlock(id) }, hiddenBlocks.has(id) ? '◎' : '◉')
+      const eye = id => h('button', { type: 'button', className: 'eye', title: t('shareHideBlockHint'), onClick: e => { e.stopPropagation(); toggleBlock(id) } }, hiddenBlocks.has(id) ? '◎' : '◉')
       const editable = (key, value, ph, className) => h('div', {
         className, contentEditable: 'plaintext-only', suppressContentEditableWarning: true, 'data-ph': ph,
         onBlur: e => { const v = e.target.innerText.trim(); setUserEdits(prev => ({ ...prev, [key]: v })) },
       }, value || '')
 
-      const archHtml = archSvgInner(shareStyle) + `<g class="pc-orb" transform="translate(975 175)">${orbSvg(shareStyle)}</g>`
-      const sealMark = shareStyle === 'chinese' ? '复盘' : (EMBLEM_GLYPH[shareStyle] || 'Μ')
-      const volNumeral = idx => {
-        if (shareStyle === 'chinese' && isZh) return '卷' + ((NUMERALS.chinese || [])[idx] || String(idx + 1))
-        return String(idx + 1).padStart(2, '0')
-      }
-      const contourSvg = '<path d="M20,240 C130,170 210,260 330,180 C430,115 510,155 620,65"/><path d="M50,275 C170,205 245,285 365,205 C465,145 545,180 640,95"/><circle cx="510" cy="84" r="34"/>'
+      const wmSvg = () => h('svg', { className: 'pc-wm', viewBox: '0 0 180 180', fill: 'none', stroke: 'currentColor', strokeWidth: 1.1, 'aria-hidden': true },
+        h('circle', { cx: 90, cy: 90, r: 78 }),
+        h('circle', { cx: 90, cy: 90, r: 64, strokeDasharray: '3 5' }),
+        h('circle', { cx: 90, cy: 90, r: 46 }))
 
-      const statCards = data.hasStats ? [
-        data.activeDays ? [data.activeDays, D.activeDays] : [data.sessions, t('shareSessions')],
-        data.activeDays ? [data.sessions, t('shareSessions')] : [data.userMessages, t('shareUserMsgs')],
-        [data.toolCalls, t('shareToolCalls')],
-        data.longestStreak ? [data.longestStreak, D.longestStreak] : [data.modelsCount, t('shareModelsCount')],
-      ].filter(([n]) => n !== null && n !== undefined && n > 0).slice(0, 4) : []
-
-      const visiblePages = pageSpecs.filter(p => !hiddenBlocks.has('page:' + p.id))
-      const totalVisible = visiblePages.length || pageSpecs.length
-      const pagePos = id => {
-        const i = visiblePages.findIndex(p => p.id === id)
-        return i >= 0 ? i + 1 : Math.max(1, pageSpecs.findIndex(p => p.id === id) + 1)
-      }
-
-      const lastVisiblePageId = visiblePages.length ? visiblePages[visiblePages.length - 1].id : (pageSpecs.length ? pageSpecs[pageSpecs.length - 1].id : '')
-
-      const renderFooter = (pageId, withOrnament) => h(React.Fragment, { key: 'foot-' + pageId },
-        h('div', { className: `blk pc-sign${hiddenBlocks.has('sign:' + pageId) ? ' off' : ''}`, 'data-b': 'sign:' + pageId },
-          eye('sign:' + pageId),
-          withOrnament ? h('div', { dangerouslySetInnerHTML: { __html: ornamentSvg(shareStyle, 896) } }) : null,
-          h('div', { className: 'pc-sign-row' },
-            h('span', { className: 'pc-mark pc-mark-muse' }, h(MeleteLogo, { size: 42 })),
-            h('span', { className: 'pc-word' }, 'Melete'),
-            h('span', null, '· ' + t('shareSignature')),
-            h('span', { className: 'pc-tag' }, `${String(pagePos(pageId)).padStart(2, '0')} / ${String(totalVisible).padStart(2, '0')}`))),
+      const renderFoot = pageId => h(React.Fragment, { key: 'foot-' + pageId },
+        h('footer', { className: 'pc-foot' },
+          h('span', { className: 'pc-brand' }, h(MeleteLogo, { size: 19 }), h('span', null, 'Melete')),
+          h('span', { className: 'pc-num' }, `${String(pagePos(pageId)).padStart(2, '0')} / ${String(totalVisible).padStart(2, '0')}`)),
         pageId === lastVisiblePageId ? renderPromoFooterNode(lang, data.footerYear, 'pc-promo-foot') : null)
 
-      const PAGE_DOMAIN_CODE = { usage: 'H', ai: 'A', society: 'S', self: 'I' }
-      const renderDirBar = (pageId) => {
-        const dCode = PAGE_DOMAIN_CODE[pageId]
-        if (!dCode) return null
-        const count = dCode === 'I' ? 6 : 5
-        const cards = dCode === 'H' ? data.hCards : dCode === 'A' ? data.aCards : dCode === 'S' ? data.sCards : data.iCards
-        const hitDirs = new Set(cards.filter(c => !excludedCards.has(c.id)).map(c => (String(c.dimension || '').toUpperCase().match(/^[HASI]\d/) || [''])[0]).filter(Boolean))
-        return h('div', { className: 'pc-dir-bar' },
-          ...Array.from({ length: count }, (_, i) => {
-            const code = dCode + (i + 1)
-            const hit = hitDirs.has(code)
-            return h('span', { key: code, className: 'pc-dir-dot' + (hit ? ' hit' : '') }, hit ? '●' : '○', formatDimensionTheme(code, lang))
-          }))
-      }
+      const eyebrow = (pageId, rightText) => h('div', { className: 'pc-eyebrow' },
+        h('b', null, `${String(pagePos(pageId)).padStart(2, '0')} · ${pageLabel(pageId)}`),
+        h('span', null, rightText))
 
-      const renderInnerHead = (pageId, idx, customTitle = '', customSub = '') => {
-        const metaPage = customTitle ? { title: customTitle, sub: customSub } : (D.pages[pageId] || { title: pageId, sub: '' })
-        return h('header', { className: 'pc-inner-head' },
-          h('svg', { className: 'pc-inner-orb pc-orb', viewBox: '-60 -60 120 120', dangerouslySetInnerHTML: { __html: orbSvg(shareStyle) } }),
-          h('div', { className: 'pc-inner-top' },
-            h('span', { className: 'pc-mark' }, sealMark),
-            h('span', { className: 'pc-word' }, 'Melete'),
-            (data.coverSubtitleDate || data.range) ? h('span', null, data.coverSubtitleDate || data.range) : null,
-            h('span', { className: 'pc-page-no' }, `${String(pagePos(pageId)).padStart(2, '0')} / ${String(totalVisible).padStart(2, '0')}`)),
-          h('div', { className: 'pc-inner-title-row' },
-            h('span', { className: 'pc-vol' }, volNumeral(idx)),
-            h('h1', { className: 'pc-inner-title' }, metaPage.title)),
-          metaPage.sub ? h('p', { className: 'pc-inner-sub' }, metaPage.sub) : null,
-          renderDirBar(pageId))
-      }
-
-      const renderDomainCards = (cards, domainKey) => {
+      const renderMiniStoryCards = (cards, toneCls, keyPrefix, showSigBar = false) => {
         const active = cards.filter(c => !excludedCards.has(c.id))
         if (!active.length) return null
-        return h('section', { className: `blk pc-cards${hiddenBlocks.has('cards:' + domainKey) ? ' off' : ''}` },
-          eye('cards:' + domainKey),
-          ...active.map((c, idx) => {
-            const isLead = idx === 0
-            const themeLabel = formatDimensionTheme(c.dimension, isZh ? 'zh' : 'en') || c.dimension
-            return h('article', { key: c.id, className: 'pc-card' + (isLead ? ' pc-card-lead' : '') },
-              isLead ? h('span', { className: 'pc-lead-q', 'aria-hidden': true }, '“') : null,
-              (themeLabel || (showMoments && c.shareDate)) ? h('div', { className: 'pc-card-kicker' },
-                h('span', null, themeLabel ? '● ' + themeLabel : ''),
-                showMoments && c.shareDate ? h('span', { className: 'pc-card-date' }, c.shareDate) : null) : null,
-              h('h2', { className: 'pc-card-title' }, c.title),
-              (() => {
-                const showMomentLine = Boolean(showMoments && c.shareMoment)
-                const bodyText = shareCardDisplayBody(c, showMomentLine)
-                return bodyText ? h('p', { className: 'pc-card-body' }, renderHighlightedBody(bodyText, c.highlight)) : null
-              })(),
-              showMoments && c.shareMoment ? h('div', { className: 'pc-moment-strip' + (domainKey === 'A' ? ' ai-moment' : '') },
-                h('span', { className: 'pc-moment-tag' }, momentTagForDim(c.dimension, lang)),
-                stripMomentPrefix(c.shareMoment)) : null,
-              (c.terms.length || (showVerifiedSources && c.verifiedSources.length)) ? h('div', { className: 'pc-card-meta' },
-                ...c.terms.map((tm, ti) => h('span', { key: 't' + ti, className: 'pc-term' }, tm)),
-                ...(showVerifiedSources ? c.verifiedSources.map((src, si) => h('span', { key: 's' + si, className: 'pc-src-tag' }, src)) : [])) : null)
-          }))
-      }
-
-      const renderChapterGlossary = (cards, domainKey) => {
-        const active = cards.filter(c => !excludedCards.has(c.id))
-        const seen = new Set()
-        const items = []
-        for (const c of active) {
-          for (const g of (c.glossary || [])) {
-            if (!g.term || !g.definition || seen.has(g.term)) continue
-            seen.add(g.term)
-            items.push(g)
-          }
-        }
-        if (!items.length) return null
-        return h('section', { className: `blk pc-glossary${hiddenBlocks.has('gloss:' + domainKey) ? ' off' : ''}` },
-          eye('gloss:' + domainKey),
-          h('div', { className: 'pc-box-label', style: { marginBottom: 4 } }, D.glossaryTitle),
-          ...items.slice(0, 6).map((g, gi) => h('div', { key: gi, className: 'pc-glossary-item' }, h('b', null, g.term), g.definition)))
+        const posN = active.filter(c => c.polarity === 'positive').length
+        const critN = active.filter(c => c.polarity === 'critical').length
+        const mixN = active.filter(c => c.polarity === 'mixed').length
+        return [
+          showSigBar && (posN + critN + mixN > 0) ? h('div', { key: 'sig', className: 'pc-sig-bar' },
+            h('span', null, isZh ? 'AI 表现信号' : 'AI Signals'),
+            h('div', { className: 'pc-sig-dots' },
+              ...Array.from({ length: posN }, (_, i) => h('i', { key: 'p' + i, className: 'pc-sig-dot positive' })),
+              ...Array.from({ length: mixN }, (_, i) => h('i', { key: 'm' + i, className: 'pc-sig-dot mixed' })),
+              ...Array.from({ length: critN }, (_, i) => h('i', { key: 'c' + i, className: 'pc-sig-dot critical' })),
+              h('small', null, isZh ? `${posN} 正向 · ${critN} 翻车` : `${posN} positive · ${critN} miss`))) : null,
+          ...active.map((c, ci) => {
+            const themeTag = formatDimensionTheme(c.dimension, lang) || c.dimension
+            const storyText = c.shareStory || shareCardDisplayBody(c, Boolean(showMoments && c.shareMoment))
+            return h('div', { key: keyPrefix + '-' + (c.id || ci), className: 'pc-mcard' + (toneCls ? ' ' + toneCls : '') },
+              h('div', { className: 'pc-m-tags' },
+                themeTag ? h('span', { className: 'pc-tag-pill' + (toneCls ? ' ' + toneCls : '') }, themeTag) : null,
+                showMoments && c.shareDate ? h('span', { className: 'pc-date-tag' }, c.shareDate) : null,
+                c.eventTitle && c.eventTitle !== c.title ? h('span', { className: 'pc-word-tag' }, c.eventTitle.slice(0, isZh ? 18 : 34)) : null),
+              h('h4', null, c.title),
+              storyText ? h('p', { className: 'pc-m-story' }, storyText) : null,
+              c.specLeft && c.specRight && c.specPos !== null ? h('div', { className: 'pc-spec' },
+                h('div', { className: 'pc-spec-rail' }, h('i', { style: { left: c.specPos + '%' } })),
+                h('div', { className: 'pc-spec-lbl' }, h('span', null, c.specLeft), h('span', null, c.specRight))) : null,
+              (c.gain || c.cost) ? h('div', { className: 'pc-pills' },
+                c.gain ? h('span', { className: 'ok' }, '+ ' + c.gain) : null,
+                c.cost ? h('span', { className: 'no' }, '− ' + c.cost) : null) : null,
+              showMoments && c.shareMoment ? h('div', { className: 'pc-moment-chip' },
+                h('span', null, isZh ? '瞬间' : 'Moment'),
+                h('p', null, stripMomentPrefix(c.shareMoment))) : null)
+          }),
+        ]
       }
 
       const shownMethods = (() => {
@@ -15536,269 +15667,403 @@ ${markup}
         return out
       })()
 
-      const renderPage = (spec, idx) => {
+      // Render letter text with gift amber highlight + circled ① ② badges
+      const renderLetterRich = (text, giftMatches) => {
+        const s = String(text || '')
+        if (!s || !giftMatches.length) return s
+        const hits = []
+        giftMatches.forEach((gm, gi) => {
+          if (!gm.phrase) return
+          const pos = s.indexOf(gm.phrase)
+          if (pos >= 0) hits.push({ pos, end: pos + gm.phrase.length, badge: gm.badge, phrase: gm.phrase })
+        })
+        if (!hits.length) return s
+        hits.sort((a, b) => a.pos - b.pos || b.end - a.end)
+        const out = []
+        let cur = 0
+        for (const hit of hits) {
+          if (hit.pos < cur) continue
+          if (hit.pos > cur) out.push(s.slice(cur, hit.pos))
+          out.push(h('span', { key: 'ghl-' + hit.pos, className: 'pc-lt-hl' }, hit.phrase, h('sup', { className: 'pc-gift-badge' }, hit.badge)))
+          cur = hit.end
+        }
+        if (cur < s.length) out.push(s.slice(cur))
+        return out
+      }
+
+      const renderSheet = spec => {
         const id = spec.id
-        const isCurrent = id === currentId
-        let content = null
+        const isHiddenExcl = hiddenBlocks.has('page:' + id)
+        const isSingleHidden = viewMode === 'single' && id !== currentId
+        let sheetTone = ''
+        let rightEyebrow = ''
+        let bodyCentered = false
+        let bodyChildren = []
 
         if (id === 'overview') {
-          content = [
-            h('div', { key: 'hero', className: 'pc-hero pc-hero-compact' },
-              h('div', { className: 'pc-glow' }),
-              h('svg', { className: 'pc-contour', viewBox: '0 0 640 320', dangerouslySetInnerHTML: { __html: contourSvg } }),
-              h('svg', { className: 'pc-arch', viewBox: '0 0 1200 800', preserveAspectRatio: 'xMidYMax meet', dangerouslySetInnerHTML: { __html: archHtml } }),
-              h('div', { className: 'pc-top' },
-                h('span', { className: 'pc-mark' }, sealMark),
-                h('span', { className: 'pc-word' }, 'Melete'),
-                h('span', { className: 'pc-range' }, data.coverSubtitleDate || data.range)),
-              h('div', { className: `blk pc-cover${hiddenBlocks.has('cover') ? ' off' : ''}` },
-                eye('cover'),
-                h('div', { className: 'pc-kicker' }, volNumeral(idx) + ' · ' + D.pages.overview.title, h('span', { className: 'pc-ai-pill' }, isZh ? 'AI 协作复盘' : 'AI Debrief')),
-                editable('headline', data.headline, '…', 'headline'),
-                data.coverSubtitleDate ? h('p', { className: 'pc-cover-date' }, data.coverSubtitleDate) : null,
-                data.coverEpigraph ? h('p', { className: 'pc-cover-epigraph' }, data.coverEpigraph) : null,
-                data.summary ? editable('summary', data.summary, '…', 'pc-summary') : null)),
-            h('div', { key: 'body', className: 'pc-body' },
-              statCards.length ? h('section', { className: `blk${hiddenBlocks.has('nums') ? ' off' : ''}` },
-                eye('nums'),
-                h('div', { className: 'pc-nums-4' },
-                  ...statCards.map(([n, label], i) => h('div', { key: i, className: 'pc-num' }, h('b', null, nf.format(Number(n) || 0)), h('span', null, label)))),
-                (() => {
-                  const est = (review?.freeReview?.extraStats || []).find(x => x && x.source === 'ai-estimate' && (x.metric || x.summary))
-                  if (!est) return null
-                  return h('div', { className: 'pc-est-strip' },
-                    h('span', null, h('strong', null, est.title), est.metric ? ' · ' + est.metric : ''),
-                    h('span', { className: 'pc-est-tag' }, isZh ? 'AI 估算' : 'AI Estimate'))
-                })()) : null,
-              data.monthlyPulse ? h('section', { className: `blk pc-pulse-box${hiddenBlocks.has('pulse') ? ' off' : ''}` },
-                eye('pulse'),
-                h('div', { className: 'pc-pulse-head' },
-                  h('span', null, D.pulseTitle),
-                  data.anchorTime ? h('span', null, D.anchorLabel + ' · ', h('b', null, data.anchorTime)) : null),
-                h('svg', { viewBox: '0 0 856 144', width: '100%', height: 144, dangerouslySetInnerHTML: { __html: generatePulseSvg(data.monthlyPulse, shareStyle, theme) } })) : null,
-              h('section', { className: `blk${hiddenBlocks.has('toc') ? ' off' : ''}` },
-                eye('toc'),
-                h('div', { className: 'pc-toc' },
-                  ...visiblePages.map((p, pi) => h('span', { key: p.id, className: 'pc-toc-pill' },
-                    h('b', null, String(pi + 1).padStart(2, '0')),
-                    p.freePage ? (p.freePage.total > 1 ? `${FL.tab} ${p.freePage.index + 1}` : FL.tab)
-                    : p.id === 'memory' ? memoryCopy(lang).kicker.replace(/^\d+\s*·\s*/, '')
-                    : p.id === 'letter' ? letterCopy(lang).kicker.replace(/^\d+\s*·\s*/, '')
-                    : ((D.pages[p.id] || {}).title || p.id))))),
-              data.recentStats ? h('section', { className: `blk pc-box${hiddenBlocks.has('recent-stats') ? ' off' : ''}` },
-                eye('recent-stats'),
-                h('p', { className: 'pc-box-text' }, isZh
-                  ? `${data.recentStats.year} 年以来近况 · ${nf.format(data.recentStats.count)} 段对话（独立统计）`
-                  : `${data.recentStats.year} year to date · ${nf.format(data.recentStats.count)} conversations (counted separately)`)) : null,
-              data.question ? h('section', { className: `blk pc-q pc-q-compact${hiddenBlocks.has('question') ? ' off' : ''}` },
-                eye('question'),
-                editable('question', data.question, t('sharePhQ'), '')) : null),
-            h('p', { key: 'sn', className: 'pc-source-note' }, sourceExportNote(isZh, showVerifiedSources)),
-            renderFooter(id, false),
-          ]
-        } else if (spec.freePage) {
-          const fp = spec.freePage
-          const fpTitle = fp.index === 0 ? (fp.title || FL.tab) : `${FL.tab} · ${fp.index + 1}/${fp.total}`
-          const fpSub = fp.index === 0 ? (fp.subtitle || FL.sub) : FL.attr
-          content = [
-            renderInnerHead(id, idx, fpTitle, fpSub),
-            h('div', { key: 'body', className: 'pc-body' },
-              ...(fp.mode === 'kaleidoscope' && fp.cards?.length
-                ? [h('div', { key: 'kp', className: 'pc-kp-wrap' }, ...fp.cards.map((c, ci) => renderKpStaticCardReact(c, lang, 'pc-kp-' + ci, { showVerifiedSources })))]
-                : fp.blocks.map((b, bi) => renderFreeBlockReact(b, lang, 'pc-free', 'fb-' + bi))),
-              fp.index === fp.total - 1 ? h('p', { key: 'attr', className: 'pc-free-attr' }, FL.attr + ' · ' + FL.exportNote) : null),
-            renderFooter(id, false),
-          ]
-        } else if (id === 'usage') {
-          const peak = getPeakRhythmText(data.rhythm, shareStyle, lang)
-          content = [
-            renderInnerHead(id, idx),
-            h('div', { key: 'body', className: 'pc-body' },
-              renderDomainCards(data.hCards, 'H'),
-              data.topCapabilities.length ? h('section', { className: `blk${hiddenBlocks.has('caps') ? ' off' : ''}` },
-                eye('caps'),
-                h('div', { className: 'pc-box-label' }, D.capsTitle),
-                h('div', { className: 'pc-caps' },
-                  ...data.topCapabilities.map((c, ci) => h('span', { key: ci, className: 'pc-cap' }, t('cap_' + c.cap) || c.cap, h('span', null, nf.format(c.calls)))))) : null,
-              data.hasRhythm && data.rhythm && data.hCards.length <= 2 ? h('section', { className: `blk pc-dial${hiddenBlocks.has('dial') ? ' off' : ''}` },
-                eye('dial'),
-                h('svg', { width: 320, height: 320, viewBox: '-180 -180 360 360', dangerouslySetInnerHTML: { __html: generateDialSvg(data.rhythm, shareStyle, theme) } }),
-                h('p', null, h('b', null, peak.peak1), h('b', null, peak.peak2), peak.desc)) : null,
-              data.hAdvice ? h('section', { className: `blk pc-box${hiddenBlocks.has('adv:H') ? ' off' : ''}` },
-                eye('adv:H'),
-                h('div', { className: 'pc-box-label' }, D.adviceH),
-                data.hAdvice.title ? h('h3', { className: 'pc-box-title' }, data.hAdvice.title) : null,
-                h('p', { className: 'pc-box-text' }, data.hAdvice.body)) : null,
-              renderChapterGlossary(data.hCards, 'H'),
-              data.hQuestion ? h('section', { className: `blk pc-q pc-q-compact${hiddenBlocks.has('q:H') ? ' off' : ''}` },
-                eye('q:H'), h('div', null, data.hQuestion)) : null),
-            renderFooter(id, false),
-          ]
-        } else if (id === 'ai') {
-          content = [
-            renderInnerHead(id, idx),
-            h('div', { key: 'body', className: 'pc-body' },
-              renderDomainCards(data.aCards, 'A'),
-              data.noteToAi ? h('section', { className: `blk pc-box ai-box${hiddenBlocks.has('noteToAi') ? ' off' : ''}` },
-                eye('noteToAi'),
-                h('div', { className: 'pc-box-label' }, D.noteToAiTitle),
-                h('p', { className: 'pc-box-text' }, data.noteToAi)) : null,
-              data.aAdvice ? h('section', { className: `blk pc-box${hiddenBlocks.has('adv:A') ? ' off' : ''}` },
-                eye('adv:A'),
-                h('div', { className: 'pc-box-label' }, D.adviceA),
-                data.aAdvice.title ? h('h3', { className: 'pc-box-title' }, data.aAdvice.title) : null,
-                h('p', { className: 'pc-box-text' }, data.aAdvice.body)) : null,
-              h('div', { className: 'pc-quote-bookmark' },
-                h('span', { className: 'pc-qb-mark' }, isZh ? '照见' : 'Reflection'),
-                h('q', null, isZh ? '君子和而不同。' : 'Harmony does not mean sameness.'),
-                h('small', null, isZh ? '中国 · 《论语·子路》' : 'The Analects')),
-              renderChapterGlossary(data.aCards, 'A'),
-              data.aQuestion ? h('section', { className: `blk pc-q pc-q-compact${hiddenBlocks.has('q:A') ? ' off' : ''}` },
-                eye('q:A'), h('div', null, data.aQuestion)) : null),
-            h('p', { key: 'sn', className: 'pc-source-note' }, sourceExportNote(isZh, showVerifiedSources)),
-            renderFooter(id, false),
-          ]
-        } else if (id === 'society') {
-          content = [
-            renderInnerHead(id, idx),
-            h('div', { key: 'body', className: 'pc-body' },
-              renderDomainCards(data.sCards, 'S'),
-              data.sAdvice ? h('section', { className: `blk pc-box${hiddenBlocks.has('adv:S') ? ' off' : ''}` },
-                eye('adv:S'),
-                h('div', { className: 'pc-box-label' }, D.adviceS),
-                data.sAdvice.title ? h('h3', { className: 'pc-box-title' }, data.sAdvice.title) : null,
-                h('p', { className: 'pc-box-text' }, data.sAdvice.body)) : null,
-              renderChapterGlossary(data.sCards, 'S'),
-              data.sQuestion ? h('section', { className: `blk pc-q pc-q-compact${hiddenBlocks.has('q:S') ? ' off' : ''}` },
-                eye('q:S'), h('div', null, data.sQuestion)) : null),
-            renderFooter(id, false),
+          rightEyebrow = data.coverSubtitleDate || data.range
+          bodyCentered = true
+          const kpis = data.hasStats ? [
+            data.sessions > 0 ? [data.sessions, isZh ? '段 AI 对话' : 'AI sessions'] : null,
+            data.activeDays > 0 ? [data.activeDays, isZh ? '个活跃天' : 'active days'] : (data.userMessages > 0 ? [data.userMessages, isZh ? '条用户发言' : 'messages'] : null),
+            data.toolCalls > 0 ? [data.toolCalls, isZh ? '次工具调用' : 'tool calls'] : (data.modelsCount > 0 ? [data.modelsCount, isZh ? '个模型' : 'models'] : null),
+          ].filter(Boolean).slice(0, 3) : []
+          const est = (review?.freeReview?.extraStats || []).find(x => x && x.source === 'ai-estimate' && (x.metric || x.summary))
+          const hrs = data.hours24
+          const maxHr = hrs ? Math.max(1, ...hrs) : 1
+          bodyChildren = [
+            h('div', { key: 'ck', className: 'pc-cover-kicker' },
+              h('span', { className: 'pc-ai-pill' }, isZh ? 'AI 协作复盘' : 'AI Collaboration Review'),
+              h('span', { className: 'pc-cover-sub-kicker' }, isZh ? '这一段，我和 AI 一起做事留下的记录' : 'Notes from working alongside AI')),
+            h('div', { key: 'st', className: 'pc-stamp-row' },
+              h('span', { className: 'pc-stamp' }, String(data.footerYear || new Date().getFullYear())),
+              data.anchorTime ? h('span', { className: 'pc-sticker' }, data.anchorTime) : null,
+              data.longestStreak > 0 ? h('span', { className: 'pc-sticker sage' }, isZh ? `连续 ${data.longestStreak} 天` : `${data.longestStreak}-day streak`) : null),
+            h('div', { key: 'hd', className: `blk${hiddenBlocks.has('cover') ? ' off' : ''}` },
+              eye('cover'),
+              editable('headline', data.headline, '…', 'pc-title-xl'),
+              data.coverEpigraph ? h('p', { className: 'pc-cover-epigraph' }, data.coverEpigraph) : null),
+            data.summary ? h('div', { key: 'sm', className: `blk${hiddenBlocks.has('summary') ? ' off' : ''}` },
+              eye('summary'),
+              editable('summary', data.summary, '…', 'pc-sub')) : null,
+            kpis.length ? h('div', { key: 'kp', className: `blk pc-kpi-row${hiddenBlocks.has('nums') ? ' off' : ''}` },
+              eye('nums'),
+              ...kpis.map(([n, label], i) => h('div', { key: i }, h('b', null, nf.format(Number(n) || 0)), h('small', null, label)))) : null,
+            hrs ? h('div', { key: 'vz', className: `blk pc-viz-box${hiddenBlocks.has('pulse') ? ' off' : ''}` },
+              eye('pulse'),
+              h('div', { className: 'pc-viz-head' },
+                h('span', null, isZh ? '24h 活跃点带' : '24h activity band'),
+                data.anchorTime ? h('span', null, (isZh ? '峰值 ' : 'Peak ') + data.anchorTime) : null),
+              h('div', { className: 'pc-dots24' }, ...hrs.map((v, hi) => {
+                const ratio = v / maxHr
+                const hPx = Math.max(4, Math.round(4 + ratio * 24))
+                const op = (0.12 + ratio * 0.88).toFixed(2)
+                return h('i', { key: hi, style: { height: hPx + 'px', opacity: op } })
+              })),
+              h('div', { className: 'pc-axis' }, h('span', null, '00'), h('span', null, '06'), h('span', null, '12'), h('span', null, '18'), h('span', null, '23'))) : null,
+            est ? h('div', { key: 'es', className: 'pc-est-strip' },
+              h('span', null, h('strong', null, est.title), est.metric ? ' · ' + est.metric : (est.summary ? ' · ' + est.summary : '')),
+              h('span', { className: 'pc-est-tag' }, isZh ? 'AI 估算' : 'AI Estimate')) : null,
+            data.recentStats ? h('div', { key: 'rc', className: 'pc-recent-note' }, isZh
+              ? `${data.recentStats.year} 年以来近况 · ${nf.format(data.recentStats.count)} 段对话（独立统计）`
+              : `${data.recentStats.year} year to date · ${nf.format(data.recentStats.count)} sessions (separate)`) : null,
           ]
         } else if (id === 'memory' && memData) {
-          const mui = memoryCopy(lang)
-          const MEM_COLS = ['#b0614c', '#2e8b7a', '#4c749e', '#b88428']
-          const mThreads = memData.threads.slice(0, 3)
-          const mScraps = memData.scraps.filter(sc => includeSelf || sc.kind !== 'mood').slice(0, 3)
-          const parseMonths = (span, beats) => {
-            const ms = []
-            const sm = String(span || '').match(/(?:\d{4}[-/.](\d{1,2})|(\d{1,2})月)/g) || []
-            sm.forEach(s => {
-              const n = Number(s.includes('月') ? s.replace('月', '') : s.split(/[-/.]/)[1]) - 1
-              if (n >= 0 && n <= 11) ms.push(n)
-            })
-            const bms = []
-            ;(Array.isArray(beats) ? beats : []).forEach(b => {
-              const m = String(b?.date || '').match(/(?:\d{4}[-/.](\d{1,2})|(\d{1,2})月)/)
-              if (m) {
-                const n = Number(m[1] || m[2]) - 1
-                if (n >= 0 && n <= 11) { ms.push(n); bms.push(n) }
-              }
-            })
-            if (!ms.length) return null
-            return { start: Math.min(...ms), end: Math.max(...ms), bms }
+          sheetTone = 'is-soft'
+          rightEyebrow = isZh ? '年度脉络' : 'Timeline'
+          const mp = data.monthlyPulse
+          let busiestMonth = 0
+          if (mp) {
+            let bi = 0
+            for (let i = 1; i < mp.length; i++) if (mp[i] > mp[bi]) bi = i
+            if (mp[bi] > 0) busiestMonth = bi + 1
           }
-          const mSpans = mThreads.map((th, ti) => ({ th, col: MEM_COLS[ti % MEM_COLS.length], range: parseMonths(th.span, th.beats) }))
-          const hasSwim = mSpans.some(x => x.range)
-          content = [
-            renderInnerHead(id, idx, mui.kicker.replace(/^\d+\s*·\s*/, ''), memData.headline || mui.srcCurated),
-            h('div', { key: 'body', className: 'pc-body' },
-              memData.lead ? h('p', { className: 'pc-summary', style: { marginBottom: 12 } }, memData.lead) : null,
-              (() => {
-                const pills = []
-                if (data.anchorTime) pills.push((isZh ? '峰值 ' : 'Peak ') + data.anchorTime)
-                const mp = data.monthlyPulse?.counts
-                if (Array.isArray(mp) && mp.some(v => v > 0)) {
-                  let bi = 0; for (let i = 1; i < mp.length; i++) if (mp[i] > mp[bi]) bi = i
-                  pills.push(isZh ? ('最密 ' + (bi + 1) + ' 月') : ('Busiest M' + (bi + 1)))
-                }
-                return pills.length ? h('div', { className: 'pc-rhythm-pills' }, ...pills.map((tx, pi) => h('span', { key: pi, className: 'pc-rhythm-pill' }, tx))) : null
-              })(),
-              hasSwim ? h('div', { className: 'pc-mem-swim' },
-                h('div', { className: 'pc-mem-swim-months' }, ...Array.from({ length: 12 }, (_, mi) => h('span', { key: mi }, String(mi + 1)))),
-                ...mSpans.filter(x => x.range).map(({ th, col, range }) => h('div', { key: 'sw-' + th.id, className: 'pc-mem-swim-row' },
-                  h('span', null, th.title),
-                  h('div', { className: 'pc-mem-swim-track' },
-                    h('i', { className: 'pc-mem-swim-bar', style: { background: col, left: (range.start / 12 * 100) + '%', width: Math.max(8, (range.end - range.start + 1) / 12 * 100) + '%' } }))))) : null,
-              ...mSpans.slice(0, 2).map(({ th, col }) => h('div', { key: th.id, className: 'pc-mem-box' },
-                h('div', { className: 'pc-mem-box-hd' },
-                  h('h3', null, h('i', { style: { background: col } }), th.title),
-                  th.span ? h('span', { style: { fontSize: 16, color: 'var(--p-sub)', flexShrink: 0 } }, th.span) : null),
-                th.summary ? h('p', null, th.summary) : null,
-                Array.isArray(th.beats) && th.beats.length ? h('div', { className: 'pc-mem-pills' },
-                  ...th.beats.slice(0, 4).map((b, bi) => h('span', { key: bi }, h('em', { style: { fontStyle: 'normal', color: col, fontSize: 12 } }, bi === 0 ? '○' : bi === Math.min(th.beats.length, 4) - 1 ? '●' : '◆'), b.label))) : null)),
-              mScraps.length ? h('div', { className: 'pc-placards' },
-                ...mScraps.map(sc => h('div', { key: sc.id, className: 'pc-placard' },
-                  h('small', null, mui.sk[sc.kind] || sc.kind),
-                  h('b', null, sc.title),
-                  sc.note ? h('p', null, sc.note) : null))) : null),
-            renderFooter(id, false),
+          const rhythmPills = []
+          if (data.longestStreak > 0) rhythmPills.push(isZh ? `连着最长 ${data.longestStreak} 天` : `Longest ${data.longestStreak}d`)
+          if (busiestMonth > 0) rhythmPills.push(isZh ? `最密 ${busiestMonth} 月` : `Peak M${busiestMonth}`)
+          if (data.anchorTime) rhythmPills.push(data.anchorTime)
+          const memThreads = memData.threads.slice(0, 4)
+          const memScraps = memData.scraps.filter(sc => includeSelf || sc.kind !== 'mood').slice(0, 4)
+          const memDrawers = memData.drawers.slice(0, memScraps.length ? 2 : 4)
+          bodyChildren = [
+            h('div', { key: 'sh', className: 'pc-sec-head' },
+              h('h3', { className: 'pc-sec-title' }, memData.headline || review?.title || (isZh ? '这一段的脉络' : 'Period arc')),
+              memData.lead ? h('p', { className: 'pc-sec-lead' }, memData.lead) : null),
+            mp ? h('div', { key: 'rg', className: 'pc-viz-box' },
+              h('div', { className: 'pc-viz-head' },
+                h('span', null, isZh ? '12 月活跃山脊' : '12-month activity ridge'),
+                rhythmPills.length ? h('span', { className: 'pc-rhythm-pills' }, ...rhythmPills.map((tx, pi) => h('i', { key: pi, className: 'pc-r-pill' }, tx))) : null),
+              h('svg', { viewBox: '0 0 280 72', className: 'pc-ridge', dangerouslySetInnerHTML: { __html: generateRidgeSvg(mp) } }),
+              h('div', { className: 'pc-axis' },
+                h('span', null, isZh ? '1月' : 'Jan'),
+                h('span', null, isZh ? '4月' : 'Apr'),
+                h('span', null, isZh ? '7月' : 'Jul'),
+                h('span', null, isZh ? '10月' : 'Oct'),
+                h('span', null, isZh ? '12月' : 'Dec'))) : (rhythmPills.length ? h('div', { key: 'rp', className: 'pc-rhythm-pills' }, ...rhythmPills.map((tx, pi) => h('i', { key: pi, className: 'pc-r-pill' }, tx))) : null),
+            memThreads.length ? h('div', { key: 'tl', className: 'pc-tl' },
+              ...memThreads.map((th, ti) => h('div', { key: th.id || ti, className: 'pc-tl-node' },
+                h('span', { className: 'pc-tl-no' }, String(ti + 1).padStart(2, '0')),
+                h('div', { className: 'pc-tl-body' },
+                  th.span ? h('div', { className: 'pc-tl-meta' }, h('span', { className: 'pc-date-tag' }, th.span)) : null,
+                  h('strong', null, th.title),
+                  th.summary ? h('p', null, th.summary) : null,
+                  Array.isArray(th.beats) && th.beats.length ? h('ol', { className: 'pc-tl-beats' },
+                    ...th.beats.slice(0, 5).map((b, bi) => {
+                      const sd = String(b.date || '').replace(/^\d{4}[-/.]/, '')
+                      return h('li', { key: bi },
+                        h('span', { className: 'pc-tl-bidx' }, String(bi + 1)),
+                        h('div', { className: 'pc-tl-btext' },
+                          sd ? h('span', { className: 'pc-tl-bdate' }, sd) : null,
+                          b.label ? h('b', null, b.label) : null,
+                          b.note ? String(b.note) : null))
+                    })) : null)))) : null,
+            (memScraps.length || memDrawers.length) ? h('div', { key: 'sc', className: 'pc-scraps-grid' },
+              ...memDrawers.map((dr, di) => h('div', { key: 'dr-' + (dr.id || di), className: 'pc-scrap-card' },
+                h('span', { className: 'pc-scrap-tag' }, isZh ? '支线' : 'Thread'),
+                h('strong', null, dr.title),
+                dr.summary ? h('p', null, dr.summary) : null)),
+              ...memScraps.map((sc, si) => h('div', { key: 'sc-' + (sc.id || si), className: 'pc-scrap-card' + (sc.kind === 'mood' ? ' is-mood' : '') },
+                h('span', { className: 'pc-scrap-tag' }, mui.sk[sc.kind] || sc.kind),
+                h('strong', null, sc.title),
+                sc.note ? h('p', null, sc.note) : null))) : null,
+          ]
+        } else if (id === 'usage') {
+          rightEyebrow = isZh ? '标签与小故事' : 'Patterns'
+          bodyChildren = [
+            ...renderMiniStoryCards(data.hCards, '', 'H', false) || [],
+            data.topCapabilities.length ? h('div', { key: 'caps', className: 'pc-caps-row' },
+              ...data.topCapabilities.map((c, ci) => h('span', { key: ci, className: 'pc-cap-pill' }, t('cap_' + c.cap) || c.cap, h('b', null, nf.format(c.calls))))) : null,
+            data.hAdvice ? h('div', { key: 'adv', className: 'pc-mini-note' },
+              h('small', null, data.hAdvice.title || D.adviceH),
+              h('p', null, data.hAdvice.body)) : null,
+            data.hQuestion ? h('div', { key: 'q', className: 'pc-q-strip' }, data.hQuestion) : null,
+          ]
+        } else if (id === 'ai') {
+          rightEyebrow = isZh ? '双向问责' : 'AI Behavior'
+          const realMaxim = data.aCards.map(c => c.maxim).find(Boolean)
+          bodyChildren = [
+            ...renderMiniStoryCards(data.aCards, 'warm', 'A', true) || [],
+            h('div', { key: 'qb', className: 'pc-quote-bookmark' },
+              h('span', { className: 'pc-qb-mark' }, isZh ? '照见' : 'Reflection'),
+              h('q', null, realMaxim?.text || (isZh ? '君子和而不同。' : 'Harmony does not mean sameness.')),
+              h('small', null, realMaxim?.from || (isZh ? '中国 · 《论语·子路》' : 'The Analects'))),
+            data.noteToAi ? h('div', { key: 'nta', className: 'pc-mini-note' },
+              h('small', null, D.noteToAiTitle),
+              h('p', null, data.noteToAi)) : null,
+            data.aAdvice ? h('div', { key: 'adv', className: 'pc-mini-note' },
+              h('small', null, data.aAdvice.title || D.adviceA),
+              h('p', null, data.aAdvice.body)) : null,
+            h('p', { key: 'sn', className: 'pc-source-note' }, sourceExportNote(isZh, showVerifiedSources)),
+          ]
+        } else if (id === 'society') {
+          rightEyebrow = isZh ? '对外表达' : 'Outward'
+          bodyChildren = [
+            ...renderMiniStoryCards(data.sCards, 'sage', 'S', false) || [],
+            data.sAdvice ? h('div', { key: 'adv', className: 'pc-mini-note' },
+              h('small', null, data.sAdvice.title || D.adviceS),
+              h('p', null, data.sAdvice.body)) : null,
+            data.sQuestion ? h('div', { key: 'q', className: 'pc-q-strip' }, data.sQuestion) : null,
           ]
         } else if (id === 'letter' && shareLetter) {
-          const lui = letterCopy(lang)
-          const bodyParas = (shareLetter.blocks || []).filter(b => b.kind === 'p' || b.kind === 'quote' || b.kind === 'aside' || b.kind === 'h')
-          const shGifts = Array.isArray(shareLetter.gifts) ? shareLetter.gifts.filter(g => g && g.name) : []
-          content = [
-            renderInnerHead(id, idx, lui.kicker.replace(/^\d+\s*·\s*/, ''), shareLetter.dateLine || ''),
-            h('div', { key: 'body', className: 'pc-body' },
-              h('article', { className: 'pc-lt-card' },
-                h('span', { className: 'pc-lt-badge' }, shareLetter.scope === 'public' ? lui.shieldPublic : lui.shieldFull),
-                shareLetter.title ? h('h2', null, shareLetter.title) : null,
-                ...bodyParas.map((b, bi) => h('p', { key: bi }, b.kind === 'quote' ? '“' + b.text + '”' : b.text)),
-                shareLetter.signoff ? h('p', { className: 'pc-lt-sign' }, '— ' + shareLetter.signoff) : null,
-                shareLetter.ps ? h('p', { className: 'pc-lt-ps' }, h('strong', null, 'P.S. '), shareLetter.ps, h('span', { className: 'mel-ai-caret', 'aria-hidden': true })) : null,
-                shGifts.length ? h('div', { className: 'pc-lt-gifts' },
-                  h('div', { className: 'pc-lt-gifts-hd' },
-                    h('span', null, isZh ? 'AI 写信时顺带送上的礼物' : 'Gifts from AI with this letter'),
-                    h('svg', { className: 'mel-ai-ptr', viewBox: '0 0 24 24', 'aria-hidden': true },
-                      h('path', { d: 'M5 3.5l13 8.2c.9.6.6 2-.5 2.2l-5.6.9-2.8 4.9c-.5.9-1.9.7-2.1-.3L4.1 4.6c-.2-.9.6-1.6 1-1.1z', fill: 'currentColor' }))),
-                  ...shGifts.map((g, gi) => h('div', { key: gi, className: 'pc-lt-gift' },
-                    g.svg ? h('span', { className: 'pc-lt-gift-ico', 'aria-hidden': true, dangerouslySetInnerHTML: { __html: g.svg } }) : null,
-                    h('div', { className: 'pc-lt-gift-meta' },
-                      h('strong', null, (['①', '②', '③', '④'][gi] || '') + ' ' + g.name),
-                      g.why ? h('small', null, g.why) : null)))) : null)),
-            renderFooter(id, false),
+          sheetTone = 'is-soft'
+          rightEyebrow = isZh ? '全文与小礼物' : 'Letter & Gifts'
+          const CIRC = ['①', '②', '③', '④', '⑤', '⑥']
+          const shGifts = Array.isArray(shareLetter.gifts)
+            ? shareLetter.gifts.map(g => {
+                const svg = sanitizeGiftSvgClient(g?.svg)
+                return g && g.name ? { ...g, svg } : null
+              }).filter(Boolean).slice(0, 4)
+            : []
+          const giftMatches = shGifts.map((g, gi) => ({
+            phrase: String(g.quotePhrase || g.phrase || '').trim(),
+            badge: CIRC[gi] || String(gi + 1),
+          })).filter(x => x.phrase)
+          const blocks = Array.isArray(shareLetter.blocks) && shareLetter.blocks.length
+            ? shareLetter.blocks
+            : String(shareLetter.body || '').split(/\n{2,}/).filter(Boolean).map(text => ({ kind: 'p', text }))
+          bodyChildren = [
+            shareLetter.title ? h('h3', { key: 'lt', className: 'pc-lt-title' }, shareLetter.title) : null,
+            h('div', { key: 'lp', className: 'pc-lt-prose' },
+              ...blocks.map((b, bi) => {
+                if (b.kind === 'div' || b.kind === 'divider') return h('div', { key: bi, className: 'pc-lt-div' }, '· · ·')
+                if (b.kind === 'h') return h('h4', { key: bi, className: 'pc-lt-h' }, b.text)
+                if (b.kind === 'quote') return h('blockquote', { key: bi, className: 'pc-lt-mq' }, '“', renderLetterRich(b.text, giftMatches), '”')
+                if (b.kind === 'aside') return h('aside', { key: bi, className: 'pc-lt-aside' }, renderLetterRich(b.text, giftMatches))
+                if (b.kind === 'list' && Array.isArray(b.items)) return h('ul', { key: bi, className: 'pc-lt-list' }, ...b.items.map((it, li) => h('li', { key: li }, renderLetterRich(it, giftMatches))))
+                return h('p', { key: bi, className: 'pc-lt-p' }, renderLetterRich(b.text, giftMatches))
+              })),
+            shareLetter.ps ? (() => {
+              const ps = String(shareLetter.ps).trim()
+              const splitAt = Math.max(0, ps.length - 3)
+              return h('p', { key: 'ps', className: 'pc-lt-ps' }, 'P.S. ', ps.slice(0, splitAt), h('span', { style: { whiteSpace: 'nowrap' } }, ps.slice(splitAt), h('span', { className: 'pc-ai-caret', 'aria-hidden': true })))
+            })() : h('p', { key: 'ps', className: 'pc-lt-ps' }, h('span', { className: 'pc-ai-caret', 'aria-hidden': true })),
+            shGifts.length ? h('div', { key: 'gf', className: 'pc-lt-gifts' },
+              h('div', { className: 'pc-lt-gifts-hd' },
+                h('span', null, isZh ? 'AI 写信时顺带送上的礼物' : 'Gifts sent with this letter'),
+                h('svg', { className: 'pc-lt-ptr', viewBox: '0 0 24 24', 'aria-hidden': true },
+                  h('path', { d: 'M5 3.5l13 8.2c.9.6.6 2-.5 2.2l-5.6.9-2.8 4.9c-.5.9-1.9.7-2.1-.3L4.1 4.6c-.2-.9.6-1.6 1-1.1z', fill: 'currentColor' }))),
+              ...shGifts.map((g, gi) => h('div', { key: gi, className: 'pc-lt-gift' },
+                g.svg ? h('div', { className: 'pc-lt-gift-art', 'aria-hidden': true, dangerouslySetInnerHTML: { __html: g.svg } }) : null,
+                h('div', { className: 'pc-lt-gift-meta' },
+                  h('strong', null, h('sup', { className: 'pc-gift-badge' }, CIRC[gi] || String(gi + 1)), ' ', g.name),
+                  g.why ? h('small', null, g.why) : null)))) : null,
           ]
         } else if (id === 'self') {
-          const pui = portraitCopy(lang)
-          content = [
-            renderInnerHead(id, idx),
-            h('div', { key: 'body', className: 'pc-body' },
-              sculpturePng ? h('div', { className: 'pc-anchor-sculp' }, h('img', { src: sculpturePng, alt: '' })) : null,
-              sharePlacards.length ? h('div', { className: 'pc-placards', style: { marginBottom: 16 } },
-                ...sharePlacards.map((pl, pi) => h('div', { key: pl.key || pi, className: 'pc-placard' },
-                  h('small', null, pui.slots[pl.slot] || pl.slot),
-                  h('b', null, pl.title),
-                  h('p', null, pl.blurb)))) : null,
-              (data.iCards || []).length ? renderDomainCards((data.iCards || []).slice(0, 4), 'I') : null,
-              data.iQuestion ? h('section', { className: `blk pc-q pc-q-compact${hiddenBlocks.has('q:I') ? ' off' : ''}` },
-                eye('q:I'), h('div', null, data.iQuestion)) : null,
-              h('div', { className: 'pc-health-note' }, D.selfPrivateHint + ' ' + D.healthDisclaimer)),
-            renderFooter(id, false),
+          sheetTone = 'is-center'
+          rightEyebrow = isZh ? '标签与雕塑' : 'Portrait'
+          const stItem = statuePair.item
+          const activeLight = statuePair.light || statuePair.dark
+          const activeDark = statuePair.dark || statuePair.light
+          const selfCards = (data.iCards || []).filter(c => !excludedCards.has(c.id)).slice(0, 4)
+          bodyChildren = [
+            (activeLight || activeDark) ? h('div', { key: 'ss', className: 'pc-statue-stage' },
+              activeLight ? h('img', { className: 'pc-statue-img pc-statue-light', src: activeLight, alt: stItem?.name || '' }) : null,
+              activeDark ? h('img', { className: 'pc-statue-img pc-statue-dark', src: activeDark, alt: stItem?.name || '' }) : null) : null,
+            stItem ? h('div', { key: 'sp', className: 'pc-statue-placard' },
+              h('strong', null, stItem.name),
+              h('span', null, [stItem.englishTitle, stItem.museum, stItem.license].filter(Boolean).join(' · '))) : null,
+            sharePlacards.length ? h('div', { key: 'tw-hd', className: 'pc-trait-wall-hd' },
+              h('span', null, isZh ? `展签 · 全量 ${sharePlacards.length} 枚` : `Labels · ${sharePlacards.length}`),
+              h('small', null, isZh ? '对应雕塑两侧展签' : 'Exhibition labels')) : null,
+            sharePlacards.length ? h('div', { key: 'tw', className: 'pc-trait-wall' },
+              ...sharePlacards.map((pl, pi) => h('div', { key: pl.key || pi, className: 'pc-trait-card ' + (pi % 2 === 0 ? 'side-l' : 'side-r') },
+                h('span', { className: 'pc-trait-pin', 'aria-hidden': true }),
+                h('small', null, (pui.slots[pl.slot] || pl.slot) + (pl.badge ? ' · ' + pl.badge : '')),
+                h('strong', null, pl.title),
+                h('p', null, pl.blurb)))) : null,
+            selfCards.length ? h('div', { key: 'sc', className: 'pc-self-cards' },
+              ...selfCards.map((c, ci) => h('div', { key: c.id || ci, className: 'pc-self-card' },
+                h('div', { className: 'pc-m-tags' },
+                  h('span', { className: 'pc-tag-pill' }, formatDimensionTheme(c.dimension, lang) || (isZh ? '观察' : 'Note')),
+                  showMoments && c.shareDate ? h('span', { className: 'pc-date-tag' }, c.shareDate) : null,
+                  c.dimension ? h('span', { className: 'pc-dim-code' }, c.dimension) : null),
+                h('h4', null, c.title),
+                (c.shareStory || c.body) ? h('p', { className: 'pc-m-story', style: { marginBottom: c.terms?.length || c.shareMoment ? 6 : 0 } }, c.shareStory || c.body) : null,
+                c.terms?.length ? h('div', { className: 'pc-sig-tags' }, ...c.terms.map((tm, ti) => h('span', { key: ti }, tm))) : null,
+                showMoments && c.shareMoment ? h('div', { className: 'pc-moment-chip' },
+                  h('span', null, isZh ? '瞬间' : 'Moment'),
+                  h('p', null, stripMomentPrefix(c.shareMoment))) : null))) : null,
+            h('div', { key: 'hn', className: 'pc-health-note' }, D.selfPrivateHint + ' ' + D.healthDisclaimer),
+          ]
+        } else if (id === 'free' && frObj) {
+          sheetTone = 'is-soft'
+          rightEyebrow = isZh ? '主题切片' : 'Free Review'
+          const frCards = Array.isArray(frObj.cards) ? frObj.cards.slice(0, 15) : []
+          const frBlocks = Array.isArray(frObj.blocks) ? frObj.blocks : []
+          const kickers = [...new Set(frCards.map(c => c.kicker).filter(Boolean))].slice(0, 6)
+          const extraItems = Array.isArray(frObj.extraStats) ? frObj.extraStats.slice(0, 6) : []
+          const HEALTH_RE_SH = /睡眠|熬夜|疲劳|疲惫|倦怠|焦虑|抑郁|情绪低落|内耗|失眠|亚健康|身体状况|医生|诊断|健康|sleep|insomnia|fatigue|burnout|anxiety|depress|medical|doctor|health/i
+          const rawMsgNext = frObj.selfPortrait?.messageForNext?.text
+            ? frObj.selfPortrait.messageForNext
+            : (review?.freeReview?.selfPortrait?.messageForNext?.text
+              ? { audience: review.freeReview.selfPortrait.messageForNext.audience || 'next-ai', text: cleanPrivacy(String(review.freeReview.selfPortrait.messageForNext.text), collectProjects(review), { hideProjects: hideProj, lang }), sign: review.freeReview.selfPortrait.signoff || '' }
+              : (frObj.memo?.body ? { audience: 'both', text: frObj.memo.body, sign: frObj.memo.sign || '' } : null))
+          const msgNext = rawMsgNext
+          bodyChildren = [
+            (frObj.title || frObj.subtitle) ? h('div', { key: 'fh', className: 'pc-sec-head' },
+              frObj.title ? h('h3', { className: 'pc-sec-title' }, frObj.title) : null,
+              frObj.subtitle ? h('p', { className: 'pc-sec-lead' }, frObj.subtitle) : null) : null,
+            h('div', { key: 'pl', className: 'pc-palette' },
+              h('div', { style: { background: '#3c658f' } }),
+              h('div', { style: { background: '#a86443' } }),
+              h('div', { style: { background: '#3d7564' } }),
+              h('div', { style: { background: '#b88428' } })),
+            kickers.length ? h('div', { key: 'kw', className: 'pc-stamp-cloud' },
+              ...kickers.map((k, ki) => h('span', { key: ki, className: 'pc-kw' + (ki % 3 === 1 ? ' alt' : ki % 3 === 2 ? ' sage' : '') }, k))) : null,
+            frObj.tasteProfile ? renderKpStaticCardReact({ type: 'tasteProfile', ...frObj.tasteProfile }, lang, 'fr-tp', { showVerifiedSources: false }) : null,
+            frCards.length ? h('div', { key: 'fc', className: 'pc-kp-wrap' },
+              ...frCards.map((c, ci) => {
+                // Strip modelIdentity on share image to guarantee zero model name leakage
+                const cardText = [c.title, c.text, c.note, ...(c.claims || []).map(x => x.text), ...(c.items || []).map(x => typeof x === 'string' ? x : [x.label, x.note, x.text].filter(Boolean).join(' '))].filter(Boolean).join(' ')
+                const hasHealth = Boolean(c.hasHealthCue || HEALTH_RE_SH.test(cardText))
+                const safeCard = c.type === 'selfPortrait'
+                  ? { ...c, modelIdentity: null, messageForNext: null, hasHealthCue: hasHealth }
+                  : { ...c, hasHealthCue: hasHealth }
+                if (safeCard.type === 'evidenceIndex' && Array.isArray(safeCard.claims)) {
+                  return h('div', { key: 'ev-' + ci, className: 'pc-fr-card' },
+                    h('div', { className: 'pc-kp-head-row' },
+                      h('div', { className: 'pc-fr-kicker' }, safeCard.kicker || (isZh ? '证据索引' : 'Evidence Index')),
+                      hasHealth ? h('span', { className: 'pc-kp-health-badge' }, isZh ? '非医疗诊断' : 'Not medical advice') : null),
+                    safeCard.title ? h('h4', null, safeCard.title) : null,
+                    h('ul', { className: 'pc-fr-claims' }, ...safeCard.claims.map((clm, li) => h('li', { key: li }, clm.text))),
+                    hasHealth ? h('p', { className: 'pc-kp-health-note' }, D.healthDisclaimer) : null)
+                }
+                const dmRows = Array.isArray(safeCard.items) && safeCard.items.length ? safeCard.items : (Array.isArray(safeCard.steps) ? safeCard.steps : null)
+                if (safeCard.type === 'domino' && dmRows && dmRows.length) {
+                  return h('div', { key: 'dm-' + ci, className: 'pc-fr-card' },
+                    h('div', { className: 'pc-kp-head-row' },
+                      h('div', { className: 'pc-fr-kicker alt' }, safeCard.kicker || (isZh ? '连锁反应' : 'Chain Reaction')),
+                      hasHealth ? h('span', { className: 'pc-kp-health-badge' }, isZh ? '非医疗诊断' : 'Not medical advice') : null),
+                    safeCard.title ? h('h4', null, safeCard.title) : null,
+                    h('div', { className: 'pc-domino-list' }, ...dmRows.map((st, si) => h('div', { key: si, className: 'pc-domino-row' },
+                      h('b', null, st.label || st.tag || String(si + 1)),
+                      h('span', null, st.note || st.text || st.title || '')))),
+                    hasHealth ? h('p', { className: 'pc-kp-health-note' }, D.healthDisclaimer) : null)
+                }
+                if (safeCard.type === 'credits' && Array.isArray(safeCard.rows)) {
+                  return h('div', { key: 'cr-' + ci, className: 'pc-fr-card' },
+                    h('div', { className: 'pc-fr-kicker' }, safeCard.kicker || (isZh ? '演职表' : 'Credits')),
+                    safeCard.title ? h('h4', null, safeCard.title) : null,
+                    h('ul', { className: 'pc-fr-claims' }, ...safeCard.rows.map((r, ri) => h('li', { key: ri }, h('b', null, r.role + '：'), r.name))))
+                }
+                return renderKpStaticCardReact(safeCard, lang, 'fr-c-' + ci, { showVerifiedSources: false })
+              })) : (frBlocks.length ? h('div', { key: 'fb', className: 'pc-kp-wrap' },
+                ...frBlocks.map((b, bi) => renderFreeBlockReact(b, lang, 'pc-free', 'fr-b-' + bi))) : null),
+            extraItems.length ? h('div', { key: 'ex', className: 'pc-extra-grid' },
+              ...extraItems.map((it, ei) => h('div', { key: it.id || ei, className: 'pc-extra-card' },
+                h('div', { className: 'pc-extra-top' },
+                  h('strong', null, it.title),
+                  h('span', { className: 'pc-extra-src' + (it.source === 'ai-estimate' ? ' is-est' : '') }, it.source === 'local' ? (isZh ? '本机统计' : 'Local') : (isZh ? 'AI 估算' : 'AI Estimate'))),
+                it.metric ? h('div', { className: 'pc-extra-metric' }, it.metric) : null,
+                // Definition tooltip text is intentionally omitted on static share images
+                it.summary ? h('p', { className: 'pc-extra-sum' }, it.summary) : null))) : null,
+            msgNext ? h('div', { key: 'mn', className: 'pc-next-ai-note' },
+              h('div', { className: 'pc-nan-head' },
+                h('span', null, isZh ? '写给下一位 AI 的便签' : 'Note for the next AI'),
+                h('small', null, isZh ? '读档笔记' : 'Handoff')),
+              h('p', null, msgNext.text),
+              (msgNext.sign || frObj.selfPortrait?.signoff) ? h('div', { className: 'pc-nan-sign' }, '—— ' + (msgNext.sign || frObj.selfPortrait.signoff)) : null) : null,
           ]
         } else if (id === 'newworld') {
-          content = [
-            renderInnerHead(id, idx),
-            h('div', { key: 'body', className: 'pc-body' },
-              h('section', { className: 'pc-methods' },
-                ...shownMethods.map(m => h('article', { key: m.id, className: 'pc-method' },
-                  h('div', { className: 'pc-method-top' },
-                    h('span', { className: 'pc-method-kind' }, D.kindLabels[m.kind] || m.kind),
-                    m.sourceName ? h('span', { className: 'pc-method-src' }, m.sourceName) : null),
-                  h('h2', { className: 'pc-method-title' }, m.title),
-                  m.near ? h('p', { className: 'pc-method-near' }, m.near) : null,
-                  m.tryText ? h('p', { className: 'pc-method-try' }, D.tryLabel + ' · ' + m.tryText) : null)))),
-            renderFooter(id, true),
+          sheetTone = 'is-soft'
+          rightEyebrow = isZh ? `精选 ${shownMethods.length} 条` : `${shownMethods.length} picks`
+          bodyChildren = [
+            data.question ? h('h3', { key: 'bq', className: 'pc-big-q' }, data.question) : null,
+            h('div', { key: 'nw', className: 'pc-nw-list' },
+              ...shownMethods.map((m, mi) => h('div', { key: m.id || mi, className: 'pc-sh-item' },
+                h('div', { className: 'pc-nw-meta' },
+                  h('span', { className: 'pc-kind-pill' }, m.kindLabel || D.kindLabels[m.kind] || m.kind),
+                  h('span', { className: 'pc-origin-tag' + (m.origin === 'hypothetical' ? ' hypothetical' : '') },
+                    m.origin === 'hypothetical' ? (isZh ? '场景示例' : 'Example') : (isZh ? '本期经历' : 'This review'))),
+                h('h4', null, m.title),
+                m.why ? h('p', { className: 'pc-sh-why' }, m.why) : null,
+                Array.isArray(m.steps) && m.steps.length >= 2
+                  ? h('div', { className: 'pc-sh-steps' }, ...m.steps.map((st, si) => h('span', { key: si }, h('i', null, String(si + 1)), st)))
+                  : (Array.isArray(m.highlights) && m.highlights.length ? h('ul', { className: 'pc-sh-list' }, ...m.highlights.map((x, xi) => h('li', { key: xi }, x))) : null),
+                m.usage ? h('div', { className: 'pc-sh-usage' }, h('b', null, isZh ? '使用方法' : 'How to use'), m.usage) : null,
+                m.effect ? h('div', { className: 'pc-sh-effect' }, h('b', null, isZh ? '作用' : 'Effect'), m.effect) : null))),
           ]
         }
 
-        return h('div', {
+        const cls = [
+          'mel-postcard',
+          sheetTone,
+          (isHiddenExcl || isSingleHidden) ? 'pc-hidden-sheet' : '',
+          dragId === id ? 'is-dragging' : '',
+          overId === id && dragId && dragId !== id ? 'is-over' : '',
+        ].filter(Boolean).join(' ')
+
+        return h('article', {
           key: id,
           ref: el => { if (el) pageRefs.current[id] = el },
-          className: 'mel-postcard pc-page',
+          className: cls,
           'data-style': shareStyle,
           'data-theme': theme,
           'data-page': id,
-          style: hiddenBlocks.has('page:' + id) ? { display: 'none' } : { zoom },
-        }, content)
+          draggable: viewMode === 'grid',
+          onDragStart: e => { if (viewMode !== 'grid') return; setDragId(id); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id) } catch {} },
+          onDragEnd: () => { setDragId(''); setOverId('') },
+          onDragOver: e => {
+            if (viewMode !== 'grid' || !dragId || dragId === id) return
+            e.preventDefault()
+            setOverId(id)
+          },
+          onDrop: e => {
+            if (viewMode !== 'grid' || !dragId || dragId === id) return
+            e.preventDefault()
+            const rect = e.currentTarget.getBoundingClientRect()
+            const after = (e.clientY - rect.top) > rect.height / 2 || (e.clientX - rect.left) > rect.width / 2
+            reorderPages(dragId, id, after)
+            setDragId('')
+            setOverId('')
+          },
+          onClick: () => { if (viewMode === 'grid') { setActivePageId(id); setViewMode('single') } },
+        },
+          wmSvg(),
+          h('div', { className: 'pc-inner' },
+            eyebrow(id, rightEyebrow),
+            h('div', { className: 'pc-body' + (bodyCentered ? ' is-centered' : '') }, ...bodyChildren)),
+          renderFoot(id))
       }
 
       const currentDomainCards = currentId === 'usage' ? data.hCards
@@ -15806,96 +16071,90 @@ ${markup}
           : currentId === 'society' ? data.sCards
             : currentId === 'self' ? data.iCards : []
 
-      const seg = (items, value, set) => h('div', { className: 'mel-seg' }, ...items.map(([v, label]) =>
-        h('button', { key: v, type: 'button', className: 'mel-chip', 'aria-pressed': value === v, onClick: () => set(v) }, label)))
+      const seg = (items, value, set) => h('div', { className: 'mel-sh-seg' }, ...items.map(([v, label]) =>
+        h('button', { key: v, type: 'button', 'aria-pressed': value === v, onClick: () => set(v) }, label)))
 
-      const handleToggleSelf = checked => {
-        if (checked) {
-          if (typeof window.confirm === 'function' && !window.confirm(D.selfConfirm)) return
-          setIncludeSelf(true)
-          setActivePageId('self')
-        } else {
-          setIncludeSelf(false)
-          if (currentId === 'self') setActivePageId('overview')
-        }
-      }
-
-      return h('div', { className: 'mel-share-full' + (drawerOpen ? ' drawer-open' : ''), role: 'dialog', 'aria-modal': true, 'aria-label': t('shareTitle'), 'data-style': shareStyle },
+      return h('div', { className: 'mel-share-full' + (drawerOpen ? ' drawer-open' : ''), role: 'dialog', 'aria-modal': true, 'aria-label': t('shareTitle'), 'data-share-theme': theme },
         h('div', { className: 'mel-share-stage-col' },
-          h('div', { className: 'mel-share-tabs', role: 'tablist' },
+          h('nav', { className: 'mel-share-tabs', role: 'tablist' },
             ...pageSpecs.map((p, i) => h('button', {
               key: p.id,
               type: 'button',
               role: 'tab',
               className: 'mel-share-tab' + (hiddenBlocks.has('page:' + p.id) ? ' off' : ''),
-              'aria-selected': p.id === currentId,
-              onClick: () => {
-                setActivePageId(p.id)
-                pageRefs.current[p.id]?.scrollIntoView({ block: 'start', behavior: 'smooth' })
-              },
-            }, h('span', null, String(i + 1).padStart(2, '0')),
-              p.freePage ? (p.freePage.total > 1 ? `${FL.tab} ${p.freePage.index + 1}` : FL.tab)
-              : p.id === 'memory' ? memoryCopy(lang).kicker.replace(/^\d+\s*·\s*/, '')
-              : p.id === 'letter' ? letterCopy(lang).kicker.replace(/^\d+\s*·\s*/, '')
-              : ((D.pages[p.id] || {}).title || p.id)))),
-          h('div', { className: 'mel-share-stage' },
-            h('div', { className: 'mel-share-long', ref: stageRef }, ...pageSpecs.map((p, i) => renderPage(p, i))))),
+              'aria-selected': viewMode === 'single' && p.id === currentId,
+              onClick: () => { setViewMode('single'); setActivePageId(p.id); stageRef.current?.scrollTo?.({ top: 0, behavior: 'smooth' }) },
+            }, `${String(i + 1).padStart(2, '0')} ${pageLabel(p.id)}`)),
+            h('button', {
+              key: 'grid-toggle',
+              type: 'button',
+              role: 'tab',
+              className: 'mel-share-tab',
+              'aria-selected': viewMode === 'grid',
+              onClick: () => setViewMode('grid'),
+            }, isZh ? '九宫格总览' : 'Grid Overview')),
+          h('div', { className: 'mel-share-stage', ref: stageRef },
+            h('div', { className: 'mel-share-long' + (viewMode === 'grid' ? ' mode-grid' : '') }, ...pageSpecs.map(renderSheet)))),
         h('aside', { className: 'mel-share-side' },
           h('div', { className: 'mel-share-side-head' },
-            h('div', null, h('h2', null, t('shareTitle')), t('shareSub') ? h('p', null, t('shareSub')) : null),
+            h('h2', null, t('shareTitle')),
             h('div', { style: { display: 'flex', gap: 6, alignItems: 'center' } },
-              h('button', { type: 'button', className: 'mel-btn mel-btn-subtle mel-share-drawer-toggle', onClick: () => setDrawerOpen(v => !v) }, drawerOpen ? (isZh ? '收起 ▾' : 'Hide ▾') : (isZh ? '⚙ 选项与选卡 ▴' : '⚙ Options ▴')),
-              h('button', { type: 'button', className: 'mel-btn mel-btn-subtle mel-share-close', onClick: onClose, title: t('back'), 'aria-label': t('back') }, '✕'))),
+              h('button', { type: 'button', className: 'mel-share-drawer-toggle', onClick: () => setDrawerOpen(v => !v) }, drawerOpen ? (isZh ? '收起 ▾' : 'Hide ▾') : (isZh ? '选项 ▴' : 'Options ▴')),
+              h('button', { type: 'button', className: 'mel-share-close', onClick: onClose, title: t('back'), 'aria-label': t('back') }, '✕'))),
           h('div', { className: 'mel-share-side-scroll' },
             seg([['light', t('shareLight')], ['dark', t('shareDark')]], theme, setTheme),
-            currentDomainCards.length > 1 ? h('div', { className: 'mel-share-picker' },
+            h(PrivacyPanel, { data, hiddenBlocks, toggleBlock, lang, t, showMoments }),
+            h('div', { className: 'mel-sh-box' },
+              h('strong', null, isZh ? '内容与排序' : 'Content & order'),
+              h('label', { className: 'mel-sh-toggle' },
+                h('input', { type: 'checkbox', checked: includeMemory, onChange: e => setIncludeMemory(e.target.checked) }),
+                h('span', null, isZh ? '包含「记忆空间」' : 'Include Memory Space')),
+              review?.aiLetter?.blocks?.length ? h('label', { className: 'mel-sh-toggle' },
+                h('input', { type: 'checkbox', checked: includeLetter, onChange: e => setIncludeLetter(e.target.checked) }),
+                h('span', null, isZh ? '包含「AI 的信」' : 'Include AI Letter')) : null,
+              data.hasSelfAvailable ? h('label', { className: 'mel-sh-toggle' },
+                h('input', { type: 'checkbox', checked: includeSelf, onChange: e => {
+                  const checked = e.target.checked
+                  setIncludeSelf(checked)
+                  if (!checked && currentId === 'self') setActivePageId('overview')
+                } }),
+                h('span', null, isZh ? '包含「自画像」（私密）' : 'Include Self Portrait (private)')) : null),
+            h('p', { className: 'mel-share-hint' }, isZh ? '切换到「九宫格总览」可直接按住卡片拖拽排序；引导页脚会自动跟随最后一张。' : 'Switch to Grid Overview to drag cards into any order. The promo footer follows the last visible image.'),
+            viewMode === 'single' && currentDomainCards.length > 1 ? h('div', { className: 'mel-share-picker' },
               h('div', { className: 'mel-share-picker-head' }, h('span', null, D.cardsPicker)),
               ...currentDomainCards.map(c => h('label', { key: c.id },
                 h('input', { type: 'checkbox', checked: !excludedCards.has(c.id), onChange: () => toggleCard(c.id) }),
                 h('span', null, c.title)))) : null,
-            currentId === 'newworld' && data.methodPool.length > 3 ? h('button', {
-              type: 'button', className: 'mel-btn mel-btn-subtle',
+            viewMode === 'single' && currentId === 'newworld' && data.methodPool.length > 3 ? h('button', {
+              type: 'button', className: 'mel-sh-btn-sec',
               onClick: () => setMethodOffset(n => (n + 1) % data.methodPool.length),
             }, '↻ ' + D.swapMethod) : null,
-            h(PrivacyPanel, { data, hiddenBlocks, toggleBlock, lang, t, showMoments }),
-            h('details', { className: 'mel-share-adv', onToggle: e => { if (e.currentTarget.open) e.currentTarget.scrollIntoView({ block: 'nearest' }) } },
+            h('details', { className: 'mel-share-adv' },
               h('summary', null, D.advanced),
               h('div', { className: 'mel-share-adv-body' },
-                seg(STYLE_IDS.map(id => [id, t(id)]), shareStyle, setShareStyle),
-                h('p', { className: 'mel-share-hint', style: { marginTop: -4 } }, STYLE_ENDONYM[shareStyle] || ''),
-
-                h('label', { className: 'mel-proj-toggle' },
+                h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 4 } },
+                  ...STYLE_IDS.map(id => h('button', {
+                    key: id, type: 'button',
+                    className: 'mel-sh-style-btn' + (shareStyle === id ? ' is-on' : ''),
+                    'aria-pressed': shareStyle === id,
+                    onClick: () => setShareStyle(id),
+                  }, t(id)))),
+                h('label', { className: 'mel-sh-toggle' },
                   h('input', { type: 'checkbox', checked: showMoments, onChange: e => setShowMoments(e.target.checked) }),
-                  h('span', null, isZh ? '显示日期与当时现场切片' : 'Show dates & moment excerpts')),
-                h('label', { className: 'mel-proj-toggle' },
+                  h('span', null, isZh ? '显示日期与当时现场切片' : 'Show dates & moment chips')),
+                h('label', { className: 'mel-sh-toggle' },
                   h('input', { type: 'checkbox', checked: hideProj, onChange: e => setHideProj(e.target.checked) }),
                   h('span', null, P.hideProjects)),
-                h('label', { className: 'mel-proj-toggle' },
+                h('label', { className: 'mel-sh-toggle' },
                   h('input', { type: 'checkbox', checked: showVerifiedSources, onChange: e => setShowVerifiedSources(e.target.checked) }),
-                  h('span', null, D.showSources)),
-                data.hasSelfAvailable ? h('label', { className: 'mel-proj-toggle' },
-                  h('input', { type: 'checkbox', checked: includeSelf, onChange: e => {
-                    const checked = e.target.checked
-                    setIncludeSelf(checked)
-                    if (!checked && currentId === 'self') setActivePageId('overview')
-                  } }),
-                  h('span', null, D.includeSelfLabel)) : null,
-                h('label', { className: 'mel-proj-toggle' },
-                  h('input', { type: 'checkbox', checked: includeMemory, onChange: e => setIncludeMemory(e.target.checked) }),
-                  h('span', null, isZh ? '包含「记忆空间」页（九宫格上限 9 张）' : 'Include Memory Space (9-card max)')),
-                review?.aiLetter?.blocks?.length ? h('label', { className: 'mel-proj-toggle' },
-                  h('input', { type: 'checkbox', checked: includeLetter, onChange: e => setIncludeLetter(e.target.checked) }),
-                  h('span', null, isZh
-                    ? (review.aiLetter.scope === 'public' ? '包含「AI 的信」（公开层）' : '包含「AI 的信」（完整复盘，外发前请核对）')
-                    : (review.aiLetter.scope === 'public' ? 'Include AI Letter (public layer)' : 'Include AI Letter (full review — check before sharing)'))) : null))),
+                  h('span', null, D.showSources))))),
           h('div', { className: 'mel-share-side-foot' },
-            h('p', { className: 'mel-share-hint' }, t('shareHideBlockHint')),
-            h('div', { className: 'mel-share-actions' },
-              h('button', { type: 'button', className: 'mel-btn mel-btn-primary', disabled: busy, onClick: saveAllImages }, progressText || D.saveAll(totalVisible)),
-              h('button', { type: 'button', className: 'mel-btn', disabled: busy, onClick: saveHtml }, t('shareSaveHtml'))),
-            h('div', { className: 'mel-share-toast-box' },
+            h('p', { className: 'mel-share-hint' }, isZh ? '推荐直接保存长图分享；想留完整原话出处再导出 HTML。' : 'Save images to share directly; export HTML to keep full quotes and sources.'),
+            h('button', { type: 'button', className: 'mel-sh-btn-pri', disabled: busy, onClick: saveAllImages }, progressText || (isZh ? `↓ 保存 ${totalVisible} 张长图` : `↓ Save ${totalVisible} images`)),
+            h('button', { type: 'button', className: 'mel-sh-btn-sec', disabled: busy, onClick: saveHtml }, isZh ? '△ 生成详细版交互 HTML' : '△ Export interactive HTML'),
+            toast ? h('div', { className: 'mel-share-toast-box' },
               h('span', null, toast),
-              toast && revealFilename ? h('button', { type: 'button', className: 'mel-btn mel-btn-subtle mel-share-reveal-btn', onClick: () => api('/share/reveal', { filename: revealFilename }) }, revealBtnLabel()) : null))))
+              revealFilename ? h('button', { type: 'button', className: 'mel-sh-btn-sec', style: { padding: '5px 10px', width: 'auto', fontSize: '11.5px' }, onClick: () => api('/share/reveal', { filename: revealFilename }) }, revealBtnLabel()) : null) : null)))
     }
 
     // 工具与环境：本机算出的事实，折叠显示；旧复盘没有这份数据时不渲染
@@ -16612,16 +16871,16 @@ function strokeSlices(ctx, mesh, w, h, scale, yaw, pitch, color, alphaMul = 1, l
   ctx.restore()
 }
 
-function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '', slices = false, zoom = 1 } = {}) {
+function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '', slices = false, zoom = 1, width = 0, height = 0, dpr: dprOpt = 0 } = {}) {
   const ctx = canvas.getContext('2d')
-  const viewW = canvas.clientWidth || 380
-  const viewH = canvas.clientHeight || 380
+  const viewW = width || canvas.clientWidth || 380
+  const viewH = height || canvas.clientHeight || 380
   if (!viewW || !viewH || !mesh) return
   const isDark = mode === 'light' ? false : mode === 'night' ? true : Boolean(dark)
   const { q, t } = mesh
   const cy = Math.cos(yaw), sy = Math.sin(yaw)
   const cp = Math.cos(pitch), sp = Math.sin(pitch)
-  const dpr = Math.max(1.5, Math.min(2.25, (typeof devicePixelRatio !== 'undefined' ? devicePixelRatio : 1) || 1))
+  const dpr = dprOpt > 0 ? dprOpt : Math.max(1.5, Math.min(2.25, (typeof devicePixelRatio !== 'undefined' ? devicePixelRatio : 1) || 1))
   const w = Math.max(80, Math.round(viewW * dpr))
   const h = Math.max(80, Math.round(viewH * dpr))
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
@@ -17348,18 +17607,9 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
               h('em', { className: 'mel-mem-tag', style: { fontStyle: 'normal' } }, mem.source === 'curated' ? mui.srcCurated : mui.srcLocal),
               onGenerate ? h('button', { type: 'button', className: 'mel-lt-btn', disabled: genState?.busy, onClick: onGenerate },
                 genState?.busy ? mui.curating : (mem.source === 'curated' ? mui.recurateBtn : mui.curateBtn)) : null)),
-          mem.headline ? h('h2', null, mem.headline) : null,
+          mem.headline && mem.headline.trim() !== String(review?.title || '').trim() ? h('h2', null, mem.headline) : null,
           mem.lead ? h('p', null, mem.lead) : null,
           genState?.error ? h('p', { className: 'mel-lt-err', role: 'alert' }, mui.errText) : null,
-          totalParts > 0 ? h('div', { className: 'mel-mem-prop' },
-            h('div', { className: 'mel-mem-prop-bar', 'aria-hidden': true },
-              threads.length ? h('i', { style: { flex: threads.length, background: 'var(--lt-accent)' } }) : null,
-              drawers.length ? h('i', { style: { flex: drawers.length, background: 'var(--cv-muted)' } }) : null,
-              scraps.length ? h('i', { style: { flex: scraps.length, background: 'var(--pf-accent)' } }) : null),
-            h('div', { className: 'mel-mem-prop-leg' },
-              threads.length ? h('span', null, h('em', { style: { background: 'var(--lt-accent)' } }), mui.threads + ' ' + threads.length) : null,
-              drawers.length ? h('span', null, h('em', { style: { background: 'var(--cv-muted)' } }), mui.drawers + ' ' + drawers.length) : null,
-              scraps.length ? h('span', null, h('em', { style: { background: 'var(--pf-accent)' } }), mui.scraps + ' ' + scraps.length) : null)) : null,
           monthly && monthly.some(v => v > 0) ? h('div', { className: 'mel-mem-rhythm' },
             h('div', { className: 'mel-mem-rhythm-head' },
               h('span', null, mui.rhythmTitle),
@@ -17377,7 +17627,13 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
           (() => {
             const isZhMem = String(lang || '').toLowerCase().startsWith('zh')
             const items = []
-            if (threads.length) items.push({ k: isZhMem ? '年度最长战线' : 'Longest thread', v: threads.length + (isZhMem ? ' 条主线' : ' threads'), def: isZhMem ? '本机统计：本期归纳出的长期主线数量' : 'Local stat: curated main threads' })
+            const sessN = Number(review?.meta?.usedSessions || review?.meta?.sessions || review?.meta?.sample?.used || 0)
+            const msgN = Number(review?.meta?.userMessages || review?.meta?.messages || review?.meta?.sample?.msgs || 0)
+            if (sessN > 0) items.push({ k: isZhMem ? '对话数' : 'Chats', v: isZhMem ? sessN + ' 段' : String(sessN), def: isZhMem ? '本机统计：本期纳入分析的会话总数' : 'Local stat: sessions included' })
+            if (msgN > 0) items.push({ k: isZhMem ? '发言数' : 'Messages', v: isZhMem ? msgN + ' 条' : String(msgN), def: isZhMem ? '本机统计：你发出的消息条数' : 'Local stat: your messages' })
+            const projSet = new Set()
+            ;[...drawers, ...threads].forEach(it => { if (it?.title) projSet.add(String(it.title).trim()) })
+            if (projSet.size >= 2) items.push({ k: isZhMem ? '涉及线索' : 'Threads', v: isZhMem ? projSet.size + ' 条' : String(projSet.size), def: isZhMem ? '本机统计：归纳出的主线与支线项目' : 'Local stat: main and side threads' })
             const topCap = Array.isArray(review?.tooling?.byCapability) ? review.tooling.byCapability[0] : null
             if (topCap && (topCap.cap || topCap.name)) items.push({ k: isZhMem ? '你的 AI 劳模' : 'Top tool', v: String(topCap.cap || topCap.name) + (topCap.calls ? ' ×' + topCap.calls : ''), def: isZhMem ? '本机统计：本期调用次数最多的工具类别' : 'Local stat: most invoked capability' })
             const peakM = peakIdx >= 0 ? (peakIdx + 1) : 0
@@ -17389,66 +17645,15 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         threads.length ? (() => {
           const MEM_COLS = ['#b0614c', '#2e8b7a', '#4c749e', '#b88428']
           const isZhMem = String(lang || '').toLowerCase().startsWith('zh')
-          const parseThreadRange = th => {
-            const ms = []
-            const sm = String(th.span || '').match(/(?:\d{4}[-/.](\d{1,2})|(\d{1,2})月)/g) || []
-            sm.forEach(s => {
-              const n = Number(s.includes('月') ? s.replace('月', '') : s.split(/[-/.]/)[1]) - 1
-              if (n >= 0 && n <= 11) ms.push(n)
-            })
-            const beatPcts = []
-            ;(Array.isArray(th.beats) ? th.beats : []).forEach(b => {
-              const m = String(b?.date || '').match(/(?:\d{4}[-/.](\d{1,2})(?:[-/.](\d{1,2}))?|(\d{1,2})月)/)
-              if (m) {
-                const mo = Number(m[1] || m[3]) - 1
-                const day = m[2] ? Math.max(1, Math.min(31, Number(m[2]))) : 15
-                if (mo >= 0 && mo <= 11) {
-                  ms.push(mo)
-                  beatPcts.push(((mo + (day - 1) / 31) / 12) * 100)
-                }
-              }
-            })
-            if (!ms.length) return null
-            const start = Math.min(...ms)
-            const end = Math.max(...ms)
-            return { start, end, beatPcts }
-          }
-          const enriched = threads.map((th, ti) => ({ th, col: MEM_COLS[ti % MEM_COLS.length], range: parseThreadRange(th) }))
-          const swimItems = enriched.filter(x => x.range)
-          const jumpToThread = id => {
-            setFlashThreadId(id)
-            if (typeof document !== 'undefined') document.getElementById('mel-mem-th-' + id)?.scrollIntoView?.({ behavior: 'smooth', block: 'center' })
-            setTimeout(() => setFlashThreadId(prev => prev === id ? '' : prev), 1400)
-          }
           return h('div', null,
-            h('div', { className: 'mel-mem-sec-head' },
-              h('h3', null, mui.threads),
-              h('span', { style: { fontSize: 11, color: 'var(--cv-subtle)' } }, isZhMem ? '点泳道定位 · 点节点展开原话' : 'Click bar to jump · Click node for quote')),
-            swimItems.length ? h('div', { className: 'mel-mem-swim', 'data-testid': 'mem-swimlane' },
-              h('div', { className: 'mel-mem-swim-head' },
-                h('span', null, isZhMem ? '时间泳道' : 'Timeline'),
-                h('div', { className: 'mel-mem-swim-months' }, ...Array.from({ length: 12 }, (_, mi) => h('span', { key: mi }, String(mi + 1))))),
-              ...swimItems.map(({ th, col, range }) => h('button', {
-                key: 'sw-' + th.id,
-                type: 'button',
-                className: 'mel-mem-swim-row',
-                onClick: () => jumpToThread(th.id),
-                title: th.title + (th.span ? ' · ' + th.span : ''),
-              },
-                h('span', { className: 'mel-mem-swim-name' },
-                  h('i', { className: 'mel-mem-dot', style: { background: col } }),
-                  h('span', null, th.title)),
-                h('div', { className: 'mel-mem-swim-track' },
-                  h('i', { className: 'mel-mem-swim-bar', style: { background: col, left: (range.start / 12 * 100) + '%', width: Math.max(8.33, (range.end - range.start + 1) / 12 * 100) + '%' } }),
-                  ...range.beatPcts.map((pct, bi) => h('i', { key: bi, className: 'mel-mem-swim-tick', style: { left: Math.max(2, Math.min(98, pct)) + '%', color: col } })))))) : null,
-            ...enriched.map(({ th, col }) => {
+            h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.threads)),
+            ...threads.map((th, ti) => {
+              const col = MEM_COLS[ti % MEM_COLS.length]
               const beats = Array.isArray(th.beats) ? th.beats : []
-              const activeBeatIdx = beats.findIndex((_, bi) => openBeatKey === th.id + ':b:' + bi)
-              const activeBeat = activeBeatIdx >= 0 ? beats[activeBeatIdx] : null
               return h('article', {
                 key: th.id,
                 id: 'mel-mem-th-' + th.id,
-                className: 'mel-mem-thread' + (flashThreadId === th.id ? ' is-flash' : ''),
+                className: 'mel-mem-thread',
                 style: { '--th-color': col },
               },
                 h('div', { className: 'mel-mem-head' },
@@ -17456,32 +17661,18 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
                     h('i', { className: 'mel-mem-dot', style: { background: col } }),
                     h('h4', null, th.title)),
                   h('div', { className: 'mel-mem-meta' },
-                    pinSet.has(th.id) ? h('span', { className: 'mel-mem-pill is-pin' }, '★ ' + mui.pinned) : null,
                     th.status ? h('span', { className: 'mel-mem-pill is-status' }, mui.st[th.status] || th.status) : null,
-                    th.span ? h('span', null, th.span) : null,
-                    h('button', { type: 'button', className: 'mel-mem-detail-btn', onClick: e => openDetail('thread', th, e) }, isZhMem ? '详情 ›' : 'Details ›'))),
+                    th.span ? h('span', null, th.span) : null)),
                 th.summary ? h('p', { className: 'mel-mem-sum' }, th.summary) : null,
-                beats.length ? h('div', { className: 'mel-mem-track', role: 'list' },
-                  ...beats.map((b, bi) => {
-                    const beatKey = th.id + ':b:' + bi
-                    const beatOpen = openBeatKey === beatKey
-                    const shortDate = String(b.date || '').replace(/^\d{4}[-/.]/, '')
-                    return h('button', {
-                      key: bi,
-                      type: 'button',
-                      className: 'mel-mem-node' + (beatOpen ? ' is-on' : ''),
-                      'aria-expanded': beatOpen,
-                      onClick: () => setOpenBeatKey(prev => prev === beatKey ? '' : beatKey),
-                    },
-                      h('span', { className: 'mel-mem-node-glyph', 'aria-hidden': true }, beatGlyph(b, bi, beats.length)),
-                      shortDate ? h('small', null, shortDate) : null,
-                      h('strong', null, b.label || b.note || ''))
-                  })) : null,
-                activeBeat ? h('div', { className: 'mel-mem-track-pop', role: 'region' },
-                  h('b', null, (activeBeat.date ? activeBeat.date + ' · ' : '') + (activeBeat.label || '')),
-                  activeBeat.note ? h('span', null, activeBeat.note) : null,
-                  activeBeat.evidence?.[0]?.quote ? h('q', null, '「' + stripCodeTicks(activeBeat.evidence[0].quote) + '」') : null) : null,
-                itemTools(th.id))
+                beats.length ? h('ol', { className: 'mel-mem-vbeats' },
+                  ...beats.map((b, bi) => h('li', { key: bi, className: 'mel-mem-vbeat' },
+                    h('span', { className: 'mel-mem-vglyph', 'aria-hidden': true }, beatGlyph(b, bi, beats.length)),
+                    h('div', { className: 'mel-mem-vhead' },
+                      b.date ? h('small', null, b.date) : null,
+                      b.label ? h('strong', null, b.label) : null),
+                    b.note ? h('p', { className: 'mel-mem-vnote' }, b.note) : null,
+                    b.evidence?.[0]?.quote ? h('div', { className: 'mel-mem-vquote' }, '「' + stripCodeTicks(b.evidence[0].quote) + '」') : null))) : null,
+                curEdits.notes[th.id] ? h('div', { className: 'mel-mem-note' }, curEdits.notes[th.id]) : null)
             }))
         })() : null,
         drawers.length ? h('div', null,
@@ -17547,23 +17738,21 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
                 ...evList.map((ev, ei) => h('div', { key: ei, className: 'mel-mem-modal-ev' },
                   h('p', null, '「' + stripCodeTicks(ev.quote) + '」'),
                   ev.where ? h('small', null, ev.where) : null))) : null,
-              itemTools(item.id))
+              curEdits.notes[item.id] ? h('div', { className: 'mel-mem-note' }, curEdits.notes[item.id]) : null)
           })())) : null,
         openEnds.length === 1
           ? h('div', { className: 'mel-mem-oe-line' },
-              h('b', null, (pinSet.has(openEnds[0].id) ? '★ ' : '') + mui.openEnds),
+              h('b', null, mui.openEnds),
               h('span', null, openEnds[0].title),
               openEnds[0].where ? h('span', { style: { marginLeft: 8, fontSize: 11.5, opacity: 0.8 } }, '· ' + openEnds[0].where) : null,
-              openEnds[0].note ? h('span', { style: { marginLeft: 8, opacity: 0.85 } }, '— ' + openEnds[0].note) : null,
-              itemTools(openEnds[0].id))
+              openEnds[0].note ? h('span', { style: { marginLeft: 8, opacity: 0.85 } }, '— ' + openEnds[0].note) : null)
           : openEnds.length > 1 ? h('div', null,
               h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.openEnds)),
               h('div', { className: 'mel-mem-open' },
                 ...openEnds.map(oe => h('div', { key: oe.id, className: 'mel-mem-oe' },
-                  h('strong', { style: { color: 'var(--cv-ink)' } }, (pinSet.has(oe.id) ? '★ ' : '') + oe.title),
+                  h('strong', { style: { color: 'var(--cv-ink)' } }, oe.title),
                   oe.where ? h('span', { style: { marginLeft: 10, fontSize: 11.5, color: 'var(--cv-muted)' } }, '· ' + oe.where) : null,
-                  oe.note ? h('p', { style: { margin: '4px 0 0', fontSize: 12.5 } }, oe.note) : null,
-                  itemTools(oe.id))))) : null,
+                  oe.note ? h('p', { style: { margin: '4px 0 0', fontSize: 12.5 } }, oe.note) : null)))) : null,
         hiddenItems.length && onSaveEdits ? h('details', { className: 'mel-mem-drawer' },
           h('summary', null, h('b', { style: { fontSize: 12.5, color: 'var(--cv-muted)' } }, `${mui.hiddenBox} (${hiddenItems.length})`)),
           h('div', { className: 'mel-mem-drawer-body', style: { display: 'flex', flexWrap: 'wrap', gap: 6 } },
@@ -18389,7 +18578,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       if (tooling.human) groups.H.push(tooling.human)
       if (tooling.ai) groups.A.push(tooling.ai)
       if (tooling.society) groups.S.push(tooling.society)
-      const initialStep = (groups.H.length || groups.A.length || groups.S.length) ? 'collab' : groups.I.length ? 'portrait' : freeReviewData ? 'free' : 'collab'
+      const initialStep = deriveMemoryClient(review, lang) ? 'memory' : (groups.H.length || groups.A.length || groups.S.length) ? 'collab' : groups.I.length ? 'portrait' : freeReviewData ? 'free' : 'collab'
       const [step, setStep] = useState(initialStep)
       const [metric, setMetric] = useState('all')
       const [showRest, setShowRest] = useState(false)
@@ -19662,7 +19851,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         const chakana = Array.from({ length: 4 }, (_, i) => `<path d="M0,-118 h4 v5 h5 v4 h-5 v5 h-4 v-5 h-5 v-4 h5 z" fill="var(--ac)" opacity="0.34" transform="rotate(${i * 90})"/>`).join('')
         return halo + ring(90) + ring(66) + ring(54, '1 4', 0.8, 0.26) + sunRays + knots + dots(16, 96, 1.1, 0.3, 11.25) + chakana
       }
-      function TimeSpaceStage({ job, style, lang, model, edition = '', rangeSummary, nums, t, error, errorDetail, errorText, handleRetry, resolvePartial, interrupt, cancelling }) {
+      function TimeSpaceStage({ job, style, lang, model, edition, rangeSummary, nums, t, error, errorDetail, errorText, handleRetry, resolvePartial, interrupt, cancelling }) {
         const js = job?.state || 'reading'
         const order = ['reading', 'writing', 'saving']
         const at = Math.max(0, order.indexOf(js))

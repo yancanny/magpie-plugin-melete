@@ -2,6 +2,15 @@
 
 
 
+## 0.9.21 — 2026.12.28
+
+- Refonte des images de partage et du panneau au format portrait `430px` (palettes clair/sombre douces, zéro bordure en croissant, emblème sans anneaux, ordre unifié `01`→`09`, max. 9 images, export PNG `2.5×`).
+- Ajout de la vue grille (`440px` de hauteur uniforme, fondu inférieur, pied visible et réorganisation par glisser-déposer). Les onglets du haut servent uniquement à naviguer et le pied dynamique `melete-skill` suit toujours la dernière image visible.
+- Correction de la courbe de crête sur 12 mois dans `02 · Espace mémoire`, avec étapes verticales numérotées et grille sans trous. `06 · Lettre de l’IA` garde le texte complet, les surlignages cadeaux (`① / ②`), le curseur final et les SVG sans nom de modèle.
+- `07 · Autoportrait` génère hors écran des sculptures PNG transparentes `2×` clair/sombre depuis `.mesh.gz`, avec toutes les étiquettes et jusqu’à 4 fiches. `08 · Revue libre` s’étire sur une colonne (jusqu’à 15 cartes, mention non médicale) et `09 · Nouveau monde` passe en microcartes.
+- Suppression du titre dupliqué et affichage de vraies statistiques locales dans Espace mémoire, retour à une chronologie verticale sans couloir 12 mois ni barre d’actions, et infobulle instantanée sur le `?` des statistiques étendues.
+- Exécution concurrente de la revue libre dès le premier lot avec régulation AIMD sur digest anonymisé, hypothèses d’humeur/santé encadrées par un avertissement médical, et correction de l’écrasement de ticket en mode séquentiel.
+
 ## 0.9.19 — 2026.12.28
 
 - Correction des arrière-plans tronqués et du positionnement des modales Espace mémoire et du tiroir Nouveau monde via des portails body (avec panneau Partage), verrouillage du défilement, fermeture Échap et restauration du focus.

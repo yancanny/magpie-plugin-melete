@@ -18,6 +18,10 @@ test('share card data keeps both titles and the complete body in concise mode', 
   assert(start >= 0 && end > start);
   const normalizeCard = runInNewContext(bundle.slice(start, end) + '\nnormalizeCard', {
     clean: text => text.replace(/\s+/g, ' ').trim(),
+    stripMd: text => String(text || '').trim(),
+    shortClause: text => String(text || '').trim(),
+    DIM_SPECTRUM_ZH: {},
+    verifiedSourceLabels: () => [],
     concise: true,
     isZh: true,
     conciseSentence: text => text,

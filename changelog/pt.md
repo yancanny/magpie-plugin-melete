@@ -2,6 +2,15 @@
 
 
 
+## 0.9.21 — 2026.12.28
+
+- Imagens e painel de compartilhamento redesenhados em proporção vertical de `430px` (paletas claras/escuras suaves, sem bordas em meia-lua, emblema sem anéis, ordem `01`→`09`, máx. 9 imagens e exportação PNG `2.5×`).
+- Adicionada a visão em grade (`440px` de altura uniforme, esmaecimento inferior, rodapé fixo e reordenação por arrastar e soltar). As abas superiores apenas navegam entre páginas e o rodapé dinâmico `melete-skill` acompanha sempre a última imagem visível.
+- Corrigido o gráfico de cristas de 12 meses em `02 · Espaço de Memória`, com etapas verticais numeradas e grade sem lacunas. `06 · Carta da IA` mantém texto integral, destaques de presentes (`① / ②`), cursor final e SVGs sem nomes de modelo.
+- `07 · Autorretrato` renderiza esculturas PNG transparentes `2×` claras e escuras a partir de `.mesh.gz`, com todas as placas e até 4 fichas. `08 · Revisão Livre` se estende em coluna única (até 15 cartões e aviso não médico) e `09 · Novo Mundo` adota microcartões.
+- Título duplicado removido no Espaço de Memória com estatísticas locais reais, retorno à linha do tempo vertical sem raia de 12 meses nem barra de ações, e dicas flutuantes instantâneas no `?` de estatísticas estendidas.
+- Revisão Livre passa ao primeiro lote com controle adaptativo AIMD sobre resumo anonimizado e hipóteses de humor/saúde com aviso médico; corrigidas sobrescrita de tickets no modo sequencial e tentativas lentas de `503`.
+
 ## 0.9.19 — 2026.12.28
 
 - Corrigidos fundos cortados e deslocamento nos modais do Espaço de Memória e na gaveta de detalhes (e no painel Compartilhar) usando portais no body, bloqueio de rolagem, fechamento por Esc e restauração de foco.

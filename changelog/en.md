@@ -2,6 +2,15 @@
 
 
 
+## 0.9.21 — 2026.12.28
+
+- Redesigned share images and panel around a slim `430px` portrait layout with soft light/dark paper palettes, zero crescent borders, and the ringless portrait emblem (`viewBox="104 158 1000 1000"`). Unified `01 Cover` through `09 Your New World` ordering (single format, up to 9 images) exported at `2.5×` Retina resolution.
+- Added Grid Overview (`440px` equal-height thumbnails with soft bottom fade, always-visible footer, and drag-and-drop card reordering). The top chip bar now jumps directly between pages, the sidebar drops the subtitle, and the dynamic `melete-skill` promo footer follows the last visible image.
+- Fixed the missing 12-month ridge chart on `02 · Memory Space` (`monthlyPulse` array read fix), introducing a crisp ridge SVG with evenly spaced month ticks, numbered vertical mainline steps, and orphan-free scrap grids. `06 · AI Letter` keeps full prose, amber gift highlights (`① / ②`), inline breathing caret, and SVG gift cards without model names.
+- `07 · Self Portrait` renders crisp `2×` transparent light and dark sculpture PNGs offscreen from `.mesh.gz`, pairing the full exhibition label wall (up to 8) with up to 4 dossier cards. `08 · Free Review` extends in a single column (up to 15 cards, extended stats without tooltip definitions, subtle "Not medical advice" badges on health-cued cards, and "Note for the next AI"). `09 · Your New World` adopts rounded micro-cards with bilingual form labels.
+- Deduplicated the Memory Space hero headline, replaced the count bar with real local stats, removed the 12-month swimlane and pin/note/collapse toolbar in favor of a directly readable vertical timeline, and upgraded Extended Stats `?` icons to instant body-portal tooltips.
+- Moved Free Review to staggered Batch-1 concurrency over redacted digest text with a shared AIMD adaptive concurrency gate, allowing evidence-backed mood/state/health guesses with clear disclaimers. Fixed sequential post-task ticket overwrites and slow `503` retries on single-slot hosts.
+
 ## 0.9.19 — 2026.12.28
 
 - Fixed incomplete backdrops and off-screen scroll positioning on Memory Space detail modals and Your New World detail drawers by mounting them (and the Share drawer) via body portals with full light/dark CSS variables, scroll lock, Escape closing, and focus restore.

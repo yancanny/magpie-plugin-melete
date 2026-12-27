@@ -19,7 +19,7 @@ test('settings show the current release in nine languages with English-only fall
 })
 
 test('save all exports one crisp PNG per visible share page without stitching, preserving order and hidden pages', async () => {
-  const action = extract('const saveAllImages =', 'const saveCurrentImage =')
+  const action = extract('const saveAllImages =', 'const revealBtnLabel =')
   const saved = []
   const pages = [5000, 5000, 5000, 7000, 5000].map((height, id) => ({
     id, height, width: 1080,

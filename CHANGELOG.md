@@ -2,6 +2,26 @@
 
 
 
+## 0.9.21 — 2026.12.28
+
+### 中文
+
+- 重做分享长图与分享面板：采用 `430px` 竖屏比例、柔和浅/深色纸夜配色、零月牙边与无圆环侧影徽标（`viewBox="104 158 1000 1000"`），统一 `01 封面` → `09 你的新世界` 顺序（单格式最多 9 张），导出 `2.5×` 高清 PNG。
+- 分享面板新增「九宫格总览」（`440px` 等高缩略卡 + 底部柔化渐隐 + 常显页脚 + 拖拽调整出图顺序），顶部标签栏改为跳转模式，侧栏去除副标题，动态 `melete-skill` 引导页脚始终跟随最后一张可见长图。
+- 修复 `02 · 记忆空间` 缺少月度山脊图的问题（`monthlyPulse` 数组读取修复），改用干净 12 月山脊图 SVG、等距月份刻度、编号竖向主线步骤与零孤立空洞均衡碎片排版；`06 · AI 的信` 保留完整正文、礼物淡琥珀高亮角标（`① / ②`）、句尾呼吸态光标与 SVG 礼物卡且不显示模型名。
+- `07 · 自画像` 直接从 `.mesh.gz` 离屏 2× 渲染明暗双色透明底雕塑 PNG，并同时展示全量博物馆展签墙（上限 8 枚）与 `self` 档案卡（上限 4 张）；`08 · 自由复盘` 单列向下顺延（支持最多 15 张、延伸统计不显示口径、含健康线索卡片标淡色「非医疗诊断」角标与「写给下一位 AI 的便签」）；`09 · 你的新世界` 改为圆角微卡片与英中并列形态标签。
+- 记忆空间主页去重重复主标题并替换为真实本机统计，移除 12 月时间泳道与盯住/留注脚/收起操作行，恢复直读竖向时间线；延伸统计 `?` 图标改为 Portal 即时浮层提示。
+- 自由复盘升级为首批错峰并发（基于脱敏摘要与共享 AIMD 自适应并发闸门），允许带原话依据的状态/情绪/健康猜测并附免责声明；同时修复串行宿主下收尾阶段并发覆盖票据及 `503` 重试过慢的问题。
+
+### English
+
+- Redesigned share images and panel around a slim `430px` portrait layout with soft light/dark paper palettes, zero crescent borders, and the ringless portrait emblem (`viewBox="104 158 1000 1000"`). Unified `01 Cover` through `09 Your New World` ordering (single format, up to 9 images) exported at `2.5×` Retina resolution.
+- Added Grid Overview (`440px` equal-height thumbnails with soft bottom fade, always-visible footer, and drag-and-drop card reordering). The top chip bar now jumps directly between pages, the sidebar drops the subtitle, and the dynamic `melete-skill` promo footer follows the last visible image.
+- Fixed the missing 12-month ridge chart on `02 · Memory Space` (`monthlyPulse` array read fix), introducing a crisp ridge SVG with evenly spaced month ticks, numbered vertical mainline steps, and orphan-free scrap grids. `06 · AI Letter` keeps full prose, amber gift highlights (`① / ②`), inline breathing caret, and SVG gift cards without model names.
+- `07 · Self Portrait` renders crisp `2×` transparent light and dark sculpture PNGs offscreen from `.mesh.gz`, pairing the full exhibition label wall (up to 8) with up to 4 dossier cards. `08 · Free Review` extends in a single column (up to 15 cards, extended stats without tooltip definitions, subtle "Not medical advice" badges on health-cued cards, and "Note for the next AI"). `09 · Your New World` adopts rounded micro-cards with bilingual form labels.
+- Deduplicated the Memory Space hero headline, replaced the count bar with real local stats, removed the 12-month swimlane and pin/note/collapse toolbar in favor of a directly readable vertical timeline, and upgraded Extended Stats `?` icons to instant body-portal tooltips.
+- Moved Free Review to staggered Batch-1 concurrency over redacted digest text with a shared AIMD adaptive concurrency gate, allowing evidence-backed mood/state/health guesses with clear disclaimers. Fixed sequential post-task ticket overwrites and slow `503` retries on single-slot hosts.
+
 ## 0.9.19 — 2026.12.28
 
 ### 中文

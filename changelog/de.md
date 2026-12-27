@@ -2,6 +2,15 @@
 
 
 
+## 0.9.21 — 2026.12.28
+
+- Teilen-Karten und Seitenpanel wurden auf ein schlankes `430px`-Hochformat umgestellt (ruhige Hell-/Dunkelpaletten, keine Sichelränder, ringloses Emblem, Reihenfolge `01`→`09`, max. 9 Bilder, `2.5×`-PNG-Export).
+- Neue Rasterübersicht (`440px` gleich hohe Vorschaukarten mit weichem Verlauf unten, fester Fußzeile und Drag-and-Drop-Sortierung). Die obere Leiste springt direkt zur Karte; die dynamische `melete-skill`-Fußzeile folgt dem letzten sichtbaren Bild.
+- Fehlende 12-Monats-Kurve in `02 · Erinnerungsraum` behoben, mit nummerierten vertikalen Schritten und lückenfreiem Notizraster. `06 · KI-Brief` zeigt den vollständigen Text, Geschenk-Markierungen (`① / ②`), Cursor am Ende und SVG-Geschenke ohne Modellnamen.
+- `07 · Selbstporträt` rendert transparente `2×`-Skulptur-PNGs (hell/dunkel) aus `.mesh.gz` samt allen Ausstellungsschildern und bis zu 4 Karten. `08 · Freier Rückblick` wächst einspaltig (bis 15 Karten, Hinweis „keine medizinische Diagnose“); `09 · Neue Welt` nutzt Mikrokarten.
+- Doppelte Überschrift im Erinnerungsraum bereinigt, echte Lokalstatistiken eingesetzt, 12-Monats-Schwimmbahn und Aktionsleiste entfernt, vertikale Zeitleiste wiederhergestellt und `?`-Hinweise als sofortige Tooltips umgesetzt.
+- Freier Rückblick läuft nun im ersten Batch mit adaptiver AIMD-Steuerung auf anonymisiertem Digest samt Stimmungs-/Gesundheitshinweisen mit Haftungsausschluss; Ticket-Überschreibungen im seriellen Modus und langsame `503`-Wiederholungen wurden behoben.
+
 ## 0.9.19 — 2026.12.28
 
 - Abgeschnittene Overlays und Scroll-Versatz bei Speicherraum-Modals und Detail-Drawer (sowie Teilen-Panel) durch Body-Portals mit Scroll-Sperre, Escape-Schließen und Fokus-Rückgabe behoben.

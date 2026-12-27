@@ -2,6 +2,15 @@
 
 
 
+## 0.9.21 — 2026.12.28
+
+- Se rediseñaron las tarjetas y el panel de compartir con proporción vertical de `430px`, paletas claras/oscuras suaves, sin bordes en media luna, emblema sin anillos (`01`→`09`, máx. 9 imágenes) y exportación PNG `2.5×`.
+- Se añadió la vista en cuadrícula (`440px` de alto uniforme, difuminado inferior, pie fijo y reordenación arrastrando tarjetas). La barra superior solo salta entre páginas y el pie dinámico `melete-skill` sigue siempre a la última imagen visible.
+- Se corrigió el gráfico de crestas de 12 meses en `02 · Espacio de memoria`, con pasos verticales numerados y rejilla sin huecos. `06 · Carta de la IA` mantiene el texto completo, resaltados de regalos (`① / ②`), cursor final y SVG sin nombres de modelo.
+- `07 · Autorretrato` renderiza esculturas PNG transparentes `2×` claras y oscuras desde `.mesh.gz` junto al muro completo de etiquetas y hasta 4 fichas. `08 · Revisión libre` se extiende en una columna (hasta 15 tarjetas y aviso no médico) y `09 · Tu nuevo mundo` usa microtarjetas bilingües.
+- Se eliminó el título duplicado en Espacio de memoria, se mostraron estadísticas locales reales, se volvió a la línea temporal vertical sin carril de 12 meses ni barra de fijar/plegar, y el signo `?` de Estadísticas ampliadas ahora abre una ayuda flotante instantánea.
+- La revisión libre pasa a ejecutarse en el primer lote con control adaptativo AIMD sobre texto redactado, permitiendo hipótesis prudentes de ánimo/salud con descargo médico, y se corrigió la sobrescritura de tickets en modo secuencial.
+
 ## 0.9.19 — 2026.12.28
 
 - Se corrigieron los fondos recortados y el desplazamiento en los modales de Espacio de Memoria y el panel de detalles de Tu nuevo mundo montándolos en portal (junto con Compartir), con bloqueo de scroll, cierre con Escape y restauración de foco.
