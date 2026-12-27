@@ -1,6 +1,23 @@
 # Changelog
 
 
+
+## 0.9.19 — 2026.12.28
+
+### 中文
+
+- 修复记忆空间详情弹窗与「你的新世界」详情抽屉遮罩覆盖不全、需要滑动查找的问题（统一改为 Portal 顶层居中挂载，补齐深浅色变量、滚动锁定、Esc 关闭与焦点恢复；分享面板同步顶层挂载）。
+- 记忆空间「主线」升级为 12 个月彩色时间泳道 + 水平可点节点轨道卡片（点击泳道定位、点击节点就地展开原话），分享长图 `02 · 记忆空间` 与离线 HTML 同步升级。
+- 「信笺目录 / 旁注快跳」移除重叠的竖排圆环，改为 2px 水平阅读进度条 + 横向换行数字胶囊（`1..N`）。
+- 「AI 写信时顺带送上的礼物」小指针新增 10 种随机动效（绕题巡游、好奇戳一下、激动微颤、掏出小礼物、害羞躲开、画星芒、点头、弹跳、温柔放大、∞ 字兜圈），支持半程与结束平滑衔接，尊重系统减动效偏好。
+
+### English
+
+- Fixed incomplete backdrops and off-screen scroll positioning on Memory Space detail modals and Your New World detail drawers by mounting them (and the Share drawer) via body portals with full light/dark CSS variables, scroll lock, Escape closing, and focus restore.
+- Upgraded Memory Space mainlines into a 12-month color-coded swimlane overview plus horizontal clickable milestone track cards (click a bar to jump, click a node to expand its quote). Synced across the `02 · Memory Space` share image and offline HTML export.
+- Replaced overlapping vertical circle dots in the AI Letter TOC with a slim 2px horizontal reading progress bar and wrapping numbered capsule pills (`1..N`).
+- Added 10 smooth random pointer animations to the "Gifts from AI with this letter" pointer (orbit, double click with ripple, wobble, gift pop, shy dodge, sparkle draw, nod, bounce, halo pulse, figure-8) with checkpoint/end transition handoff and `prefers-reduced-motion` support.
+
 ## 0.9.18 — 2026.12.27
 
 ### 中文

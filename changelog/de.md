@@ -1,6 +1,14 @@
 # Änderungsprotokoll
 
 
+
+## 0.9.19 — 2026.12.28
+
+- Abgeschnittene Overlays und Scroll-Versatz bei Speicherraum-Modals und Detail-Drawer (sowie Teilen-Panel) durch Body-Portals mit Scroll-Sperre, Escape-Schließen und Fokus-Rückgabe behoben.
+- Hauptlinien als 12-Monats-Zeitbalken (Swimlane) und horizontale Meilenstein-Karten überarbeitet und mit Share-Grafik sowie Offline-HTML synchronisiert.
+- Überlappende vertikale Kreispunkte im Brief-Verzeichnis durch eine 2px-Fortschrittsleiste und nummerierte Kapseln (`1..N`) ersetzt.
+- 10 flüssige Zufallsanimationen mit nahtlosem Übergang und `prefers-reduced-motion`-Unterstützung für den Geschenk-Zeiger hinzugefügt.
+
 ## 0.9.18 — 2026.12.27
 
 - Die äußeren Doppelringe des Emblems wurden entfernt, der Ausschnitt auf `viewBox="104 158 1000 1000"` neu ausgerichtet, Größen im UI und HTML-Export harmonisiert und `icon-180.png` neu erzeugt.

@@ -1,6 +1,14 @@
 # Histórico de alterações
 
 
+
+## 0.9.19 — 2026.12.28
+
+- Corrigidos fundos cortados e deslocamento nos modais do Espaço de Memória e na gaveta de detalhes (e no painel Compartilhar) usando portais no body, bloqueio de rolagem, fechamento por Esc e restauração de foco.
+- Linhas principais atualizadas para um cronograma colorido de 12 meses com cartões de marcos horizontais clicáveis, sincronizados com a imagem de compartilhamento e o HTML offline.
+- Círculos verticais sobrepostos no índice da carta substituídos por barra horizontal de 2px e cápsulas numeradas (`1..N`).
+- Adicionadas 10 animações aleatórias suaves ao ponteiro de presentes com transição contínua e respeito a `prefers-reduced-motion`.
+
 ## 0.9.18 — 2026.12.27
 
 - Removidos os anéis duplos externos do emblema, reajustado para `viewBox="104 158 1000 1000"`, tamanhos equilibrados na interface e HTML offline, e `icon-180.png` regenerado.

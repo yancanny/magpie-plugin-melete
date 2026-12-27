@@ -1,6 +1,14 @@
 # Notes de version
 
 
+
+## 0.9.19 — 2026.12.28
+
+- Correction des arrière-plans tronqués et du positionnement des modales Espace mémoire et du tiroir Nouveau monde via des portails body (avec panneau Partage), verrouillage du défilement, fermeture Échap et restauration du focus.
+- Refonte des lignes principales en vue chronologique 12 mois + cartes à jalons horizontaux cliquables, synchronisées sur l’image de partage et le HTML hors ligne.
+- Remplacement des anneaux verticaux superposés du sommaire de la lettre par une barre horizontale de 2px et des pastilles numérotées (`1..N`).
+- Ajout de 10 animations aléatoires fluides sur le pointeur des cadeaux avec enchaînement sans à-coup et respect de `prefers-reduced-motion`.
+
 ## 0.9.18 — 2026.12.27
 
 - Suppression des doubles anneaux extérieurs de l’emblème, recadrage en `viewBox="104 158 1000 1000"`, rééquilibrage des tailles dans l’interface et les exports HTML hors ligne, et régénération de `icon-180.png`.

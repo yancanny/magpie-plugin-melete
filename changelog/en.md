@@ -1,6 +1,14 @@
 # Changelog
 
 
+
+## 0.9.19 — 2026.12.28
+
+- Fixed incomplete backdrops and off-screen scroll positioning on Memory Space detail modals and Your New World detail drawers by mounting them (and the Share drawer) via body portals with full light/dark CSS variables, scroll lock, Escape closing, and focus restore.
+- Upgraded Memory Space mainlines into a 12-month color-coded swimlane overview plus horizontal clickable milestone track cards (click a bar to jump, click a node to expand its quote). Synced across the `02 · Memory Space` share image and offline HTML export.
+- Replaced overlapping vertical circle dots in the AI Letter TOC with a slim 2px horizontal reading progress bar and wrapping numbered capsule pills (`1..N`).
+- Added 10 smooth random pointer animations to the "Gifts from AI with this letter" pointer (orbit, double click with ripple, wobble, gift pop, shy dodge, sparkle draw, nod, bounce, halo pulse, figure-8) with checkpoint/end transition handoff and `prefers-reduced-motion` support.
+
 ## 0.9.18 — 2026.12.27
 
 - Removed the outer double rings from the portrait emblem, re-framed to `viewBox="104 158 1000 1000"`, balanced sizes across hero, cover, share footer, and offline HTML headers, and regenerated `icon-180.png`.

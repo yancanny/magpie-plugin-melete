@@ -1,6 +1,14 @@
 # Historial de cambios
 
 
+
+## 0.9.19 — 2026.12.28
+
+- Se corrigieron los fondos recortados y el desplazamiento en los modales de Espacio de Memoria y el panel de detalles de Tu nuevo mundo montándolos en portal (junto con Compartir), con bloqueo de scroll, cierre con Escape y restauración de foco.
+- Se mejoraron las líneas principales con un diagrama temporal de 12 meses y tarjetas de pista horizontal interactivas, sincronizadas con la imagen compartida y el HTML sin conexión.
+- Se sustituyeron los círculos verticales superpuestos del índice de la carta por una barra horizontal de 2px y cápsulas numeradas (`1..N`).
+- Se añadieron 10 animaciones aleatorias fluidas al puntero de regalos con transición continua y soporte para `prefers-reduced-motion`.
+
 ## 0.9.18 — 2026.12.27
 
 - Se eliminaron los anillos exteriores del emblema, se reencuadró a `viewBox="104 158 1000 1000"`, se equilibraron los tamaños en encabezado, portada, pie de exportación y HTML sin conexión, y se regeneró `icon-180.png`.

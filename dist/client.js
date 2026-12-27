@@ -6019,24 +6019,37 @@ body[data-ds-dark-theme] .mel-lt-btn.is-primary { color: #17191d !important; }
 /* Step 03 & Step 01: Frameless quiet margin rail + ruler + open AI cursor */
 .mel-lt-rail { position: sticky; top: 14px; display: flex; flex-direction: column; gap: 14px; min-width: 0; padding-left: 16px; border-left: 1px solid color-mix(in srgb, var(--cv-line) 75%, transparent); }
 .mel-lt-toc { padding: 2px 0 12px; border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); min-width: 0; }
-.mel-lt-toc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--cv-muted); font-weight: 650; }
-.mel-lt-ruler-wrap { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; align-items: stretch; min-height: 76px; }
-.mel-lt-ruler { position: relative; width: 2px; margin: 4px auto; background: color-mix(in srgb, var(--cv-line-strong) 85%, transparent); border-radius: 999px; }
-.mel-lt-ruler > i.mel-lt-rfill { position: absolute; top: 0; left: 0; width: 100%; background: var(--lt-accent); border-radius: 999px; transition: height .16s linear; }
-.mel-lt-rdot { position: absolute; left: 50%; transform: translate(-50%, -50%); width: 10px !important; height: 10px !important; min-width: 0 !important; padding: 0 !important; border-radius: 50% !important; border: 1.5px solid var(--lt-accent) !important; background: var(--cv-bg, var(--cv-surface)) !important; cursor: pointer; z-index: 2; }
-.mel-lt-rdot.is-on, .mel-lt-rdot:hover { background: var(--lt-accent) !important; transform: translate(-50%, -50%) scale(1.22); }
-.mel-lt-rtick { position: absolute; left: -3px; width: 8px; height: 1.5px; background: var(--cv-muted); opacity: .55; border-radius: 2px; }
+.mel-lt-toc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--cv-muted); font-weight: 650; }
+.mel-lt-hbar { position: relative; height: 2px; border-radius: 999px; background: color-mix(in srgb, var(--cv-line-strong) 75%, transparent); overflow: hidden; margin-bottom: 10px; }
+.mel-lt-hbar > i { display: block; height: 100%; border-radius: 999px; background: var(--lt-accent); transition: width .16s linear; }
+.mel-lt-hllabel { font-size: 10.5px; color: var(--cv-subtle); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
 .mel-lt-prog { display: none; }
-.mel-lt-toc-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.mel-lt-toc-list button { width: 100%; text-align: left; font-size: 12px; line-height: 1.48; color: var(--cv-muted); padding: 3px 4px; border-radius: 5px; border: 0; background: transparent; cursor: pointer; overflow-wrap: anywhere; }
+.mel-lt-toc-list { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 0; padding: 0; list-style: none; }
+.mel-lt-toc-list button { width: 100%; text-align: left; font-size: 12px; line-height: 1.48; color: var(--cv-muted); padding: 3px 6px; border-radius: 6px; border: 0; background: transparent; cursor: pointer; overflow-wrap: anywhere; }
 .mel-lt-toc-list button:hover { background: color-mix(in srgb, var(--cv-2) 70%, transparent); color: var(--cv-ink); }
-.mel-lt-hlnav { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-.mel-lt-hldot { min-width: 22px; height: 22px; padding: 0 5px !important; border-radius: 999px !important; font-size: 10.5px !important; font-weight: 600 !important; border: 1px solid color-mix(in srgb, var(--cv-line) 80%, transparent) !important; background: transparent !important; color: var(--cv-muted) !important; cursor: pointer; }
-.mel-lt-hldot.is-on, .mel-lt-hldot:hover { border-color: var(--lt-accent) !important; background: var(--lt-hl-on) !important; color: var(--cv-ink) !important; }
+.mel-lt-hlnav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.mel-lt-hldot { min-width: 26px; height: 26px; padding: 0 7px !important; border-radius: 999px !important; font-size: 11px !important; font-weight: 600 !important; font-variant-numeric: tabular-nums; border: 1px solid color-mix(in srgb, var(--cv-line-strong) 80%, transparent) !important; background: transparent !important; color: var(--cv-muted) !important; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background .16s ease, color .16s ease, border-color .16s ease, transform .16s ease; }
+.mel-lt-hldot:hover { border-color: var(--lt-accent) !important; color: var(--cv-ink) !important; transform: translateY(-1px); }
+.mel-lt-hldot.is-on { border-color: var(--lt-accent) !important; background: var(--lt-accent) !important; color: #fffdf8 !important; }
+body[data-ds-dark-theme] .mel-lt-hldot.is-on { color: #17191d !important; }
 .mel-lt-marg { padding: 4px 0 12px; border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); min-width: 0; }
 .mel-lt-marg.is-idle { color: var(--cv-muted); }
-.mel-lt-gifts-hd { display: flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: .04em; color: var(--cv-muted); margin-bottom: 8px; }
-.mel-ai-ptr { width: 13px; height: 13px; flex: none; color: var(--cv-accent, #345f8c); transform: rotate(-6deg); opacity: .9; }
+.mel-lt-gifts-hd { position: relative; display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: .04em; color: var(--cv-muted); margin-bottom: 8px; cursor: pointer; user-select: none; outline: none; border-radius: 6px; padding: 2px 4px 2px 0; overflow: visible; }
+.mel-lt-gifts-hd:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--cv-accent, #345f8c) 40%, transparent); }
+.mel-lt-gifts-label { display: inline-block; transform-origin: center; will-change: transform; }
+.mel-ai-ptr-stage { position: relative; width: 16px; height: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center; overflow: visible; pointer-events: none; }
+.mel-ai-ptr { width: 13px; height: 13px; flex: none; color: var(--cv-accent, #345f8c); transform: rotate(-6deg); opacity: .92; transform-origin: 4px 3px; will-change: transform, opacity; }
+.mel-ai-ptr-gift, .mel-ai-ptr-ripple, .mel-ai-ptr-halo, .mel-ai-ptr-spark { position: absolute; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.mel-ai-ptr-gift { width: 12px; height: 12px; top: -6px; left: 6px; color: #c78328; }
+body[data-ds-dark-theme] .mel-ai-ptr-gift { color: #f0bf68; }
+.mel-ai-ptr-ripple { width: 14px; height: 14px; top: -3px; left: -3px; border-radius: 50%; border: 1.5px solid var(--cv-accent, #345f8c); }
+.mel-ai-ptr-halo { width: 20px; height: 20px; top: -2px; left: -2px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--cv-accent, #345f8c) 38%, transparent), transparent 72%); }
+.mel-ai-ptr-spark { width: 8px; height: 8px; color: #d69630; }
+body[data-ds-dark-theme] .mel-ai-ptr-spark { color: #f4ca76; }
+.mel-ai-ptr-spark.s1 { top: -8px; left: 10px; }
+.mel-ai-ptr-spark.s2 { top: 6px; left: 14px; }
+.mel-ai-ptr-spark.s3 { top: -6px; left: -6px; }
+@media (prefers-reduced-motion: reduce) { .mel-ai-ptr, .mel-lt-gifts-label, .mel-ai-ptr-gift, .mel-ai-ptr-ripple, .mel-ai-ptr-halo, .mel-ai-ptr-spark { animation: none !important; transition: none !important; } }
 .mel-lt-gifts { padding: 8px 0 12px; border-bottom: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); min-width: 0; }
 .mel-lt-gifts-inline { display: none; margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--lt-edge); border-bottom: 0; }
 .mel-lt-gift-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
@@ -6114,7 +6127,8 @@ body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
 .mel-ultra-origin.is-scene { background: color-mix(in srgb, var(--cv-muted) 14%, transparent); color: var(--cv-muted); }
 .mel-ultra-detail-btn { border: 0; background: transparent; color: var(--cv-accent, #345f8c); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; padding: 2px 4px; margin-left: auto; }
 .mel-ultra-detail-btn:hover { text-decoration: underline; }
-.mel-ultra-drawer-mask { position: fixed; inset: 0; z-index: 120; background: rgba(15, 17, 21, .42); display: flex; justify-content: flex-end; }
+.mel-ultra-drawer-mask { position: fixed; inset: 0; z-index: 10000; background: rgba(15, 17, 21, .48); backdrop-filter: blur(4px); display: flex; justify-content: flex-end; --cv-surface: #fff; --cv-2: #f4f6f9; --cv-ink: #161e2b; --cv-ink2: #334155; --cv-muted: #64748b; --cv-line: rgba(15,23,42,.10); --cv-accent: #2563eb; }
+body[data-ds-dark-theme] .mel-ultra-drawer-mask { background: rgba(5, 7, 12, .68); --cv-surface: #171d28; --cv-2: #1f2735; --cv-ink: #edf2f7; --cv-ink2: #cbd5e1; --cv-muted: #94a3b8; --cv-line: rgba(255,255,255,.10); --cv-accent: #60a5fa; }
 .mel-ultra-drawer { width: min(460px, 100vw); height: 100%; background: var(--cv-surface, #fff); color: var(--cv-ink, #1f1e1b); border-left: 1px solid var(--cv-line, rgba(0,0,0,.1)); display: flex; flex-direction: column; overflow: hidden; }
 .mel-ultra-drawer-head { padding: 20px 22px 14px; border-bottom: 1px solid var(--cv-line, rgba(0,0,0,.1)); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .mel-ultra-drawer-head h3 { margin: 6px 0 0; font-size: 18px; line-height: 1.35; font-weight: 600; }
@@ -6178,33 +6192,83 @@ body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
 .mel-scope-quiet > summary:hover { color: var(--cv-ink); background: var(--cv-2); }
 .mel-scope-quiet[open] { padding: 12px 16px; border-radius: 12px; background: var(--cv-surface); border: 1px solid var(--cv-line); }
 .mel-scope-quiet p { margin: 6px 0; color: var(--cv-muted); overflow-wrap: anywhere; }
-.mel-mem-sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.mel-mem-sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
 .mel-mem-sec-head h3 { margin: 0; font-size: 13px; letter-spacing: .06em; color: var(--cv-muted); font-weight: 680; }
-.mel-mem-thread { padding: 18px 20px; border-radius: 16px; background: var(--cv-surface); border: 1px solid var(--cv-line); }
-.mel-mem-thread + .mel-mem-thread { margin-top: 12px; }
-.mel-mem-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
-.mel-mem-head h4 { margin: 0; font-size: 17px; color: var(--cv-ink); font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); overflow-wrap: anywhere; }
+.mel-mem-swim { margin-bottom: 14px; padding: 14px 16px; border-radius: 16px; background: var(--cv-surface); border: 1px solid var(--cv-line); display: flex; flex-direction: column; gap: 8px; }
+.mel-mem-swim-head { display: grid; grid-template-columns: minmax(100px, 160px) 1fr; gap: 12px; align-items: center; font-size: 10px; color: var(--cv-subtle); }
+.mel-mem-swim-months { display: grid; grid-template-columns: repeat(12, 1fr); text-align: center; font-variant-numeric: tabular-nums; }
+.mel-mem-swim-row { display: grid; grid-template-columns: minmax(100px, 160px) 1fr; gap: 12px; align-items: center; padding: 4px 6px; margin: 0 -6px; border-radius: 8px; border: 0; background: transparent; cursor: pointer; text-align: left; font: inherit; color: var(--cv-ink2); transition: background .15s ease; }
+.mel-mem-swim-row:hover { background: var(--cv-2); }
+.mel-mem-swim-name { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; min-width: 0; }
+.mel-mem-swim-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mel-mem-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.mel-mem-swim-track { position: relative; height: 14px; display: flex; align-items: center; border-radius: 999px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--cv-line) 55%, transparent) 0 1px, transparent 1px calc(100% / 12)); }
+.mel-mem-swim-bar { position: absolute; height: 6px; border-radius: 999px; opacity: .78; min-width: 8px; }
+.mel-mem-swim-tick { position: absolute; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--cv-surface); border: 1.5px solid currentColor; transform: translate(-50%, -50%); }
+.mel-mem-thread { padding: 16px 18px; border-radius: 16px; background: var(--cv-surface); border: 1px solid var(--cv-line); transition: border-color .18s ease, box-shadow .18s ease; }
+.mel-mem-thread.is-flash { border-color: var(--th-color, var(--lt-accent)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--th-color, var(--lt-accent)) 20%, transparent); }
+.mel-mem-thread + .mel-mem-thread { margin-top: 10px; }
+.mel-mem-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.mel-mem-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mel-mem-head h4 { margin: 0; font-size: 16px; color: var(--cv-ink); font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); overflow-wrap: anywhere; }
 .mel-mem-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; color: var(--cv-muted); }
-.mel-mem-pill { padding: 1px 8px; border-radius: 999px; background: var(--cv-2); border: 1px solid var(--cv-line); color: var(--cv-muted); font-size: 10.5px; font-weight: 600; }
+.mel-mem-pill { padding: 1.5px 8px; border-radius: 999px; background: var(--cv-2); border: 1px solid var(--cv-line); color: var(--cv-muted); font-size: 10.5px; font-weight: 600; }
+.mel-mem-pill.is-status { border-color: color-mix(in srgb, var(--th-color, var(--lt-accent)) 35%, var(--cv-line)); color: var(--th-color, var(--lt-accent)); background: color-mix(in srgb, var(--th-color, var(--lt-accent)) 9%, transparent); }
 .mel-mem-pill.is-pin { background: var(--lt-aside); border-color: color-mix(in srgb, var(--lt-accent) 45%, transparent); color: var(--lt-accent); }
-.mel-mem-sum { margin: 0 0 10px; font-size: 13.5px; line-height: 1.68; color: var(--cv-ink2); }
+.mel-mem-detail-btn { border: 0 !important; background: transparent !important; color: var(--cv-muted) !important; font-size: 11.5px !important; padding: 2px 6px !important; border-radius: 6px !important; cursor: pointer; }
+.mel-mem-detail-btn:hover { background: var(--cv-2) !important; color: var(--cv-ink) !important; }
+.mel-mem-sum { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--cv-ink2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mel-mem-track { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0 2px; }
+.mel-mem-track::before { content: ''; position: absolute; left: 8px; right: 8px; top: 50%; height: 1.5px; background: color-mix(in srgb, var(--th-color, var(--lt-accent)) 28%, var(--cv-line)); transform: translateY(1px); pointer-events: none; z-index: 0; }
+.mel-mem-node { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px !important; border-radius: 999px !important; border: 1px solid var(--cv-line) !important; background: var(--cv-surface) !important; color: var(--cv-ink2) !important; font-size: 11.5px !important; line-height: 1.3 !important; cursor: pointer; max-width: 100%; transition: border-color .15s ease, background .15s ease, color .15s ease, transform .15s ease; }
+.mel-mem-node:hover { border-color: color-mix(in srgb, var(--th-color, var(--lt-accent)) 55%, var(--cv-line)) !important; transform: translateY(-1px); }
+.mel-mem-node.is-on { border-color: var(--th-color, var(--lt-accent)) !important; background: color-mix(in srgb, var(--th-color, var(--lt-accent)) 12%, var(--cv-surface)) !important; color: var(--cv-ink) !important; }
+.mel-mem-node-glyph { color: var(--th-color, var(--lt-accent)); font-size: 9px; line-height: 1; flex: none; }
+.mel-mem-node small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: var(--cv-subtle); flex: none; }
+.mel-mem-node strong { font-weight: 600; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px; }
+.mel-mem-track-pop { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--cv-2); border: 1px solid var(--cv-line); font-size: 12.5px; line-height: 1.58; color: var(--cv-ink2); display: flex; flex-direction: column; gap: 4px; }
+.mel-mem-track-pop b { color: var(--cv-ink); font-size: 12.5px; }
+.mel-mem-track-pop q { quotes: none; font-size: 12px; color: var(--cv-muted); display: block; margin-top: 2px; }
 .mel-mem-beats { list-style: none; margin: 10px 0 0; padding: 0 0 0 16px; border-left: 1.5px solid color-mix(in srgb, var(--lt-accent) 38%, var(--cv-line)); display: flex; flex-direction: column; gap: 10px; }
 .mel-mem-beat { position: relative; font-size: 13px; line-height: 1.58; color: var(--cv-ink2); }
 .mel-mem-beat strong { color: var(--cv-ink); margin-right: 6px; }
 .mel-mem-beat small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--cv-subtle); margin-right: 6px; }
 .mel-mem-quote { margin: 5px 0 0; padding: 6px 10px; border-radius: 8px; background: var(--cv-2); font-size: 12px; line-height: 1.55; color: var(--cv-muted); }
-.mel-mem-drawers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+@media (max-width: 640px) { .mel-mem-swim-head, .mel-mem-swim-row { grid-template-columns: 1fr; gap: 4px; } .mel-mem-track::before { display: none; } }
+.mel-mem-drawers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
 .mel-mem-drawer { border-radius: 14px; background: var(--cv-surface); border: 1px solid var(--cv-line); padding: 14px 16px; min-width: 0; }
+.mel-mem-drawer-btn { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+.mel-mem-drawer-btn:hover { border-color: color-mix(in srgb, var(--lt-accent) 42%, var(--cv-line)); background: color-mix(in srgb, var(--cv-surface) 92%, var(--lt-aside)); transform: translateY(-1px); }
+.mel-mem-drawer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; width: 100%; }
+.mel-mem-drawer-top b { font-size: 14.5px; color: var(--cv-ink); overflow-wrap: anywhere; line-height: 1.4; }
+.mel-mem-drawer-hint { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--cv-muted); flex-shrink: 0; }
+.mel-mem-chev { font-size: 16px; line-height: 1; opacity: .55; transition: transform .16s ease, opacity .16s ease; }
+.mel-mem-drawer-btn:hover .mel-mem-chev, .mel-mem-scrap-btn:hover .mel-mem-chev { opacity: 1; transform: translateX(2px); color: var(--lt-accent); }
+.mel-mem-drawer-sum { margin: 0; font-size: 12.5px; line-height: 1.56; color: var(--cv-ink2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .mel-mem-drawer summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .mel-mem-drawer summary::-webkit-details-marker { display: none; }
 .mel-mem-drawer summary b { font-size: 14.5px; color: var(--cv-ink); overflow-wrap: anywhere; }
 .mel-mem-drawer[open] { border-color: color-mix(in srgb, var(--lt-accent) 44%, var(--cv-line)); }
 .mel-mem-drawer-body { margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--cv-line); font-size: 13px; line-height: 1.62; color: var(--cv-ink2); }
-.mel-mem-scraps { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.mel-mem-scraps { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; align-items: stretch; }
 .mel-mem-scrap { border-radius: 12px; padding: 13px 14px; background: color-mix(in srgb, var(--lt-bg) 88%, var(--cv-surface)); border: 1px solid var(--lt-edge); min-width: 0; }
-.mel-mem-scrap.is-mood { border-top-color: color-mix(in srgb, var(--pf-accent) 62%, transparent); background: color-mix(in srgb, var(--pf-soft) 28%, var(--cv-surface)); }
-.mel-mem-scrap h4 { margin: 4px 0; font-size: 14px; color: var(--cv-ink); }
-.mel-mem-scrap p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--cv-ink2); }
+.mel-mem-scrap.is-mood { border-color: color-mix(in srgb, var(--pf-accent) 34%, var(--cv-line)); background: color-mix(in srgb, var(--pf-soft) 24%, var(--cv-surface)); }
+.mel-mem-scrap-btn { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 5px; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+.mel-mem-scrap-btn:hover { border-color: color-mix(in srgb, var(--lt-accent) 46%, var(--cv-line)); transform: translateY(-1px); }
+.mel-mem-scrap-btn.is-mood:hover { border-color: color-mix(in srgb, var(--pf-accent) 52%, var(--cv-line)); }
+.mel-mem-scrap-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; }
+.mel-mem-scrap h4 { margin: 2px 0; font-size: 14px; color: var(--cv-ink); }
+.mel-mem-scrap p { margin: 0; font-size: 12.5px; line-height: 1.56; color: var(--cv-ink2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mel-mem-modal-bg { position: fixed; inset: 0; z-index: 10000; background: rgba(12, 14, 18, .62); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 24px 18px; overflow: auto; --cv-surface: #fff; --cv-2: #f4f6f9; --cv-ink: #161e2b; --cv-ink2: #334155; --cv-muted: #64748b; --cv-subtle: #8e9bae; --cv-line: rgba(15,23,42,.10); --cv-line-strong: rgba(15,23,42,.18); --lt-accent: #a86c14; --lt-aside: rgba(168,108,20,.10); }
+body[data-ds-dark-theme] .mel-mem-modal-bg { background: rgba(5, 7, 12, .76); --cv-surface: #171d28; --cv-2: #1f2735; --cv-ink: #edf2f7; --cv-ink2: #cbd5e1; --cv-muted: #94a3b8; --cv-subtle: #6b7a90; --cv-line: rgba(255,255,255,.10); --cv-line-strong: rgba(255,255,255,.18); --lt-accent: #e6b45a; --lt-aside: rgba(230,180,90,.12); }
+.mel-mem-modal { width: min(560px, 100%); max-height: 84vh; overflow: auto; margin: auto; border-radius: 18px; padding: 22px 24px; background: var(--cv-surface); border: 1px solid var(--cv-line-strong); box-shadow: 0 22px 60px rgba(0, 0, 0, .35); color: var(--cv-ink); display: flex; flex-direction: column; gap: 12px; }
+.mel-mem-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.mel-mem-modal-head h3 { margin: 4px 0 0; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: 20px; line-height: 1.35; color: var(--cv-ink); }
+.mel-mem-modal-close { border: 1px solid var(--cv-line) !important; background: var(--cv-2) !important; color: var(--cv-muted) !important; width: 30px; height: 30px; border-radius: 999px !important; font-size: 14px !important; line-height: 1 !important; cursor: pointer; flex-shrink: 0; }
+.mel-mem-modal-close:hover { color: var(--cv-ink) !important; border-color: var(--cv-line-strong) !important; }
+.mel-mem-modal-ev { padding: 11px 13px; border-radius: 10px; background: var(--cv-2); border: 1px solid var(--cv-line); display: flex; flex-direction: column; gap: 4px; }
+.mel-mem-modal-ev p { margin: 0; font-size: 13px; line-height: 1.62; color: var(--cv-ink2); }
+.mel-mem-modal-ev small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--cv-subtle); }
 .mel-mem-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
 .mel-mem-tools button { font-size: 11px !important; padding: 2px 8px !important; border-radius: 999px !important; border: 1px solid var(--cv-line) !important; background: var(--cv-2) !important; color: var(--cv-muted) !important; cursor: pointer; }
 .mel-mem-tools button.is-on, .mel-mem-tools button:hover { border-color: var(--lt-accent) !important; color: var(--lt-accent) !important; }
@@ -6216,9 +6280,19 @@ body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
 @media (max-width: 660px) { .mel-mem-drawers { grid-template-columns: 1fr; } }
 
 /* Share deck v2: 9-image Moments grid extras */
-.pc-mem-box { padding: 22px 26px; border-radius: 18px; background: var(--p-card); border: 1px solid var(--p-line); border-left: 5px solid var(--p-ac); margin-bottom: 16px; }
-.pc-mem-box h3 { margin: 0 0 8px; font-size: 30px; color: var(--p-ink); }
-.pc-mem-box p { margin: 0; font-size: 23px; line-height: 1.55; color: var(--p-sub); }
+.pc-mem-swim { padding: 14px 16px; border-radius: 14px; background: var(--p-card); border: 1px solid var(--p-line); margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
+.pc-mem-swim-months { display: grid; grid-template-columns: repeat(12, 1fr); margin-left: 140px; font-size: 13px; color: var(--p-sub); opacity: .75; text-align: center; font-variant-numeric: tabular-nums; }
+.pc-mem-swim-row { display: grid; grid-template-columns: 128px 1fr; gap: 12px; align-items: center; }
+.pc-mem-swim-row span { font-size: 16px; font-weight: 600; color: var(--p-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-mem-swim-track { position: relative; height: 12px; border-radius: 999px; background: rgba(128,128,128,.12); }
+.pc-mem-swim-bar { position: absolute; top: 2px; height: 8px; border-radius: 999px; opacity: .82; min-width: 10px; }
+.pc-mem-box { padding: 20px 24px; border-radius: 18px; background: var(--p-card); border: 1px solid var(--p-line); margin-bottom: 14px; }
+.pc-mem-box-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.pc-mem-box h3 { margin: 0; font-size: 27px; color: var(--p-ink); display: flex; align-items: center; gap: 10px; }
+.pc-mem-box h3 i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.pc-mem-box p { margin: 0; font-size: 21px; line-height: 1.5; color: var(--p-sub); }
+.pc-mem-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pc-mem-pills span { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; font-size: 17px; background: rgba(128,128,128,.10); color: var(--p-ink); }
 .pc-mem-beats { list-style: none; margin: 14px 0 0; padding: 0 0 0 18px; border-left: 2px solid var(--p-ac); display: flex; flex-direction: column; gap: 10px; font-size: 21px; color: var(--p-ink); }
 .pc-anchor-sculp { display: flex; align-items: center; justify-content: center; margin: 8px auto 16px; max-height: 360px; }
 .pc-anchor-sculp img { max-height: 340px; max-width: 72%; object-fit: contain; display: block; }
@@ -15601,8 +15675,29 @@ ${markup}
           ]
         } else if (id === 'memory' && memData) {
           const mui = memoryCopy(lang)
-          const mThreads = memData.threads.slice(0, 2)
+          const MEM_COLS = ['#b0614c', '#2e8b7a', '#4c749e', '#b88428']
+          const mThreads = memData.threads.slice(0, 3)
           const mScraps = memData.scraps.filter(sc => includeSelf || sc.kind !== 'mood').slice(0, 3)
+          const parseMonths = (span, beats) => {
+            const ms = []
+            const sm = String(span || '').match(/(?:\d{4}[-/.](\d{1,2})|(\d{1,2})月)/g) || []
+            sm.forEach(s => {
+              const n = Number(s.includes('月') ? s.replace('月', '') : s.split(/[-/.]/)[1]) - 1
+              if (n >= 0 && n <= 11) ms.push(n)
+            })
+            const bms = []
+            ;(Array.isArray(beats) ? beats : []).forEach(b => {
+              const m = String(b?.date || '').match(/(?:\d{4}[-/.](\d{1,2})|(\d{1,2})月)/)
+              if (m) {
+                const n = Number(m[1] || m[2]) - 1
+                if (n >= 0 && n <= 11) { ms.push(n); bms.push(n) }
+              }
+            })
+            if (!ms.length) return null
+            return { start: Math.min(...ms), end: Math.max(...ms), bms }
+          }
+          const mSpans = mThreads.map((th, ti) => ({ th, col: MEM_COLS[ti % MEM_COLS.length], range: parseMonths(th.span, th.beats) }))
+          const hasSwim = mSpans.some(x => x.range)
           content = [
             renderInnerHead(id, idx, mui.kicker.replace(/^\d+\s*·\s*/, ''), memData.headline || mui.srcCurated),
             h('div', { key: 'body', className: 'pc-body' },
@@ -15617,11 +15712,19 @@ ${markup}
                 }
                 return pills.length ? h('div', { className: 'pc-rhythm-pills' }, ...pills.map((tx, pi) => h('span', { key: pi, className: 'pc-rhythm-pill' }, tx))) : null
               })(),
-              ...mThreads.map(th => h('div', { key: th.id, className: 'pc-mem-box' },
-                h('h3', null, th.title),
+              hasSwim ? h('div', { className: 'pc-mem-swim' },
+                h('div', { className: 'pc-mem-swim-months' }, ...Array.from({ length: 12 }, (_, mi) => h('span', { key: mi }, String(mi + 1)))),
+                ...mSpans.filter(x => x.range).map(({ th, col, range }) => h('div', { key: 'sw-' + th.id, className: 'pc-mem-swim-row' },
+                  h('span', null, th.title),
+                  h('div', { className: 'pc-mem-swim-track' },
+                    h('i', { className: 'pc-mem-swim-bar', style: { background: col, left: (range.start / 12 * 100) + '%', width: Math.max(8, (range.end - range.start + 1) / 12 * 100) + '%' } }))))) : null,
+              ...mSpans.slice(0, 2).map(({ th, col }) => h('div', { key: th.id, className: 'pc-mem-box' },
+                h('div', { className: 'pc-mem-box-hd' },
+                  h('h3', null, h('i', { style: { background: col } }), th.title),
+                  th.span ? h('span', { style: { fontSize: 16, color: 'var(--p-sub)', flexShrink: 0 } }, th.span) : null),
                 th.summary ? h('p', null, th.summary) : null,
-                Array.isArray(th.beats) && th.beats.length ? h('ol', { className: 'pc-mem-beats' },
-                  ...th.beats.slice(0, 3).map((b, bi) => h('li', { key: bi }, h('b', null, b.label), b.note ? ' · ' + b.note : ''))) : null)),
+                Array.isArray(th.beats) && th.beats.length ? h('div', { className: 'pc-mem-pills' },
+                  ...th.beats.slice(0, 4).map((b, bi) => h('span', { key: bi }, h('em', { style: { fontStyle: 'normal', color: col, fontSize: 12 } }, bi === 0 ? '○' : bi === Math.min(th.beats.length, 4) - 1 ? '●' : '◆'), b.label))) : null)),
               mScraps.length ? h('div', { className: 'pc-placards' },
                 ...mScraps.map(sc => h('div', { key: sc.id, className: 'pc-placard' },
                   h('small', null, mui.sk[sc.kind] || sc.kind),
@@ -17130,6 +17233,26 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
       const [draftNote, setDraftNote] = useState('')
       const [openToolId, setOpenToolId] = useState('')
       const [openBeatKey, setOpenBeatKey] = useState('')
+      const [activeDetail, setActiveDetail] = useState(null)
+      const [flashThreadId, setFlashThreadId] = useState('')
+      const lastTriggerRef = useRef(null)
+      const openDetail = (kind, item, ev) => {
+        lastTriggerRef.current = ev?.currentTarget || (typeof document !== 'undefined' ? document.activeElement : null)
+        setActiveDetail({ kind, item })
+      }
+      const closeDetail = () => {
+        setActiveDetail(null)
+        const el = lastTriggerRef.current
+        if (el && typeof el.focus === 'function') setTimeout(() => { try { el.focus() } catch {} }, 0)
+      }
+      useEffect(() => {
+        if (!activeDetail || typeof document === 'undefined') return undefined
+        const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); closeDetail() } }
+        document.addEventListener('keydown', onKey)
+        const prev = document.body.style.overflow
+        document.body.style.overflow = 'hidden'
+        return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
+      }, [activeDetail])
       const mem = deriveMemoryClient(review, lang)
       const curEdits = {
         pinned: Array.isArray(edits?.pinned) ? edits.pinned : [],
@@ -17263,58 +17386,169 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
               ...items.map((it, ii) => h('span', { key: ii, className: 'mel-mem-lstat', title: it.def },
                 h('b', null, it.k), h('strong', null, it.v)))) : null
           })()),
-        threads.length ? h('div', null,
-          h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.threads)),
-          ...threads.map(th => h('article', { key: th.id, className: 'mel-mem-thread' },
-            h('div', { className: 'mel-mem-head' },
-              h('h4', null, th.title),
-              h('div', { className: 'mel-mem-meta' },
-                pinSet.has(th.id) ? h('span', { className: 'mel-mem-pill is-pin' }, '★ ' + mui.pinned) : null,
-                th.status ? h('span', { className: 'mel-mem-pill' }, mui.st[th.status] || th.status) : null,
-                th.span ? h('span', null, th.span) : null)),
-            th.summary ? h('p', { className: 'mel-mem-sum' }, th.summary) : null,
-            Array.isArray(th.beats) && th.beats.length ? h('ol', { className: 'mel-mem-beats' },
-              ...th.beats.map((b, bi) => {
-                const beatKey = th.id + ':b:' + bi
-                const hasQuote = Boolean(b.evidence?.[0]?.quote)
-                const beatOpen = openBeatKey === beatKey
-                const content = h(React.Fragment, null,
-                  b.date ? h('small', null, b.date) : null,
-                  b.label ? h('strong', null, b.label) : null,
-                  b.note ? h('span', null, b.note) : null,
-                  hasQuote && !beatOpen ? h('small', { style: { marginLeft: 4, opacity: 0.65 } }, '▸') : null)
-                return h('li', { key: bi, className: 'mel-mem-beat' },
-                  h('span', { className: 'mel-mem-bmark', 'aria-hidden': true }, beatGlyph(b, bi, th.beats.length)),
-                  hasQuote
-                    ? h('button', { type: 'button', className: 'mel-mem-beat-btn', 'aria-expanded': beatOpen, onClick: () => setOpenBeatKey(prev => prev === beatKey ? '' : beatKey) }, content)
-                    : content,
-                  hasQuote && beatOpen ? h('div', { className: 'mel-mem-quote' }, '「' + stripCodeTicks(b.evidence[0].quote) + '」') : null)
-              })) : null,
-            itemTools(th.id)))) : null,
+        threads.length ? (() => {
+          const MEM_COLS = ['#b0614c', '#2e8b7a', '#4c749e', '#b88428']
+          const isZhMem = String(lang || '').toLowerCase().startsWith('zh')
+          const parseThreadRange = th => {
+            const ms = []
+            const sm = String(th.span || '').match(/(?:\d{4}[-/.](\d{1,2})|(\d{1,2})月)/g) || []
+            sm.forEach(s => {
+              const n = Number(s.includes('月') ? s.replace('月', '') : s.split(/[-/.]/)[1]) - 1
+              if (n >= 0 && n <= 11) ms.push(n)
+            })
+            const beatPcts = []
+            ;(Array.isArray(th.beats) ? th.beats : []).forEach(b => {
+              const m = String(b?.date || '').match(/(?:\d{4}[-/.](\d{1,2})(?:[-/.](\d{1,2}))?|(\d{1,2})月)/)
+              if (m) {
+                const mo = Number(m[1] || m[3]) - 1
+                const day = m[2] ? Math.max(1, Math.min(31, Number(m[2]))) : 15
+                if (mo >= 0 && mo <= 11) {
+                  ms.push(mo)
+                  beatPcts.push(((mo + (day - 1) / 31) / 12) * 100)
+                }
+              }
+            })
+            if (!ms.length) return null
+            const start = Math.min(...ms)
+            const end = Math.max(...ms)
+            return { start, end, beatPcts }
+          }
+          const enriched = threads.map((th, ti) => ({ th, col: MEM_COLS[ti % MEM_COLS.length], range: parseThreadRange(th) }))
+          const swimItems = enriched.filter(x => x.range)
+          const jumpToThread = id => {
+            setFlashThreadId(id)
+            if (typeof document !== 'undefined') document.getElementById('mel-mem-th-' + id)?.scrollIntoView?.({ behavior: 'smooth', block: 'center' })
+            setTimeout(() => setFlashThreadId(prev => prev === id ? '' : prev), 1400)
+          }
+          return h('div', null,
+            h('div', { className: 'mel-mem-sec-head' },
+              h('h3', null, mui.threads),
+              h('span', { style: { fontSize: 11, color: 'var(--cv-subtle)' } }, isZhMem ? '点泳道定位 · 点节点展开原话' : 'Click bar to jump · Click node for quote')),
+            swimItems.length ? h('div', { className: 'mel-mem-swim', 'data-testid': 'mem-swimlane' },
+              h('div', { className: 'mel-mem-swim-head' },
+                h('span', null, isZhMem ? '时间泳道' : 'Timeline'),
+                h('div', { className: 'mel-mem-swim-months' }, ...Array.from({ length: 12 }, (_, mi) => h('span', { key: mi }, String(mi + 1))))),
+              ...swimItems.map(({ th, col, range }) => h('button', {
+                key: 'sw-' + th.id,
+                type: 'button',
+                className: 'mel-mem-swim-row',
+                onClick: () => jumpToThread(th.id),
+                title: th.title + (th.span ? ' · ' + th.span : ''),
+              },
+                h('span', { className: 'mel-mem-swim-name' },
+                  h('i', { className: 'mel-mem-dot', style: { background: col } }),
+                  h('span', null, th.title)),
+                h('div', { className: 'mel-mem-swim-track' },
+                  h('i', { className: 'mel-mem-swim-bar', style: { background: col, left: (range.start / 12 * 100) + '%', width: Math.max(8.33, (range.end - range.start + 1) / 12 * 100) + '%' } }),
+                  ...range.beatPcts.map((pct, bi) => h('i', { key: bi, className: 'mel-mem-swim-tick', style: { left: Math.max(2, Math.min(98, pct)) + '%', color: col } })))))) : null,
+            ...enriched.map(({ th, col }) => {
+              const beats = Array.isArray(th.beats) ? th.beats : []
+              const activeBeatIdx = beats.findIndex((_, bi) => openBeatKey === th.id + ':b:' + bi)
+              const activeBeat = activeBeatIdx >= 0 ? beats[activeBeatIdx] : null
+              return h('article', {
+                key: th.id,
+                id: 'mel-mem-th-' + th.id,
+                className: 'mel-mem-thread' + (flashThreadId === th.id ? ' is-flash' : ''),
+                style: { '--th-color': col },
+              },
+                h('div', { className: 'mel-mem-head' },
+                  h('div', { className: 'mel-mem-title-wrap' },
+                    h('i', { className: 'mel-mem-dot', style: { background: col } }),
+                    h('h4', null, th.title)),
+                  h('div', { className: 'mel-mem-meta' },
+                    pinSet.has(th.id) ? h('span', { className: 'mel-mem-pill is-pin' }, '★ ' + mui.pinned) : null,
+                    th.status ? h('span', { className: 'mel-mem-pill is-status' }, mui.st[th.status] || th.status) : null,
+                    th.span ? h('span', null, th.span) : null,
+                    h('button', { type: 'button', className: 'mel-mem-detail-btn', onClick: e => openDetail('thread', th, e) }, isZhMem ? '详情 ›' : 'Details ›'))),
+                th.summary ? h('p', { className: 'mel-mem-sum' }, th.summary) : null,
+                beats.length ? h('div', { className: 'mel-mem-track', role: 'list' },
+                  ...beats.map((b, bi) => {
+                    const beatKey = th.id + ':b:' + bi
+                    const beatOpen = openBeatKey === beatKey
+                    const shortDate = String(b.date || '').replace(/^\d{4}[-/.]/, '')
+                    return h('button', {
+                      key: bi,
+                      type: 'button',
+                      className: 'mel-mem-node' + (beatOpen ? ' is-on' : ''),
+                      'aria-expanded': beatOpen,
+                      onClick: () => setOpenBeatKey(prev => prev === beatKey ? '' : beatKey),
+                    },
+                      h('span', { className: 'mel-mem-node-glyph', 'aria-hidden': true }, beatGlyph(b, bi, beats.length)),
+                      shortDate ? h('small', null, shortDate) : null,
+                      h('strong', null, b.label || b.note || ''))
+                  })) : null,
+                activeBeat ? h('div', { className: 'mel-mem-track-pop', role: 'region' },
+                  h('b', null, (activeBeat.date ? activeBeat.date + ' · ' : '') + (activeBeat.label || '')),
+                  activeBeat.note ? h('span', null, activeBeat.note) : null,
+                  activeBeat.evidence?.[0]?.quote ? h('q', null, '「' + stripCodeTicks(activeBeat.evidence[0].quote) + '」') : null) : null,
+                itemTools(th.id))
+            }))
+        })() : null,
         drawers.length ? h('div', null,
           h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.drawers)),
           h('div', { className: 'mel-mem-drawers' },
-            ...drawers.map(dr => h('details', { key: dr.id, className: 'mel-mem-drawer', open: pinSet.has(dr.id) || undefined },
-              h('summary', null,
+            ...drawers.map(dr => h('button', {
+              key: dr.id,
+              type: 'button',
+              className: 'mel-mem-drawer mel-mem-drawer-btn',
+              onClick: e => openDetail('drawer', dr, e),
+            },
+              h('div', { className: 'mel-mem-drawer-top' },
                 h('b', null, (pinSet.has(dr.id) ? '★ ' : '') + dr.title),
-                h('span', { className: 'mel-mem-pill' }, dr.span || mui.st[dr.status] || '')),
-              h('div', { className: 'mel-mem-drawer-body' },
-                dr.summary ? h('p', { style: { margin: '0 0 6px' } }, dr.summary) : null,
-                dr.outcome ? h('p', { style: { margin: '0 0 6px', fontSize: 12, color: 'var(--cv-muted)' } }, dr.outcome) : null,
-                dr.evidence?.[0]?.quote ? h('div', { className: 'mel-mem-quote' }, '「' + stripCodeTicks(dr.evidence[0].quote) + '」') : null,
-                itemTools(dr.id)))))) : null,
+                h('span', { className: 'mel-mem-drawer-hint' },
+                  (dr.span || mui.st[dr.status]) ? h('span', { className: 'mel-mem-pill' }, dr.span || mui.st[dr.status] || '') : null,
+                  h('span', { className: 'mel-mem-chev', 'aria-hidden': true }, '›'))),
+              dr.summary ? h('p', { className: 'mel-mem-drawer-sum' }, dr.summary) : null)))) : null,
         scraps.length ? h('div', null,
           h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.scraps)),
           h('div', { className: 'mel-mem-scraps' },
-            ...scraps.map(sc => h('article', { key: sc.id, className: 'mel-mem-scrap' + (sc.kind === 'mood' ? ' is-mood' : '') },
-              h('div', { className: 'mel-mem-meta' },
-                pinSet.has(sc.id) ? h('span', { className: 'mel-mem-pill is-pin' }, '★') : null,
-                h('span', { className: 'mel-mem-pill' }, mui.sk[sc.kind] || sc.kind),
-                sc.date ? h('span', null, sc.date) : null),
+            ...scraps.map(sc => h('button', {
+              key: sc.id,
+              type: 'button',
+              className: 'mel-mem-scrap mel-mem-scrap-btn' + (sc.kind === 'mood' ? ' is-mood' : ''),
+              onClick: e => openDetail('scrap', sc, e),
+            },
+              h('div', { className: 'mel-mem-scrap-head' },
+                h('div', { className: 'mel-mem-meta' },
+                  pinSet.has(sc.id) ? h('span', { className: 'mel-mem-pill is-pin' }, '★') : null,
+                  h('span', { className: 'mel-mem-pill' }, mui.sk[sc.kind] || sc.kind),
+                  sc.date ? h('span', null, sc.date) : null),
+                h('span', { className: 'mel-mem-chev', 'aria-hidden': true }, '›')),
               h('h4', null, sc.title),
-              sc.note ? h('p', null, sc.note) : null,
-              sc.evidence?.[0]?.quote ? h('div', { className: 'mel-mem-quote' }, '「' + stripCodeTicks(sc.evidence[0].quote) + '」') : null,
-              itemTools(sc.id))))) : null,
+              sc.note ? h('p', null, sc.note) : null)))) : null,
+        activeDetail ? mountLayer(h('div', {
+          className: 'mel-mem-modal-bg',
+          role: 'dialog',
+          'aria-modal': 'true',
+          onClick: e => { if (e.target === e.currentTarget) closeDetail() },
+        },
+          (() => {
+            const { kind, item } = activeDetail
+            const evList = Array.isArray(item.evidence) ? item.evidence.filter(e => e?.quote) : []
+            const beats = kind === 'thread' && Array.isArray(item.beats) ? item.beats : []
+            return h('div', { className: 'mel-mem-modal', onClick: e => e.stopPropagation() },
+              h('div', { className: 'mel-mem-modal-head' },
+                h('div', null,
+                  h('div', { className: 'mel-mem-meta' },
+                    pinSet.has(item.id) ? h('span', { className: 'mel-mem-pill is-pin' }, '★ ' + mui.pinned) : null,
+                    h('span', { className: 'mel-mem-pill' }, kind === 'thread' ? mui.threads : kind === 'drawer' ? (mui.st[item.status] || mui.drawers) : (mui.sk[item.kind] || item.kind)),
+                    (item.span || item.date) ? h('span', null, item.span || item.date) : null),
+                  h('h3', null, item.title)),
+                h('button', { type: 'button', className: 'mel-mem-modal-close', 'aria-label': mui.cancel, onClick: closeDetail }, '✕')),
+              (item.summary || item.note) ? h('p', { style: { margin: 0, fontSize: 14, lineHeight: 1.72, color: 'var(--cv-ink2)' } }, item.summary || item.note) : null,
+              item.outcome ? h('p', { style: { margin: 0, fontSize: 12.5, lineHeight: 1.6, color: 'var(--cv-muted)' } }, item.outcome) : null,
+              beats.length ? h('ol', { className: 'mel-mem-beats', style: { marginTop: 4 } },
+                ...beats.map((b, bi) => h('li', { key: bi, className: 'mel-mem-beat' },
+                  b.date ? h('small', null, b.date) : null,
+                  b.label ? h('strong', null, b.label) : null,
+                  b.note ? h('span', null, b.note) : null,
+                  b.evidence?.[0]?.quote ? h('div', { className: 'mel-mem-quote' }, '「' + stripCodeTicks(b.evidence[0].quote) + '」') : null))) : null,
+              evList.length ? h('div', { style: { display: 'flex', flexDirection: 'column', gap: 8 } },
+                ...evList.map((ev, ei) => h('div', { key: ei, className: 'mel-mem-modal-ev' },
+                  h('p', null, '「' + stripCodeTicks(ev.quote) + '」'),
+                  ev.where ? h('small', null, ev.where) : null))) : null,
+              itemTools(item.id))
+          })())) : null,
         openEnds.length === 1
           ? h('div', { className: 'mel-mem-oe-line' },
               h('b', null, (pinSet.has(openEnds[0].id) ? '★ ' : '') + mui.openEnds),
@@ -17519,6 +17753,228 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         h('p', { className: 'mel-desk-cap' }, cap))
     }
 
+    const AI_PTR_ANIMS = ['orbit', 'click', 'wobble', 'gift', 'shy', 'sparkle', 'nod', 'bounce', 'pulse', 'fig8']
+    const AI_PTR_CHECKPOINT = new Set(['orbit', 'fig8', 'shy', 'wobble'])
+    function AiGiftPointer({ label }) {
+      const ptrRef = useRef(null)
+      const labelRef = useRef(null)
+      const giftRef = useRef(null)
+      const rippleRef = useRef(null)
+      const haloRef = useRef(null)
+      const s1Ref = useRef(null)
+      const s2Ref = useRef(null)
+      const s3Ref = useRef(null)
+      const ctrlRef = useRef({ state: 'idle', current: '', next: null, last: '', anim: null, timer: null, halfTimer: null, alive: true })
+      useEffect(() => {
+        ctrlRef.current.alive = true
+        return () => {
+          const c = ctrlRef.current
+          c.alive = false
+          if (c.timer) clearTimeout(c.timer)
+          if (c.halfTimer) clearTimeout(c.halfTimer)
+          try { c.anim?.cancel?.() } catch {}
+        }
+      }, [])
+      const pickNext = avoid => {
+        const pool = AI_PTR_ANIMS.filter(a => a !== avoid)
+        return pool[Math.floor(Math.random() * pool.length)] || 'pulse'
+      }
+      const snapshotTransform = el => {
+        if (!el || typeof getComputedStyle !== 'function') return 'translate(0px, 0px) rotate(-6deg)'
+        const t = getComputedStyle(el).transform
+        return t && t !== 'none' ? t : 'translate(0px, 0px) rotate(-6deg)'
+      }
+      const playFx = (el, frames, duration, easing = 'ease-out') => {
+        if (!el || typeof el.animate !== 'function') return null
+        try { return el.animate(frames, { duration, easing, fill: 'none' }) } catch { return null }
+      }
+      const runAnim = (name, fromTransform = null) => {
+        const c = ctrlRef.current
+        if (!c.alive) return
+        const el = ptrRef.current
+        if (!el || typeof el.animate !== 'function') return
+        if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+        if (c.timer) { clearTimeout(c.timer); c.timer = null }
+        if (c.halfTimer) { clearTimeout(c.halfTimer); c.halfTimer = null }
+        const startT = fromTransform || snapshotTransform(el)
+        const base = 'translate(0px, 0px) rotate(-6deg)'
+        const lw = Math.min(180, Math.max(96, labelRef.current?.offsetWidth || 126))
+        const ox = Math.round(lw * 0.56)
+        let frames = []
+        let dur = 920
+        if (name === 'orbit') {
+          dur = 1350
+          frames = [
+            { transform: startT },
+            { transform: `translate(${-ox}px, -16px) rotate(-32deg)`, offset: 0.25 },
+            { transform: `translate(${-lw - 10}px, 0px) rotate(-18deg)`, offset: 0.5 },
+            { transform: `translate(${-ox}px, 16px) rotate(12deg)`, offset: 0.75 },
+            { transform: base },
+          ]
+        } else if (name === 'click') {
+          dur = 880
+          frames = [
+            { transform: startT },
+            { transform: 'translate(-12px, 2px) rotate(-10deg) scale(1)', offset: 0.22 },
+            { transform: 'translate(-13px, 4px) rotate(-10deg) scale(.84)', offset: 0.34 },
+            { transform: 'translate(-12px, 2px) rotate(-10deg) scale(1.03)', offset: 0.48 },
+            { transform: 'translate(-13px, 4px) rotate(-10deg) scale(.86)', offset: 0.62 },
+            { transform: base },
+          ]
+          playFx(rippleRef.current, [{ transform: 'translate(-12px, 2px) scale(.4)', opacity: 0 }, { transform: 'translate(-12px, 2px) scale(.6)', opacity: .85, offset: 0.35 }, { transform: 'translate(-12px, 2px) scale(2.1)', opacity: 0 }], 820)
+          playFx(labelRef.current, [{ transform: 'scale(1)' }, { transform: 'scale(.972)', offset: 0.35 }, { transform: 'scale(1)', offset: 0.5 }, { transform: 'scale(.978)', offset: 0.64 }, { transform: 'scale(1)' }], 820)
+        } else if (name === 'wobble') {
+          dur = 780
+          frames = [
+            { transform: startT },
+            { transform: 'translate(-3px, -2px) rotate(-22deg)', offset: 0.16 },
+            { transform: 'translate(3px, -2px) rotate(14deg)', offset: 0.34 },
+            { transform: 'translate(-3px, -3px) rotate(-20deg)', offset: 0.52 },
+            { transform: 'translate(2.5px, -2px) rotate(12deg)', offset: 0.72 },
+            { transform: base },
+          ]
+        } else if (name === 'gift') {
+          dur = 1120
+          frames = [
+            { transform: startT },
+            { transform: 'translate(0px, 4px) rotate(6deg) scale(.94)', offset: 0.2 },
+            { transform: 'translate(2px, -5px) rotate(-18deg) scale(1.08)', offset: 0.44 },
+            { transform: 'translate(1px, -2px) rotate(-10deg) scale(1.02)', offset: 0.72 },
+            { transform: base },
+          ]
+          playFx(giftRef.current, [
+            { transform: 'translate(-2px, 6px) scale(.2) rotate(-14deg)', opacity: 0 },
+            { transform: 'translate(4px, -6px) scale(1.12) rotate(8deg)', opacity: 1, offset: 0.36 },
+            { transform: 'translate(6px, -2px) scale(.96) rotate(-4deg)', opacity: 1, offset: 0.56 },
+            { transform: 'translate(8px, -11px) scale(1.02) rotate(6deg)', opacity: 0, offset: 1 },
+          ], 1080)
+        } else if (name === 'shy') {
+          dur = 1180
+          frames = [
+            { transform: startT },
+            { transform: 'translate(18px, -8px) rotate(24deg)', offset: 0.28 },
+            { transform: 'translate(22px, 2px) rotate(36deg) scale(.9)', offset: 0.5 },
+            { transform: 'translate(10px, -2px) rotate(6deg)', offset: 0.76 },
+            { transform: base },
+          ]
+        } else if (name === 'sparkle') {
+          dur = 1040
+          frames = [
+            { transform: startT },
+            { transform: 'translate(0px, -9px) rotate(-14deg)', offset: 0.22 },
+            { transform: 'translate(10px, 0px) rotate(10deg)', offset: 0.46 },
+            { transform: 'translate(0px, 9px) rotate(-4deg)', offset: 0.7 },
+            { transform: 'translate(-9px, 0px) rotate(-18deg)', offset: 0.86 },
+            { transform: base },
+          ]
+          playFx(s1Ref.current, [{ transform: 'scale(0) rotate(0deg)', opacity: 0 }, { transform: 'scale(1.15) rotate(22deg)', opacity: 1, offset: 0.35 }, { transform: 'scale(0) rotate(45deg)', opacity: 0 }], 760)
+          playFx(s2Ref.current, [{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(0)', opacity: 0, offset: 0.25 }, { transform: 'scale(1.05) rotate(-18deg)', opacity: 1, offset: 0.58 }, { transform: 'scale(0)', opacity: 0 }], 900)
+          playFx(s3Ref.current, [{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(0)', opacity: 0, offset: 0.45 }, { transform: 'scale(1.1) rotate(18deg)', opacity: 1, offset: 0.75 }, { transform: 'scale(0)', opacity: 0 }], 980)
+        } else if (name === 'nod') {
+          dur = 860
+          frames = [
+            { transform: startT },
+            { transform: 'translate(0px, 4px) rotate(22deg)', offset: 0.24 },
+            { transform: 'translate(0px, -1px) rotate(-8deg)', offset: 0.44 },
+            { transform: 'translate(0px, 4px) rotate(20deg)', offset: 0.68 },
+            { transform: base },
+          ]
+        } else if (name === 'bounce') {
+          dur = 920
+          frames = [
+            { transform: startT },
+            { transform: 'translate(0px, 3px) scale(1.08, .86) rotate(-4deg)', offset: 0.16 },
+            { transform: 'translate(0px, -13px) scale(.94, 1.08) rotate(-14deg)', offset: 0.42 },
+            { transform: 'translate(0px, 1px) scale(1.05, .93) rotate(-4deg)', offset: 0.66 },
+            { transform: 'translate(0px, -5px) scale(.98, 1.02) rotate(-8deg)', offset: 0.82 },
+            { transform: base },
+          ]
+        } else if (name === 'pulse') {
+          dur = 960
+          frames = [
+            { transform: startT },
+            { transform: 'translate(0px, 0px) rotate(-6deg) scale(1.26)', offset: 0.36 },
+            { transform: 'translate(0px, 0px) rotate(-4deg) scale(1.14)', offset: 0.64 },
+            { transform: base },
+          ]
+          playFx(haloRef.current, [{ transform: 'scale(.55)', opacity: 0 }, { transform: 'scale(1.05)', opacity: .9, offset: 0.35 }, { transform: 'scale(1.9)', opacity: 0 }], 920)
+        } else {
+          dur = 1280
+          frames = [
+            { transform: startT },
+            { transform: 'translate(10px, -8px) rotate(12deg)', offset: 0.2 },
+            { transform: 'translate(14px, 6px) rotate(22deg)', offset: 0.36 },
+            { transform: 'translate(0px, 0px) rotate(-6deg)', offset: 0.5 },
+            { transform: 'translate(-12px, -8px) rotate(-24deg)', offset: 0.68 },
+            { transform: 'translate(-10px, 7px) rotate(-12deg)', offset: 0.84 },
+            { transform: base },
+          ]
+        }
+        c.state = 'playing'
+        c.current = name
+        c.last = name
+        try { c.anim?.cancel?.() } catch {}
+        const anim = el.animate(frames, { duration: dur, easing: 'cubic-bezier(.34, .08, .28, 1)', fill: 'none' })
+        c.anim = anim
+        const handoff = () => {
+          if (!c.alive || c.anim !== anim) return
+          const snap = snapshotTransform(el)
+          const queued = c.next
+          c.next = null
+          if (queued) {
+            try { anim.cancel() } catch {}
+            c.state = 'transition'
+            runAnim(queued, snap)
+          }
+        }
+        if (AI_PTR_CHECKPOINT.has(name)) {
+          c.halfTimer = setTimeout(handoff, Math.round(dur * 0.5))
+        }
+        c.timer = setTimeout(() => {
+          if (!c.alive || c.anim !== anim) return
+          const queued = c.next
+          c.next = null
+          c.anim = null
+          c.current = ''
+          if (queued) runAnim(queued, base)
+          else c.state = 'idle'
+        }, dur + 20)
+      }
+      const trigger = () => {
+        const c = ctrlRef.current
+        if (!c.alive) return
+        if (c.state === 'idle') {
+          runAnim(pickNext(c.last))
+        } else {
+          c.next = pickNext(c.current || c.last)
+        }
+      }
+      return h('div', {
+        className: 'mel-lt-gifts-hd',
+        tabIndex: 0,
+        role: 'button',
+        'aria-label': label,
+        onMouseEnter: trigger,
+        onFocus: trigger,
+        onClick: trigger,
+      },
+        h('span', { className: 'mel-lt-gifts-label', ref: labelRef }, label),
+        h('span', { className: 'mel-ai-ptr-stage', 'aria-hidden': true },
+          h('span', { className: 'mel-ai-ptr-halo', ref: haloRef }),
+          h('span', { className: 'mel-ai-ptr-ripple', ref: rippleRef }),
+          h('svg', { className: 'mel-ai-ptr-gift', ref: giftRef, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' },
+            h('rect', { x: 2.5, y: 6.5, width: 11, height: 7, rx: 1.2 }),
+            h('path', { d: 'M8 6.5v7M2.5 9.2h11M8 6.5C6.8 6.5 5 5.6 5 4.3c0-1 .8-1.6 1.6-1.3.9.4 1.4 3.5 1.4 3.5zm0 0c1.2 0 3-.9 3-2.2 0-1-.8-1.6-1.6-1.3-.9.4-1.4 3.5-1.4 3.5z' })),
+          h('svg', { className: 'mel-ai-ptr-spark s1', ref: s1Ref, viewBox: '0 0 10 10', fill: 'currentColor' },
+            h('path', { d: 'M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z' })),
+          h('svg', { className: 'mel-ai-ptr-spark s2', ref: s2Ref, viewBox: '0 0 10 10', fill: 'currentColor' },
+            h('path', { d: 'M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z' })),
+          h('svg', { className: 'mel-ai-ptr-spark s3', ref: s3Ref, viewBox: '0 0 10 10', fill: 'currentColor' },
+            h('path', { d: 'M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z' })),
+          h('svg', { className: 'mel-ai-ptr', ref: ptrRef, viewBox: '0 0 24 24', 'data-testid': 'ai-gift-pointer' },
+            h('path', { d: 'M5 3.5l13 8.2c.9.6.6 2-.5 2.2l-5.6.9-2.8 4.9c-.5.9-1.9.7-2.1-.3L4.1 4.6c-.2-.9.6-1.6 1-1.1z', fill: 'currentColor' }))))
+    }
+
     function AiLetterSurface({ review, groups, lang, onAiLetter, onCopy, copiedKey, letterState, letterScope, onLetterScope, onWriteLetter, activeHl, onPickHl }) {
       const lui = letterCopy(lang)
       const mui = memoryCopy(lang)
@@ -17613,10 +18069,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         if (!gifts.length) return null
         const giftHd = String(lang || '').toLowerCase().startsWith('zh') ? 'AI 写信时顺带送上的礼物' : 'Gifts from AI with this letter'
         return h('div', { className: 'mel-lt-gifts' + (extraCls ? ' ' + extraCls : ''), 'data-testid': 'ai-letter-gifts' },
-          h('div', { className: 'mel-lt-gifts-hd' },
-            h('span', null, giftHd),
-            h('svg', { className: 'mel-ai-ptr', viewBox: '0 0 24 24', 'aria-hidden': true },
-              h('path', { d: 'M5 3.5l13 8.2c.9.6.6 2-.5 2.2l-5.6.9-2.8 4.9c-.5.9-1.9.7-2.1-.3L4.1 4.6c-.2-.9.6-1.6 1-1.1z', fill: 'currentColor' }))),
+          h(AiGiftPointer, { label: giftHd }),
           h('div', { className: 'mel-lt-gift-grid' },
             ...gifts.map((g, gi) => h('button', {
               key: 'gf-' + gi,
@@ -17688,27 +18141,30 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
             }, letterScope === 'full' ? lui.scopeFull : lui.scopePublic) : null),
           letterState.error ? h('p', { className: 'mel-lt-err', role: 'alert' }, lui.errText + (letterState.detail ? ' (' + letterState.detail + ')' : '')) : null),
         h('aside', { className: 'mel-lt-rail' },
-          (headings.length || hls.length) ? h('div', { className: 'mel-lt-toc' },
+          (headings.length || hls.length) ? h('div', { className: 'mel-lt-toc', 'data-testid': 'ai-letter-toc' },
             h('div', { className: 'mel-lt-toc-head' },
               h('span', null, mui.tocTitle),
               h('span', null, readPct + '%')),
-            h('div', { className: 'mel-lt-ruler-wrap' },
-              h('div', { className: 'mel-lt-ruler', style: { minHeight: Math.max(76, headings.length * 24) + 'px' } },
-                h('i', { className: 'mel-lt-rfill', style: { height: Math.max(4, readPct) + '%' } }),
-                ...headings.map(hd => h('span', { key: 'tk-' + hd.id, className: 'mel-lt-rtick', style: { top: hd.pct + '%' }, 'aria-hidden': true })),
+            h('div', { className: 'mel-lt-hbar', 'aria-hidden': true },
+              h('i', { style: { width: Math.max(4, readPct) + '%' } })),
+            hlPositions.length ? h('div', null,
+              h('div', { className: 'mel-lt-hllabel' },
+                h('span', null, mui.hlNav),
+                h('span', null, hls.length)),
+              h('div', { className: 'mel-lt-hlnav' },
                 ...hlPositions.map(pos => h('button', {
                   key: 'rd-' + pos.hi, type: 'button',
-                  className: 'mel-lt-rdot' + (activeHl === pos.hi ? ' is-on' : ''),
-                  style: { top: pos.pct + '%' },
+                  className: 'mel-lt-hldot' + (activeHl === pos.hi ? ' is-on' : ''),
                   title: mui.hlNav + ' ' + (pos.hi + 1) + (pos.phrase ? ' · ' + pos.phrase : ''),
                   'aria-label': mui.hlNav + ' ' + (pos.hi + 1),
+                  'aria-pressed': activeHl === pos.hi,
                   onClick: () => onPickHl(activeHl === pos.hi ? -1 : pos.hi),
-                }))),
-              headings.length ? h('ul', { className: 'mel-lt-toc-list' },
-                ...headings.map(hd => h('li', { key: hd.id },
-                  h('button', { type: 'button', onClick: () => {
-                    if (typeof document !== 'undefined') document.getElementById(hd.id)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
-                  } }, hd.text)))) : h('div', { style: { fontSize: 11.5, color: 'var(--cv-subtle)', alignSelf: 'center' } }, mui.hlNav + ' · ' + hls.length))) : null,
+                }, String(pos.hi + 1))))) : null,
+            headings.length ? h('ul', { className: 'mel-lt-toc-list' },
+              ...headings.map(hd => h('li', { key: hd.id },
+                h('button', { type: 'button', onClick: () => {
+                  if (typeof document !== 'undefined') document.getElementById(hd.id)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+                } }, hd.text)))) : null) : null,
           activeObj
             ? h('div', { className: 'mel-lt-marg' },
                 h('div', { className: 'mel-lt-marg-head' },
@@ -18489,7 +18945,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         h('div', { className: 'mel-foot' }, deleteControl)),
         mountLayer(collabDialog),
         mountLayer(tipStyle ? h('div', { className: 'mel-cv-tip', role: 'tooltip', style: tipStyle }, h('b', null, tipPop.title), h('p', null, tipPop.body)) : null),
-        shareOpen ? h(ShareDrawer, { review, t, style, lang, platform, hideProjects, onToggleHideProjects: setHideProjects, shareDefaults, onClose: onCloseShare }) : null)
+        shareOpen ? mountLayer(h(ShareDrawer, { review, t, style, lang, platform, hideProjects, onToggleHideProjects: setHideProjects, shareDefaults, onClose: onCloseShare })) : null)
     }
 
     // 复制：先用 clipboard，失败退回隐藏 textarea；都失败就返回 false，不提示成功
@@ -18832,7 +19288,22 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         const [drawerOpen, setDrawerOpen] = useState(false)
         const timer = useRef(0)
         const copyBtn = useRef(null)
+        const drawerTriggerRef = useRef(null)
         useEffect(() => () => clearTimeout(timer.current), [])
+        useEffect(() => {
+          if (!drawerOpen || typeof document === 'undefined') return undefined
+          const onKey = e => {
+            if (e.key === 'Escape') {
+              e.stopPropagation()
+              setDrawerOpen(false)
+              setTimeout(() => { try { drawerTriggerRef.current?.focus?.() } catch {} }, 0)
+            }
+          }
+          document.addEventListener('keydown', onKey)
+          const prev = document.body.style.overflow
+          document.body.style.overflow = 'hidden'
+          return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
+        }, [drawerOpen])
         const tx = ultraMethodText(method, lang)
         const U = ULTRA_UI[String(lang || '').slice(0, 2)] || ULTRA_UI.en
         const pid = `mel-ultra-prompt-${scope}-${method.id}`
@@ -18913,15 +19384,15 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
             h('div', { style: { display: 'flex', alignItems: 'center', gap: 10 } },
               h('button', { type: 'button', className: 'mel-ultra-filter', onClick: () => onExplore(tx.title) },
                 lang.startsWith('zh') ? '找类似方法' : 'Find related methods'),
-              h('button', { type: 'button', className: 'mel-ultra-detail-btn', onClick: () => setDrawerOpen(true) },
+              h('button', { type: 'button', className: 'mel-ultra-detail-btn', ref: drawerTriggerRef, onClick: () => setDrawerOpen(true) },
                 lang.startsWith('zh') ? '查看详情 →' : 'Details →'))),
-          drawerOpen ? h('div', { className: 'mel-ultra-drawer-mask', onClick: e => { if (e.target === e.currentTarget) setDrawerOpen(false) } },
-            h('div', { className: 'mel-ultra-drawer', role: 'dialog', 'aria-modal': true },
+          drawerOpen ? mountLayer(h('div', { className: 'mel-ultra-drawer-mask', onClick: e => { if (e.target === e.currentTarget) { setDrawerOpen(false); setTimeout(() => { try { drawerTriggerRef.current?.focus?.() } catch {} }, 0) } } },
+            h('div', { className: 'mel-ultra-drawer', role: 'dialog', 'aria-modal': true, onClick: e => e.stopPropagation() },
               h('div', { className: 'mel-ultra-drawer-head' },
                 h('div', null,
                   h('span', { className: `mel-ultra-kind is-${method.kind}` }, t(ULTRA_KIND_KEY[method.kind])),
                   h('h3', null, tx.title)),
-                h('button', { type: 'button', className: 'mel-ultra-drawer-close', 'aria-label': lang.startsWith('zh') ? '关闭' : 'Close', onClick: () => setDrawerOpen(false) }, '×')),
+                h('button', { type: 'button', className: 'mel-ultra-drawer-close', 'aria-label': lang.startsWith('zh') ? '关闭' : 'Close', onClick: () => { setDrawerOpen(false); setTimeout(() => { try { drawerTriggerRef.current?.focus?.() } catch {} }, 0) } }, '×')),
               h('div', { className: 'mel-ultra-drawer-body' },
                 h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '介绍' : 'Overview'), h('div', null, tx.what)),
                 tx.when ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '场景示例' : 'Scenario'), h('div', null, tx.when)) : null,
@@ -18929,7 +19400,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                 tx.prompt ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '可直接发送的话' : 'Prompt'), h('div', { className: 'mel-ultra-drawer-quote' }, tx.prompt)) : null,
                 tx.check ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '作用' : 'Effect'), h('div', null, tx.check)) : null,
                 method.source?.compatibility ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '适用范围' : 'Compatibility'), h('div', null, method.source.compatibility)) : null,
-                h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '参考来源' : 'Source'), h('div', null, method.source.name))))) : null)
+                h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '参考来源' : 'Source'), h('div', null, method.source.name)))))) : null)
       }
 
       function UltraView({ t, lang, lastReview, reviews = [], latestReviewId = '', focusReviewId = '', savedMethods = [], onToggleSaved }) {
