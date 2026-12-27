@@ -1,5 +1,12 @@
 # Список изменений
 
+
+## 0.9.18 — 2026.12.27
+
+- Убраны внешние двойные кольца эмблемы, выполнен рефрейминг в `viewBox="104 158 1000 1000"`, выровнены размеры в интерфейсе и оффлайн-HTML, пересобран `icon-180.png`.
+- Иконки боковой панели Magpie (`page/icon.svg`, `ui/icon.svg`) обновлены на новый силуэт без колец.
+- Лицензия авторского кода обновлена с MITNC-1.0 на MITNC-1.1 (`LicenseRef-MITNC-1.1`). Вклад по Apache-2.0 и Lens CC BY 4.0 сохранены без изменений.
+
 ## 0.9.17 — 2026.12.25
 
 - Fixed an issue where the top-right close button (`✕`) in the Share panel could not be clicked on desktop: added top frame clearance (`--dsh-frame-top-clearance`) and `-webkit-app-region: no-drag` to the right sidebar and tab bar, enlarged and darkened the close button target, and stopped Escape event propagation.

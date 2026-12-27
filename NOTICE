@@ -4,10 +4,10 @@ Copyright (c) 2026 Yan Canny and Melete contributors
 Licensing
 - Starting from v0.4.0, Melete author-owned code (lib/, ui/, dist/client.js,
   index.mjs, page/, test/) switched from Apache-2.0 to the MIT + NO CLAUDE
-  License (MITNC-1.0, SPDX: LicenseRef-MITNC-1.0), a custom source-available
+  License (MITNC-1.1, SPDX: LicenseRef-MITNC-1.1), a custom source-available
   license (see LICENSE).
   Upstream license text: https://github.com/the-shop/mitnc/blob/main/LICENSE
-  Upstream commit: c60939f0d38bcd3368c16680de33d2cf96adb87a
+  Upstream commit: 8dea197056e82416279401cd7223d6ff8ad0f198
 - External contributions co-authored by Clever530 <wu-shanglin@hotmail.com>
   (interrupt-review control and failure diagnostics adapted in commit 7d7a6cd
   in dist/client.js, lib/server.mjs, ui/shared-bridge.js, and
@@ -58,7 +58,7 @@ Name
 - "Melete" is reserved by the author. Derivative works must credit the original
   source and must not use the name for any feature that views other people's data.
 
-本插件作者自研代码自 v0.4.0 起许可证从 Apache-2.0 切换为 MITNC-1.0（自定义源码可用许可，见 LICENSE）；
+本插件作者自研代码自 v0.4.0 起许可证从 Apache-2.0 切换为 MITNC-1.1（自定义源码可用许可，见 LICENSE）；
 Clever530 参与的中断与诊断相关贡献保留原 Apache-2.0 许可与署名（见 LICENSE-APACHE-2.0）；
 此前按 Apache-2.0 发布的旧版与副本仍保留原授权；React 运行时使用 MIT；照见图谱与方法库保持 CC BY 4.0；背景照片作者与许可见上。
 使用、改编或再发布时请注明来源：Melete。"Melete"名称由作者保留，不得用于查看他人数据的功能。

@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+
+## 0.9.18 — 2026.12.27
+
+- Die äußeren Doppelringe des Emblems wurden entfernt, der Ausschnitt auf `viewBox="104 158 1000 1000"` neu ausgerichtet, Größen im UI und HTML-Export harmonisiert und `icon-180.png` neu erzeugt.
+- Die Magpie-Seitenleistensymbole (`page/icon.svg`, `ui/icon.svg`) wurden auf die neue ringlose Silhouette aktualisiert.
+- Die Lizenz für eigenen Code wurde von MITNC-1.0 auf MITNC-1.1 (`LicenseRef-MITNC-1.1`) aktualisiert. Bestehende Apache-2.0-Beiträge und CC BY 4.0 Lens bleiben unverändert.
+
 ## 0.9.17 — 2026.12.25
 
 - Fixed an issue where the top-right close button (`✕`) in the Share panel could not be clicked on desktop: added top frame clearance (`--dsh-frame-top-clearance`) and `-webkit-app-region: no-drag` to the right sidebar and tab bar, enlarged and darkened the close button target, and stopped Escape event propagation.

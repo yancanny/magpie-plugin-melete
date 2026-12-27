@@ -1,5 +1,12 @@
 # Changelog
 
+
+## 0.9.18 — 2026.12.27
+
+- Removed the outer double rings from the portrait emblem, re-framed to `viewBox="104 158 1000 1000"`, balanced sizes across hero, cover, share footer, and offline HTML headers, and regenerated `icon-180.png`.
+- Updated Magpie sidebar icons (`page/icon.svg`, `ui/icon.svg`) to the new ringless portrait silhouette.
+- Upgraded author-owned code license from MITNC-1.0 to MITNC-1.1 (`LicenseRef-MITNC-1.1`). Prior Apache-2.0 contributions and CC BY 4.0 Lens assets remain unchanged.
+
 ## 0.9.17 — 2026.12.25
 
 - Fixed an issue where the top-right close button (`✕`) in the Share panel could not be clicked on desktop: added top frame clearance (`--dsh-frame-top-clearance`) and `-webkit-app-region: no-drag` to the right sidebar and tab bar, enlarged and darkened the close button target, and stopped Escape event propagation.

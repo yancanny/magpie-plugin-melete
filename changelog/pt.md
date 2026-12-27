@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+
+## 0.9.18 — 2026.12.27
+
+- Removidos os anéis duplos externos do emblema, reajustado para `viewBox="104 158 1000 1000"`, tamanhos equilibrados na interface e HTML offline, e `icon-180.png` regenerado.
+- Ícones da barra lateral do Magpie (`page/icon.svg`, `ui/icon.svg`) atualizados para a nova silhueta sem anéis.
+- Licença do código autoral atualizada de MITNC-1.0 para MITNC-1.1 (`LicenseRef-MITNC-1.1`). Contribuições Apache-2.0 e Lens CC BY 4.0 permanecem inalteradas.
+
 ## 0.9.17 — 2026.12.25
 
 - Fixed an issue where the top-right close button (`✕`) in the Share panel could not be clicked on desktop: added top frame clearance (`--dsh-frame-top-clearance`) and `-webkit-app-region: no-drag` to the right sidebar and tab bar, enlarged and darkened the close button target, and stopped Escape event propagation.

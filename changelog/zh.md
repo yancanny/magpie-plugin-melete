@@ -1,5 +1,12 @@
 # 更新日志
 
+
+## 0.9.18 — 2026.12.27
+
+- 移除徽标人像外圈双圆环，重设 `viewBox="104 158 1000 1000"` 并协调题头、封面、分享长图页脚与离线 HTML 各处尺寸；同步更新 `icon-180.png`。
+- Magpie 侧边栏图标（`page/icon.svg`、`ui/icon.svg`）切换为新的无圆环人像剪影。
+- 作者自研代码许可证从 MITNC-1.0 升级为 MITNC-1.1（`LicenseRef-MITNC-1.1`），保留既有协作者 Apache-2.0 贡献与照见图谱 CC BY 4.0 授权。
+
 ## 0.9.17 — 2026.12.25
 
 - 修复分享面板右上角关闭按钮（`✕`）点不开的问题：为右侧栏补上 Electron 顶部标题栏安全边距（`--dsh-frame-top-clearance`）与 `-webkit-app-region: no-drag`，放大并加深关闭按钮可点击区域；`Escape` 关闭时同步阻止事件冒泡。

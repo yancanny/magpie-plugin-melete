@@ -1,5 +1,12 @@
 # 업데이트 기록
 
+
+## 0.9.18 — 2026.12.27
+
+- 엠블럼 인물 바깥의 이중 링을 제거하고 `viewBox="104 158 1000 1000"`으로 재조정하여 각 위치의 크기를 균형 있게 맞췄으며, `icon-180.png`도 갱신했습니다.
+- Magpie 사이드바 아이콘(`page/icon.svg`, `ui/icon.svg`)을 링 없는 새 인물 실루엣으로 교체했습니다.
+- 작성자 코드 라이선스를 MITNC-1.0에서 MITNC-1.1(`LicenseRef-MITNC-1.1`)로 전환했습니다. 기존 Apache-2.0 기여 및 CC BY 4.0 Lens는 그대로 유지됩니다.
+
 ## 0.9.17 — 2026.12.25
 
 - Fixed an issue where the top-right close button (`✕`) in the Share panel could not be clicked on desktop: added top frame clearance (`--dsh-frame-top-clearance`) and `-webkit-app-region: no-drag` to the right sidebar and tab bar, enlarged and darkened the close button target, and stopped Escape event propagation.

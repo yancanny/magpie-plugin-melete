@@ -1,5 +1,20 @@
 # Changelog
 
+
+## 0.9.18 — 2026.12.27
+
+### 中文
+
+- 移除徽标人像外圈双圆环，重设 `viewBox="104 158 1000 1000"` 并协调题头、封面、分享长图页脚与离线 HTML 各处尺寸；同步更新 `icon-180.png`。
+- Magpie 侧边栏图标（`page/icon.svg`、`ui/icon.svg`）切换为新的无圆环人像剪影。
+- 作者自研代码许可证从 MITNC-1.0 升级为 MITNC-1.1（`LicenseRef-MITNC-1.1`），保留既有协作者 Apache-2.0 贡献与照见图谱 CC BY 4.0 授权。
+
+### English
+
+- Removed the outer double rings from the portrait emblem, re-framed to `viewBox="104 158 1000 1000"`, balanced sizes across hero, cover, share footer, and offline HTML headers, and regenerated `icon-180.png`.
+- Updated Magpie sidebar icons (`page/icon.svg`, `ui/icon.svg`) to the new ringless portrait silhouette.
+- Upgraded author-owned code license from MITNC-1.0 to MITNC-1.1 (`LicenseRef-MITNC-1.1`). Prior Apache-2.0 contributions and CC BY 4.0 Lens assets remain unchanged.
+
 ## 0.9.17 — 2026.12.25
 
 ### 中文

@@ -1,4 +1,4 @@
-// License: Author code from v0.4.0 is MITNC-1.0 (see LICENSE); prior interrupt/diagnostics contributions co-authored by Clever530 remain Apache-2.0 (see LICENSE-APACHE-2.0 & NOTICE) with subsequent modifications noted per Apache-2.0 §4(b).
+// License: Author code from v0.4.0 is MITNC-1.1 (see LICENSE); prior interrupt/diagnostics contributions co-authored by Clever530 remain Apache-2.0 (see LICENSE-APACHE-2.0 & NOTICE) with subsequent modifications noted per Apache-2.0 §4(b).
 // Melete 的浏览器半侧：左边栏入口 + 主面板（主页、复盘卡片、设置）。
 // 手写的 DSH 客户端模块格式：向页面的模块加载器登记包名和一个 factory(require)。
 // 不需要打包工具；改完 DSH 会自动重新载入。
@@ -141,7 +141,7 @@ window.__ModuleLoader__.load({
   cancelBtn: '取消',
   deleteThisPrompt: '确定删除这一期复盘吗？此操作无法撤销。',
   settingsAbout: '关于',
-  aboutText: 'Melete {v} {ed} · 照见图谱 {lv} · MITNC-1.0',
+  aboutText: 'Melete {v} {ed} · 照见图谱 {lv} · MITNC-1.1',
   projectRepo: "仓库地址",
   cornerGreek: 'Melete（Μελέτη），希腊神话里掌管练习与沉思的缪斯。',
   cornerChinese: '吾日三省吾身。——《论语》',
@@ -403,7 +403,7 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Cancel',
   deleteThisPrompt: 'Delete this debrief? This cannot be undone.',
   settingsAbout: 'About',
-  aboutText: 'Melete {v} {ed} · Lens {lv} · MITNC-1.0',
+  aboutText: 'Melete {v} {ed} · Lens {lv} · MITNC-1.1',
   projectRepo: "Repository",
   cornerGreek: 'Melete (Μελέτη), the muse of practice and contemplation in Hellas.',
   cornerChinese: '"Each day I examine myself on three counts." — The Analects',
@@ -665,7 +665,7 @@ window.__ModuleLoader__.load({
   cancelBtn: 'キャンセル',
   deleteThisPrompt: 'この感想戦を削除しますか？この操作は取り消せません。',
   settingsAbout: 'Meleteについて',
-  aboutText: 'Melete {v} {ed} · 照見図譜 {lv} · MITNC-1.0',
+  aboutText: 'Melete {v} {ed} · 照見図譜 {lv} · MITNC-1.1',
   projectRepo: "リポジトリ",
   cornerGreek: 'Melete（Μελέτη）——ギリシャ神話で練習と思索を司るムーサ。',
   cornerChinese: '吾日に三たび吾が身を省みる。——『論語』',
@@ -915,7 +915,7 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Cancelar',
   deleteThisPrompt: '¿Eliminar este análisis? Esta acción no se puede deshacer.',
   settingsAbout: 'Acerca de',
-  aboutText: 'Melete {v} {ed} · Mapa de observación {lv} · MITNC-1.0',
+  aboutText: 'Melete {v} {ed} · Mapa de observación {lv} · MITNC-1.1',
   projectRepo: "Repositorio",
   cornerGreek: 'Melete (Μελέτη), musa griega de la práctica y la contemplación.',
   cornerChinese: '«Cada día me examino a mí mismo en tres aspectos.» — Analectas',
@@ -1165,7 +1165,7 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Annuler',
   deleteThisPrompt: 'Supprimer ce débrief ? Cette action est irréversible.',
   settingsAbout: 'À propos',
-  aboutText: 'Melete {v} {ed} · Miroir d’observation {lv} · MITNC-1.0',
+  aboutText: 'Melete {v} {ed} · Miroir d’observation {lv} · MITNC-1.1',
   projectRepo: "Dépôt",
   cornerGreek: 'Melete (Μελέτη), muse grecque de la pratique et de la méditation.',
   cornerChinese: '« Chaque jour, je m’examine sur trois points. » — Entretiens de Confucius',
@@ -1415,7 +1415,7 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Abbrechen',
   deleteThisPrompt: 'Diese Nachlese löschen? Dies kann nicht rückgängig gemacht werden.',
   settingsAbout: 'Über Melete',
-  aboutText: 'Melete {v} {ed} · Spiegel-Kompass {lv} · MITNC-1.0',
+  aboutText: 'Melete {v} {ed} · Spiegel-Kompass {lv} · MITNC-1.1',
   projectRepo: "Repository",
   cornerGreek: 'Melete (Μελέτη), die griechische Muse der Übung und des Nachdenkens.',
   cornerChinese: '„Dreimal täglich prüfe ich mich selbst.“ — Konfuzius, Gespräche',
@@ -1665,7 +1665,7 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Отмена',
   deleteThisPrompt: 'Удалить этот разбор? Это действие нельзя отменить.',
   settingsAbout: 'О программе',
-  aboutText: 'Melete {v} {ed} · Схема наблюдений {lv} · MITNC-1.0',
+  aboutText: 'Melete {v} {ed} · Схема наблюдений {lv} · MITNC-1.1',
   projectRepo: "Репозиторий",
   cornerGreek: 'Melete (Μελέτη) — муза упражнений и размышлений в древнегреческой мифологии.',
   cornerChinese: '«Каждый день я трижды проверяю себя.» — Конфуций, Беседы и суждения',
@@ -1915,7 +1915,7 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Cancelar',
   deleteThisPrompt: 'Excluir esta análise? Esta ação não pode ser desfeita.',
   settingsAbout: 'Sobre',
-  aboutText: 'Melete {v} {ed} · Mapa de observação {lv} · MITNC-1.0',
+  aboutText: 'Melete {v} {ed} · Mapa de observação {lv} · MITNC-1.1',
   projectRepo: "Repositório",
   cornerGreek: 'Melete (Μελέτη), a musa grega do exercício e da contemplação.',
   cornerChinese: '“Todos os dias examino a mim mesmo em três pontos.” — Os Analectos',
@@ -2191,7 +2191,7 @@ window.__ModuleLoader__.load({
   "cancelBtn": "취소",
   "deleteThisPrompt": "이 복기 기록을 삭제할까요? 이 작업은 되돌릴 수 없습니다.",
   "settingsAbout": "정보",
-  "aboutText": "Melete {v} {ed} · 조견 도표 {lv} · MITNC-1.0",
+  "aboutText": "Melete {v} {ed} · 조견 도표 {lv} · MITNC-1.1",
   "projectRepo": "저장소 주소",
   "cornerGreek": "Melete(Μελέτη), 그리스 신화에서 연습과 사색을 관장하는 뮤즈.",
   "cornerChinese": "나는 날마다 세 가지로 내 몸을 살핀다. ——《논어》",
@@ -2643,7 +2643,7 @@ window.__ModuleLoader__.load({
 .mel-postcard[data-theme="dark"] .pc-arch .star { opacity:.85; }
 .mel-postcard .pc-top { position:relative; display:flex; align-items:center; gap:18px; font-size:26px; color:var(--sub); letter-spacing:.08em; }
 .mel-postcard .pc-mark { width:56px; height:56px; display:flex; align-items:center; justify-content:center; font-family:var(--serif); flex:none; }
-.mel-postcard .pc-mark.pc-mark-muse { width:48px; height:48px; border:0 !important; background:transparent !important; color:var(--ac) !important; transform:none !important; writing-mode:horizontal-tb !important; border-radius:50% !important; }
+.mel-postcard .pc-mark.pc-mark-muse { width:42px; height:42px; border:0 !important; background:transparent !important; color:var(--ac) !important; transform:none !important; writing-mode:horizontal-tb !important; border-radius:50% !important; }
 .mel-postcard[data-style="greek"] .pc-mark { border:3px solid var(--ac); color:var(--ac); border-radius:50%; font-size:30px; }
 .mel-postcard[data-style="chinese"] .pc-mark { background:var(--ac); color:var(--paper); border-radius:8px; font-size:21px; line-height:1.05; writing-mode:vertical-rl; transform:rotate(-4deg); }
 .mel-postcard .pc-word { font-family:var(--serif); font-size:34px; font-weight:600; color:var(--ink); letter-spacing:.04em; }
@@ -3178,8 +3178,8 @@ body[data-ds-dark-theme] .mel[data-style=inca] {
 
 .mel-emblem {
   flex: none;
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5150,7 +5150,7 @@ body[data-ds-dark-theme] .mel-orb-pop-desc { color: color-mix(in srgb, var(--t1,
 
 .mel[data-w=xs] .mel-domains { grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .mel[data-w=xs] .mel-hero { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
-.mel[data-w=xs] .mel-hero .mel-emblem { width: 52px; height: 52px; }
+.mel[data-w=xs] .mel-hero .mel-emblem { width: 46px; height: 46px; }
 .mel[data-w=xs] .mel-card.mel-cover { padding-right: var(--sp-4); }
 .mel[data-w=xs] .mel-card.mel-cover .mel-emblem { display: none; }
 .mel[data-w=xs] .mel-set { grid-template-columns: 1fr; gap: var(--sp-2); }
@@ -5838,7 +5838,7 @@ body[data-ds-dark-theme] .mel-stage, .mel-stage[data-theme="dark"] { --cv-surfac
 .mel-step-pill[aria-pressed="true"] { background: color-mix(in srgb, var(--cv-accent) 14%, var(--cv-surface)); color: var(--cv-ink); border-color: color-mix(in srgb, var(--cv-accent) 32%, transparent); box-shadow: none; }
 .mel .mel-stage .mel-cover-v2,
 body[data-ds-dark-theme] .mel .mel-stage .mel-cover-v2 { background: var(--cv-surface); border: 1px solid var(--cv-line); border-radius: 22px; box-shadow: none; overflow: hidden; min-width: 0; }
-.mel-stage .mel-cover-v2 .mel-emblem { width: 54px; height: 54px; max-width: 54px; overflow: visible; border: 0 !important; background: transparent; box-shadow: none; color: var(--cv-ink); }
+.mel-stage .mel-cover-v2 .mel-emblem { width: 48px; height: 48px; max-width: 48px; overflow: visible; border: 0 !important; background: transparent; box-shadow: none; color: var(--cv-ink); }
 body[data-ds-dark-theme] .mel-stage .mel-cover-v2 .mel-emblem { border-color: rgba(255,255,255,.12); color: var(--cv-ink2); }
 .mel-stage .mel-panel { min-width: 0; max-width: 100%; overflow-x: clip; }
 .mel-sketch-credits { padding-left: 18px; }
@@ -6394,7 +6394,7 @@ body[data-ds-dark-theme] .mel-cv-tip { background: #171d28; color: #edf2f7; bord
 .mel .mel-cover-v2 { position: relative; text-align: start; padding: 24px clamp(15px,4cqw,38px) 18px; }
 .mel .mel-cover-v2 .mel-cover-title { text-align: start; font-size: clamp(1.4rem, 4cqw, 2.7rem); text-wrap: balance; }
 .mel .mel-cover-v2 .mel-prelude { max-width: none; margin-inline: 0; text-align: start; }
-.mel .mel-cover-v2 .mel-emblem { display: grid; place-items: center; float: right; width: 54px; height: 54px; margin: 0 0 10px 14px; border: 0; border-radius: 50%; color: var(--ac); }
+.mel .mel-cover-v2 .mel-emblem { display: grid; place-items: center; float: right; width: 48px; height: 48px; margin: 0 0 10px 14px; border: 0; border-radius: 50%; color: var(--ac); }
 .mel .mel-wrap-review .mel-domains { position: sticky; top: 0; z-index: 7; max-width: none; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 8px; padding: 8px 0; gap: 6px; background: color-mix(in srgb,var(--page) 88%,transparent); backdrop-filter: blur(10px); }
 .mel .mel-wrap-review .mel-domains[data-count="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .mel[data-w=xs] .mel-wrap-review .mel-domains[data-count="5"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -7073,22 +7073,17 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 
     // ---------- 小组件 ----------
     function Icon({ size }) {
-      // 一圈往回的箭头：复盘，把走过的棋重新摆一遍
-      return h('svg', { width: size, height: size, viewBox: '0 0 20 20', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
-        h('path', { d: 'M4.5 7.5A6 6 0 1 1 4 12' }),
-        h('path', { d: 'M4.5 3.5v4h4' }),
-        h('circle', { cx: 10, cy: 10, r: 1.4, fill: 'currentColor', stroke: 'none' }))
+      // Melete 无圆环侧影人像徽标
+      return h('svg', { width: size, height: size, viewBox: '104 158 1000 1000', fill: 'none', 'aria-hidden': true },
+        h('path', { fill: 'currentColor', fillRule: 'evenodd', d: MELETE_LOGO_PATH_D }))
     }
     const LockIcon = () => h('svg', { width: 13, height: 13, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, 'aria-hidden': true },
       h('rect', { x: 3, y: 7, width: 10, height: 7, rx: 1.5 }), h('path', { d: 'M5.5 7V5a2.5 2.5 0 0 1 5 0v2' }))
 
     const MELETE_LOGO_PATH_D = "M 535 225 C 595 225 653 267 674 325 C 731 337 777 381 765 433 C 815 455 851 495 851 535 C 851 551 847 564 839 577 C 840 608 832 633 817 657 C 807 674 807 703 810 728 C 812 742 805 749 795 749 L 786 749 C 782 749 781 755 781 761 C 781 772 773 777 766 777 C 765 785 762 790 753 793 C 744 796 740 807 736 816 C 727 834 711 834 692 827 C 679 822 668 814 658 809 C 651 805 645 811 641 821 C 626 850 622 885 631 912 C 637 934 651 944 676 958 C 727 986 780 1010 817 1052 C 673 1114 496 1106 358 1007 C 373 972 401 936 438 901 C 475 864 497 809 508 743 C 459 725 431 680 432 622 C 433 582 452 542 482 509 C 457 487 450 459 461 421 C 423 399 407 368 407 334 C 407 275 467 225 535 225 Z M 470 408 C 489 357 541 320 616 325 C 554 335 509 361 470 408 Z M 756 640 C 772 650 785 656 801 663 C 784 665 768 655 756 640 Z"
     function MeleteLogo({ size = 40, className = "" }) {
-      return h("svg", { width: size, height: size, viewBox: "0 0 1254 1254", fill: "none", className: className || undefined, "aria-hidden": true },
-        h("g", { fill: "none", stroke: "currentColor" },
-          h("circle", { cx: 627, cy: 627, r: 524, strokeWidth: 8 }),
-          h("circle", { cx: 627, cy: 627, r: 494, strokeWidth: 4 })),
-        h("path", { fill: "currentColor", fillRule: "evenodd", transform: "translate(627 627) scale(.965) translate(-627 -627)", d: MELETE_LOGO_PATH_D }))
+      return h("svg", { width: size, height: size, viewBox: "104 158 1000 1000", fill: "none", className: className || undefined, "aria-hidden": true },
+        h("path", { fill: "currentColor", fillRule: "evenodd", d: MELETE_LOGO_PATH_D }))
     }
     function Emblem() {
       return h("div", { className: "mel-emblem mel-emblem-muse" }, h(MeleteLogo, { size: "100%" }))
@@ -15376,7 +15371,7 @@ ${markup}
           eye('sign:' + pageId),
           withOrnament ? h('div', { dangerouslySetInnerHTML: { __html: ornamentSvg(shareStyle, 896) } }) : null,
           h('div', { className: 'pc-sign-row' },
-            h('span', { className: 'pc-mark pc-mark-muse' }, h(MeleteLogo, { size: 48 })),
+            h('span', { className: 'pc-mark pc-mark-muse' }, h(MeleteLogo, { size: 42 })),
             h('span', { className: 'pc-word' }, 'Melete'),
             h('span', null, '· ' + t('shareSignature')),
             h('span', { className: 'pc-tag' }, `${String(pagePos(pageId)).padStart(2, '0')} / ${String(totalVisible).padStart(2, '0')}`))),
@@ -16586,15 +16581,15 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
 }
 
     const SKETCH_UI = {
-      zh: { kicker: '写生台', swap: '换一尊', front: '正面', side: '侧面', back: '背面', reset: '复位', slices: '等高切片', source: '来源 · CC0', loading: '正在把塑像请上写生台…', missing: '这期的写生台还没有塑像可放。', meshMiss: '塑像文件还没载入。若刚更新过插件，请完全退出并重新打开 DSH。', credits: '致谢与许可', creditsLead: '这些塑像是公有领域扫描，来源标注不代表原作者或博物馆为本产品背书。', code: '代码与图谱', codeBody: '作者代码见仓库 LICENSE（MITNC-1.0）。照见图谱为 CC BY 4.0。', closeDetail: '收起详情', dragHint: '拖动 360° · 双击复位' },
-      en: { kicker: 'Sketch stand', swap: 'Another', front: 'Front', side: 'Side', back: 'Back', reset: 'Reset', slices: 'Contours', source: 'Source · CC0', loading: 'Bringing a sculpture onto the stand…', missing: 'No sculpture is available for this review.', meshMiss: 'The sculpture file has not loaded. If you just updated the plugin, quit and reopen DSH.', credits: 'Credits & licenses', creditsLead: 'These scans are in the public domain. Credit does not mean the museums endorse this product.', code: 'Code and lens', codeBody: 'Author code is under LICENSE (MITNC-1.0). The lens is CC BY 4.0.', closeDetail: 'Close', dragHint: 'Drag 360° · Double-click to reset' },
-      ja: { kicker: '写生台', swap: '別の像', front: '正面', side: '側面', back: '背面', reset: '戻す', slices: '等高線', source: '出典 · CC0', loading: '像を台に置いています…', missing: 'この回に置ける像がありません。', credits: '謝辞と許諾', creditsLead: 'これらの像はパブリックドメインです。出典表記は博物館の推奨を意味しません。', code: 'コードと図譜', codeBody: '作者のコードは LICENSE（MITNC-1.0）。図譜は CC BY 4.0。', closeDetail: '閉じる', dragHint: '360° ドラッグ · ダブルクリックで戻す' },
-      ko: { kicker: '스케치대', swap: '다른 상', front: '정면', side: '측면', back: '뒷면', reset: '처음', slices: '등고선', source: '출처 · CC0', loading: '상을 올리는 중…', missing: '이번 복기에 올릴 상이 없습니다.', credits: '감사와 라이선스', creditsLead: '이 상들은 퍼블릭 도메인입니다. 출처 표기는 박물관의 보증이 아닙니다.', code: '코드와 도표', codeBody: '작성자 코드는 LICENSE(MITNC-1.0). 도표는 CC BY 4.0.', closeDetail: '닫기', dragHint: '360° 드래그 · 두 번 클릭해 복귀' },
-      es: { kicker: 'Taller', swap: 'Otra', front: 'Frente', side: 'Perfil', back: 'Espalda', reset: 'Inicio', slices: 'Curvas', source: 'Fuente · CC0', loading: 'Subiendo una escultura…', missing: 'No hay escultura para esta revisión.', credits: 'Créditos y licencias', creditsLead: 'Estos escaneos son de dominio público. La atribución no implica respaldo del museo.', code: 'Código y mapa', codeBody: 'El código del autor está en LICENSE (MITNC-1.0). El mapa es CC BY 4.0.', closeDetail: 'Cerrar', dragHint: 'Arrastra 360° · Doble clic para volver' },
-      fr: { kicker: 'Atelier', swap: 'Une autre', front: 'Face', side: 'Profil', back: 'Dos', reset: 'Retour', slices: 'Courbes', source: 'Source · CC0', loading: 'La sculpture arrive…', missing: 'Aucune sculpture pour cette revue.', credits: 'Crédits et licences', creditsLead: 'Ces numérisations sont dans le domaine public. La mention ne vaut pas soutien du musée.', code: 'Code et carte', codeBody: 'Le code de l’auteur est sous LICENSE (MITNC-1.0). La carte est CC BY 4.0.', closeDetail: 'Fermer', dragHint: 'Glisser 360° · Double-clic pour revenir' },
-      de: { kicker: 'Zeichentisch', swap: 'Andere', front: 'Vorn', side: 'Seite', back: 'Hinten', reset: 'Anfang', slices: 'Höhenlinien', source: 'Quelle · CC0', loading: 'Die Figur wird aufgestellt…', missing: 'Für diese Nachlese gibt es keine Figur.', credits: 'Danksagung und Lizenzen', creditsLead: 'Diese Scans sind gemeinfrei. Die Quellenangabe ist keine Empfehlung des Museums.', code: 'Code und Karte', codeBody: 'Autorencode steht unter LICENSE (MITNC-1.0). Die Karte ist CC BY 4.0.', closeDetail: 'Schließen', dragHint: '360° ziehen · Doppelklick zum Zurücksetzen' },
-      ru: { kicker: 'Станок', swap: 'Другая', front: 'Анфас', side: 'Профиль', back: 'Спина', reset: 'Сброс', slices: 'Контуры', source: 'Источник · CC0', loading: 'Ставим скульптуру…', missing: 'Для этого разбора нет скульптуры.', credits: 'Благодарности и лицензии', creditsLead: 'Эти сканы в общественном достоянии. Указание источника не означает поддержку музея.', code: 'Код и карта', codeBody: 'Код автора — LICENSE (MITNC-1.0). Карта — CC BY 4.0.', closeDetail: 'Закрыть', dragHint: 'Вращайте 360° · Двойной щелчок — сброс' },
-      pt: { kicker: 'Ateliê', swap: 'Outra', front: 'Frente', side: 'Perfil', back: 'Costas', reset: 'Início', slices: 'Curvas', source: 'Fonte · CC0', loading: 'Trazendo uma escultura…', missing: 'Não há escultura para esta revisão.', credits: 'Créditos e licenças', creditsLead: 'Estes scans são de domínio público. O crédito não significa apoio do museu.', code: 'Código e mapa', codeBody: 'O código do autor está em LICENSE (MITNC-1.0). O mapa é CC BY 4.0.', closeDetail: 'Fechar', dragHint: 'Arraste 360° · Clique duplo para voltar' },
+      zh: { kicker: '写生台', swap: '换一尊', front: '正面', side: '侧面', back: '背面', reset: '复位', slices: '等高切片', source: '来源 · CC0', loading: '正在把塑像请上写生台…', missing: '这期的写生台还没有塑像可放。', meshMiss: '塑像文件还没载入。若刚更新过插件，请完全退出并重新打开 DSH。', credits: '致谢与许可', creditsLead: '这些塑像是公有领域扫描，来源标注不代表原作者或博物馆为本产品背书。', code: '代码与图谱', codeBody: '作者代码见仓库 LICENSE（MITNC-1.1）。照见图谱为 CC BY 4.0。', closeDetail: '收起详情', dragHint: '拖动 360° · 双击复位' },
+      en: { kicker: 'Sketch stand', swap: 'Another', front: 'Front', side: 'Side', back: 'Back', reset: 'Reset', slices: 'Contours', source: 'Source · CC0', loading: 'Bringing a sculpture onto the stand…', missing: 'No sculpture is available for this review.', meshMiss: 'The sculpture file has not loaded. If you just updated the plugin, quit and reopen DSH.', credits: 'Credits & licenses', creditsLead: 'These scans are in the public domain. Credit does not mean the museums endorse this product.', code: 'Code and lens', codeBody: 'Author code is under LICENSE (MITNC-1.1). The lens is CC BY 4.0.', closeDetail: 'Close', dragHint: 'Drag 360° · Double-click to reset' },
+      ja: { kicker: '写生台', swap: '別の像', front: '正面', side: '側面', back: '背面', reset: '戻す', slices: '等高線', source: '出典 · CC0', loading: '像を台に置いています…', missing: 'この回に置ける像がありません。', credits: '謝辞と許諾', creditsLead: 'これらの像はパブリックドメインです。出典表記は博物館の推奨を意味しません。', code: 'コードと図譜', codeBody: '作者のコードは LICENSE（MITNC-1.1）。図譜は CC BY 4.0。', closeDetail: '閉じる', dragHint: '360° ドラッグ · ダブルクリックで戻す' },
+      ko: { kicker: '스케치대', swap: '다른 상', front: '정면', side: '측면', back: '뒷면', reset: '처음', slices: '등고선', source: '출처 · CC0', loading: '상을 올리는 중…', missing: '이번 복기에 올릴 상이 없습니다.', credits: '감사와 라이선스', creditsLead: '이 상들은 퍼블릭 도메인입니다. 출처 표기는 박물관의 보증이 아닙니다.', code: '코드와 도표', codeBody: '작성자 코드는 LICENSE(MITNC-1.1). 도표는 CC BY 4.0.', closeDetail: '닫기', dragHint: '360° 드래그 · 두 번 클릭해 복귀' },
+      es: { kicker: 'Taller', swap: 'Otra', front: 'Frente', side: 'Perfil', back: 'Espalda', reset: 'Inicio', slices: 'Curvas', source: 'Fuente · CC0', loading: 'Subiendo una escultura…', missing: 'No hay escultura para esta revisión.', credits: 'Créditos y licencias', creditsLead: 'Estos escaneos son de dominio público. La atribución no implica respaldo del museo.', code: 'Código y mapa', codeBody: 'El código del autor está en LICENSE (MITNC-1.1). El mapa es CC BY 4.0.', closeDetail: 'Cerrar', dragHint: 'Arrastra 360° · Doble clic para volver' },
+      fr: { kicker: 'Atelier', swap: 'Une autre', front: 'Face', side: 'Profil', back: 'Dos', reset: 'Retour', slices: 'Courbes', source: 'Source · CC0', loading: 'La sculpture arrive…', missing: 'Aucune sculpture pour cette revue.', credits: 'Crédits et licences', creditsLead: 'Ces numérisations sont dans le domaine public. La mention ne vaut pas soutien du musée.', code: 'Code et carte', codeBody: 'Le code de l’auteur est sous LICENSE (MITNC-1.1). La carte est CC BY 4.0.', closeDetail: 'Fermer', dragHint: 'Glisser 360° · Double-clic pour revenir' },
+      de: { kicker: 'Zeichentisch', swap: 'Andere', front: 'Vorn', side: 'Seite', back: 'Hinten', reset: 'Anfang', slices: 'Höhenlinien', source: 'Quelle · CC0', loading: 'Die Figur wird aufgestellt…', missing: 'Für diese Nachlese gibt es keine Figur.', credits: 'Danksagung und Lizenzen', creditsLead: 'Diese Scans sind gemeinfrei. Die Quellenangabe ist keine Empfehlung des Museums.', code: 'Code und Karte', codeBody: 'Autorencode steht unter LICENSE (MITNC-1.1). Die Karte ist CC BY 4.0.', closeDetail: 'Schließen', dragHint: '360° ziehen · Doppelklick zum Zurücksetzen' },
+      ru: { kicker: 'Станок', swap: 'Другая', front: 'Анфас', side: 'Профиль', back: 'Спина', reset: 'Сброс', slices: 'Контуры', source: 'Источник · CC0', loading: 'Ставим скульптуру…', missing: 'Для этого разбора нет скульптуры.', credits: 'Благодарности и лицензии', creditsLead: 'Эти сканы в общественном достоянии. Указание источника не означает поддержку музея.', code: 'Код и карта', codeBody: 'Код автора — LICENSE (MITNC-1.1). Карта — CC BY 4.0.', closeDetail: 'Закрыть', dragHint: 'Вращайте 360° · Двойной щелчок — сброс' },
+      pt: { kicker: 'Ateliê', swap: 'Outra', front: 'Frente', side: 'Perfil', back: 'Costas', reset: 'Início', slices: 'Curvas', source: 'Fonte · CC0', loading: 'Trazendo uma escultura…', missing: 'Não há escultura para esta revisão.', credits: 'Créditos e licenças', creditsLead: 'Estes scans são de domínio público. O crédito não significa apoio do museu.', code: 'Código e mapa', codeBody: 'O código do autor está em LICENSE (MITNC-1.1). O mapa é CC BY 4.0.', closeDetail: 'Fechar', dragHint: 'Arraste 360° · Clique duplo para voltar' },
     }
     function sketchCopy(lang) { return SKETCH_UI[lang2(lang)] || SKETCH_UI.en }
 

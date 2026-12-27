@@ -1,5 +1,12 @@
 # 更新履歴
 
+
+## 0.9.18 — 2026.12.27
+
+- エンブレムの人物外周の二重リングを削除し、`viewBox="104 158 1000 1000"` に再調整して各所のサイズバランスを整えました。`icon-180.png` も更新しました。
+- Magpie サイドバーアイコン（`page/icon.svg`、`ui/icon.svg`）を新しいリングなし人物シルエットに変更しました。
+- 作者開発コードのライセンスを MITNC-1.0 から MITNC-1.1（`LicenseRef-MITNC-1.1`）に更新しました。既存の Apache-2.0 貢献と CC BY 4.0 の Lens は変更ありません。
+
 ## 0.9.17 — 2026.12.25
 
 - Fixed an issue where the top-right close button (`✕`) in the Share panel could not be clicked on desktop: added top frame clearance (`--dsh-frame-top-clearance`) and `-webkit-app-region: no-drag` to the right sidebar and tab bar, enlarged and darkened the close button target, and stopped Escape event propagation.
