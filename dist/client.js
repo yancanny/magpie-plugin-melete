@@ -2604,7 +2604,9 @@ window.__ModuleLoader__.load({
   --line: rgba(34,32,28,.09); --ac: #3c658f; --ac-soft: rgba(60,101,143,.10);
   --warm: #a86443; --warm-soft: rgba(168,100,67,.10); --sage: #3d7564; --sage-soft: rgba(61,117,100,.10);
   --gold: #a88540; --gold-soft: rgba(168,133,64,.12); --dA: #3d7564;
-  --wm: rgba(60,101,143,.055); --stamp: rgba(168,100,67,.40); --hl-bg: rgba(230,166,63,.20); --hl-badge: #a86c14;
+  --wm: rgba(60,101,143,.055); --stamp: rgba(168,100,67,.40); --hl-bg: rgba(230,166,63,.20); --hl-badge: #8c6422;
+  --gain: #336e5d; --cost: #a05b3e; --plq-bg: #f6f0e3; --plq-tag: #8d6822;
+  --pat-opacity: .16; --ac2: #a86443;
 }
 .mel-postcard[data-theme="dark"] {
   --paper: #161a20; --soft: #1c2129; --card: #212630; --tint: #232833;
@@ -2612,7 +2614,9 @@ window.__ModuleLoader__.load({
   --line: rgba(255,255,255,.088); --ac: #82a9d2; --ac-soft: rgba(130,169,210,.16);
   --warm: #d4906e; --warm-soft: rgba(212,144,110,.15); --sage: #73b29f; --sage-soft: rgba(115,178,159,.15);
   --gold: #dfc07d; --gold-soft: rgba(223,192,125,.14); --dA: #73b29f;
-  --wm: rgba(130,169,210,.065); --stamp: rgba(212,144,110,.44); --hl-bg: rgba(242,190,99,.20); --hl-badge: #f0bf68;
+  --wm: rgba(130,169,210,.065); --stamp: rgba(212,144,110,.44); --hl-bg: rgba(242,190,99,.20); --hl-badge: #d9b56e;
+  --gain: #8ec5b3; --cost: #dca489; --plq-bg: #252a33; --plq-tag: #bed2e8;
+  --pat-opacity: .26; --ac2: #d4906e;
 }
 .mel-postcard[data-style="chinese"][data-theme="light"] { --ac: #9b3f33; --ac-soft: rgba(155,63,51,.10); --wm: rgba(155,63,51,.055); }
 .mel-postcard[data-style="chinese"][data-theme="dark"] { --ac: #dfa093; --ac-soft: rgba(223,160,147,.16); --wm: rgba(223,160,147,.065); }
@@ -2651,8 +2655,8 @@ window.__ModuleLoader__.load({
 .mel-postcard .pc-stamp { align-self: flex-start; border: 1px solid var(--stamp); color: var(--stamp); border-radius: 5px; padding: 2px 8px; font-size: 9.5px; letter-spacing: .14em; transform: rotate(-3.5deg); font-family: var(--mono); }
 .mel-postcard .pc-sticker { display: inline-flex; align-items: center; padding: 2.5px 9px; border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: .03em; background: var(--warm-soft); color: var(--warm); border: 1px dashed color-mix(in srgb, var(--warm) 36%, transparent); transform: rotate(-1.2deg); }
 .mel-postcard .pc-sticker.sage { background: var(--sage-soft); color: var(--sage); border-color: color-mix(in srgb, var(--sage) 36%, transparent); transform: rotate(1.2deg); }
-.mel-postcard .pc-title-xl { font-family: var(--serif); font-size: 31px; line-height: 1.26; margin: 2px 0; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; outline: none; }
-.mel-postcard .pc-cover-epigraph { margin: -8px 0 0; font-family: var(--serif); font-size: 13px; color: var(--muted); line-height: 1.5; }
+.mel-postcard .pc-title-xl { font-family: var(--serif); font-size: 30px; line-height: 1.3; margin: 2px 0; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; outline: none; }
+.mel-postcard .pc-cover-epigraph { margin: 8px 0 0; font-family: var(--serif); font-size: 13px; color: var(--muted); line-height: 1.56; overflow-wrap: anywhere; }
 .mel-postcard .pc-sub { margin: 0; font-size: 13.6px; line-height: 1.82; color: var(--ink-2); overflow-wrap: anywhere; outline: none; }
 .mel-postcard .pc-kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
 .mel-postcard .pc-kpi-row > div { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 13px 6px; text-align: center; min-width: 0; }
@@ -2698,40 +2702,76 @@ window.__ModuleLoader__.load({
 .mel-postcard .pc-scrap-card.is-mood .pc-scrap-tag { background: var(--warm-soft); color: var(--warm); }
 .mel-postcard .pc-scrap-card strong { font-size: 12.2px; line-height: 1.38; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
 .mel-postcard .pc-scrap-card p { margin: 0; font-size: 11.2px; line-height: 1.56; color: var(--muted); overflow-wrap: anywhere; }
+.mel-postcard .pc-chronicle { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 12px 13px; }
+.mel-postcard .pc-ch-row { display: grid; grid-template-columns: 118px 1fr 48px; gap: 8px; align-items: center; min-width: 0; }
+.mel-postcard .pc-ch-name { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--ink); min-width: 0; }
+.mel-postcard .pc-ch-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mel-postcard .pc-ch-dot { width: 6.5px; height: 6.5px; border-radius: 50%; flex: none; }
+.mel-postcard .pc-ch-track { position: relative; height: 8px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+.mel-postcard .pc-ch-bar { position: absolute; top: 0; bottom: 0; border-radius: 999px; min-width: 10px; opacity: .88; }
+.mel-postcard .pc-ch-st { text-align: right; font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+.mel-postcard .pc-works { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 6px 13px; }
+.mel-postcard .pc-work-row { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-size: 11.2px; }
+.mel-postcard .pc-work-row:first-child { border-top: 0; }
+.mel-postcard .pc-work-no { font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
+.mel-postcard .pc-work-title { font-weight: 600; color: var(--ink); line-height: 1.38; overflow-wrap: anywhere; }
+.mel-postcard .pc-work-date { font-family: var(--mono); font-size: 9.2px; color: var(--muted); white-space: nowrap; }
+.mel-postcard .pc-dot-matrix { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; align-items: end; margin: 2px 0; }
+.mel-postcard .pc-dm-col { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.mel-postcard .pc-dm-col i { width: 100%; max-width: 14px; aspect-ratio: 1; border-radius: 50%; background: var(--ac); display: block; }
+.mel-postcard .pc-dm-col small { font-family: var(--mono); font-size: 8px; color: var(--muted); margin-top: 2px; }
 
 /* Domain cards 03 / 04 / 05 (square left accent edge = zero crescent!) */
 .mel-postcard .pc-sig-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-size: 11px; color: var(--muted); }
-.mel-postcard .pc-sig-dots { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.mel-postcard .pc-sig-bar > span { white-space: nowrap; flex: none; }
+.mel-postcard .pc-sig-dots { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
 .mel-postcard .pc-sig-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ac); }
 .mel-postcard .pc-sig-dot.positive { background: var(--sage); }
 .mel-postcard .pc-sig-dot.mixed { background: var(--gold); }
 .mel-postcard .pc-sig-dot.critical { background: var(--warm); }
-.mel-postcard .pc-sig-dots small { font-size: 10.5px; color: var(--muted); margin-left: 4px; }
-.mel-postcard .pc-mcard { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--ac); border-radius: 0 14px 14px 0; padding: 15px 16px; min-width: 0; }
-.mel-postcard .pc-mcard.warm { border-left-color: var(--warm); }
-.mel-postcard .pc-mcard.sage { border-left-color: var(--sage); }
-.mel-postcard .pc-m-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.mel-postcard .pc-sig-dots small { font-size: 10.5px; color: var(--muted); margin-left: 4px; white-space: nowrap; }
+/* Definition card shared across share 03/04/05 */
+.mel-postcard .pc-def-card { position: relative; overflow: hidden; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--def-c, var(--ac)) 26%, var(--line)); background: color-mix(in srgb, var(--card) 92%, var(--def-c, var(--ac))); padding: 19px 19px 18px; color: var(--ink); isolation: isolate; }
+.mel-postcard[data-theme="light"] .pc-def-card { background: color-mix(in srgb, #ffffff 93%, var(--def-c, var(--ac))); }
+.mel-postcard .pc-def-pat { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; color: var(--def-c, var(--ac)); opacity: var(--pat-opacity); -webkit-mask-image: radial-gradient(ellipse 84% 100% at 88% 26%, #000 0%, rgba(0,0,0,.68) 44%, rgba(0,0,0,.10) 100%); mask-image: radial-gradient(ellipse 84% 100% at 88% 26%, #000 0%, rgba(0,0,0,.68) 44%, rgba(0,0,0,.10) 100%); }
+.mel-postcard .pc-def-inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+.mel-postcard .pc-def-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 10.4px; font-weight: 600; letter-spacing: .07em; color: var(--def-c, var(--ac)); }
+.mel-postcard .pc-def-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.mel-postcard .pc-def-head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.mel-postcard .pc-def-title { margin: 0; font-family: var(--serif); font-size: 25px; font-weight: 700; line-height: 1.26; letter-spacing: .015em; color: var(--ink); overflow-wrap: anywhere; }
+.mel-postcard .pc-def-title.is-long { font-size: 20px; line-height: 1.34; }
+.mel-postcard .pc-def-code { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .05em; padding: 2px 7.5px; border-radius: 6px; background: color-mix(in srgb, var(--def-c, var(--ac)) 14%, transparent); color: var(--def-c, var(--ac)); white-space: nowrap; }
+.mel-postcard .pc-def-tagline { margin: 0; font-size: 12.6px; line-height: 1.64; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-def-traits { display: flex; flex-wrap: wrap; gap: 6px; }
+.mel-postcard .pc-def-trait { font-size: 10.4px; font-weight: 500; padding: 2.5px 9px; border-radius: 999px; background: color-mix(in srgb, var(--paper) 74%, transparent); border: 1px solid color-mix(in srgb, var(--def-c, var(--ac)) 22%, var(--line)); color: var(--ink-2); }
+.mel-postcard .pc-def-axes { display: flex; flex-direction: column; gap: 9px; margin-top: 2px; padding-top: 12px; border-top: 1px dashed color-mix(in srgb, var(--def-c, var(--ac)) 22%, var(--line)); }
+.mel-postcard .pc-def-axis { display: flex; flex-direction: column; gap: 4px; }
+.mel-postcard .pc-def-track { position: relative; height: 4px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.mel-postcard .pc-def-track i { position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--def-c, var(--ac)); border: 2px solid var(--card); transform: translate(-50%, -50%); }
+.mel-postcard .pc-def-lbl { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); gap: 8px; }
+/* Story cards 03/04/05: spacious editorial layout + 无框淡点 */
+.mel-postcard .pc-story-list { display: flex; flex-direction: column; gap: 15px; }
+.mel-postcard .pc-mcard { --def-c: var(--ac); background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--ac); border-radius: 0 14px 14px 0; padding: 16px 17px 15px; min-width: 0; display: flex; flex-direction: column; }
+.mel-postcard .pc-mcard.warm { --def-c: var(--warm); border-left-color: var(--warm); }
+.mel-postcard .pc-mcard.sage { --def-c: var(--sage); border-left-color: var(--sage); }
+.mel-postcard .pc-m-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
 .mel-postcard .pc-tag-pill { display: inline-flex; align-items: center; padding: 2px 8.5px; border-radius: 999px; font-size: 10px; font-weight: 600; background: var(--ac-soft); color: var(--ac); }
 .mel-postcard .pc-tag-pill.warm { background: var(--warm-soft); color: var(--warm); }
 .mel-postcard .pc-tag-pill.sage { background: var(--sage-soft); color: var(--sage); }
 .mel-postcard .pc-date-tag { font-family: var(--mono); font-size: 9.8px; padding: 1.5px 6px; border-radius: 5px; background: var(--soft); color: var(--muted); font-variant-numeric: tabular-nums; }
 .mel-postcard .pc-dim-code { font-family: var(--mono); font-size: 9.5px; color: var(--muted); opacity: .78; }
 .mel-postcard .pc-word-tag { font-size: 10px; color: var(--muted); }
-.mel-postcard .pc-mcard h4 { margin: 0 0 6px; font-size: 14.6px; font-weight: 600; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
-.mel-postcard .pc-m-story { margin: 0 0 10px; font-size: 12.6px; line-height: 1.72; color: var(--ink-2); overflow-wrap: anywhere; }
-.mel-postcard .pc-spec { margin: 8px 0 10px; }
-.mel-postcard .pc-spec-rail { position: relative; height: 5px; border-radius: 99px; background: var(--soft); }
-.mel-postcard .pc-spec-rail i { position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%; background: var(--ac); border: 2px solid var(--card); transform: translate(-50%, -50%); }
-.mel-postcard .pc-mcard.warm .pc-spec-rail i { background: var(--warm); }
-.mel-postcard .pc-mcard.sage .pc-spec-rail i { background: var(--sage); }
-.mel-postcard .pc-spec-lbl { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); margin-top: 5px; gap: 8px; }
-.mel-postcard .pc-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.mel-postcard .pc-pills span { font-size: 10.6px; line-height: 1.4; padding: 3px 8px; border-radius: 999px; overflow-wrap: anywhere; }
-.mel-postcard .pc-pills .ok { background: var(--sage-soft); color: var(--sage); }
-.mel-postcard .pc-pills .no { background: var(--warm-soft); color: var(--warm); }
-.mel-postcard .pc-moment-chip { margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); display: flex; gap: 8px; align-items: flex-start; min-width: 0; }
-.mel-postcard .pc-moment-chip span { flex: none; font-size: 9.5px; font-weight: 600; letter-spacing: .04em; color: var(--muted); padding-top: 2px; white-space: nowrap; }
-.mel-postcard .pc-moment-chip p { margin: 0; font-size: 11.6px; line-height: 1.54; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-mcard h4 { margin: 0 0 8px; font-size: 14.8px; font-weight: 600; line-height: 1.48; color: var(--ink); overflow-wrap: anywhere; }
+.mel-postcard .pc-m-story { margin: 0; font-size: 12.6px; line-height: 1.78; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-story-foot { margin-top: 11px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.mel-postcard .pc-gc-row { display: flex; flex-wrap: wrap; gap: 5px 15px; align-items: baseline; font-size: 11.4px; line-height: 1.56; }
+.mel-postcard .pc-gc-item { display: inline-flex; align-items: baseline; gap: 5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-gc-item i { flex: none; font-style: normal; font-size: 11px; font-weight: 700; line-height: 1; }
+.mel-postcard .pc-gc-item.ok i { color: var(--gain); }
+.mel-postcard .pc-gc-item.no i { color: var(--cost); }
+.mel-postcard .pc-moment-line { display: flex; align-items: baseline; gap: 7px; font-size: 11.8px; line-height: 1.66; color: var(--muted); padding-top: 1px; min-width: 0; }
+.mel-postcard .pc-moment-line::before { content: "“"; font-family: var(--serif); font-size: 20px; line-height: .65; color: color-mix(in srgb, var(--def-c, var(--ac)) 66%, var(--muted)); transform: translateY(3px); flex: none; }
+.mel-postcard .pc-moment-line span { font-family: var(--serif); color: color-mix(in srgb, var(--ink) 84%, var(--muted)); overflow-wrap: anywhere; }
 .mel-postcard .pc-quote-bookmark { margin-top: 2px; padding: 12px 15px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
 .mel-postcard .pc-qb-mark { font-size: 9.5px; letter-spacing: .12em; color: var(--ac); font-weight: 600; }
 .mel-postcard .pc-quote-bookmark q { font-family: var(--serif); font-size: 14px; line-height: 1.55; color: var(--ink); quotes: none; }
@@ -2756,7 +2796,7 @@ window.__ModuleLoader__.load({
 .mel-postcard .pc-lt-sign { margin: 6px 0 0; text-align: right; font-family: var(--serif); font-size: 12.5px; color: var(--muted); }
 .mel-postcard .pc-lt-ps { margin: 6px 0 0; font-size: 12px; line-height: 1.64; color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
 .mel-postcard .pc-lt-hl { background: var(--hl-bg); border-radius: 4px; padding: 0 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; color: var(--ink); }
-.mel-postcard .pc-gift-badge { display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: var(--hl-badge); margin: 0 2px; font-style: normal; vertical-align: baseline; }
+.mel-postcard .pc-gift-badge { display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 500; opacity: .78; color: var(--hl-badge); margin: 0 1.5px; font-style: normal; vertical-align: 0.14em; }
 .mel-postcard .pc-ai-caret { display: inline-block; width: 3px; height: 1.12em; border-radius: 999px; background: var(--ac); margin-left: 5px; vertical-align: -0.2em; box-shadow: 0 0 8px color-mix(in srgb, var(--ac) 45%, transparent); animation: pcCaretPulse 1.15s cubic-bezier(.45,0,.2,1) infinite; }
 @keyframes pcCaretPulse { 0%, 100% { opacity: 1; transform: scaleY(1); } 50% { opacity: .24; transform: scaleY(.92); } }
 .mel-postcard .pc-lt-gifts { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-top: 13px; border-top: 1px dashed var(--line); }
@@ -2781,18 +2821,12 @@ window.__ModuleLoader__.load({
 .mel-postcard .pc-trait-wall-hd { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--muted); margin: 2px 0 -6px; }
 .mel-postcard .pc-trait-wall-hd span { color: var(--ac); font-weight: 600; letter-spacing: .05em; }
 .mel-postcard .pc-trait-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; text-align: left; }
-/* Square pinned edge avoids curved-border crescent artifact */
-.mel-postcard .pc-trait-card { position: relative; padding: 11px 12px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
-.mel-postcard .pc-trait-card.side-l { border-radius: 10px 0 0 10px; border-right: 2px solid var(--gold); }
-.mel-postcard .pc-trait-card.side-r { border-radius: 0 10px 10px 0; border-left: 2px solid var(--gold); }
-.mel-postcard .pc-trait-pin { position: absolute; top: 14px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
-.mel-postcard .pc-trait-card.side-l .pc-trait-pin { right: -3.5px; }
-.mel-postcard .pc-trait-card.side-r .pc-trait-pin { left: -3.5px; }
-.mel-postcard .pc-trait-card small { display: block; font-size: 9.5px; color: var(--gold); font-weight: 600; letter-spacing: .04em; margin-bottom: 4px; }
-.mel-postcard .pc-trait-card strong { display: block; font-size: 12px; line-height: 1.38; color: var(--ink); font-weight: 600; margin-bottom: 4px; overflow-wrap: anywhere; }
-.mel-postcard .pc-trait-card p { margin: 0; font-size: 10.6px; line-height: 1.54; color: var(--muted); overflow-wrap: anywhere; }
-.mel-postcard .pc-trait-wall > .pc-trait-card:last-child:nth-child(odd) { grid-column: 1 / -1; border-radius: 10px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
-.mel-postcard .pc-trait-wall > .pc-trait-card:last-child:nth-child(odd) .pc-trait-pin { display: none; }
+/* Equal-size borderless plaques: light A1 warm gold (#f6f0e3), dark cool frost gray (#252a33) */
+.mel-postcard .pc-trait-card { position: relative; padding: 12px 13px; border-radius: 12px; background: var(--plq-bg); border: 1px solid transparent; min-width: 0; }
+.mel-postcard .pc-trait-card small { display: block; font-size: 9.8px; color: var(--plq-tag); font-weight: 600; letter-spacing: .05em; margin-bottom: 5px; }
+.mel-postcard .pc-trait-card strong { display: block; font-size: 12.2px; line-height: 1.42; color: var(--ink); font-weight: 600; margin-bottom: 4px; overflow-wrap: anywhere; }
+.mel-postcard .pc-trait-card p { margin: 0; font-size: 10.6px; line-height: 1.58; color: var(--muted); overflow-wrap: anywhere; }
+.mel-postcard .pc-trait-wall > .pc-trait-card:last-child:nth-child(odd) { grid-column: 1 / -1; border-radius: 12px; border: 1px solid transparent; }
 .mel-postcard .pc-self-cards { display: flex; flex-direction: column; gap: 11px; text-align: left; }
 .mel-postcard .pc-self-card { padding: 14px 15px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
 .mel-postcard .pc-self-card h4 { font-size: 14.4px; font-weight: 600; color: var(--ink); margin: 0 0 6px; line-height: 1.38; overflow-wrap: anywhere; }
@@ -2885,8 +2919,58 @@ window.__ModuleLoader__.load({
 .mel-postcard .pc-fr-card h4 { margin: 0 0 7px; font-size: 14px; font-weight: 600; line-height: 1.38; color: var(--ink); overflow-wrap: anywhere; }
 .mel-postcard .pc-fr-claims { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 5px; font-size: 12px; line-height: 1.62; color: var(--ink-2); }
 .mel-postcard .pc-domino-list { display: flex; flex-direction: column; gap: 7px; }
-.mel-postcard .pc-domino-row { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 8px; font-size: 11.8px; line-height: 1.56; align-items: start; }
-.mel-postcard .pc-domino-row b { font-size: 9.8px; font-weight: 600; text-align: center; padding: 2px 5px; border-radius: 6px; background: var(--warm-soft); color: var(--warm); }
+.mel-postcard .pc-domino-row { display: grid; grid-template-columns: minmax(54px, max-content) minmax(0, 1fr); gap: 8px; font-size: 11.8px; line-height: 1.56; align-items: start; }
+.mel-postcard .pc-domino-row b { font-size: 9.8px; font-weight: 600; text-align: center; padding: 2px 7px; border-radius: 6px; background: var(--warm-soft); color: var(--warm); white-space: nowrap; }
+/* Static artifact cards inside 08 share export */
+.mel-postcard .pc-art-meta { font-size: 10px; color: var(--muted); letter-spacing: .04em; }
+.mel-postcard .pc-art-quote { margin: 2px 0 0; padding: 7px 10px; border-left: 2px solid var(--ac); background: var(--soft); border-radius: 0 7px 7px 0; font-family: var(--serif); font-size: 11.2px; line-height: 1.54; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-art-pending { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 99px; font-size: 9.2px; color: var(--muted); background: var(--soft); border: 1px dashed var(--line); }
+.mel-postcard .pc-ing-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.mel-postcard .pc-ing-row { padding: 7px 10px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); }
+.mel-postcard .pc-ing-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 11.6px; color: var(--ink); }
+.mel-postcard .pc-ing-w { font-size: 9.2px; font-weight: 600; padding: 1px 6px; border-radius: 99px; background: var(--ac-soft); color: var(--ac); white-space: nowrap; }
+.mel-postcard .pc-ing-note { margin-top: 3px; font-size: 10.6px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.mel-postcard .pc-cut-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; border-radius: 9px; background: var(--soft); border: 1px solid var(--line); }
+.mel-postcard .pc-cut-box small { display: block; font-size: 9.2px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+.mel-postcard .pc-cut-drop { display: inline-block; margin: 0 4px 4px 0; padding: 1.5px 6px; border-radius: 5px; font-size: 10px; color: var(--muted); text-decoration: line-through; background: var(--card); border: 1px solid var(--line); }
+.mel-postcard .pc-cut-kept strong { font-size: 12px; color: var(--ac); line-height: 1.45; overflow-wrap: anywhere; }
+.mel-postcard .pc-app-tracks { display: flex; flex-direction: column; gap: 6px; }
+.mel-postcard .pc-app-track { padding: 8px 10px; border-radius: 8px; background: var(--soft); border-left: 2.5px solid var(--line); }
+.mel-postcard .pc-app-track.is-ai { border-left-color: var(--ac); }
+.mel-postcard .pc-app-track b { display: block; font-size: 9.5px; color: var(--muted); margin-bottom: 2px; }
+.mel-postcard .pc-app-track p { margin: 0; font-size: 11.2px; line-height: 1.52; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-vol-hub { align-self: flex-start; padding: 3px 11px; border-radius: 99px; background: var(--ac-soft); color: var(--ac); font-family: var(--serif); font-size: 13px; font-weight: 600; }
+.mel-postcard .pc-vol-list { display: flex; flex-direction: column; gap: 7px; }
+.mel-postcard .pc-vol-item { display: flex; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); min-width: 0; }
+.mel-postcard .pc-vol-idx { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); font-family: var(--mono); font-size: 9.5px; font-weight: 600; color: var(--ac); display: inline-flex; align-items: center; justify-content: center; }
+.mel-postcard .pc-vol-item b { display: block; font-size: 10.6px; color: var(--ink); margin-bottom: 2px; }
+.mel-postcard .pc-vol-item p { margin: 0; font-size: 11px; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-vol-mis { display: block; margin-top: 3px; font-size: 10px; color: var(--warm); }
+.mel-postcard .pc-echo-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 7px; align-items: stretch; }
+.mel-postcard .pc-echo-node { padding: 8px 9px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); min-width: 0; }
+.mel-postcard .pc-echo-node.is-pending { border-style: dashed; }
+.mel-postcard .pc-echo-node small { display: block; font-size: 9.2px; font-weight: 600; color: var(--ac); margin-bottom: 3px; }
+.mel-postcard .pc-echo-node p { margin: 0; font-size: 11px; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-echo-seam { align-self: center; color: var(--muted); font-size: 11px; }
+.mel-postcard .pc-poem-sheet { padding: 11px 13px; border-radius: 9px; background: var(--soft); border-left: 2.5px solid var(--ac); display: flex; flex-direction: column; gap: 4px; }
+.mel-postcard .pc-poem-line { margin: 0; font-family: var(--serif); font-size: 12.2px; line-height: 1.62; color: var(--ink); }
+.mel-postcard .pc-pl-table { width: 100%; border-collapse: collapse; font-size: 10.6px; }
+.mel-postcard .pc-pl-table th, .mel-postcard .pc-pl-table td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-pl-table th { font-size: 9.4px; color: var(--muted); font-weight: 600; }
+.mel-postcard .pc-pl-table th.is-picked, .mel-postcard .pc-pl-table td.is-picked { background: var(--ac-soft); }
+.mel-postcard .pc-pl-stamp { display: inline-block; padding: 1px 6px; border-radius: 99px; font-size: 9px; font-weight: 600; white-space: nowrap; background: var(--soft); color: var(--muted); }
+.mel-postcard .pc-pl-stamp.is-done { background: var(--sage-soft); color: var(--sage); }
+.mel-postcard .pc-pl-stamp.is-shift { background: var(--warm-soft); color: var(--warm); }
+.mel-postcard .pc-pal-all { display: flex; flex-direction: column; gap: 7px; }
+.mel-postcard .pc-pal-sheet { padding: 8px 10px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); }
+.mel-postcard .pc-pal-meta { display: flex; justify-content: space-between; font-size: 9.4px; color: var(--muted); margin-bottom: 3px; }
+.mel-postcard .pc-pal-sheet p { margin: 0; font-size: 11px; line-height: 1.54; color: var(--ink-2); overflow-wrap: anywhere; }
+.mel-postcard .pc-pal-del { text-decoration: line-through; opacity: .6; color: var(--cost); }
+.mel-postcard .pc-pal-ins { color: var(--gain); font-weight: 600; }
+.mel-postcard .pc-mn-list { display: flex; flex-direction: column; gap: 6px; }
+.mel-postcard .pc-mn-note { padding: 7px 10px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); font-size: 10.8px; line-height: 1.52; color: var(--ink-2); }
+.mel-postcard .pc-mn-note b { color: var(--ac); margin-right: 4px; }
+.mel-postcard .pc-mn-alt { margin-top: 2px; font-size: 10px; color: var(--muted); font-style: italic; }
 .mel-postcard .pc-domino-row span { color: var(--ink-2); overflow-wrap: anywhere; }
 .mel-postcard .pc-free-p { margin: 0; font-size: 12.2px; line-height: 1.68; color: var(--ink-2); white-space: pre-line; overflow-wrap: anywhere; }
 .mel-postcard .pc-free-h { margin: 4px 0 0; font-family: var(--serif); font-size: 15px; line-height: 1.34; color: var(--ink); }
@@ -5292,7 +5376,8 @@ body[data-ds-dark-theme] .mel-share-cta span {
   flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 30px 26px 72px;
   display: flex; justify-content: center; align-items: flex-start; background: var(--sh-host);
 }
-.mel-share-full .mel-share-long { width: 100%; display: flex; justify-content: center; align-items: flex-start; }
+.mel-share-full .mel-share-long { width: 100%; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; }
+.mel-share-full .mel-share-long:not(.mode-grid) > .mel-postcard { margin: 0 auto; }
 .mel-share-full .mel-share-long.mode-grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 290px)); justify-content: center; align-content: start; align-items: start;
   gap: 20px; padding: 0 0 40px;
@@ -5302,7 +5387,10 @@ body[data-ds-dark-theme] .mel-share-cta span {
 .mel-share-full .mel-share-long.mode-grid .mel-postcard { width: 100%; height: 440px; min-height: 0; overflow: hidden; cursor: grab; display: flex; flex-direction: column; }
 .mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-inner { flex: 1; min-height: 0; overflow: hidden; padding: 20px 18px 14px; display: flex; flex-direction: column; }
 .mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-eyebrow { margin-bottom: 12px; font-size: 9.5px; }
-.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-body { flex: 1; min-height: 0; justify-content: flex-start; overflow: hidden; gap: 10px; mask-image: linear-gradient(to bottom, #000 76%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%); }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-body { flex: 1; min-height: 0; justify-content: flex-start; overflow: hidden; gap: 10px; mask-image: linear-gradient(to bottom, #000 88%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%); }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-kpi-row > div { padding: 9px 4px; }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-kpi-row b { font-size: 16px; }
+.mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-kpi-row small { font-size: 9.8px; color: var(--ink-2); opacity: .92; }
 .mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-foot { padding: 11px 18px; flex: none; margin-top: 0; position: relative; z-index: 2; }
 .mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-promo-foot { display: none; }
 .mel-share-full .mel-share-long.mode-grid .mel-postcard .pc-title-xl { font-size: 22px; line-height: 1.26; }
@@ -5973,38 +6061,26 @@ body[data-ds-dark-theme] .mel-stage .mel-cover-v2 .mel-emblem { border-color: rg
 .mel-sk-act:disabled { opacity: .45; cursor: default; }
 
 /* Top exhibition zone: warm museum specimen placards (distinct from cool analytical dossier below) */
-.mel-stage { --pl-bg: #fdfaf3; --pl-bg-on: #f8f1e2; --pl-ink: #2c2419; --pl-muted: #70624c; --pl-brass: #9f722d; --pl-brass-soft: rgba(159,114,45,.11); --pl-line: rgba(145,107,46,.28); --pl-pin: #a97c36; --lt-bg: #fcf9f2; --lt-edge: rgba(120,96,62,.20); --lt-accent: #8c5a2b; --lt-aside: rgba(140,90,43,.07); --lt-hl: rgba(196,138,44,.22); --lt-hl-on: rgba(196,138,44,.38); --pf-accent: #0f766e; --pf-soft: rgba(15,118,110,.10); --pf-line: rgba(15,118,110,.26); }
-body[data-ds-dark-theme] .mel-stage, .mel-stage[data-theme="dark"] { --pl-bg: #1b1d23; --pl-bg-on: #232328; --pl-ink: #f3ede0; --pl-muted: #b0a48d; --pl-brass: #dfb76c; --pl-brass-soft: rgba(223,183,108,.13); --pl-line: rgba(223,183,108,.26); --pl-pin: #dfb76c; --lt-bg: #181d26; --lt-edge: rgba(226,204,164,.16); --lt-accent: #e0b873; --lt-aside: rgba(224,184,115,.08); --lt-hl: rgba(224,184,115,.22); --lt-hl-on: rgba(224,184,115,.36); --pf-accent: #2dd4bf; --pf-soft: rgba(45,212,191,.13); --pf-line: rgba(45,212,191,.28); }
+.mel-stage { --pl-bg: #f6f0e3; --pl-bg-on: #efe7d4; --pl-ink: #22201c; --pl-muted: #6f675a; --pl-brass: #8d6822; --pl-brass-soft: rgba(141,104,34,.11); --pl-line: rgba(141,104,34,.18); --pl-pin: #8d6822; --cv-gain: #336e5d; --cv-cost: #a05b3e; --lt-bg: #fcf9f2; --lt-edge: rgba(120,96,62,.20); --lt-accent: #8c5a2b; --lt-aside: rgba(140,90,43,.07); --lt-hl: rgba(196,138,44,.22); --lt-hl-on: rgba(196,138,44,.38); --pf-accent: #0f766e; --pf-soft: rgba(15,118,110,.10); --pf-line: rgba(15,118,110,.26); }
+body[data-ds-dark-theme] .mel-stage, .mel-stage[data-theme="dark"] { --pl-bg: #252a33; --pl-bg-on: #2c3340; --pl-ink: #eeeadf; --pl-muted: #98a1b0; --pl-brass: #bed2e8; --pl-brass-soft: rgba(190,210,232,.13); --pl-line: rgba(190,210,232,.20); --pl-pin: #bed2e8; --cv-gain: #8ec5b3; --cv-cost: #dca489; --lt-bg: #181d26; --lt-edge: rgba(226,204,164,.16); --lt-accent: #e0b873; --lt-aside: rgba(224,184,115,.08); --lt-hl: rgba(224,184,115,.22); --lt-hl-on: rgba(224,184,115,.36); --pf-accent: #2dd4bf; --pf-soft: rgba(45,212,191,.13); --pf-line: rgba(45,212,191,.28); }
 .mel-pc-wing { display: flex; flex-direction: column; gap: 11px; position: relative; z-index: 2; min-width: 0; }
 .mel-pc-wing-l { text-align: right; padding-right: 14px; }
 .mel-pc-wing-r { text-align: left; padding-left: 14px; }
 .mel-placard {
-  position: relative; width: 100%; padding: 10px 13px !important; border-radius: 6px !important;
-  background: var(--pl-bg) !important; border: 1px solid var(--pl-line) !important;
+  position: relative; width: 100%; padding: 12px 14px !important; border-radius: 12px !important;
+  background: var(--pl-bg) !important; border: 1px solid transparent !important;
   color: var(--pl-ink) !important; cursor: pointer;
-  box-shadow: 0 3px 12px rgba(45,32,12,.05) !important;
-  transition: border-color .16s, background .16s, box-shadow .16s, transform .16s;
+  box-shadow: none !important;
+  transition: background .16s, transform .16s;
 }
-body[data-ds-dark-theme] .mel-placard { box-shadow: 0 4px 16px rgba(0,0,0,.28) !important; }
+body[data-ds-dark-theme] .mel-placard { box-shadow: none !important; }
 .mel-pc-wing-l .mel-placard { text-align: right; }
 .mel-pc-wing-r .mel-placard { text-align: left; }
 .mel-placard:hover, .mel-placard.is-active {
   background: var(--pl-bg-on) !important;
-  border-color: var(--pl-brass) !important;
-  box-shadow: 0 6px 20px rgba(159,114,45,.14) !important;
+  border-color: transparent !important;
+  transform: translateY(-1px);
 }
-.mel-pc-wing-l .mel-placard::after, .mel-pc-wing-r .mel-placard::after {
-  content: ""; position: absolute; top: 20px; width: 20px; height: 1px; background: var(--pl-line);
-}
-.mel-pc-wing-l .mel-placard::after { right: -21px; }
-.mel-pc-wing-r .mel-placard::after { left: -21px; }
-.mel-pc-wing-l .mel-placard::before, .mel-pc-wing-r .mel-placard::before {
-  content: ""; position: absolute; top: 17px; width: 6px; height: 6px; border-radius: 50%; background: var(--pl-pin); opacity: .75;
-}
-.mel-pc-wing-l .mel-placard::before { right: -24px; }
-.mel-pc-wing-r .mel-placard::before { left: -24px; }
-.mel-placard.is-active::after, .mel-placard:hover::after,
-.mel-placard.is-active::before, .mel-placard:hover::before { background: var(--pl-brass); opacity: 1; }
 .mel-pl-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
 .mel-pc-wing-l .mel-pl-head { justify-content: flex-end; }
 .mel-pc-wing-r .mel-pl-head { justify-content: flex-start; }
@@ -6213,13 +6289,14 @@ body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
 .mel-ultra-origin.is-scene { background: color-mix(in srgb, var(--cv-muted) 14%, transparent); color: var(--cv-muted); }
 .mel-ultra-detail-btn { border: 0; background: transparent; color: var(--cv-accent, #345f8c); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; padding: 2px 4px; margin-left: auto; }
 .mel-ultra-detail-btn:hover { text-decoration: underline; }
-.mel-ultra-drawer-mask { position: fixed; inset: 0; z-index: 10000; background: rgba(15, 17, 21, .48); backdrop-filter: blur(4px); display: flex; justify-content: flex-end; --cv-surface: #fff; --cv-2: #f4f6f9; --cv-ink: #161e2b; --cv-ink2: #334155; --cv-muted: #64748b; --cv-line: rgba(15,23,42,.10); --cv-accent: #2563eb; }
-body[data-ds-dark-theme] .mel-ultra-drawer-mask { background: rgba(5, 7, 12, .68); --cv-surface: #171d28; --cv-2: #1f2735; --cv-ink: #edf2f7; --cv-ink2: #cbd5e1; --cv-muted: #94a3b8; --cv-line: rgba(255,255,255,.10); --cv-accent: #60a5fa; }
-.mel-ultra-drawer { width: min(460px, 100vw); height: 100%; background: var(--cv-surface, #fff); color: var(--cv-ink, #1f1e1b); border-left: 1px solid var(--cv-line, rgba(0,0,0,.1)); display: flex; flex-direction: column; overflow: hidden; }
-.mel-ultra-drawer-head { padding: 20px 22px 14px; border-bottom: 1px solid var(--cv-line, rgba(0,0,0,.1)); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.mel-ultra-drawer-mask { position: fixed; inset: 0; z-index: 10000; background: rgba(12, 14, 18, .58); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 24px 18px; overflow: auto; --cv-surface: #fff; --cv-2: #f4f6f9; --cv-ink: #161e2b; --cv-ink2: #334155; --cv-muted: #64748b; --cv-line: rgba(15,23,42,.10); --cv-line-strong: rgba(15,23,42,.18); --cv-accent: #2563eb; }
+body[data-ds-dark-theme] .mel-ultra-drawer-mask { background: rgba(5, 7, 12, .74); --cv-surface: #171d28; --cv-2: #1f2735; --cv-ink: #edf2f7; --cv-ink2: #cbd5e1; --cv-muted: #94a3b8; --cv-line: rgba(255,255,255,.10); --cv-line-strong: rgba(255,255,255,.18); --cv-accent: #60a5fa; }
+.mel-ultra-drawer { width: min(560px, 100%); max-height: 84vh; margin: auto; border-radius: 18px; background: var(--cv-surface, #fff); color: var(--cv-ink, #1f1e1b); border: 1px solid var(--cv-line-strong, rgba(0,0,0,.14)); box-shadow: 0 24px 64px rgba(0,0,0,.32); display: flex; flex-direction: column; overflow: hidden; }
+.mel-ultra-drawer-head { padding: 20px 24px 14px; border-bottom: 1px solid var(--cv-line, rgba(0,0,0,.1)); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex: none; }
 .mel-ultra-drawer-head h3 { margin: 6px 0 0; font-size: 18px; line-height: 1.35; font-weight: 600; }
-.mel-ultra-drawer-close { border: 1px solid var(--cv-line, rgba(0,0,0,.12)); background: transparent; color: var(--cv-muted, #666); width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 16px; line-height: 1; }
-.mel-ultra-drawer-body { padding: 18px 22px 30px; overflow: auto; display: flex; flex-direction: column; gap: 16px; font-size: 13px; line-height: 1.7; color: var(--cv-ink2, #444); }
+.mel-ultra-drawer-close { border: 1px solid var(--cv-line, rgba(0,0,0,.12)); background: var(--cv-2); color: var(--cv-muted, #666); width: 30px; height: 30px; border-radius: 999px; cursor: pointer; font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.mel-ultra-drawer-close:hover { color: var(--cv-ink); border-color: var(--cv-line-strong); }
+.mel-ultra-drawer-body { padding: 18px 24px 24px; overflow: auto; display: flex; flex-direction: column; gap: 16px; font-size: 13px; line-height: 1.7; color: var(--cv-ink2, #444); }
 .mel-ultra-drawer-sec b { display: block; font-size: 10.5px; font-weight: 600; color: var(--cv-muted, #777); letter-spacing: .05em; margin-bottom: 5px; }
 .mel-ultra-drawer-quote { padding: 11px 13px; border-radius: 10px; background: var(--cv-2, rgba(0,0,0,.04)); color: var(--cv-ink, #1f1e1b); font-size: 12.6px; line-height: 1.65; }
 .mel-mem-hero { padding: 22px 24px; border-radius: 16px; background: var(--cv-surface); border: 1px solid var(--cv-line); }
@@ -6259,9 +6336,62 @@ body[data-ds-dark-theme] .mel-ultra-drawer-mask { background: rgba(5, 7, 12, .68
 .mel-cv-microaxis-lbls { display: flex; justify-content: space-between; font-size: 10px; color: var(--cv-subtle); }
 .mel-cv-microaxis-line { position: relative; height: 2px; border-radius: 999px; background: color-mix(in srgb, var(--cv-line-strong) 80%, transparent); margin: 3px 0; }
 .mel-cv-microaxis-line > i { position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--cv-accent); transform: translate(-50%, -50%); }
-.mel-cv-gc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 11px; color: var(--cv-muted); }
-.mel-cv-gc span { display: inline-flex; gap: 3px; align-items: center; }
-.mel-cv-gc b { font-weight: 700; }
+.mel-cv-gc { display: flex; flex-wrap: wrap; gap: 5px 15px; margin-top: 8px; font-size: 11.4px; line-height: 1.54; color: var(--cv-ink2); }
+.mel-cv-gc span { display: inline-flex; gap: 5px; align-items: baseline; }
+.mel-cv-gc b { font-weight: 700; font-size: 11px; line-height: 1; }
+.mel-cv-gc span.ok b { color: var(--cv-gain, #336e5d); }
+.mel-cv-gc span.no b { color: var(--cv-cost, #a05b3e); }
+.mel-cv-moment { display: flex; align-items: baseline; gap: 7px; margin-top: 6px; font-size: 11.8px; line-height: 1.62; color: var(--cv-muted); }
+.mel-cv-moment::before { content: "“"; font-family: var(--font-display, Georgia, "Songti SC", serif); font-size: 19px; line-height: .65; color: color-mix(in srgb, var(--def-c, var(--ac)) 66%, var(--cv-muted)); transform: translateY(3px); flex: none; }
+.mel-cv-moment span { font-family: var(--font-display, Georgia, "Songti SC", serif); color: color-mix(in srgb, var(--cv-ink) 84%, var(--cv-muted)); overflow-wrap: anywhere; }
+/* Definition card inside 02 Collab (full + mini trio) */
+.mel-def-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; align-items: stretch; margin-bottom: 18px; }
+.mel-def-card { position: relative; overflow: hidden; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--def-c, var(--ac)) 26%, var(--cv-line)); background: color-mix(in srgb, var(--cv-surface) 92%, var(--def-c, var(--ac))); padding: 22px 23px 20px; color: var(--cv-ink); isolation: isolate; display: flex; flex-direction: column; margin-bottom: 14px; transition: border-color .16s ease, transform .16s ease; }
+.mel-def-card.is-mini { border-radius: 15px; padding: 16px 16px 15px; margin-bottom: 0; cursor: pointer; text-align: left; flex: 1; width: 100%; }
+.mel-def-card.is-mini:hover { border-color: color-mix(in srgb, var(--def-c, var(--ac)) 56%, transparent); transform: translateY(-2px); }
+.mel-def-pat { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; color: var(--def-c, var(--ac)); opacity: .16; -webkit-mask-image: radial-gradient(ellipse 84% 100% at 88% 26%, #000 0%, rgba(0,0,0,.68) 44%, rgba(0,0,0,.10) 100%); mask-image: radial-gradient(ellipse 84% 100% at 88% 26%, #000 0%, rgba(0,0,0,.68) 44%, rgba(0,0,0,.10) 100%); }
+body[data-ds-dark-theme] .mel-def-pat { opacity: .27; }
+.mel-def-inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.mel-def-card.is-mini .mel-def-inner { gap: 8px; }
+.mel-def-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 10.6px; font-weight: 600; letter-spacing: .07em; color: var(--def-c, var(--ac)); }
+.mel-def-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.mel-def-head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.mel-def-card.is-mini .mel-def-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+.mel-def-title { margin: 0; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: 28px; font-weight: 700; line-height: 1.24; letter-spacing: .015em; color: var(--cv-ink); overflow-wrap: anywhere; }
+.mel-def-title.is-long { font-size: 22px; line-height: 1.32; }
+.mel-def-card.is-mini .mel-def-title { font-size: 19px; line-height: 1.3; }
+.mel-def-card.is-mini .mel-def-title.is-long { font-size: 16.5px; line-height: 1.36; }
+.mel-def-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.4px; font-weight: 600; letter-spacing: .05em; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--def-c, var(--ac)) 14%, transparent); color: var(--def-c, var(--ac)); white-space: nowrap; }
+.mel-def-card.is-mini .mel-def-code { font-size: 9.6px; padding: 2px 6.5px; }
+.mel-def-tagline { margin: 0; font-size: 13.2px; line-height: 1.66; color: var(--cv-ink2); max-width: 54ch; overflow-wrap: anywhere; }
+.mel-def-card.is-mini .mel-def-tagline { font-size: 11.6px; line-height: 1.56; }
+.mel-def-traits { display: flex; flex-wrap: wrap; gap: 6px; }
+.mel-def-trait { font-size: 10.6px; font-weight: 500; padding: 2.5px 9px; border-radius: 999px; background: color-mix(in srgb, var(--cv-2) 72%, transparent); border: 1px solid color-mix(in srgb, var(--def-c, var(--ac)) 22%, var(--cv-line)); color: var(--cv-ink2); }
+.mel-def-card.is-mini .mel-def-trait { font-size: 9.8px; padding: 2px 7.5px; }
+.mel-def-axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 3px; padding-top: 13px; border-top: 1px dashed color-mix(in srgb, var(--def-c, var(--ac)) 22%, var(--cv-line)); }
+.mel-def-axis { display: flex; flex-direction: column; gap: 5px; }
+.mel-def-track { position: relative; height: 4px; border-radius: 99px; background: color-mix(in srgb, var(--cv-ink) 12%, transparent); }
+.mel-def-track i { position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--def-c, var(--ac)); border: 2px solid var(--cv-surface); transform: translate(-50%, -50%); }
+.mel-def-lbl { display: flex; justify-content: space-between; font-size: 10px; color: var(--cv-muted); gap: 6px; }
+.mel-def-mini-foot { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; color: var(--cv-muted); margin-top: auto; padding-top: 6px; }
+.mel-def-mini-foot b { color: var(--def-c, var(--ac)); font-weight: 500; }
+.mel-cv-metric-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+.mel-cv-metric-badge { font-size: 9.6px; font-weight: 600; padding: 1.5px 6.5px; border-radius: 999px; background: color-mix(in srgb, var(--cv-accent) 14%, transparent); color: var(--cv-accent); white-space: nowrap; max-width: 104px; overflow: hidden; text-overflow: ellipsis; flex: none; }
+.mel-cv-metric[data-dom="H"] .mel-cv-metric-badge { background: var(--cv-h-soft); color: var(--cv-h); }
+.mel-cv-metric[data-dom="A"] .mel-cv-metric-badge { background: var(--cv-a-soft); color: var(--cv-a); }
+.mel-cv-metric[data-dom="S"] .mel-cv-metric-badge { background: var(--cv-s-soft); color: var(--cv-s); }
+.mel-cv-specials { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.mel-cv-card.is-band { grid-column: 1 / -1; border-radius: 16px; padding: 15px 19px; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.mel-cv-card.is-band.sp-contrast { flex-direction: column; align-items: stretch; gap: 10px; }
+.mel-cv-card.is-band .mel-cv-band-main { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 5px; }
+.mel-cv-card.is-band .mel-cv-band-side { flex: none; display: flex; align-items: center; gap: 10px; }
+.mel-cv-card.is-band .mel-cv-summary { margin: 0; }
+.mel-cv-card.is-band .mel-cv-eyebrow { margin-bottom: 2px; }
+.mel-cv-card.is-band h3 { margin: 0; font-size: 15.5px; }
+.mel-cv-card.is-band .mel-cv-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 2px 0 0; }
+@container (max-width: 860px) { .mel-def-trio { grid-template-columns: 1fr; } .mel-def-axes { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .mel-def-trio { grid-template-columns: 1fr; } .mel-def-axes { grid-template-columns: 1fr; } }
+@media (max-width: 660px) { .mel-cv-card.is-band .mel-cv-pair { grid-template-columns: 1fr; } }
 .mel-cv-card[data-pol="critical"] { border-color: color-mix(in srgb, #c24c3e 34%, var(--cv-line)); }
 .mel-cv-card[data-pol="positive"] { border-color: color-mix(in srgb, #3b9c71 34%, var(--cv-line)); }
 /* Portrait dossier summary visual clue bars */
@@ -6317,7 +6447,8 @@ body[data-ds-dark-theme] .mel-ultra-drawer-mask { background: rgba(5, 7, 12, .68
 .mel-mem-track-pop q { quotes: none; font-size: 12px; color: var(--cv-muted); display: block; margin-top: 2px; }
 .mel-mem-beats { list-style: none; margin: 10px 0 0; padding: 0 0 0 16px; border-left: 1.5px solid color-mix(in srgb, var(--lt-accent) 38%, var(--cv-line)); display: flex; flex-direction: column; gap: 10px; }
 .mel-mem-beat { position: relative; font-size: 13px; line-height: 1.58; color: var(--cv-ink2); }
-.mel-mem-beat strong { color: var(--cv-ink); margin-right: 6px; }
+.mel-mem-beat strong { color: var(--cv-ink); margin-right: 8px; }
+.mel-mem-beat strong::after { content: " ·"; color: var(--cv-subtle); font-weight: 400; margin-left: 4px; }
 .mel-mem-beat small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--cv-subtle); margin-right: 6px; }
 .mel-mem-quote { margin: 5px 0 0; padding: 6px 10px; border-radius: 8px; background: var(--cv-2); font-size: 12px; line-height: 1.55; color: var(--cv-muted); }
 @media (max-width: 640px) { .mel-mem-swim-head, .mel-mem-swim-row { grid-template-columns: 1fr; gap: 4px; } .mel-mem-track::before { display: none; } }
@@ -6358,6 +6489,161 @@ body[data-ds-dark-theme] .mel-mem-modal-bg { background: rgba(5, 7, 12, .76); --
 .mel-mem-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
 .mel-mem-tools button { font-size: 11px !important; padding: 2px 8px !important; border-radius: 999px !important; border: 1px solid var(--cv-line) !important; background: var(--cv-2) !important; color: var(--cv-muted) !important; cursor: pointer; }
 .mel-mem-tools button.is-on, .mel-mem-tools button:hover { border-color: var(--lt-accent) !important; color: var(--lt-accent) !important; }
+
+/* Editorial Bento Memory Space (adaptive for 1d / N-day / month / year & narrow panels) */
+.mel-mem-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; min-width: 0; }
+.mel-mb-card { background: var(--cv-surface); border: 1px solid var(--cv-line); border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; min-width: 0; }
+.mel-mb-12 { grid-column: span 12; }
+.mel-mb-8 { grid-column: span 8; }
+.mel-mb-7 { grid-column: span 7; }
+.mel-mb-6 { grid-column: span 6; }
+.mel-mb-5 { grid-column: span 5; }
+.mel-mb-4 { grid-column: span 4; }
+.mel-mb-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.mel-mb-kicker { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.mel-mb-no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--cv-subtle); letter-spacing: .06em; }
+.mel-mb-title { margin: 0; font-size: 13.5px; font-weight: 600; letter-spacing: .02em; color: var(--cv-ink); }
+.mel-mb-sub { font-size: 11.5px; color: var(--cv-muted); }
+.mel-mb-seg { display: inline-flex; padding: 2px; border-radius: 999px; background: var(--cv-2); border: 1px solid var(--cv-line); gap: 2px; flex: none; }
+.mel-mb-seg button { border: 0 !important; background: transparent !important; color: var(--cv-muted) !important; font: inherit; font-size: 11px !important; padding: 3.5px 10px !important; border-radius: 999px !important; cursor: pointer; white-space: nowrap; }
+.mel-mb-seg button.is-on { background: var(--cv-surface) !important; color: var(--cv-ink) !important; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.mel-mb-cal-months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 14px; margin: 2px 0 14px; }
+.mel-mb-cal-months.is-compact { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.mel-mb-mblock { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.mel-mb-mlbl { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--cv-subtle); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.mel-mb-mlbl strong { font-family: inherit; color: var(--cv-ink2); font-weight: 600; }
+.mel-mb-mdots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.mel-mb-dot { aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--cv-ink) 8%, transparent); display: block; }
+.mel-mb-dot[data-l="1"] { background: color-mix(in srgb, var(--ac) 26%, transparent); }
+.mel-mb-dot[data-l="2"] { background: color-mix(in srgb, var(--ac) 50%, transparent); }
+.mel-mb-dot[data-l="3"] { background: color-mix(in srgb, var(--ac) 76%, transparent); }
+.mel-mb-dot[data-l="4"] { background: var(--ac); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ac) 25%, transparent); }
+.mel-mb-wd { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; font-size: 10px; color: var(--cv-subtle); text-align: center; }
+.mel-mb-gridcal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 2px 0 14px; }
+.mel-mb-cell { border-radius: 8px; padding: 6px 5px; min-height: 40px; border: 1px solid var(--cv-line); background: var(--cv-2); display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.mel-mb-cell.is-empty { background: transparent; border-color: transparent; }
+.mel-mb-cell[data-l="1"] { background: color-mix(in srgb, var(--ac) 10%, var(--cv-surface)); }
+.mel-mb-cell[data-l="2"] { background: color-mix(in srgb, var(--ac) 22%, var(--cv-surface)); }
+.mel-mb-cell[data-l="3"] { background: color-mix(in srgb, var(--ac) 36%, var(--cv-surface)); border-color: color-mix(in srgb, var(--ac) 42%, transparent); }
+.mel-mb-cell[data-l="4"] { background: color-mix(in srgb, var(--ac) 50%, var(--cv-surface)); border-color: var(--ac); }
+.mel-mb-cell span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; color: var(--cv-ink2); }
+.mel-mb-cell em { font-style: normal; font-size: 9.5px; color: var(--cv-muted); }
+.mel-mb-week { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 14px; }
+.mel-mb-wrow { display: grid; grid-template-columns: 44px repeat(24, minmax(0, 1fr)); gap: 3px; align-items: center; }
+.mel-mb-wday { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: var(--cv-muted); white-space: nowrap; }
+.mel-mb-wcell { height: 13px; border-radius: 3px; background: color-mix(in srgb, var(--cv-ink) 7%, transparent); display: block; }
+.mel-mb-wcell[data-l="1"] { background: color-mix(in srgb, var(--ac) 28%, transparent); }
+.mel-mb-wcell[data-l="2"] { background: color-mix(in srgb, var(--ac) 52%, transparent); }
+.mel-mb-wcell[data-l="3"] { background: color-mix(in srgb, var(--ac) 78%, transparent); }
+.mel-mb-wcell[data-l="4"] { background: var(--ac); }
+.mel-mb-whrs { display: grid; grid-template-columns: 44px repeat(24, minmax(0, 1fr)); gap: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; color: var(--cv-subtle); }
+.mel-mb-dayrail { padding: 8px 4px 2px; margin: 6px 0 12px; }
+.mel-mb-dayline { position: relative; height: 2px; background: var(--cv-line-strong); margin: 18px 12px 14px; }
+.mel-mb-daynode { position: absolute; top: 50%; transform: translate(-50%, -50%); border: 0 !important; background: transparent !important; padding: 3px !important; cursor: pointer; }
+.mel-mb-daybead { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ac); color: var(--cv-surface); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; border: 2px solid var(--cv-surface); box-shadow: 0 0 0 1px var(--ac); }
+.mel-mb-dayaxis { display: flex; justify-content: space-between; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; color: var(--cv-subtle); margin-bottom: 10px; }
+.mel-mb-daychips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mel-mb-daychip { border: 1px solid var(--cv-line) !important; background: var(--cv-2) !important; color: var(--cv-ink2) !important; border-radius: 999px !important; padding: 3px 9px !important; font: inherit; font-size: 11px !important; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.mel-mb-daychip b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; color: var(--ac); }
+.mel-mb-daychip small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; color: var(--cv-subtle); }
+.mel-mb-strip { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--cv-line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mel-mb-stats { display: flex; gap: 18px; flex-wrap: wrap; }
+.mel-mb-stat { display: flex; flex-direction: column; gap: 1px; }
+.mel-mb-stat small { font-size: 10.5px; color: var(--cv-subtle); }
+.mel-mb-stat strong { font-size: 13px; color: var(--cv-ink); font-weight: 600; }
+.mel-mb-anchor { border: 1px solid var(--cv-line) !important; background: var(--cv-2) !important; color: var(--cv-ink2) !important; font: inherit; font-size: 11.5px !important; padding: 4px 10px !important; border-radius: 999px !important; cursor: pointer; }
+.mel-mb-anchor:hover { border-color: var(--ac) !important; color: var(--cv-ink) !important; }
+.mel-mb-vol-hero { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
+.mel-mb-vol-big { font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: 40px; line-height: .96; font-weight: 600; color: var(--cv-ink); letter-spacing: -.03em; }
+.mel-mb-vol-unit { font-size: 13px; color: var(--cv-muted); }
+.mel-mb-vol-note { margin: 0 0 12px; font-size: 12.5px; line-height: 1.62; color: var(--cv-ink2); }
+.mel-mb-dial-wrap { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--cv-line); display: flex; align-items: center; gap: 12px; }
+.mel-mb-dial { width: 104px; height: 104px; flex: none; }
+.mel-mb-dial-copy { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; line-height: 1.5; color: var(--cv-muted); min-width: 0; }
+.mel-mb-dial-copy strong { color: var(--cv-ink); font-size: 12.5px; }
+.mel-mb-ch-axis { display: grid; grid-template-columns: minmax(130px, 210px) 1fr 70px; gap: 12px; padding-bottom: 7px; border-bottom: 1px solid var(--cv-line); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: var(--cv-subtle); align-items: center; }
+.mel-mb-ch-ticks { display: flex; justify-content: space-between; }
+.mel-mb-ch-grp { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 4px; font-size: 11px; font-weight: 600; color: var(--cv-muted); letter-spacing: .04em; }
+.mel-mb-ch-grp.is-sep { margin-top: 6px; padding-top: 12px; border-top: 1px dashed var(--cv-line-strong); }
+.mel-mb-ch-grp span { font-weight: 400; font-size: 10.5px; color: var(--cv-subtle); }
+.mel-mb-lane { width: 100%; border: 0 !important; background: transparent !important; text-align: left; font: inherit; color: inherit; display: grid; grid-template-columns: minmax(130px, 210px) 1fr 70px; gap: 12px; align-items: center; padding: 9px 8px; margin: 0 -8px; border-radius: 10px; cursor: pointer; transition: background .15s ease; }
+.mel-mb-lane:hover { background: var(--cv-2) !important; }
+.mel-mb-lane-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mel-mb-lane-t { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--cv-ink); min-width: 0; }
+.mel-mb-lane-t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mel-mb-cdot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.mel-mb-lane-m { font-size: 10.5px; color: var(--cv-subtle); padding-left: 14px; }
+.mel-mb-track { position: relative; height: 24px; display: flex; align-items: center; }
+.mel-mb-grids { position: absolute; inset: 0; display: flex; justify-content: space-between; pointer-events: none; }
+.mel-mb-grids i { width: 1px; height: 100%; background: var(--cv-line); opacity: .7; }
+.mel-mb-bar { position: absolute; height: 9px; border-radius: 999px; opacity: .88; min-width: 10px; }
+.mel-mb-beat { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 7.5px; height: 7.5px; border-radius: 50%; background: var(--cv-surface); border: 2px solid currentColor; }
+.mel-mb-beat.is-land { background: currentColor; }
+.mel-mb-beat.is-turn { border-radius: 2px; transform: translate(-50%, -50%) rotate(45deg); width: 6.5px; height: 6.5px; }
+.mel-mb-st { text-align: right; font-size: 11px; white-space: nowrap; }
+.mel-mb-st em { font-style: normal; padding: 2.5px 7px; border-radius: 999px; border: 1px solid var(--cv-line); background: var(--cv-2); color: var(--cv-muted); }
+.mel-mb-st em.is-done { color: #2d7a69; border-color: color-mix(in srgb, #2d7a69 32%, transparent); background: color-mix(in srgb, #2d7a69 10%, transparent); }
+.mel-mb-st em.is-active { color: var(--ac); border-color: color-mix(in srgb, var(--ac) 32%, transparent); background: color-mix(in srgb, var(--ac) 10%, transparent); }
+.mel-mb-st em.is-pivoted { color: #a6782a; border-color: color-mix(in srgb, #a6782a 32%, transparent); background: color-mix(in srgb, #a6782a 10%, transparent); }
+.mel-mb-legend { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--cv-line); font-size: 11px; color: var(--cv-subtle); }
+.mel-mb-leg-cats { display: flex; flex-wrap: wrap; gap: 12px; }
+.mel-mb-leg-cats span { display: inline-flex; align-items: center; gap: 5px; }
+.mel-mb-feat-t { margin: 0 0 6px; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: 20px; font-weight: 600; color: var(--cv-ink); }
+.mel-mb-feat-d { margin: 0 0 12px; font-size: 13px; line-height: 1.62; color: var(--cv-ink2); }
+.mel-mb-curve { width: 100%; height: 122px; display: block; overflow: visible; }
+.mel-mb-curve-box { border-top: 1px solid var(--cv-line); border-bottom: 1px solid var(--cv-line); padding: 10px 4px 4px; margin: 2px 0 14px; }
+.mel-mb-fnums { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mel-mb-fnum { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; border-left: 1px solid var(--cv-line); }
+.mel-mb-fnum:first-child { padding-left: 0; border-left: 0; }
+.mel-mb-fnum strong { font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: clamp(16px, 2vw, 22px); line-height: 1.15; color: var(--cv-ink); white-space: nowrap; }
+.mel-mb-fnum small { font-size: 11px; color: var(--cv-subtle); }
+.mel-mb-quad { width: 100%; height: 184px; display: block; }
+.mel-mb-qchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.mel-mb-qchip { border: 1px solid var(--cv-line) !important; background: var(--cv-2) !important; color: var(--cv-ink2) !important; border-radius: 999px !important; padding: 2.5px 9px !important; font: inherit; font-size: 11px !important; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.mel-mb-qchip b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; color: #fff; width: 14px; height: 14px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.mel-mb-oc { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--cv-line); display: flex; flex-direction: column; gap: 8px; }
+.mel-mb-oc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--cv-muted); }
+.mel-mb-oc-top strong { font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: 26px; line-height: 1; color: var(--cv-ink); margin-right: 5px; }
+.mel-mb-oc-bar { height: 6px; border-radius: 999px; overflow: hidden; display: flex; gap: 2px; }
+.mel-mb-oc-bar span { height: 100%; border-radius: 2px; }
+.mel-mb-stages { display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: center; padding: 4px 0; }
+.mel-mb-stage { display: grid; grid-template-columns: 68px 16px 1fr; gap: 10px 12px; align-items: start; }
+.mel-mb-st-when { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: var(--cv-subtle); text-align: right; padding-top: 6px; white-space: nowrap; }
+.mel-mb-st-spine { position: relative; display: flex; justify-content: center; align-self: stretch; }
+.mel-mb-st-spine::before { content: ''; position: absolute; top: 14px; bottom: -20px; width: 0; border-left: 1px dashed var(--cv-line-strong); }
+.mel-mb-stage:last-child .mel-mb-st-spine::before { display: none; }
+.mel-mb-st-spine i { position: relative; margin-top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--cv-surface); border: 2px solid var(--ac); }
+.mel-mb-st-word { display: block; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: 22px; line-height: 1.1; font-weight: 600; color: var(--cv-ink); letter-spacing: .04em; }
+.mel-mb-st-note { display: block; font-size: 11.8px; color: var(--cv-ink2); line-height: 1.5; margin-top: 2px; }
+.mel-mb-works { display: flex; flex-direction: column; }
+.mel-mb-work { width: 100%; border: 0 !important; border-top: 1px solid var(--cv-line) !important; background: transparent !important; text-align: left; font: inherit; color: inherit; display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: start; padding: 11px 6px; margin: 0 -6px; border-radius: 8px; cursor: pointer; }
+.mel-mb-work:first-child { border-top: 0 !important; }
+.mel-mb-work:hover { background: var(--cv-2) !important; }
+.mel-mb-work-no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--cv-subtle); padding-top: 2px; }
+.mel-mb-work h4 { margin: 0 0 3px; font-size: 13.5px; font-weight: 600; color: var(--cv-ink); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.mel-mb-work p { margin: 0; font-size: 12px; line-height: 1.54; color: var(--cv-ink2); }
+.mel-mb-work-date { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--cv-subtle); white-space: nowrap; }
+.mel-mb-slices { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.mel-mb-pair { display: flex; flex-direction: column; gap: 6px; margin: 2px 0; }
+.mel-mb-bubble { padding: 7px 9px; border-radius: 8px; border: 1px solid var(--cv-line); background: var(--cv-surface); font-size: 11.8px; line-height: 1.48; color: var(--cv-ink); }
+.mel-mb-bubble small { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; color: var(--cv-subtle); margin-bottom: 2px; }
+.mel-mb-open-strip { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cv-line); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11.5px; color: var(--cv-muted); }
+.mel-mb-open-pill { border: 1px dashed var(--cv-line-strong) !important; background: transparent !important; color: var(--cv-ink2) !important; border-radius: 999px !important; padding: 3px 10px !important; font: inherit; font-size: 11.5px !important; cursor: pointer; }
+.mel-mb-open-pill:hover { border-style: solid !important; border-color: var(--ac) !important; color: var(--cv-ink) !important; }
+@container (max-width: 780px) {
+  .mel-mb-8, .mel-mb-7, .mel-mb-6, .mel-mb-5, .mel-mb-4 { grid-column: span 12; }
+  .mel-mb-cal-months { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (max-width: 520px) {
+  .mel-mb-cal-months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mel-mb-ch-axis, .mel-mb-lane { grid-template-columns: minmax(100px, 130px) 1fr 56px; gap: 6px; }
+  .mel-mb-wrow, .mel-mb-whrs { grid-template-columns: 32px repeat(24, minmax(0, 1fr)); gap: 2px; }
+  .mel-mb-dial-wrap { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 780px) {
+  .mel-mb-8, .mel-mb-7, .mel-mb-6, .mel-mb-5, .mel-mb-4 { grid-column: span 12; }
+  .mel-mb-cal-months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .mel-mem-note { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: var(--lt-aside); font-size: 12px; color: var(--cv-ink); border: 1px solid color-mix(in srgb, var(--lt-accent) 28%, transparent); }
 .mel-mem-note-form { display: flex; gap: 6px; margin-top: 8px; }
 .mel-mem-note-form input { flex: 1; min-width: 0; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--cv-line-strong); background: var(--cv-surface); color: var(--cv-ink); font-size: 12px; }
@@ -6438,7 +6724,8 @@ body[data-ds-dark-theme] .mel-kp-extra-tip b { color: #f0bf68; }
 .mel-cv-sec-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--cv-line); min-width: 0; }
 .mel-cv-sec-head h2 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
 .mel-cv-sec-head span { color: var(--cv-muted); font-size: 12.5px; overflow-wrap: anywhere; }
-.mel-cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-width: 0; }
+.mel-cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-width: 0; align-items: stretch; }
+.mel-cv-grid > .mel-cv-card:not(.is-band) { height: 100%; }
 .mel-cv-card { position: relative; z-index: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; padding: 18px 18px 14px; border-radius: 22px; background: var(--cv-surface); border: 1px solid var(--cv-line); box-shadow: none; color: inherit; cursor: pointer; }
 .mel-cv-card.sp-tip { background: color-mix(in srgb, var(--cv-s) 16%, var(--cv-surface)); border-style: dashed; border-color: color-mix(in srgb, var(--cv-s) 42%, var(--cv-line)); }
 .mel-cv-card.sp-ask { background: color-mix(in srgb, var(--cv-h) 14%, var(--cv-surface)); border-style: dashed; border-color: color-mix(in srgb, var(--cv-h) 40%, var(--cv-line)); }
@@ -6536,16 +6823,19 @@ body[data-ds-dark-theme] .mel-cv-tip { background: #171d28; color: #edf2f7; bord
 /* Report layout. Use the panel width because the host can resize independently of the window. */
 .mel .mel-wrap-review { width: 100%; max-width: 1016px; container-type: inline-size; }
 .mel .mel-wrap-review .mel-card { max-width: none; }
-.mel-review-actions { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.mel-review-actions { display: flex; gap: 8px; align-items: center; min-width: 0; }
 .mel-review-actions > * { min-width: 0; }
 .mel-review-actions .mel-share-quiet { flex: none; white-space: nowrap; }
 .mel-proj-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: .78rem; color: var(--t2); cursor: pointer; user-select: none; padding: 3px 6px; border-radius: 6px; }
 .mel-proj-toggle input { accent-color: var(--ac); cursor: pointer; margin: 0; }
 .mel-share-defaults { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 2px 0; min-width: 0; }
 .mel-share-side .mel-proj-toggle { align-self: flex-start; padding: 2px 0; font-size: .8rem; }
-.mel-history-select { font: inherit; font-size: .82rem; color: var(--t1); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 6px; max-width: 185px; }
-.mel .mel-share-quiet { color: var(--ac); border: 1px solid color-mix(in srgb,var(--ac) 55%,var(--line)); background: color-mix(in srgb,var(--ac) 6%,var(--paper)); box-shadow: inset 0 1px 0 color-mix(in srgb,var(--ac) 16%,transparent); }
-.mel .mel-share-quiet:hover { background: color-mix(in srgb,var(--ac) 13%,var(--paper)); }
+.mel-history-select { box-sizing: border-box; height: 34px; font: inherit; font-size: 12.5px; line-height: 1; color: var(--t1); background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 0 10px; max-width: 196px; }
+.mel .mel-share-quiet { box-sizing: border-box; height: 34px; padding: 0 14px; border-radius: 9px; font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1; letter-spacing: .015em; display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: #fff; background: var(--ac); border: 1px solid color-mix(in srgb, var(--ac) 84%, #000); box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 3px 10px color-mix(in srgb, var(--ac) 24%, transparent); transition: transform .14s ease, box-shadow .16s ease, filter .16s ease, background .16s ease; }
+.mel .mel-share-quiet:hover { filter: brightness(1.06); box-shadow: inset 0 1px 0 rgba(255,255,255,.30), 0 5px 14px color-mix(in srgb, var(--ac) 32%, transparent); transform: translateY(-0.5px); }
+.mel .mel-share-quiet:active { transform: translateY(0.5px); }
+body[data-ds-dark-theme] .mel .mel-share-quiet { color: var(--t1); background: linear-gradient(135deg, color-mix(in srgb, var(--ac) 26%, var(--paper)), color-mix(in srgb, var(--ac) 14%, var(--paper))); border: 1px solid color-mix(in srgb, var(--ac) 58%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 0 0 1px color-mix(in srgb, var(--ac) 12%, transparent), 0 4px 14px rgba(0,0,0,.32); }
+body[data-ds-dark-theme] .mel .mel-share-quiet:hover { background: linear-gradient(135deg, color-mix(in srgb, var(--ac) 34%, var(--paper)), color-mix(in srgb, var(--ac) 20%, var(--paper))); border-color: color-mix(in srgb, var(--ac) 78%, transparent); }
 .mel .mel-cover-v2 { position: relative; text-align: start; padding: 24px clamp(15px,4cqw,38px) 18px; }
 .mel .mel-cover-v2 .mel-cover-title { text-align: start; font-size: clamp(1.4rem, 4cqw, 2.7rem); text-wrap: balance; }
 .mel .mel-cover-v2 .mel-prelude { max-width: none; margin-inline: 0; text-align: start; }
@@ -13082,13 +13372,188 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const m1 = Number(first.slice(5, 7)), m2 = Number(last.slice(5, 7))
       return m1 === m2 ? (isZh ? `${m1} 月` : first.slice(0, 7)) : (isZh ? `${m1}–${m2} 月` : `${first.slice(5, 7)}–${last.slice(5, 7)}`)
     }
+    function clipMomentText(raw, isZh, limit) {
+      const s = String(raw || '').trim().replace(/^[「『“"]+|[」』”"]+$/g, '').trim()
+      if (!s) return ''
+      const maxLen = limit || (isZh ? 34 : 92)
+      const chars = [...s]
+      if (chars.length <= maxLen) return s
+      if (isZh) return chars.slice(0, maxLen - 1).join('').trim() + '…'
+      const cut = s.slice(0, maxLen)
+      const sp = cut.lastIndexOf(' ')
+      const clean = (sp > maxLen * 0.55 ? cut.slice(0, sp) : cut).replace(/[,;:—–-]+$/, '').trim()
+      return clean + '…'
+    }
     function extractCardMoment(m, cleanFn, isZh) {
-      if (typeof m?.shareMoment === 'string') return cleanFn(m.shareMoment)
+      if (typeof m?.shareMoment === 'string') {
+        const raw = cleanFn(m.shareMoment)
+        if (!raw) return ''
+        return clipMomentText(raw, isZh, isZh ? 42 : 112)
+      }
       const q = (Array.isArray(m?.evidence) ? m.evidence : []).map(e => cleanFn(e?.quote || '')).find(s => s && s.length >= 6)
       if (!q) return ''
-      const limit = isZh ? 26 : 58
-      const clipped = q.length > limit ? q.slice(0, limit - 1).trim() + '…' : q
+      const clipped = clipMomentText(q, isZh, isZh ? 28 : 84)
       return isZh ? `「${clipped}」` : `“${clipped}”`
+    }
+    function mulberry32Pat(a) {
+      let s = a | 0
+      return () => {
+        s = (s + 0x6D2B79F5) | 0
+        let t = Math.imul(s ^ (s >>> 15), 1 | s)
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+      }
+    }
+    function hashDomSeed(text) {
+      let hv = 2166136261 >>> 0
+      const s = String(text || 'melete')
+      for (let i = 0; i < s.length; i++) {
+        hv ^= s.charCodeAt(i)
+        hv = Math.imul(hv, 16777619) >>> 0
+      }
+      return (hv % 900000) + 10000
+    }
+    const PAT_DENSITY_SCALE = { airy: 0.72, balanced: 1, rich: 1.32 }
+    function buildDomainPatternSvg(family, density, seed, styleId) {
+      const fam = ['threshold', 'orbit', 'contour', 'lattice', 'ripple', 'mosaic', 'seal', 'bridge'].includes(family) ? family : 'contour'
+      const dScale = PAT_DENSITY_SCALE[density] || 1
+      const numSeed = Number.isFinite(Number(seed)) && Number(seed) > 0 ? Math.floor(Number(seed)) : hashDomSeed(fam + '|' + (styleId || 'greek'))
+      const styleKey = String(styleId || 'greek')
+      const rnd = mulberry32Pat(numSeed + fam.length * 997 + styleKey.charCodeAt(0) * 131 + (styleKey.charCodeAt(1) || 7) * 29)
+      const W = 440, H = 260
+      let els = ''
+      if (fam === 'threshold') {
+        const count = Math.max(3, Math.round(5 * dScale))
+        for (let i = 0; i < count; i++) {
+          const x = 225 + rnd() * 35 + i * (165 / count) - (rnd() - 0.5) * 14
+          const gY = 42 + rnd() * 140
+          const gH = 34 + rnd() * 38
+          els += `<path d="M${x.toFixed(1)} 0 L${x.toFixed(1)} ${gY.toFixed(1)} L${(x + 17).toFixed(1)} ${gY.toFixed(1)} M${x.toFixed(1)} ${(gY + gH).toFixed(1)} L${(x + 17).toFixed(1)} ${(gY + gH).toFixed(1)} L${(x + 17).toFixed(1)} ${H}" fill="none" stroke="currentColor" stroke-width="1.05" opacity="${(0.36 + rnd() * 0.52).toFixed(2)}"/>`
+        }
+        els += `<rect x="${(348 + rnd() * 20).toFixed(1)}" y="${(40 + rnd() * 24).toFixed(1)}" width="44" height="44" rx="2" fill="none" stroke="currentColor" stroke-width="1" opacity=".52"/>`
+      } else if (fam === 'orbit') {
+        const cx = 372 + (rnd() - 0.5) * 34, cy = 88 + (rnd() - 0.5) * 44
+        const rings = Math.max(4, Math.round(6 * dScale))
+        for (let i = 1; i <= rings; i++) {
+          const rx = 28 + i * 24 + rnd() * 8, ry = 16 + i * 15 + rnd() * 6
+          const rot = ((i % 2 ? 1 : -1) * (12 + rnd() * 26)).toFixed(1)
+          els += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${rot} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="none" stroke="currentColor" stroke-width="${i === 2 ? '1.3' : '0.95'}" stroke-dasharray="${i % 3 === 0 ? '4 5' : 'none'}" opacity="${(0.32 + (1 - i / (rings + 2)) * 0.55).toFixed(2)}"/>`
+        }
+        for (let j = 0; j < Math.round(4 * dScale); j++) {
+          els += `<circle cx="${(270 + rnd() * 145).toFixed(1)}" cy="${(28 + rnd() * 190).toFixed(1)}" r="${(2 + rnd() * 2.4).toFixed(1)}" fill="currentColor" opacity=".58"/>`
+        }
+      } else if (fam === 'contour') {
+        const layers = Math.max(5, Math.round(8 * dScale))
+        for (let i = 0; i < layers; i++) {
+          const base = 24 + i * (230 / layers)
+          const amp = 14 + rnd() * 22
+          const c1y = base - amp, c2y = base + amp
+          const x0 = 150 + rnd() * 60
+          els += `<path d="M${x0.toFixed(1)} ${base.toFixed(1)} C${(x0 + 95).toFixed(1)} ${c1y.toFixed(1)} ${(x0 + 185).toFixed(1)} ${c2y.toFixed(1)} ${(W + 24).toFixed(1)} ${(base - 8 + rnd() * 18).toFixed(1)}" fill="none" stroke="currentColor" stroke-width="${i % 3 === 0 ? '1.35' : '0.95'}" opacity="${(0.28 + (1 - Math.abs(i - layers / 2) / layers) * 0.5).toFixed(2)}"/>`
+        }
+      } else if (fam === 'lattice') {
+        const xStart = 216, step = Math.round(28 / Math.sqrt(dScale))
+        for (let x = xStart; x <= W; x += step) {
+          els += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="currentColor" stroke-width=".9" opacity="${(0.22 + rnd() * 0.34).toFixed(2)}"/>`
+        }
+        for (let y = 16; y <= H; y += step) {
+          els += `<line x1="${xStart}" y1="${y}" x2="${W}" y2="${y}" stroke="currentColor" stroke-width=".9" opacity="${(0.20 + rnd() * 0.32).toFixed(2)}"/>`
+        }
+        const sq = Math.max(3, Math.round(6 * dScale))
+        for (let k = 0; k < sq; k++) {
+          const rx = xStart + Math.floor(rnd() * 6) * step, ry = 16 + Math.floor(rnd() * 6) * step
+          els += `<rect x="${rx}" y="${ry}" width="${step}" height="${step}" fill="currentColor" opacity="${(0.10 + rnd() * 0.16).toFixed(2)}"/>`
+        }
+      } else if (fam === 'ripple') {
+        const cx1 = 365 + (rnd() - 0.5) * 42, cy1 = 62 + (rnd() - 0.5) * 36
+        const rings = Math.max(5, Math.round(8 * dScale))
+        for (let i = 1; i <= rings; i++) {
+          els += `<circle cx="${cx1.toFixed(1)}" cy="${cy1.toFixed(1)}" r="${(i * 22).toFixed(1)}" fill="none" stroke="currentColor" stroke-width="1.05" opacity="${(0.66 - i * 0.045).toFixed(2)}"/>`
+        }
+      } else if (fam === 'mosaic') {
+        const count = Math.max(10, Math.round(18 * dScale))
+        for (let i = 0; i < count; i++) {
+          const px = 215 + rnd() * 215, py = 14 + rnd() * 228
+          const sz = 8 + rnd() * 22, rot = (rnd() * 90).toFixed(1)
+          if (i % 3 === 0) {
+            els += `<polygon points="${px.toFixed(1)},${(py - sz / 2).toFixed(1)} ${(px + sz / 2).toFixed(1)},${(py + sz / 2).toFixed(1)} ${(px - sz / 2).toFixed(1)},${(py + sz / 2).toFixed(1)}" transform="rotate(${rot} ${px.toFixed(1)} ${py.toFixed(1)})" fill="${i % 6 === 0 ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width=".95" opacity="${(0.24 + rnd() * 0.34).toFixed(2)}"/>`
+          } else {
+            els += `<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" rx="2" transform="rotate(${rot} ${px.toFixed(1)} ${py.toFixed(1)})" fill="${i % 4 === 0 ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width=".95" opacity="${(0.22 + rnd() * 0.34).toFixed(2)}"/>`
+          }
+        }
+      } else if (fam === 'seal') {
+        const bx = 280 + rnd() * 34, by = 38 + rnd() * 28, bw = 112, bh = 112
+        els += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw}" height="${bh}" rx="6" fill="none" stroke="currentColor" stroke-width="1.35" opacity=".52"/>`
+        els += `<rect x="${(bx + 12).toFixed(1)}" y="${(by + 12).toFixed(1)}" width="${bw - 24}" height="${bh - 24}" rx="3" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity=".46"/>`
+        const cuts = Math.max(4, Math.round(6 * dScale))
+        for (let i = 0; i < cuts; i++) {
+          const ly = by + 22 + i * ((bh - 44) / Math.max(1, cuts - 1))
+          const lw = 28 + rnd() * 44
+          els += `<line x1="${(bx + 20).toFixed(1)}" y1="${ly.toFixed(1)}" x2="${(bx + 20 + lw).toFixed(1)}" y2="${ly.toFixed(1)}" stroke="currentColor" stroke-width="${i === 0 ? '2' : '1.15'}" opacity=".48"/>`
+        }
+      } else {
+        const arcs = Math.max(4, Math.round(6 * dScale))
+        for (let i = 0; i < arcs; i++) {
+          const yB = 175 + i * 16
+          const x1 = W - (140 + i * 38) + 25 + (rnd() - 0.5) * 30
+          els += `<path d="M${x1.toFixed(1)} ${yB} Q${((x1 + W + 20) / 2 - 18).toFixed(1)} ${(38 + i * 18 + rnd() * 16).toFixed(1)} ${W + 20} ${yB}" fill="none" stroke="currentColor" stroke-width="${i === 0 ? '1.5' : '1.05'}" opacity="${(0.32 + (1 - i / (arcs + 2)) * 0.52).toFixed(2)}"/>`
+        }
+      }
+      return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${els}</svg>`
+    }
+    const DEF_AXIS_LEFT = { left: '10%', 'mid-left': '30%', center: '50%', 'mid-right': '70%', right: '90%' }
+    function normalizeClientProfile(raw, domain) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+      const archetype = String(raw.archetype || '').trim()
+      if (!archetype) return null
+      const code = String(raw.code || '').trim()
+      const tagline = String(raw.tagline || '').trim()
+      const traits = Array.isArray(raw.traits) ? raw.traits.map(x => String(x || '').trim()).filter(Boolean).slice(0, 3) : []
+      const axes = Array.isArray(raw.axes) ? raw.axes.filter(ax => ax && ax.left && ax.right && DEF_AXIS_LEFT[ax.place]).slice(0, 3) : []
+      const pat = raw.pattern && typeof raw.pattern === 'object' ? raw.pattern : {}
+      const defFam = domain === 'H' ? 'threshold' : domain === 'A' ? 'ripple' : 'bridge'
+      const family = ['threshold', 'orbit', 'contour', 'lattice', 'ripple', 'mosaic', 'seal', 'bridge'].includes(pat.family) ? pat.family : defFam
+      const density = ['airy', 'balanced', 'rich'].includes(pat.density) ? pat.density : 'balanced'
+      const seed = Number.isFinite(Number(pat.seed)) && Number(pat.seed) > 0 ? Math.floor(Number(pat.seed)) : hashDomSeed(domain + '|' + archetype)
+      return { archetype, code, tagline, traits, axes, pattern: { family, density, seed } }
+    }
+    function renderDomainDefCard({ profile, domain, mode = 'full', styleId = 'greek', isZh = true, kicker = '', footMeta = '', onClick = null }) {
+      const p = normalizeClientProfile(profile, domain)
+      if (!p) return null
+      const isPc = mode === 'compact'
+      const isMini = mode === 'mini'
+      const pref = isPc ? 'pc-def' : 'mel-def'
+      const colVar = domain === 'H' ? 'var(--ac)' : domain === 'A' ? 'var(--warm)' : 'var(--sage)'
+      const pluginColVar = domain === 'H' ? 'var(--cv-h, var(--ac))' : domain === 'A' ? 'var(--cv-a, #a86443)' : 'var(--cv-s, #3d7564)'
+      const titleLong = [...p.archetype].length > 8
+      const patSvg = buildDomainPatternSvg(p.pattern.family, p.pattern.density, p.pattern.seed, styleId)
+      const defaultKicker = isPc
+        ? (domain + ' · ' + (isZh ? '本期定调' : 'Profile'))
+        : (domain === 'H' ? (isZh ? 'H · 本期定调' : 'H · Profile') : domain === 'A' ? (isZh ? 'A · 本期画像' : 'A · Profile') : (isZh ? 'S · 本期定调' : 'S · Profile'))
+      const tag = isMini ? 'button' : 'div'
+      return h(tag, {
+        ...(isMini ? { type: 'button', onClick } : {}),
+        className: pref + '-card' + (isMini ? ' is-mini' : ''),
+        style: { '--def-c': isPc ? colVar : pluginColVar },
+        'data-domain-profile': domain,
+      },
+        h('div', { className: pref + '-pat', 'aria-hidden': true, dangerouslySetInnerHTML: { __html: patSvg } }),
+        h('div', { className: pref + '-inner' },
+          h('div', { className: pref + '-kicker' },
+            h('span', { className: pref + '-dot', 'aria-hidden': true }),
+            h('span', null, kicker || defaultKicker)),
+          h('div', { className: pref + '-head' },
+            h('h3', { className: pref + '-title' + (titleLong ? ' is-long' : '') }, p.archetype),
+            p.code ? h('span', { className: pref + '-code' }, p.code) : null),
+          p.tagline ? h('p', { className: pref + '-tagline' }, p.tagline) : null,
+          p.traits.length ? h('div', { className: pref + '-traits' }, ...p.traits.map((tr, ti) => h('span', { key: ti, className: pref + '-trait' }, tr))) : null,
+          !isMini && p.axes.length ? h('div', { className: pref + '-axes' },
+            ...p.axes.map((ax, ai) => h('div', { key: ai, className: pref + '-axis' },
+              h('div', { className: pref + '-track' }, h('i', { style: { left: DEF_AXIS_LEFT[ax.place] || '50%' } })),
+              h('div', { className: pref + '-lbl' }, h('span', null, ax.left), h('span', null, ax.right))))) : null,
+          isMini && footMeta ? h('div', { className: pref + '-mini-foot' },
+            h('span', null, footMeta),
+            h('b', null, isZh ? '查看 →' : 'Open →')) : null))
     }
     const LEGACY_NOTICE = {
       zh: { title: '这是一份早期格式的复盘记录', body: '从 Mneme Pro 起不再兼容旧版排版。原始文件不会被自动删除；你可以重新生成一轮复盘，或删除这份旧记录。', del: '删除这份旧记录' },
@@ -13809,7 +14274,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
             h('div', { key: i, className: 'pc-kp-cell' },
               it.label ? h('b', null, it.label) : null,
               h('p', null, it.text),
-              it.evidence ? h('span', { style: { display: 'block', marginTop: 4, fontSize: 16, opacity: 0.7 } }, it.evidence) : null))))
+              it.evidence ? h('span', { style: { display: 'block', marginTop: 4, fontSize: 10.5, opacity: 0.72, lineHeight: 1.45 } }, it.evidence) : null))))
       }
       if (c.type === 'selfPortrait') {
         const basisLabel = b => b === 'response' ? FL.spBasisResponse : b === 'host-selected' ? FL.spBasisHost : b === 'platform-only' ? FL.spBasisPlatform : FL.spBasisUnknown
@@ -13892,22 +14357,22 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
           h('div', { key: 'g', className: 'pc-kp-grid2' }, ...(c.states || []).map((st, i) => h('div', { key: i, className: 'pc-kp-cell' },
             h('b', null, st.label),
-            ...(st.meters || []).map((m, j) => h('div', { key: j }, h('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: 18 } }, h('span', null, m.label), h('b', { style: { display: 'inline' } }, m.valueLabel)), h('div', { className: 'pc-kp-bar' }, h('i', { style: { width: m.percent + '%' } })))),
+            ...(st.meters || []).map((m, j) => h('div', { key: j }, h('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: 10.8 } }, h('span', null, m.label), h('b', { style: { display: 'inline' } }, m.valueLabel)), h('div', { className: 'pc-kp-bar' }, h('i', { style: { width: m.percent + '%' } })))),
             st.note ? h('p', null, st.note) : null))))
       } else if (c.type === 'miniMock') {
         kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
           h('div', { key: 'f', className: 'pc-kp-frames' },
-            h('div', null, h('div', { style: { textAlign: 'center', fontSize: 17, marginBottom: 6 } }, c.before.label), h('div', { className: 'pc-kp-mini' }, h('span', { className: 'qr' }), h('span', { className: 'l', style: { width: '48%' } }), h('span', { className: 'l', style: { width: '74%' } }), h('span', { className: 'l', style: { width: '62%' } }))),
-            h('span', { style: { fontSize: 24, opacity: 0.5 } }, '→'),
-            h('div', null, h('div', { style: { textAlign: 'center', fontSize: 17, marginBottom: 6 } }, c.after.label), h('div', { className: 'pc-kp-mini' }, h('span', { className: 'l', style: { width: '48%' } }), h('span', { className: 'l', style: { width: '74%' } }), c.after.note ? h('span', { style: { fontSize: 16, color: '#9ad4c4', marginTop: 'auto' } }, '↗ ' + c.after.note) : null))))
+            h('div', null, h('div', { style: { textAlign: 'center', fontSize: 10.5, marginBottom: 6, color: 'var(--muted)' } }, c.before.label), h('div', { className: 'pc-kp-mini' }, h('span', { className: 'qr' }), h('span', { className: 'l', style: { width: '48%' } }), h('span', { className: 'l', style: { width: '74%' } }), h('span', { className: 'l', style: { width: '62%' } }))),
+            h('span', { style: { fontSize: 15, opacity: 0.55 } }, '→'),
+            h('div', null, h('div', { style: { textAlign: 'center', fontSize: 10.5, marginBottom: 6, color: 'var(--muted)' } }, c.after.label), h('div', { className: 'pc-kp-mini' }, h('span', { className: 'l', style: { width: '48%' } }), h('span', { className: 'l', style: { width: '74%' } }), c.after.note ? h('span', { style: { fontSize: 10.2, color: 'var(--gain)', marginTop: 'auto' } }, '↗ ' + c.after.note) : null))))
       } else if (c.type === 'flipCard') {
         kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
           h('div', { key: 'fp', className: 'pc-kp-cell' }, c.front.label ? h('b', null, c.front.label) : null, h('p', null, c.front.text)),
-          h('div', { key: 'fa', style: { textAlign: 'center', fontSize: 20, opacity: 0.55 } }, '↓'),
+          h('div', { key: 'fa', style: { textAlign: 'center', fontSize: 13, opacity: 0.55 } }, '↓'),
           h('div', { key: 'bp', className: 'pc-kp-cell', style: { borderColor: 'var(--ac)' } }, c.back.label ? h('b', null, c.back.label) : null, h('p', null, c.back.text)))
       } else if (c.type === 'spectrum') {
         kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
-          h('div', { key: 'se', style: { display: 'flex', justifyContent: 'space-between', fontSize: 17, opacity: 0.7 } }, h('span', null, c.leftLabel), h('span', null, c.rightLabel)),
+          h('div', { key: 'se', style: { display: 'flex', justifyContent: 'space-between', fontSize: 10.5, opacity: 0.72 } }, h('span', null, c.leftLabel), h('span', null, c.rightLabel)),
           h('div', { key: 'sb', className: 'pc-kp-spec' }, ...(c.marks || []).map((mk, i) => h('span', { key: i, style: { left: mk.pos + '%' } }, h('em', null, mk.label)))),
           h('div', { key: 'sg', className: 'pc-kp-grid2' }, ...(c.marks || []).map((mk, i) => h('div', { key: i, className: 'pc-kp-cell' }, h('b', null, mk.label), h('span', null, mk.detail)))))
       } else if (c.type === 'dotMatrix') {
@@ -13963,10 +14428,194 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           h('svg', { key: 'fs', className: 'pc-kp-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': c.title || 'flow' }, ...edgeEls, ...nodeEls),
           nodes.some(n => n.sub) ? h('div', { key: 'fl', className: 'pc-kp-list' }, ...nodes.filter(n => n.sub).map((n, i) => h('div', { key: i }, h('b', null, n.label + '：'), n.sub))) : null,
           c.caption ? h('p', { key: 'cp', className: 'pc-kp-p' }, c.caption) : null)
+      } else if (c.type === 'ingredients') {
+        const al = ARTIFACT_LABELS_CLIENT[String(lang || 'zh').slice(0, 2).toLowerCase()] || ARTIFACT_LABELS_CLIENT.en
+        const wText = w => (w === 'main' ? al.main : w === 'dash' ? al.dash : w === 'trace' ? al.trace : al.sub)
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          c.netLabel ? h('div', { key: 'nl', className: 'pc-art-meta' }, c.netLabel) : null,
+          h('ul', { key: 'il', className: 'pc-ing-list' }, ...(c.items || []).map((it, i) =>
+            h('li', { key: i, className: 'pc-ing-row' },
+              h('div', { className: 'pc-ing-top' }, h('b', null, it.name), h('span', { className: 'pc-ing-w' }, wText(it.weight))),
+              (it.note || it.quote || it.pending) ? h('div', { className: 'pc-ing-note' }, it.quote ? `“${it.quote}” ` : '', it.note || '', it.pending ? h('span', { className: 'pc-art-pending' }, al.pending) : null) : null))),
+          c.allergen ? h('div', { key: 'al', className: 'pc-art-meta' }, h('b', null, al.allergen + '：'), c.allergen) : null)
+      } else if (c.type === 'cutout') {
+        const al = ARTIFACT_LABELS_CLIENT[String(lang || 'zh').slice(0, 2).toLowerCase()] || ARTIFACT_LABELS_CLIENT.en
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('div', { key: 'cb', className: 'pc-cut-box' },
+            h('div', null, h('small', null, al.dropped), ...(c.dropped || []).map((d, i) => h('span', { key: i, className: 'pc-cut-drop' }, d))),
+            h('div', { className: 'pc-cut-kept' }, h('small', null, al.kept), h('strong', null, c.kept || ''))),
+          c.quote ? h('blockquote', { key: 'q', className: 'pc-art-quote' }, `“${c.quote}”`) : null,
+          c.reason ? h('p', { key: 'r', className: 'pc-kp-p' }, c.reason) : null,
+          c.pending ? h('div', { key: 'pd', className: 'pc-art-pending' }, al.pending) : null)
+      } else if (c.type === 'applause') {
+        const al = ARTIFACT_LABELS_CLIENT[String(lang || 'zh').slice(0, 2).toLowerCase()] || ARTIFACT_LABELS_CLIENT.en
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('div', { key: 'tr', className: 'pc-app-tracks' },
+            c.userLine ? h('div', { className: 'pc-app-track' }, h('b', null, al.you), h('p', null, c.userLine)) : null,
+            c.aiLine ? h('div', { className: 'pc-app-track is-ai' }, h('b', null, al.ai), h('p', null, c.aiLine)) : null),
+          (c.echoPart || c.freshPart) ? h('div', { key: 'sp', className: 'pc-kp-grid2' },
+            c.echoPart ? h('div', { className: 'pc-kp-cell' }, h('b', null, al.echo), h('p', null, c.echoPart)) : null,
+            c.freshPart ? h('div', { className: 'pc-kp-cell' }, h('b', null, al.fresh), h('p', null, c.freshPart)) : null) : null,
+          c.verdict ? h('p', { key: 'vd', className: 'pc-kp-p' }, c.verdict) : null,
+          c.defence ? h('p', { key: 'df', className: 'pc-art-meta' }, al.defence + '：' + c.defence) : null,
+          c.pending ? h('div', { key: 'pd', className: 'pc-art-pending' }, al.pending) : null)
+      } else if (c.type === 'credits') {
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('ul', { key: 'cr', className: 'pc-fr-claims' }, ...(c.rows || []).map((r, ri) =>
+            h('li', { key: ri }, h('b', null, (r.role || '') + '：'), r.name || '', r.quote ? ` “${r.quote}”` : ''))),
+          c.coda ? h('p', { key: 'cd', className: 'pc-kp-p' }, c.coda) : null)
+      } else if (c.type === 'domino') {
+        const dmRows = Array.isArray(c.items) && c.items.length ? c.items : (Array.isArray(c.steps) ? c.steps : [])
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('div', { key: 'dm', className: 'pc-domino-list' }, ...dmRows.map((st, si) =>
+            h('div', { key: si, className: 'pc-domino-row' },
+              h('b', null, st.label || st.tag || String(si + 1)),
+              h('span', null, [st.note || st.text || st.title || '', st.quote ? `“${st.quote}”` : ''].filter(Boolean).join(' '))))))
+      } else if (c.type === 'volvelle') {
+        const al = ARTIFACT_LABELS_CLIENT[String(lang || 'zh').slice(0, 2).toLowerCase()] || ARTIFACT_LABELS_CLIENT.en
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          c.word ? h('div', { key: 'vw', className: 'pc-vol-hub' }, c.word) : null,
+          h('div', { key: 'vl', className: 'pc-vol-list' }, ...(c.senses || []).map((s, i) =>
+            h('div', { key: i, className: 'pc-vol-item' },
+              h('span', { className: 'pc-vol-idx' }, String(i + 1)),
+              h('div', null,
+                h('b', null, s.context || ''),
+                s.meaning ? h('p', null, s.meaning) : null,
+                s.quote ? h('blockquote', { className: 'pc-art-quote' }, `“${s.quote}”`) : null,
+                s.aiMisread ? h('small', { className: 'pc-vol-mis' }, al.misread + '：' + s.aiMisread) : null)))))
+      } else if (c.type === 'echo') {
+        const al = ARTIFACT_LABELS_CLIENT[String(lang || 'zh').slice(0, 2).toLowerCase()] || ARTIFACT_LABELS_CLIENT.en
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('div', { key: 'ep', className: 'pc-echo-pair' },
+            h('div', { className: 'pc-echo-node' },
+              h('small', null, al.from + (c.fromWhen ? ' · ' + c.fromWhen : '')),
+              h('p', null, c.fromText || '')),
+            h('span', { className: 'pc-echo-seam', 'aria-hidden': true }, '⋯'),
+            h('div', { className: 'pc-echo-node' + (c.pending ? ' is-pending' : '') },
+              h('small', null, c.pending ? al.pending : al.to + (c.toWhen ? ' · ' + c.toWhen : '')),
+              h('p', null, c.toText || al.pending))),
+          c.note ? h('p', { key: 'en', className: 'pc-kp-p' }, c.note) : null)
+      } else if (c.type === 'erasurePoem') {
+        const al = ARTIFACT_LABELS_CLIENT[String(lang || 'zh').slice(0, 2).toLowerCase()] || ARTIFACT_LABELS_CLIENT.en
+        const lines = Array.isArray(c.kept) && c.kept.length ? c.kept : (Array.isArray(c.sourceLines) ? c.sourceLines : [])
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('div', { key: 'pm', className: 'pc-poem-sheet' }, ...lines.map((l, i) => h('p', { key: i, className: 'pc-poem-line' }, l))),
+          h('div', { key: 'ps', className: 'pc-art-meta' }, al.poemSrc),
+          c.note ? h('p', { key: 'pn', className: 'pc-kp-p' }, c.note) : null)
+      } else if (c.type === 'weatherMap') {
+        const al = ARTIFACT_LABELS_CLIENT[String(lang || 'zh').slice(0, 2).toLowerCase()] || ARTIFACT_LABELS_CLIENT.en
+        const kindName = k => (k === 'high' ? al.high : k === 'low' ? al.low : k === 'front' ? al.front : k === 'rain' ? al.rain : al.clear)
+        const stations = c.stations || []
+        const n = Math.max(1, stations.length)
+        const pts = stations.map((s, i) => ({ x: ((i + 0.5) / n) * 520, y: i % 2 === 0 ? 58 : 22, s, i }))
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          c.forecast ? h('p', { key: 'wf', className: 'pc-kp-p' }, c.forecast) : null,
+          stations.length ? h('svg', { key: 'ws', className: 'pc-kp-svg', viewBox: '0 0 520 82', role: 'img', 'aria-label': c.title || 'weatherMap' },
+            ...pts.slice(0, -1).map((p, i) => {
+              const q = pts[i + 1]
+              return h('path', { key: 's' + i, d: `M${p.x.toFixed(1)},${p.y} C${((p.x + q.x) / 2).toFixed(1)},${p.y} ${((p.x + q.x) / 2).toFixed(1)},${q.y} ${q.x.toFixed(1)},${q.y}`, fill: 'none', stroke: 'var(--ac)', strokeWidth: 1.8, strokeDasharray: p.s.pending ? '4 4' : undefined })
+            }),
+            ...pts.map(p => h('g', { key: 'p' + p.i },
+              h('circle', { cx: p.x.toFixed(1), cy: p.y, r: 9, fill: 'var(--card)', stroke: 'var(--ac)', strokeWidth: 1.6 }),
+              h('text', { x: p.x.toFixed(1), y: p.y + 3.5, textAnchor: 'middle', fontSize: 9.5, fontWeight: 600, fill: 'var(--ink)' }, String(p.i + 1))))) : null,
+          h('div', { key: 'wl', className: 'pc-vol-list' }, ...stations.map((s, i) =>
+            h('div', { key: i, className: 'pc-vol-item' },
+              h('span', { className: 'pc-vol-idx' }, String(i + 1)),
+              h('div', null,
+                h('b', null, [s.label, s.time, kindName(s.kind)].filter(Boolean).join(' · ')),
+                s.note ? h('p', null, s.note) : null,
+                s.quote ? h('blockquote', { className: 'pc-art-quote' }, `“${s.quote}”`) : null,
+                s.pending ? h('span', { className: 'pc-art-pending' }, al.pending) : null)))))
+      } else if (c.type === 'promiseLedger') {
+        const al = ARTIFACT_LABELS_CLIENT[String(lang || 'zh').slice(0, 2).toLowerCase()] || ARTIFACT_LABELS_CLIENT.en
+        const stLbl = s => s === 'done' ? al.plDone : s === 'shift' ? al.plShift : s === 'hold' ? al.plHold : al.plOpen
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('table', { key: 'pl', className: 'pc-pl-table' },
+            h('thead', null, h('tr', null, h('th', null, al.mxDim), h('th', null, ''), h('th', null, al.from), h('th', null, al.to))),
+            h('tbody', null, ...(c.items || []).map((it, i) =>
+              h('tr', { key: it.id || i },
+                h('td', null, h('b', null, it.claim || '')),
+                h('td', null, h('span', { className: 'pc-pl-stamp is-' + (it.status || 'open') }, stLbl(it.status))),
+                h('td', null, [it.fromWhen, it.fromText].filter(Boolean).join(' ')),
+                h('td', null, it.toText ? [it.toWhen, it.toText].filter(Boolean).join(' ') : h('span', { className: 'pc-art-pending' }, al.pending)))))))
+      } else if (c.type === 'decisionMatrix') {
+        const al = ARTIFACT_LABELS_CLIENT[String(lang || 'zh').slice(0, 2).toLowerCase()] || ARTIFACT_LABELS_CLIENT.en
+        const opts = c.options || [], rows = c.rows || [], cells = c.cells || []
+        const picked = Number.isInteger(c.picked) ? c.picked : -1
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('table', { key: 'mx', className: 'pc-pl-table' },
+            h('thead', null, h('tr', null, h('th', null, al.mxDim), ...opts.map((o, ci) => h('th', { key: ci, className: ci === picked ? 'is-picked' : '' }, o, ci === picked ? ' ✓' : '')))),
+            h('tbody', null, ...rows.map((r, ri) => h('tr', { key: ri },
+              h('th', null, r),
+              ...opts.map((_, ci) => {
+                const cell = cells[ri]?.[ci] || {}
+                return h('td', { key: ci, className: ci === picked ? 'is-picked' : '' }, cell.text || '—')
+              }))))))
+      } else if (c.type === 'evidenceIndex') {
+        const al = ARTIFACT_LABELS_CLIENT[String(lang || 'zh').slice(0, 2).toLowerCase()] || ARTIFACT_LABELS_CLIENT.en
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('ul', { key: 'ev', className: 'pc-fr-claims' }, ...(c.claims || []).map((clm, li) => h('li', { key: li }, clm.text || ''))),
+          Array.isArray(c.sources) && c.sources.length ? h('div', { key: 'es', className: 'pc-mn-list' }, ...c.sources.slice(0, 4).map((s, si) =>
+            h('div', { key: si, className: 'pc-mn-note' }, h('b', null, '[' + (s.id || si + 1) + ']'), [s.when, s.speaker === 'ai' ? al.ai : al.you].filter(Boolean).join(' · '), s.quote ? ` “${s.quote}”` : ''))) : null)
+      } else if (c.type === 'circadianDial') {
+        const al = ARTIFACT_LABELS_CLIENT[String(lang || 'zh').slice(0, 2).toLowerCase()] || ARTIFACT_LABELS_CLIENT.en
+        const hrs = Array.isArray(c.hours) && c.hours.length === 24 ? c.hours : new Array(24).fill(0)
+        const maxV = Math.max(...hrs, 1), peakH = hrs.indexOf(Math.max(...hrs))
+        const cx = 96, cy = 96, rIn = 34, rMax = 76, step = (Math.PI * 2) / 24
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('svg', { key: 'cd', className: 'pc-kp-svg', viewBox: '0 0 192 192', style: { maxWidth: '176px', margin: '0 auto' }, role: 'img', 'aria-label': c.title || 'circadianDial' },
+            h('circle', { cx, cy, r: rIn - 2, fill: 'var(--soft)', stroke: 'var(--line)' }),
+            ...hrs.map((v, hr) => {
+              const a0 = -Math.PI / 2 + hr * step + 0.03, a1 = -Math.PI / 2 + (hr + 1) * step - 0.03
+              const rOut = rIn + Math.max(6, (v / maxV) * (rMax - rIn))
+              const d = `M${(cx + rIn * Math.cos(a0)).toFixed(1)},${(cy + rIn * Math.sin(a0)).toFixed(1)} L${(cx + rOut * Math.cos(a0)).toFixed(1)},${(cy + rOut * Math.sin(a0)).toFixed(1)} A${rOut.toFixed(1)},${rOut.toFixed(1)} 0 0 1 ${(cx + rOut * Math.cos(a1)).toFixed(1)},${(cy + rOut * Math.sin(a1)).toFixed(1)} L${(cx + rIn * Math.cos(a1)).toFixed(1)},${(cy + rIn * Math.sin(a1)).toFixed(1)} Z`
+              return h('path', { key: hr, d, fill: 'var(--ac)', fillOpacity: (v === 0 ? 0.14 : 0.28 + (v / maxV) * 0.68).toFixed(2) })
+            }),
+            h('text', { x: cx, y: cy - 2, textAnchor: 'middle', fontSize: 13, fontWeight: 700, fill: 'var(--ink)' }, String(peakH).padStart(2, '0') + ':00'),
+            h('text', { x: cx, y: cy + 12, textAnchor: 'middle', fontSize: 9, fill: 'var(--muted)' }, hrs[peakH] + ' ' + al.cdUnit)),
+          Array.isArray(c.spots) && c.spots.length ? h('div', { key: 'cs', className: 'pc-mn-list' }, ...c.spots.map((s, si) =>
+            h('div', { key: si, className: 'pc-mn-note' },
+              h('b', null, String(s.hour).padStart(2, '0') + ':00' + (s.label ? ' · ' + s.label : '')),
+              s.quote ? `“${s.quote}” ` : '', s.note || ''))) : null,
+          h('div', { key: 'cn', className: 'pc-art-meta' }, al.cdNote))
+      } else if (c.type === 'palimpsest') {
+        const al = ARTIFACT_LABELS_CLIENT[String(lang || 'zh').slice(0, 2).toLowerCase()] || ARTIFACT_LABELS_CLIENT.en
+        const layers = c.layers || []
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          h('div', { key: 'pa', className: 'pc-pal-all' }, ...layers.map((l, idx) =>
+            h('div', { key: idx, className: 'pc-pal-sheet' },
+              h('div', { className: 'pc-pal-meta' }, h('span', null, l.when || `${al.palVer} ${idx + 1}`), h('span', null, idx === 0 ? al.palBase : al.palDiff)),
+              h('p', null, idx === 0 ? (l.text || '') : diffTextClient(layers[idx - 1].text, l.text).map(([op, s], k) =>
+                op === 'del' ? h('span', { key: k, className: 'pc-pal-del' }, s) : op === 'ins' ? h('span', { key: k, className: 'pc-pal-ins' }, s) : s))))))
+      } else if (c.type === 'marginNotes') {
+        const al = ARTIFACT_LABELS_CLIENT[String(lang || 'zh').slice(0, 2).toLowerCase()] || ARTIFACT_LABELS_CLIENT.en
+        kids.push(
+          c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
+          c.text ? h('blockquote', { key: 'mt', className: 'pc-art-quote' }, c.text) : null,
+          h('div', { key: 'mn', className: 'pc-mn-list' }, ...(c.notes || []).map((n, ni) =>
+            h('div', { key: n.id || ni, className: 'pc-mn-note' },
+              n.tag ? h('b', null, n.tag) : null,
+              n.span ? h('span', null, `“${n.span}” `) : null,
+              n.text || '',
+              n.alt ? h('div', { className: 'pc-mn-alt' }, `${al.mnAlt}：${n.alt}`) : null))))
       } else if (c.type === 'customDiagram') {
         kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null, h('div', { key: 'cs', className: 'pc-kp-svg', dangerouslySetInnerHTML: { __html: c.svg } }), c.caption ? h('p', { key: 'cp', className: 'pc-kp-p' }, c.caption) : null)
       }
-      return h('article', { key, className: `pc-kp-card${c.type === 'stamp' ? ' pc-kp-stamp' : ''}` }, ...kids)
+      return h('article', { key, className: `pc-kp-card${c.type === 'stamp' ? ' pc-kp-stamp' : ''}`, 'data-card-type': c.type }, ...kids)
     }
     const ARTIFACT_LABELS_CLIENT = {
       zh: { pending: '未见下文', allergen: '致敏原提示', main: '主料', sub: '辅料', dash: '佐料', trace: '一撮', dropped: '被否掉的', kept: '留下来的', punch: '跳出选项', solo: 'SOLO 去附和', echo: '复述/附和', fresh: '独立增量', defence: '替它辩一句', you: '你说', ai: 'AI 说', play: '依次点亮', reset: '重看', push: '推一下', stand: '扶起来', misread: 'AI 曾误解为', from: '当初', to: '后来', poemSrc: '摘编自公开原话', poemOrig: '看原句', poemOnly: '只看诗', high: '高压', low: '低压', front: '冷锋', rain: '雨区', clear: '转晴', plAll: '全部', plDone: '已兑现', plShift: '改了口', plHold: '先搁着', plOpen: '未见下文', mxDim: '维度', mxPicked: '你拍的板', mxEmpty: '未发生 / 未见下文', evClaims: '核心观察', evSources: '可核对出处', evOne: '1 处出处', evMulti: '{n} 处互证', cdUnit: '次发起', cdNote: '仅呈现使用时间线索，不做健康推断。', cdNoQuote: '该时段暂无摘录原话', palVer: '版本', palBase: '初版', palDiff: '相对上一版', palExpand: '全部展开', palFold: '逐版叠看', mnAlt: '另一种读法' },
@@ -15052,9 +15701,54 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const rawS = [...(review?.society || []), ...(review?.mirrors || []).filter(m => !isInnerMirror(m) && domainOf(m) === 'S'), ...(review?.tooling?.society ? [review.tooling.society] : [])].filter(m => !isInnerMirror(m))
       const rawI = [...(Array.isArray(review?.self) ? review.self : []), ...(Array.isArray(review?.inner) ? review.inner : [])]
 
-      const hCards = rawH.map((m, i) => normalizeCard(m, i, 'H')).filter(Boolean)
-      const aCards = rawA.map((m, i) => normalizeCard(m, i, 'A')).filter(Boolean)
-      const sCards = rawS.map((m, i) => normalizeCard(m, i, 'S')).filter(Boolean)
+      const cardOverlapKeys = card => {
+        const keys = new Set()
+        if (card.shareDate) keys.add('d:' + String(card.shareDate).replace(/\s+/g, ''))
+        const blob = [card.eventTitle, card.shareMoment, card.title].filter(Boolean).join(' ')
+        const enWords = blob.toLowerCase().match(/[a-z][a-z0-9_-]{3,}/g) || []
+        for (const w of enWords) keys.add('w:' + w)
+        const cjk = blob.match(/[\u4e00-\u9fff]{3,}/g) || []
+        for (const seg of cjk) {
+          for (let i = 0; i <= seg.length - 3 && i < 12; i += 2) keys.add('c:' + seg.slice(i, i + 3))
+        }
+        return keys
+      }
+      const softRerankCards = (cards, seenKeys) => {
+        if (!Array.isArray(cards) || cards.length <= 1) return cards
+        const pool = cards.map((card, idx) => ({ card, idx, keys: cardOverlapKeys(card) }))
+        const out = []
+        while (pool.length) {
+          let bestPos = 0, bestScore = Infinity
+          for (let i = 0; i < pool.length; i++) {
+            let ov = 0
+            for (const k of pool[i].keys) if (seenKeys.has(k)) ov++
+            const score = ov + pool[i].idx * 0.08
+            if (score < bestScore) { bestScore = score; bestPos = i }
+          }
+          const [chosen] = pool.splice(bestPos, 1)
+          out.push(chosen.card)
+          for (const k of chosen.keys) seenKeys.add(k)
+        }
+        return out
+      }
+      const shareSeenKeys = new Set()
+      const hCards = softRerankCards(rawH.map((m, i) => normalizeCard(m, i, 'H')).filter(Boolean), shareSeenKeys)
+      const aCards = softRerankCards(rawA.map((m, i) => normalizeCard(m, i, 'A')).filter(Boolean), shareSeenKeys)
+      const sCards = softRerankCards(rawS.map((m, i) => normalizeCard(m, i, 'S')).filter(Boolean), shareSeenKeys)
+      const domainProfiles = review?.domainProfiles && typeof review.domainProfiles === 'object'
+        ? Object.fromEntries(['H', 'A', 'S'].flatMap(dk => {
+            const p = normalizeClientProfile(review.domainProfiles[dk], dk)
+            if (!p) return []
+            return [[dk, {
+              ...p,
+              archetype: stripMd(clean(p.archetype)),
+              code: stripMd(clean(p.code)),
+              tagline: stripMd(clean(p.tagline)),
+              traits: p.traits.map(x => stripMd(clean(x))).filter(Boolean),
+              axes: p.axes.map(ax => ({ left: stripMd(clean(ax.left)), right: stripMd(clean(ax.right)), place: ax.place })).filter(ax => ax.left && ax.right),
+            }]]
+          }))
+        : null
       const hasSelfAvailable = rawI.length > 0
       const iCards = includeSelf ? rawI.map((m, i) => normalizeCard(m, i, 'I')).filter(Boolean) : []
 
@@ -15192,7 +15886,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         practices, moment, splitMine, splitAi, aiNote, question,
         hasRhythm, rhythm, hours24, monthlyPulse, anchorTime, topCapabilities,
         hCards, aCards, sCards, iCards, hAdvice, aAdvice, sAdvice, iAdvice,
-        hQuestion, aQuestion, sQuestion, iQuestion, noteToAi, methodPool,
+        hQuestion, aQuestion, sQuestion, iQuestion, noteToAi, methodPool, domainProfiles,
       }
     }
 
@@ -15624,7 +16318,11 @@ ${markup}
 
       const renderMiniStoryCards = (cards, toneCls, keyPrefix, showSigBar = false) => {
         const active = cards.filter(c => !excludedCards.has(c.id))
-        if (!active.length) return null
+        const domProfile = data.domainProfiles?.[keyPrefix] || null
+        const defCard = domProfile ? renderDomainDefCard({
+          profile: domProfile, domain: keyPrefix, mode: 'compact', styleId: shareStyle, isZh,
+        }) : null
+        if (!active.length && !defCard) return null
         const posN = active.filter(c => c.polarity === 'positive').length
         const critN = active.filter(c => c.polarity === 'critical').length
         const mixN = active.filter(c => c.polarity === 'mixed').length
@@ -15636,26 +16334,23 @@ ${markup}
               ...Array.from({ length: mixN }, (_, i) => h('i', { key: 'm' + i, className: 'pc-sig-dot mixed' })),
               ...Array.from({ length: critN }, (_, i) => h('i', { key: 'c' + i, className: 'pc-sig-dot critical' })),
               h('small', null, isZh ? `${posN} 正向 · ${critN} 翻车` : `${posN} positive · ${critN} miss`))) : null,
-          ...active.map((c, ci) => {
+          defCard ? h('div', { key: 'def-' + keyPrefix }, defCard) : null,
+          active.length ? h('div', { key: 'sl-' + keyPrefix, className: 'pc-story-list' }, ...active.map((c, ci) => {
             const themeTag = formatDimensionTheme(c.dimension, lang) || c.dimension
             const storyText = c.shareStory || shareCardDisplayBody(c, Boolean(showMoments && c.shareMoment))
+            const momentText = showMoments && c.shareMoment ? clipMomentText(stripMomentPrefix(c.shareMoment), isZh, isZh ? 42 : 112) : ''
             return h('div', { key: keyPrefix + '-' + (c.id || ci), className: 'pc-mcard' + (toneCls ? ' ' + toneCls : '') },
-              h('div', { className: 'pc-m-tags' },
+              (themeTag || (showMoments && c.shareDate)) ? h('div', { className: 'pc-m-tags' },
                 themeTag ? h('span', { className: 'pc-tag-pill' + (toneCls ? ' ' + toneCls : '') }, themeTag) : null,
-                showMoments && c.shareDate ? h('span', { className: 'pc-date-tag' }, c.shareDate) : null,
-                c.eventTitle && c.eventTitle !== c.title ? h('span', { className: 'pc-word-tag' }, c.eventTitle.slice(0, isZh ? 18 : 34)) : null),
+                showMoments && c.shareDate ? h('span', { className: 'pc-date-tag' }, c.shareDate) : null) : null,
               h('h4', null, c.title),
               storyText ? h('p', { className: 'pc-m-story' }, storyText) : null,
-              c.specLeft && c.specRight && c.specPos !== null ? h('div', { className: 'pc-spec' },
-                h('div', { className: 'pc-spec-rail' }, h('i', { style: { left: c.specPos + '%' } })),
-                h('div', { className: 'pc-spec-lbl' }, h('span', null, c.specLeft), h('span', null, c.specRight))) : null,
-              (c.gain || c.cost) ? h('div', { className: 'pc-pills' },
-                c.gain ? h('span', { className: 'ok' }, '+ ' + c.gain) : null,
-                c.cost ? h('span', { className: 'no' }, '− ' + c.cost) : null) : null,
-              showMoments && c.shareMoment ? h('div', { className: 'pc-moment-chip' },
-                h('span', null, isZh ? '瞬间' : 'Moment'),
-                h('p', null, stripMomentPrefix(c.shareMoment))) : null)
-          }),
+              (c.gain || c.cost || momentText) ? h('div', { className: 'pc-story-foot' },
+                (c.gain || c.cost) ? h('div', { className: 'pc-gc-row' },
+                  c.gain ? h('span', { className: 'pc-gc-item ok' }, h('i', null, '＋'), h('span', null, c.gain)) : null,
+                  c.cost ? h('span', { className: 'pc-gc-item no' }, h('i', null, '－'), h('span', null, c.cost)) : null) : null,
+                momentText ? h('div', { className: 'pc-moment-line' }, h('span', null, momentText)) : null) : null)
+          })) : null,
         ]
       }
 
@@ -15762,41 +16457,54 @@ ${markup}
           if (data.longestStreak > 0) rhythmPills.push(isZh ? `连着最长 ${data.longestStreak} 天` : `Longest ${data.longestStreak}d`)
           if (busiestMonth > 0) rhythmPills.push(isZh ? `最密 ${busiestMonth} 月` : `Peak M${busiestMonth}`)
           if (data.anchorTime) rhythmPills.push(data.anchorTime)
-          const memThreads = memData.threads.slice(0, 4)
+          const memThreads = memData.threads.slice(0, 5)
+          const memWorks = Array.isArray(memData.works) ? memData.works.slice(0, 3) : []
           const memScraps = memData.scraps.filter(sc => includeSelf || sc.kind !== 'mood').slice(0, 4)
           const memDrawers = memData.drawers.slice(0, memScraps.length ? 2 : 4)
+          const catColor = c => c === 'write' ? 'var(--sage)' : c === 'life' ? 'var(--gold)' : c === 'setup' ? 'var(--ac)' : 'var(--warm)'
+          const maxMp = mp ? Math.max(1, ...mp) : 1
+          const parseSpanPos = (span, idx, total) => {
+            const ms = String(span || '').match(/(?:\d{4}-(\d{1,2})|(\d{1,2})[/.月])/g)
+            if (ms && ms.length >= 2) {
+              const vals = ms.map(x => Number(x.replace(/^\d{4}-/, '').replace(/[/.月]/g, ''))).filter(n => n >= 1 && n <= 12)
+              if (vals.length >= 2) {
+                const s = (Math.min(...vals) - 1) / 12 * 100
+                const e = Math.max(s + 10, (Math.max(...vals)) / 12 * 100)
+                return [s, Math.min(100, e) - s]
+              }
+            }
+            const s = (idx * (62 / Math.max(1, total)))
+            return [s, Math.max(22, 100 - s - (idx % 2 ? 12 : 0))]
+          }
           bodyChildren = [
-            h('div', { key: 'sh', className: 'pc-sec-head' },
-              h('h3', { className: 'pc-sec-title' }, memData.headline || review?.title || (isZh ? '这一段的脉络' : 'Period arc')),
-              memData.lead ? h('p', { className: 'pc-sec-lead' }, memData.lead) : null),
+            (memData.headline || memData.lead) ? h('div', { key: 'sh', className: 'pc-sec-head' },
+              memData.headline ? h('h3', { className: 'pc-sec-title' }, memData.headline) : null,
+              memData.lead ? h('p', { className: 'pc-sec-lead' }, memData.lead) : null) : null,
             mp ? h('div', { key: 'rg', className: 'pc-viz-box' },
               h('div', { className: 'pc-viz-head' },
-                h('span', null, isZh ? '12 月活跃山脊' : '12-month activity ridge'),
+                h('span', null, isZh ? '12 月活跃节律' : '12-month rhythm'),
                 rhythmPills.length ? h('span', { className: 'pc-rhythm-pills' }, ...rhythmPills.map((tx, pi) => h('i', { key: pi, className: 'pc-r-pill' }, tx))) : null),
-              h('svg', { viewBox: '0 0 280 72', className: 'pc-ridge', dangerouslySetInnerHTML: { __html: generateRidgeSvg(mp) } }),
-              h('div', { className: 'pc-axis' },
-                h('span', null, isZh ? '1月' : 'Jan'),
-                h('span', null, isZh ? '4月' : 'Apr'),
-                h('span', null, isZh ? '7月' : 'Jul'),
-                h('span', null, isZh ? '10月' : 'Oct'),
-                h('span', null, isZh ? '12月' : 'Dec'))) : (rhythmPills.length ? h('div', { key: 'rp', className: 'pc-rhythm-pills' }, ...rhythmPills.map((tx, pi) => h('i', { key: pi, className: 'pc-r-pill' }, tx))) : null),
-            memThreads.length ? h('div', { key: 'tl', className: 'pc-tl' },
-              ...memThreads.map((th, ti) => h('div', { key: th.id || ti, className: 'pc-tl-node' },
-                h('span', { className: 'pc-tl-no' }, String(ti + 1).padStart(2, '0')),
-                h('div', { className: 'pc-tl-body' },
-                  th.span ? h('div', { className: 'pc-tl-meta' }, h('span', { className: 'pc-date-tag' }, th.span)) : null,
-                  h('strong', null, th.title),
-                  th.summary ? h('p', null, th.summary) : null,
-                  Array.isArray(th.beats) && th.beats.length ? h('ol', { className: 'pc-tl-beats' },
-                    ...th.beats.slice(0, 5).map((b, bi) => {
-                      const sd = String(b.date || '').replace(/^\d{4}[-/.]/, '')
-                      return h('li', { key: bi },
-                        h('span', { className: 'pc-tl-bidx' }, String(bi + 1)),
-                        h('div', { className: 'pc-tl-btext' },
-                          sd ? h('span', { className: 'pc-tl-bdate' }, sd) : null,
-                          b.label ? h('b', null, b.label) : null,
-                          b.note ? String(b.note) : null))
-                    })) : null)))) : null,
+              h('div', { className: 'pc-dot-matrix' }, ...mp.map((v, mi) => {
+                const ratio = v / maxMp
+                const dots = v === 0 ? 0 : Math.max(1, Math.min(4, Math.ceil(ratio * 4)))
+                return h('div', { key: mi, className: 'pc-dm-col' },
+                  ...Array.from({ length: dots }, (_, di) => h('i', { key: di, style: { opacity: (0.28 + (ratio * 0.72)).toFixed(2) } })),
+                  h('small', null, String(mi + 1)))
+              }))) : (rhythmPills.length ? h('div', { key: 'rp', className: 'pc-rhythm-pills' }, ...rhythmPills.map((tx, pi) => h('i', { key: pi, className: 'pc-r-pill' }, tx))) : null),
+            memThreads.length ? h('div', { key: 'ch', className: 'pc-chronicle' },
+              ...memThreads.map((th, ti) => {
+                const [left, width] = parseSpanPos(th.span, ti, memThreads.length)
+                const col = catColor(th.cat || (th.group === 'life' ? 'life' : 'build'))
+                return h('div', { key: th.id || ti, className: 'pc-ch-row' },
+                  h('div', { className: 'pc-ch-name' }, h('i', { className: 'pc-ch-dot', style: { background: col } }), h('span', null, th.title)),
+                  h('div', { className: 'pc-ch-track' }, h('i', { className: 'pc-ch-bar', style: { left: left.toFixed(1) + '%', width: width.toFixed(1) + '%', background: col } })),
+                  h('span', { className: 'pc-ch-st' }, mui.st[th.status] || th.status || ''))
+              })) : null,
+            memWorks.length ? h('div', { key: 'wk', className: 'pc-works' },
+              ...memWorks.map((wk, wi) => h('div', { key: wk.id || wi, className: 'pc-work-row' },
+                h('span', { className: 'pc-work-no' }, String(wi + 1).padStart(2, '0')),
+                h('span', { className: 'pc-work-title' }, wk.title),
+                h('span', { className: 'pc-work-date' }, String(wk.date || '').replace(/^\d{4}-/, ''))))) : null,
             (memScraps.length || memDrawers.length) ? h('div', { key: 'sc', className: 'pc-scraps-grid' },
               ...memDrawers.map((dr, di) => h('div', { key: 'dr-' + (dr.id || di), className: 'pc-scrap-card' },
                 h('span', { className: 'pc-scrap-tag' }, isZh ? '支线' : 'Thread'),
@@ -15906,23 +16614,22 @@ ${markup}
               h('span', null, isZh ? `展签 · 全量 ${sharePlacards.length} 枚` : `Labels · ${sharePlacards.length}`),
               h('small', null, isZh ? '对应雕塑两侧展签' : 'Exhibition labels')) : null,
             sharePlacards.length ? h('div', { key: 'tw', className: 'pc-trait-wall' },
-              ...sharePlacards.map((pl, pi) => h('div', { key: pl.key || pi, className: 'pc-trait-card ' + (pi % 2 === 0 ? 'side-l' : 'side-r') },
-                h('span', { className: 'pc-trait-pin', 'aria-hidden': true }),
-                h('small', null, (pui.slots[pl.slot] || pl.slot) + (pl.badge ? ' · ' + pl.badge : '')),
+              ...sharePlacards.map((pl, pi) => h('div', { key: pl.key || pi, className: 'pc-trait-card' },
+                h('small', null, String(pui.slots[pl.slot] || pl.badge || pl.slot).split('·')[0].trim()),
                 h('strong', null, pl.title),
                 h('p', null, pl.blurb)))) : null,
             selfCards.length ? h('div', { key: 'sc', className: 'pc-self-cards' },
-              ...selfCards.map((c, ci) => h('div', { key: c.id || ci, className: 'pc-self-card' },
-                h('div', { className: 'pc-m-tags' },
-                  h('span', { className: 'pc-tag-pill' }, formatDimensionTheme(c.dimension, lang) || (isZh ? '观察' : 'Note')),
-                  showMoments && c.shareDate ? h('span', { className: 'pc-date-tag' }, c.shareDate) : null,
-                  c.dimension ? h('span', { className: 'pc-dim-code' }, c.dimension) : null),
-                h('h4', null, c.title),
-                (c.shareStory || c.body) ? h('p', { className: 'pc-m-story', style: { marginBottom: c.terms?.length || c.shareMoment ? 6 : 0 } }, c.shareStory || c.body) : null,
-                c.terms?.length ? h('div', { className: 'pc-sig-tags' }, ...c.terms.map((tm, ti) => h('span', { key: ti }, tm))) : null,
-                showMoments && c.shareMoment ? h('div', { className: 'pc-moment-chip' },
-                  h('span', null, isZh ? '瞬间' : 'Moment'),
-                  h('p', null, stripMomentPrefix(c.shareMoment))) : null))) : null,
+              ...selfCards.map((c, ci) => {
+                const momentText = showMoments && c.shareMoment ? clipMomentText(stripMomentPrefix(c.shareMoment), isZh, isZh ? 42 : 112) : ''
+                return h('div', { key: c.id || ci, className: 'pc-self-card' },
+                  h('div', { className: 'pc-m-tags' },
+                    h('span', { className: 'pc-tag-pill' }, formatDimensionTheme(c.dimension, lang) || (isZh ? '观察' : 'Note')),
+                    showMoments && c.shareDate ? h('span', { className: 'pc-date-tag' }, c.shareDate) : null),
+                  h('h4', null, c.title),
+                  (c.shareStory || c.body) ? h('p', { className: 'pc-m-story', style: { marginBottom: c.terms?.length || momentText ? 8 : 0 } }, c.shareStory || c.body) : null,
+                  c.terms?.length ? h('div', { className: 'pc-sig-tags' }, ...c.terms.map((tm, ti) => h('span', { key: ti }, tm))) : null,
+                  momentText ? h('div', { className: 'pc-story-foot' }, h('div', { className: 'pc-moment-line' }, h('span', null, momentText))) : null)
+              })) : null,
             h('div', { key: 'hn', className: 'pc-health-note' }, D.selfPrivateHint + ' ' + D.healthDisclaimer),
           ]
         } else if (id === 'free' && frObj) {
@@ -15930,8 +16637,8 @@ ${markup}
           rightEyebrow = isZh ? '主题切片' : 'Free Review'
           const frCards = Array.isArray(frObj.cards) ? frObj.cards.slice(0, 15) : []
           const frBlocks = Array.isArray(frObj.blocks) ? frObj.blocks : []
-          const kickers = [...new Set(frCards.map(c => c.kicker).filter(Boolean))].slice(0, 6)
           const extraItems = Array.isArray(frObj.extraStats) ? frObj.extraStats.slice(0, 6) : []
+          const formatMetricNums = val => String(val || '').replace(/\d{4,}/g, d => nf.format(Number(d)))
           const HEALTH_RE_SH = /睡眠|熬夜|疲劳|疲惫|倦怠|焦虑|抑郁|情绪低落|内耗|失眠|亚健康|身体状况|医生|诊断|健康|sleep|insomnia|fatigue|burnout|anxiety|depress|medical|doctor|health/i
           const rawMsgNext = frObj.selfPortrait?.messageForNext?.text
             ? frObj.selfPortrait.messageForNext
@@ -15943,13 +16650,7 @@ ${markup}
             (frObj.title || frObj.subtitle) ? h('div', { key: 'fh', className: 'pc-sec-head' },
               frObj.title ? h('h3', { className: 'pc-sec-title' }, frObj.title) : null,
               frObj.subtitle ? h('p', { className: 'pc-sec-lead' }, frObj.subtitle) : null) : null,
-            h('div', { key: 'pl', className: 'pc-palette' },
-              h('div', { style: { background: '#3c658f' } }),
-              h('div', { style: { background: '#a86443' } }),
-              h('div', { style: { background: '#3d7564' } }),
-              h('div', { style: { background: '#b88428' } })),
-            kickers.length ? h('div', { key: 'kw', className: 'pc-stamp-cloud' },
-              ...kickers.map((k, ki) => h('span', { key: ki, className: 'pc-kw' + (ki % 3 === 1 ? ' alt' : ki % 3 === 2 ? ' sage' : '') }, k))) : null,
+
             frObj.tasteProfile ? renderKpStaticCardReact({ type: 'tasteProfile', ...frObj.tasteProfile }, lang, 'fr-tp', { showVerifiedSources: false }) : null,
             frCards.length ? h('div', { key: 'fc', className: 'pc-kp-wrap' },
               ...frCards.map((c, ci) => {
@@ -15994,7 +16695,7 @@ ${markup}
                 h('div', { className: 'pc-extra-top' },
                   h('strong', null, it.title),
                   h('span', { className: 'pc-extra-src' + (it.source === 'ai-estimate' ? ' is-est' : '') }, it.source === 'local' ? (isZh ? '本机统计' : 'Local') : (isZh ? 'AI 估算' : 'AI Estimate'))),
-                it.metric ? h('div', { className: 'pc-extra-metric' }, it.metric) : null,
+                it.metric ? h('div', { className: 'pc-extra-metric' }, formatMetricNums(it.metric)) : null,
                 // Definition tooltip text is intentionally omitted on static share images
                 it.summary ? h('p', { className: 'pc-extra-sum' }, it.summary) : null))) : null,
             msgNext ? h('div', { key: 'mn', className: 'pc-next-ai-note' },
@@ -16274,7 +16975,10 @@ ${markup}
         const firstPara = analysis.split(/\n\s*\n/)[0].replace(/\s+/g, ' ').trim()
         if (firstPara) {
           const chars = [...firstPara]
-          return chars.length > 130 ? chars.slice(0, 128).join('').trim() + '…' : firstPara
+          if (chars.length <= 260) return firstPara
+          const slice = chars.slice(0, 260).join('')
+          const punct = Math.max(slice.lastIndexOf('。'), slice.lastIndexOf('！'), slice.lastIndexOf('？'), slice.lastIndexOf('. '))
+          return (punct > 120 ? slice.slice(0, punct + 1) : slice.slice(0, 256)).trim() + (punct > 120 ? '' : '…')
         }
       }
       const share = stripCodeTicks(m?.shareLine || '').trim()
@@ -16463,12 +17167,19 @@ ${markup}
     }
 
     function renderCollabSurface(ctx) {
-      const { review, groups, lang, ui, metric, showRest, modalKey, recentUpdate } = ctx
+      const { review, groups, lang, ui, metric, showRest, modalKey, recentUpdate, styleId = 'greek' } = ctx
+      const isZhLocal = lang2(lang) === 'zh'
+      const rawProfiles = review?.domainProfiles && typeof review.domainProfiles === 'object' ? review.domainProfiles : null
+      const profiles = rawProfiles ? Object.fromEntries(['H', 'A', 'S'].flatMap(dk => {
+        const p = normalizeClientProfile(rawProfiles[dk], dk)
+        return p ? [[dk, p]] : []
+      })) : {}
+      const hasAnyProfile = Object.keys(profiles).length > 0
       const model = assembleCollab(review, groups, lang)
       const sections = metric === 'all' ? model.sections : model.sections.filter(section => section.domain === metric)
       const flat = sections.flatMap(section => section.items)
       const deck = splitDeck(flat, metric === 'all' ? 12 : Math.max(flat.length, 1))
-      if (!flat.length) return h('section', { className: 'mel-cv-preview' }, h('p', { className: 'mel-cv-body' }, ui.emptyCollab))
+      if (!flat.length && !hasAnyProfile) return h('section', { className: 'mel-cv-preview' }, h('p', { className: 'mel-cv-body' }, ui.emptyCollab))
       const shown = showRest ? deck.visible.concat(deck.hidden) : deck.visible
       const shownIds = new Set(shown.map(item => item.id))
       const keptIds = new Set(deck.visible.concat(deck.hidden).map(item => item.id))
@@ -16476,7 +17187,6 @@ ${markup}
       const cardOf = item => {
         const regular = item.kind === 'regular'
         const isFiller = item.kind === 'rule' || item.kind === 'replay' || item.kind === 'contrast' || item.kind === 'pending'
-        const isZhLocal = lang2(lang) === 'zh'
         const fillerLabel = item.kind === 'rule' ? (isZhLocal ? '隐形规矩' : 'Unspoken rule')
           : item.kind === 'replay' ? (isZhLocal ? '如果重来' : 'Replay')
           : item.kind === 'contrast' ? (isZhLocal ? '一句判词' : 'Contrast')
@@ -16488,38 +17198,63 @@ ${markup}
         const rubric = regular ? (String(item.m.dimension || '').toUpperCase().match(/^[HAS]\d+/)?.[0] || item.domain) : item.kind
         const label = regular ? (formatDimensionTheme(item.m.dimension, lang) || item.domain) : isFiller ? fillerLabel : item.kind === 'guess' ? ui.guessTitle : item.kind === 'ask' ? ui.askTitle : ui.tipTitle
         const pos = regular && item.m.position && (item.m.position.left || item.m.position.right) ? item.m.position : null
-        const shortGC = s => { const chars = [...String(s || '').trim()]; return chars.length > 18 ? chars.slice(0, 18).join('') + '…' : chars.join('') }
+        const shortGC = s => { const chars = [...String(s || '').trim()]; return chars.length > 24 ? chars.slice(0, 24).join('') + '…' : chars.join('') }
         const gainShort = regular && item.m.gain ? shortGC(item.m.gain) : ''
         const costShort = regular && item.m.cost ? shortGC(item.m.cost) : ''
-        return h('article', {
-          key: item.id, className: 'mel-cv-card' + (regular ? '' : ' sp-' + item.kind), 'data-kind': item.kind,
+        const momentTxt = regular && item.m.shareMoment ? clipMomentText(stripMomentPrefix(item.m.shareMoment), isZhLocal, isZhLocal ? 42 : 112) : ''
+        const domColorVar = item.domain === 'H' ? 'var(--cv-h, var(--ac))' : item.domain === 'A' ? 'var(--cv-a, #a86443)' : 'var(--cv-s, #3d7564)'
+        const commonProps = {
+          key: item.id,
+          className: 'mel-cv-card' + (regular ? '' : ' is-band sp-' + item.kind),
+          'data-kind': item.kind,
           'data-pol': regular && item.domain === 'A' ? (item.m.polarity || undefined) : undefined,
+          style: { '--def-c': domColorVar },
           role: 'button', tabIndex: 0,
           onClick: event => { if (event.target?.closest?.('button')) return; ctx.onOpen(item.id) },
           onKeyDown: event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); ctx.onOpen(item.id) } },
-        },
-          h('div', { className: 'mel-cv-eyebrow' },
-            h('button', { type: 'button', className: 'mel-cv-rubric', onMouseEnter: event => ctx.onTip(event, rubric), onMouseLeave: ctx.onTipHide, onFocus: event => ctx.onTip(event, rubric), onBlur: ctx.onTipHide },
-              h('i', { className: 'mel-cv-dot', 'data-dom': item.domain }), label),
-            regular && item.domain === 'A' && ui.pol[item.m.polarity] ? h('span', { className: 'mel-cv-pol ' + item.m.polarity }, ui.pol[item.m.polarity]) : item.kind === 'guess' ? h('span', { className: 'mel-cv-note' }, ui.guessSub) : null),
-          h('h3', null, title),
-          item.kind === 'contrast'
-            ? h('div', { className: 'mel-cv-pair' },
+        }
+        const eyebrowEl = h('div', { className: 'mel-cv-eyebrow' },
+          h('button', { type: 'button', className: 'mel-cv-rubric', onMouseEnter: event => ctx.onTip(event, rubric), onMouseLeave: ctx.onTipHide, onFocus: event => ctx.onTip(event, rubric), onBlur: ctx.onTipHide },
+            h('i', { className: 'mel-cv-dot', 'data-dom': item.domain }), label),
+          regular && item.domain === 'A' && ui.pol[item.m.polarity] ? h('span', { className: 'mel-cv-pol ' + item.m.polarity }, ui.pol[item.m.polarity]) : item.kind === 'guess' ? h('span', { className: 'mel-cv-note' }, ui.guessSub) : null)
+        if (!regular) {
+          if (item.kind === 'contrast') {
+            return h('article', commonProps,
+              eyebrowEl,
+              h('h3', null, title),
+              h('div', { className: 'mel-cv-pair' },
                 item.leftText ? h('div', null, h('small', null, item.leftLabel), item.leftText) : null,
-                item.rightText ? h('div', null, h('small', null, item.rightLabel), item.rightText) : null)
-            : (summary ? h('p', { className: 'mel-cv-summary' }, summary) : null),
-          item.kind === 'rule' && item.quote ? h('p', { className: 'mel-cv-summary', style: { fontSize: 12.5, opacity: 0.85, fontStyle: 'italic' } }, '「' + item.quote + '」') : null,
-          pos ? h('div', { className: 'mel-cv-microaxis', 'aria-hidden': true },
+                item.rightText ? h('div', null, h('small', null, item.rightLabel), item.rightText) : null),
+              h('div', { className: 'mel-cv-foot' },
+                h('span', null, evidence.length ? ui.count(evidence.length) : ''),
+                h('b', null, ui.openBtn)))
+          }
+          return h('article', commonProps,
+            h('div', { className: 'mel-cv-band-main' },
+              eyebrowEl,
+              h('h3', null, title),
+              summary ? h('p', { className: 'mel-cv-summary' }, summary) : null,
+              item.kind === 'rule' && item.quote ? h('div', { className: 'mel-cv-moment' }, h('span', null, item.quote)) : null),
+            h('div', { className: 'mel-cv-band-side' },
+              evidence.length ? h('span', { style: { fontSize: 11.5, color: 'var(--cv-subtle)', whiteSpace: 'nowrap' } }, ui.count(evidence.length)) : null,
+              (item.kind === 'tip' || (item.kind === 'replay' && item.text))
+                ? h('button', { type: 'button', className: 'mel-cv-copy', onClick: event => { event.stopPropagation(); ctx.onCopy(item.id, item.text) } }, ctx.tipCopied === item.id ? ui.copied : ui.copy)
+                : h('b', { style: { fontSize: 11.5, color: 'var(--cv-ink2)', whiteSpace: 'nowrap' } }, ui.openBtn)))
+        }
+        return h('article', commonProps,
+          eyebrowEl,
+          h('h3', null, title),
+          summary ? h('p', { className: 'mel-cv-summary' }, summary) : null,
+          pos && !profiles[item.domain] ? h('div', { className: 'mel-cv-microaxis', 'aria-hidden': true },
             h('div', { className: 'mel-cv-microaxis-lbls' }, h('span', null, pos.left || ''), h('span', null, pos.right || '')),
             h('div', { className: 'mel-cv-microaxis-line' }, h('i', { style: { left: PLACE_LEFT[pos.place] || '50%' } }))) : null,
           (gainShort || costShort) ? h('div', { className: 'mel-cv-gc' },
-            gainShort ? h('span', null, h('b', null, '+'), gainShort) : null,
-            costShort ? h('span', null, h('b', null, '−'), costShort) : null) : null,
+            gainShort ? h('span', { className: 'ok' }, h('b', null, '＋'), gainShort) : null,
+            costShort ? h('span', { className: 'no' }, h('b', null, '－'), costShort) : null) : null,
+          momentTxt ? h('div', { className: 'mel-cv-moment' }, h('span', null, momentTxt)) : null,
           h('div', { className: 'mel-cv-foot' },
             h('span', null, evidence.length ? ui.count(evidence.length) : ''),
-            (item.kind === 'tip' || (item.kind === 'replay' && item.text))
-              ? h('button', { type: 'button', className: 'mel-cv-copy', onClick: event => { event.stopPropagation(); ctx.onCopy(item.id, item.text) } }, ctx.tipCopied === item.id ? ui.copied : ui.copy)
-              : h('b', null, ui.openBtn)))
+            h('b', null, ui.openBtn)))
       }
       const quietFor = section => {
         const advice = Array.isArray(review.advice?.[section.domain]) ? review.advice[section.domain] : []
@@ -16553,19 +17288,49 @@ ${markup}
             ...['positive', 'mixed', 'critical'].filter(k => sigCounts[k] > 0 && ui.pol[k]).map(k =>
               h('span', { key: k }, ui.pol[k] + ' ' + sigCounts[k])))
         : null
+      const trioRow = metric === 'all' && hasAnyProfile
+        ? h('div', { className: 'mel-def-trio' }, ...['H', 'A', 'S'].map(dk => {
+            if (!profiles[dk]) return null
+            const sec = model.sections.find(s => s.domain === dk)
+            const regN = (sec?.items || []).filter(it => it.kind === 'regular').length
+            const spN = (sec?.items || []).filter(it => it.kind !== 'regular').length
+            const metaText = isZhLocal ? `${regN} 条观察${spN ? ' · ' + spN + ' 特殊卡' : ''}` : `${regN} notes${spN ? ' · ' + spN + ' special' : ''}`
+            return h('div', { key: dk, style: { display: 'flex', minWidth: 0 } },
+              renderDomainDefCard({
+                profile: profiles[dk], domain: dk, mode: 'mini', styleId, isZh: isZhLocal,
+                kicker: ui.dom[dk], footMeta: metaText, onClick: () => onMetricSafe(ctx, dk),
+              }))
+          }).filter(Boolean))
+        : null
+      const singleDefCard = metric !== 'all' && profiles[metric]
+        ? renderDomainDefCard({ profile: profiles[metric], domain: metric, mode: 'full', styleId, isZh: isZhLocal })
+        : null
       const layout = h('div', { className: 'mel-cv-layout' },
-        h('div', { className: 'mel-cv-rail', role: 'tablist' }, ...ui.metrics.map(item => h('button', {
-          key: item.id, type: 'button', className: 'mel-cv-metric' + (metric === item.id ? ' on' : ''), 'data-dom': item.id,
-          'aria-pressed': metric === item.id, onClick: () => onMetricSafe(ctx, item.id),
-        }, h('b', null, h('i', { className: 'mel-cv-dot', 'data-dom': item.id === 'all' ? '' : item.id }), item.label), h('small', null, item.sub)))),
+        h('div', { className: 'mel-cv-rail', role: 'tablist' }, ...ui.metrics.map(item => {
+          const p = item.id !== 'all' ? profiles[item.id] : null
+          const badge = p ? (p.code || p.archetype) : ''
+          return h('button', {
+            key: item.id, type: 'button', className: 'mel-cv-metric' + (metric === item.id ? ' on' : ''), 'data-dom': item.id,
+            'aria-pressed': metric === item.id, onClick: () => onMetricSafe(ctx, item.id),
+          },
+            h('div', { className: 'mel-cv-metric-top' },
+              h('b', null, h('i', { className: 'mel-cv-dot', 'data-dom': item.id === 'all' ? '' : item.id }), item.label),
+              badge ? h('span', { className: 'mel-cv-metric-badge', title: p.archetype }, badge) : null),
+            h('small', null, item.sub))
+        })),
         h('div', { className: 'mel-cv-main' },
           sigBar,
+          trioRow,
+          singleDefCard,
           ...sections.map(section => {
             const cards = section.items.filter(item => shownIds.has(item.id))
+            const regulars = cards.filter(item => item.kind === 'regular')
+            const specials = cards.filter(item => item.kind !== 'regular')
             if (!cards.length && metric !== section.domain) return null
             return h('section', { className: 'mel-cv-section', key: section.domain },
               metric === 'all' ? h('div', { className: 'mel-cv-sec-head' }, h('h2', null, ui.dom[section.domain]), h('span', null, ui.secCount(cards.length))) : null,
-              cards.length ? h('div', { className: 'mel-cv-grid' }, ...cards.map(cardOf)) : h('p', { className: 'mel-cv-summary' }, ui.emptyCollab),
+              regulars.length ? h('div', { className: 'mel-cv-grid' }, ...regulars.map(cardOf)) : (!specials.length ? h('p', { className: 'mel-cv-summary' }, ui.emptyCollab) : null),
+              specials.length ? h('div', { className: 'mel-cv-specials' }, ...specials.map(cardOf)) : null,
               quietFor(section))
           }),
           deck.hidden.length ? h('button', { type: 'button', className: 'mel-cv-more', 'aria-expanded': showRest, onClick: ctx.onToggleRest }, showRest ? ui.lessRest : ui.moreRest(deck.hidden.length)) : null,
@@ -16575,11 +17340,17 @@ ${markup}
     function onMetricSafe(ctx, id) { ctx.onMetric(id) }
     function renderCollabDialog(item, ui, lang, ctx) {
       const regular = item.kind === 'regular'
-      const title = regular ? stripCodeTicks(item.m.title || '') : item.kind === 'guess' ? item.guess.title : item.kind === 'ask' ? item.text : ui.tipTitle
-      const analysis = regular ? collabAnalysis(item.m) : item.kind === 'guess' ? (item.guess.summary || '') : item.kind === 'ask' ? '' : item.text
-      const evidence = regular ? (item.m.evidence || []) : item.kind === 'guess' ? item.guess.evidence : (item.evidence || [])
+      const isFiller = item.kind === 'rule' || item.kind === 'replay' || item.kind === 'contrast' || item.kind === 'pending'
+      const isZhDlg = lang2(lang) === 'zh'
+      const fillerLabel = item.kind === 'rule' ? (isZhDlg ? '隐形规矩' : 'Unspoken rule')
+        : item.kind === 'replay' ? (isZhDlg ? '如果重来' : 'Replay')
+        : item.kind === 'contrast' ? (isZhDlg ? '一句判词' : 'Contrast')
+        : item.kind === 'pending' ? (isZhDlg ? '没拍到的下文' : 'Open thread') : ''
+      const title = regular ? stripCodeTicks(item.m.title || '') : isFiller ? item.title : item.kind === 'guess' ? item.guess.title : item.kind === 'ask' ? item.text : ui.tipTitle
+      const analysis = regular ? collabAnalysis(item.m) : isFiller ? (item.kind === 'contrast' ? [item.leftLabel + '：' + item.leftText, item.rightLabel + '：' + item.rightText].filter(Boolean).join('\n\n') : [item.summary, item.quote ? '「' + item.quote + '」' : ''].filter(Boolean).join('\n\n')) : item.kind === 'guess' ? (item.guess.summary || '') : item.kind === 'ask' ? '' : item.text
+      const evidence = regular ? (item.m.evidence || []) : isFiller ? (item.evidence || []) : item.kind === 'guess' ? item.guess.evidence : (item.evidence || [])
       const rubric = regular ? (String(item.m.dimension || '').toUpperCase().match(/^[HAS]\d+/)?.[0] || '') : item.kind
-      const label = regular ? (formatDimensionTheme(item.m.dimension, lang) || '') : item.kind === 'guess' ? ui.guessTitle : item.kind === 'ask' ? ui.askTitle : ui.tipTitle
+      const label = regular ? (formatDimensionTheme(item.m.dimension, lang) || '') : isFiller ? fillerLabel : item.kind === 'guess' ? ui.guessTitle : item.kind === 'ask' ? ui.askTitle : ui.tipTitle
       const position = regular ? item.m.position : null
       const gain = regular ? item.m.gain : ''
       const cost = regular ? item.m.cost : ''
@@ -16613,7 +17384,7 @@ ${markup}
               h('p', { className: 'mel-cv-note' }, ui.guessSub),
               ...item.guess.guesses.map((text, guessIndex) => h('p', { key: guessIndex, className: 'mel-cv-body' }, (guessIndex + 1) + '. ' + text)),
               h('p', { className: 'mel-cv-summary' }, ui.boundary)) : null,
-            item.kind === 'tip' ? h('button', { type: 'button', className: 'mel-cv-copy', onClick: () => ctx.onCopy(item.id, item.text) }, ctx.tipCopied === item.id ? ui.copied : ui.copy) : null,
+            (item.kind === 'tip' || (item.kind === 'replay' && item.text)) ? h('button', { type: 'button', className: 'mel-cv-copy', onClick: () => ctx.onCopy(item.id, item.text) }, ctx.tipCopied === item.id ? ui.copied : ui.copy) : null,
             renderQuoteBlock(evidence, ui, ctx),
             mechanism ? h('div', { className: 'mel-cv-mech' + (ctx.mechOpen ? ' is-open' : '') },
               h('button', { type: 'button', className: 'mel-cv-mech-btn', 'aria-expanded': ctx.mechOpen, onClick: ctx.onToggleMech },
@@ -16943,8 +17714,8 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
 }
 
     const SKETCH_UI = {
-      zh: { kicker: '写生台', swap: '换一尊', front: '正面', side: '侧面', back: '背面', reset: '复位', slices: '等高切片', source: '来源 · CC0', loading: '正在把塑像请上写生台…', missing: '这期的写生台还没有塑像可放。', meshMiss: '塑像文件还没载入。若刚更新过插件，请完全退出并重新打开 DSH。', credits: '致谢与许可', creditsLead: '这些塑像是公有领域扫描，来源标注不代表原作者或博物馆为本产品背书。', code: '代码与图谱', codeBody: '作者代码见仓库 LICENSE（MITNC-1.1）。照见图谱为 CC BY 4.0。', closeDetail: '收起详情', dragHint: '拖动 360° · 双击复位' },
-      en: { kicker: 'Sketch stand', swap: 'Another', front: 'Front', side: 'Side', back: 'Back', reset: 'Reset', slices: 'Contours', source: 'Source · CC0', loading: 'Bringing a sculpture onto the stand…', missing: 'No sculpture is available for this review.', meshMiss: 'The sculpture file has not loaded. If you just updated the plugin, quit and reopen DSH.', credits: 'Credits & licenses', creditsLead: 'These scans are in the public domain. Credit does not mean the museums endorse this product.', code: 'Code and lens', codeBody: 'Author code is under LICENSE (MITNC-1.1). The lens is CC BY 4.0.', closeDetail: 'Close', dragHint: 'Drag 360° · Double-click to reset' },
+      zh: { kicker: '写生台', swap: '换一尊', front: '正面', side: '侧面', back: '背面', reset: '复位', slices: '等高切片', source: '来源 · CC0', loading: '正在把塑像请上写生台…', missing: '这期的写生台还没有塑像可放。', meshMiss: '塑像文件还没载入。若刚更新过插件，请完全退出并重新打开宿主应用。', credits: '致谢与许可', creditsLead: '这些塑像是公有领域扫描，来源标注不代表原作者或博物馆为本产品背书。', code: '代码与图谱', codeBody: '作者代码见仓库 LICENSE（MITNC-1.1）。照见图谱为 CC BY 4.0。', closeDetail: '收起详情', dragHint: '拖动 360° · 双击复位' },
+      en: { kicker: 'Sketch stand', swap: 'Another', front: 'Front', side: 'Side', back: 'Back', reset: 'Reset', slices: 'Contours', source: 'Source · CC0', loading: 'Bringing a sculpture onto the stand…', missing: 'No sculpture is available for this review.', meshMiss: 'The sculpture file has not loaded. If you just updated the plugin, quit and reopen the host app.', credits: 'Credits & licenses', creditsLead: 'These scans are in the public domain. Credit does not mean the museums endorse this product.', code: 'Code and lens', codeBody: 'Author code is under LICENSE (MITNC-1.1). The lens is CC BY 4.0.', closeDetail: 'Close', dragHint: 'Drag 360° · Double-click to reset' },
       ja: { kicker: '写生台', swap: '別の像', front: '正面', side: '側面', back: '背面', reset: '戻す', slices: '等高線', source: '出典 · CC0', loading: '像を台に置いています…', missing: 'この回に置ける像がありません。', credits: '謝辞と許諾', creditsLead: 'これらの像はパブリックドメインです。出典表記は博物館の推奨を意味しません。', code: 'コードと図譜', codeBody: '作者のコードは LICENSE（MITNC-1.1）。図譜は CC BY 4.0。', closeDetail: '閉じる', dragHint: '360° ドラッグ · ダブルクリックで戻す' },
       ko: { kicker: '스케치대', swap: '다른 상', front: '정면', side: '측면', back: '뒷면', reset: '처음', slices: '등고선', source: '출처 · CC0', loading: '상을 올리는 중…', missing: '이번 복기에 올릴 상이 없습니다.', credits: '감사와 라이선스', creditsLead: '이 상들은 퍼블릭 도메인입니다. 출처 표기는 박물관의 보증이 아닙니다.', code: '코드와 도표', codeBody: '작성자 코드는 LICENSE(MITNC-1.1). 도표는 CC BY 4.0.', closeDetail: '닫기', dragHint: '360° 드래그 · 두 번 클릭해 복귀' },
       es: { kicker: 'Taller', swap: 'Otra', front: 'Frente', side: 'Perfil', back: 'Espalda', reset: 'Inicio', slices: 'Curvas', source: 'Fuente · CC0', loading: 'Subiendo una escultura…', missing: 'No hay escultura para esta revisión.', credits: 'Créditos y licencias', creditsLead: 'Estos escaneos son de dominio público. La atribución no implica respaldo del museo.', code: 'Código y mapa', codeBody: 'El código del autor está en LICENSE (MITNC-1.1). El mapa es CC BY 4.0.', closeDetail: 'Cerrar', dragHint: 'Arrastra 360° · Doble clic para volver' },
@@ -17416,15 +18187,102 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
     }
     function memoryCopy(lang) { return MEMORY_UI[lang2(lang)] || MEMORY_UI.en }
 
+    const MEMORY_BENTO_UI = {
+      zh: {
+        rhythm: '时间节律', volume: '体量与昼夜', chronicle: '项目与事件编年', featured: '主力战线', quadrant: '投入分布与开合', stages: '阶段轨迹', works: '成品目录', slices: '记忆切片', openEnds: '留在桌上的事',
+        grouped: '按性质分区', chrono: '按时间混排', mainGroup: '主干项目', lifeGroup: '生活与随想', mainSub: '开发、写作与研究等持续推进的事', lifeSub: '出行、阅读与零散探索',
+        cats: { build: '产品开发', write: '内容研究', life: '生活日常', setup: '工具环境' },
+        activeDays: '活跃天数', streak: '最长连续', peakMonth: '最密月份', peakWindow: '高频时段', spanDays: '覆盖天数', chats: '段对话', msgs: '条发言',
+        daysUnit: '天', itemsStarted: '件事起头', qRareDeep: '偶尔深潜', qMainDeep: '主力深水', qSpark: '偶发念头', qQuick: '顺手高频',
+        firstLast: '首尾呼应', firstMsg: '第一句', lastMsg: '最后一句', view: '查看 →', beats: '推进节点', evidence: '可核对原话出处', spanLbl: '持续跨度', nodesLbl: '关键节点', relatedLbl: '相关线索',
+        dayNames: ['一','二','三','四','五','六','日'], nightHint: '主题色标示晚间 21:00–02:00', peakBadge: '时段锚点', volApprox: '约合',
+      },
+      en: {
+        rhythm: 'Rhythm', volume: 'Volume & hours', chronicle: 'Project & event chronicle', featured: 'Main arc', quadrant: 'Focus & open/close', stages: 'Stage trajectory', works: 'Works index', slices: 'Memory slices', openEnds: 'Still on the desk',
+        grouped: 'By nature', chrono: 'Chronological', mainGroup: 'Main projects', lifeGroup: 'Life & notes', mainSub: 'Ongoing build, writing, and research', lifeSub: 'Travel, reading, and casual threads',
+        cats: { build: 'Build', write: 'Writing', life: 'Life', setup: 'Tooling' },
+        activeDays: 'Active days', streak: 'Longest streak', peakMonth: 'Peak month', peakWindow: 'Peak hours', spanDays: 'Span', chats: 'sessions', msgs: 'messages',
+        daysUnit: 'd', itemsStarted: 'threads started', qRareDeep: 'Deep rare', qMainDeep: 'Core deep', qSpark: 'Sparks', qQuick: 'Frequent quick',
+        firstLast: 'First & last', firstMsg: 'Opening', lastMsg: 'Closing', view: 'View →', beats: 'Turning points', evidence: 'Source quotes', spanLbl: 'Span', nodesLbl: 'Key beats', relatedLbl: 'Linked items',
+        dayNames: ['M','T','W','T','F','S','S'], nightHint: 'Accent marks 21:00–02:00', peakBadge: 'Peak moment', volApprox: 'Approx.',
+      },
+      ja: {
+        rhythm: '時間のリズム', volume: '量と時間帯', chronicle: 'プロジェクト年表', featured: '中心の線', quadrant: '投入分布と開閉', stages: '段階の軌跡', works: '成果目録', slices: '記憶の断片', openEnds: '机に残る用件',
+        grouped: '性質別', chrono: '時系列', mainGroup: '主幹プロジェクト', lifeGroup: '暮らしとメモ', mainSub: '開発・執筆・調査などの継続案件', lifeSub: '移動・読書・寄り道',
+        cats: { build: '開発', write: '執筆調査', life: '日常', setup: '環境' },
+        activeDays: '活動日数', streak: '最長連続', peakMonth: '最も濃い月', peakWindow: 'よく動く時間', spanDays: '期間', chats: '件', msgs: '通',
+        daysUnit: '日', itemsStarted: '件開始', qRareDeep: '時に深く', qMainDeep: '主力・深水', qSpark: 'ふとした着想', qQuick: '日常・高頻度',
+        firstLast: '最初と最後', firstMsg: '最初の一言', lastMsg: '最後の一言', view: '見る →', beats: '転機', evidence: '出典の引用', spanLbl: '期間', nodesLbl: '節目', relatedLbl: '関連',
+        dayNames: ['月','火','水','木','金','土','日'], nightHint: '強調色は 21:00–02:00', peakBadge: 'ピーク', volApprox: '約',
+      },
+      ko: {
+        rhythm: '시간 리듬', volume: '분량과 시간대', chronicle: '프로젝트 연표', featured: '중심 흐름', quadrant: '투입 분포와 개폐', stages: '단계 궤적', works: '결과물 목록', slices: '기억 조각', openEnds: '남은 실마리',
+        grouped: '성격별', chrono: '시간순', mainGroup: '주요 프로젝트', lifeGroup: '일상과 메모', mainSub: '개발·글쓰기·연구 등 지속 작업', lifeSub: '여행·독서·가벼운 탐색',
+        cats: { build: '개발', write: '글·연구', life: '일상', setup: '도구·환경' },
+        activeDays: '활동일', streak: '최장 연속', peakMonth: '최다 활동월', peakWindow: '잦은 시간대', spanDays: '기간', chats: '개', msgs: '건',
+        daysUnit: '일', itemsStarted: '건 시작', qRareDeep: '가끔 깊게', qMainDeep: '주력 심화', qSpark: '짧은 발상', qQuick: '자주 빠르게',
+        firstLast: '처음과 끝', firstMsg: '첫 문장', lastMsg: '마지막 문장', view: '보기 →', beats: '전환점', evidence: '원문 출처', spanLbl: '기간', nodesLbl: '핵심 노드', relatedLbl: '연관',
+        dayNames: ['월','화','수','목','금','토','일'], nightHint: '강조색: 21:00–02:00', peakBadge: '피크', volApprox: '약',
+      },
+      es: {
+        rhythm: 'Ritmo', volume: 'Volumen y horas', chronicle: 'Crónica de proyectos', featured: 'Hilo principal', quadrant: 'Enfoque y cierre', stages: 'Etapas', works: 'Índice de obras', slices: 'Fragmentos', openEnds: 'Pendientes en mesa',
+        grouped: 'Por tipo', chrono: 'Cronológico', mainGroup: 'Proyectos clave', lifeGroup: 'Vida y notas', mainSub: 'Trabajo, escritura e investigación', lifeSub: 'Viajes, lecturas y desvíos',
+        cats: { build: 'Producto', write: 'Escritura', life: 'Vida', setup: 'Entorno' },
+        activeDays: 'Días activos', streak: 'Racha máx.', peakMonth: 'Mes pico', peakWindow: 'Horas pico', spanDays: 'Rango', chats: 'sesiones', msgs: 'mensajes',
+        daysUnit: 'd', itemsStarted: 'iniciados', qRareDeep: 'Profundo puntual', qMainDeep: 'Foco profundo', qSpark: 'Chispas', qQuick: 'Frecuente ágil',
+        firstLast: 'Inicio y cierre', firstMsg: 'Primero', lastMsg: 'Último', view: 'Ver →', beats: 'Hitos', evidence: 'Citas fuente', spanLbl: 'Duración', nodesLbl: 'Hitos', relatedLbl: 'Relacionado',
+        dayNames: ['L','M','X','J','V','S','D'], nightHint: 'Acento: 21:00–02:00', peakBadge: 'Pico', volApprox: 'Aprox.',
+      },
+      fr: {
+        rhythm: 'Rythme', volume: 'Volume et heures', chronicle: 'Chronique des projets', featured: 'Fil majeur', quadrant: 'Focus et bilans', stages: 'Étapes', works: 'Catalogue', slices: 'Instants', openEnds: 'Sur la table',
+        grouped: 'Par nature', chrono: 'Chronologique', mainGroup: 'Projets clés', lifeGroup: 'Vie et notes', mainSub: 'Développement, écriture et recherche', lifeSub: 'Voyages, lectures et détours',
+        cats: { build: 'Produit', write: 'Écriture', life: 'Vie', setup: 'Outils' },
+        activeDays: 'Jours actifs', streak: 'Série max', peakMonth: 'Mois fort', peakWindow: 'Heures fortes', spanDays: 'Plage', chats: 'sessions', msgs: 'messages',
+        daysUnit: 'j', itemsStarted: 'lancés', qRareDeep: 'Rare et profond', qMainDeep: 'Cœur profond', qSpark: 'Idées', qQuick: 'Rapide fréquent',
+        firstLast: 'Premier et dernier', firstMsg: 'Début', lastMsg: 'Fin', view: 'Voir →', beats: 'Étapes', evidence: 'Citations', spanLbl: 'Durée', nodesLbl: 'Jalons', relatedLbl: 'Lié',
+        dayNames: ['L','M','M','J','V','S','D'], nightHint: 'Accent : 21:00–02:00', peakBadge: 'Pic', volApprox: 'Env.',
+      },
+      de: {
+        rhythm: 'Rhythmus', volume: 'Umfang & Zeit', chronicle: 'Projektchronik', featured: 'Hauptlinie', quadrant: 'Fokus & Status', stages: 'Phasen', works: 'Werkverzeichnis', slices: 'Ausschnitte', openEnds: 'Noch offen',
+        grouped: 'Nach Art', chrono: 'Chronologisch', mainGroup: 'Kernprojekte', lifeGroup: 'Alltag & Notizen', mainSub: 'Entwicklung, Texte und Recherche', lifeSub: 'Reisen, Lesen und Umwege',
+        cats: { build: 'Produkt', write: 'Texte', life: 'Alltag', setup: 'Werkzeug' },
+        activeDays: 'Aktive Tage', streak: 'Längste Serie', peakMonth: 'Spitzenmonat', peakWindow: 'Kernzeit', spanDays: 'Zeitraum', chats: 'Chats', msgs: 'Nachrichten',
+        daysUnit: 'T', itemsStarted: 'gestartet', qRareDeep: 'Selten tief', qMainDeep: 'Kern tief', qSpark: 'Funken', qQuick: 'Häufig kurz',
+        firstLast: 'Anfang & Ende', firstMsg: 'Erster Satz', lastMsg: 'Letzter Satz', view: 'Öffnen →', beats: 'Wendepunkte', evidence: 'Originalzitate', spanLbl: 'Spanne', nodesLbl: 'Stationen', relatedLbl: 'Bezug',
+        dayNames: ['M','D','M','D','F','S','S'], nightHint: 'Akzent: 21:00–02:00', peakBadge: 'Spitze', volApprox: 'Ca.',
+      },
+      ru: {
+        rhythm: 'Ритм', volume: 'Объём и часы', chronicle: 'Хроника проектов', featured: 'Главная линия', quadrant: 'Фокус и итог', stages: 'Этапы', works: 'Каталог работ', slices: 'Фрагменты', openEnds: 'Осталось на столе',
+        grouped: 'По типу', chrono: 'По времени', mainGroup: 'Основные проекты', lifeGroup: 'Жизнь и заметки', mainSub: 'Разработка, тексты и исследования', lifeSub: 'Поездки, чтение и идеи',
+        cats: { build: 'Продукт', write: 'Тексты', life: 'Жизнь', setup: 'Инструменты' },
+        activeDays: 'Активных дней', streak: 'Серия макс.', peakMonth: 'Пиковый месяц', peakWindow: 'Пик часов', spanDays: 'Диапазон', chats: 'чатов', msgs: 'сообщений',
+        daysUnit: 'д', itemsStarted: 'начато', qRareDeep: 'Редко глубоко', qMainDeep: 'Ядро глубоко', qSpark: 'Искры', qQuick: 'Часто быстро',
+        firstLast: 'Начало и финал', firstMsg: 'Первая фраза', lastMsg: 'Последняя фраза', view: 'Открыть →', beats: 'Повороты', evidence: 'Цитаты', spanLbl: 'Срок', nodesLbl: 'Вехи', relatedLbl: 'Связи',
+        dayNames: ['П','В','С','Ч','П','С','В'], nightHint: 'Акцент: 21:00–02:00', peakBadge: 'Пик', volApprox: 'Около',
+      },
+      pt: {
+        rhythm: 'Ritmo', volume: 'Volume e horas', chronicle: 'Crônica de projetos', featured: 'Linha central', quadrant: 'Foco e status', stages: 'Etapas', works: 'Índice de obras', slices: 'Recortes', openEnds: 'Ainda na mesa',
+        grouped: 'Por tipo', chrono: 'Cronológico', mainGroup: 'Projetos principais', lifeGroup: 'Vida e notas', mainSub: 'Construção, escrita e pesquisa', lifeSub: 'Viagens, leitura e desvios',
+        cats: { build: 'Produto', write: 'Escrita', life: 'Vida', setup: 'Ambiente' },
+        activeDays: 'Dias ativos', streak: 'Maior sequência', peakMonth: 'Mês pico', peakWindow: 'Horário pico', spanDays: 'Período', chats: 'conversas', msgs: 'mensagens',
+        daysUnit: 'd', itemsStarted: 'iniciados', qRareDeep: 'Raro profundo', qMainDeep: 'Foco profundo', qSpark: 'Ideias', qQuick: 'Frequente ágil',
+        firstLast: 'Início e fim', firstMsg: 'Primeira', lastMsg: 'Última', view: 'Ver →', beats: 'Marcos', evidence: 'Citações', spanLbl: 'Duração', nodesLbl: 'Marcos', relatedLbl: 'Ligações',
+        dayNames: ['S','T','Q','Q','S','S','D'], nightHint: 'Destaque: 21:00–02:00', peakBadge: 'Pico', volApprox: 'Cerca de',
+      },
+    }
+    function memoryBentoCopy(lang) { return MEMORY_BENTO_UI[lang2(lang)] || MEMORY_BENTO_UI.en }
+
     function deriveMemoryClient(review, lang) {
       const m = review?.memory
-      if (m && typeof m === 'object' && ((m.threads || []).length || (m.drawers || []).length || (m.scraps || []).length || (m.openEnds || []).length)) {
+      if (m && typeof m === 'object' && ((m.threads || []).length || (m.drawers || []).length || (m.works || []).length || (m.scraps || []).length || (m.openEnds || []).length)) {
         return {
           source: m.source || 'curated',
           headline: stripCodeTicks(m.headline || ''),
           lead: stripCodeTicks(m.lead || ''),
           threads: Array.isArray(m.threads) ? m.threads : [],
           drawers: Array.isArray(m.drawers) ? m.drawers : [],
+          works: Array.isArray(m.works) ? m.works : [],
+          stages: Array.isArray(m.stages) ? m.stages : [],
           scraps: Array.isArray(m.scraps) ? m.scraps : [],
           openEnds: Array.isArray(m.openEnds) ? m.openEnds : [],
         }
@@ -17451,9 +18309,11 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
       const sorted = [...byProj.entries()].sort((a, b) => b[1].length - a[1].length)
       const isZh = lang2(lang) === 'zh'
       const domName = k => ({ H: isZh ? '协作与习惯' : 'Approach', A: isZh ? 'AI 核验' : 'AI behavior', S: isZh ? '对外产出' : 'Social work' }[k] || k)
-      const threads = sorted.slice(0, 1).map(([k, cards]) => ({
-        id: 'local-th-1',
+      const threads = sorted.slice(0, 2).map(([k, cards], idx) => ({
+        id: 'local-th-' + (idx + 1),
         title: domName(k),
+        group: 'main',
+        cat: k === 'S' ? 'write' : 'build',
         span: String(review?.meta?.range || ''),
         status: 'active',
         summary: stripCodeTicks(cards[0]?.eventTitle || cards[0]?.title || ''),
@@ -17466,7 +18326,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
           evidence: Array.isArray(c.evidence) ? c.evidence.slice(0, 1) : [],
         })),
       }))
-      const drawers = sorted.slice(1, 5).map(([k, cards], di) => ({
+      const drawers = sorted.slice(2, 6).map(([k, cards], di) => ({
         id: 'local-dr-' + (di + 1),
         title: domName(k),
         span: extractCardDate(cards[0], isZh),
@@ -17483,17 +18343,17 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         date: extractCardDate(c, isZh),
         evidence: Array.isArray(c.evidence) ? c.evidence.slice(0, 1) : [],
       }))
-      return { source: 'local', headline: stripCodeTicks(review?.title || ''), lead: '', threads, drawers, scraps, openEnds: [] }
+      return { source: 'local', headline: '', lead: '', threads, drawers, works: [], stages: [], scraps, openEnds: [] }
     }
 
     function MemorySpaceView({ review, lang, edits, onSaveEdits, onGenerate, genState, onJumpCollab }) {
       const mui = memoryCopy(lang)
+      const b = memoryBentoCopy(lang)
+      const isZh = lang2(lang) === 'zh'
       const [editingId, setEditingId] = useState('')
       const [draftNote, setDraftNote] = useState('')
-      const [openToolId, setOpenToolId] = useState('')
-      const [openBeatKey, setOpenBeatKey] = useState('')
+      const [laneMode, setLaneMode] = useState('grouped')
       const [activeDetail, setActiveDetail] = useState(null)
-      const [flashThreadId, setFlashThreadId] = useState('')
       const lastTriggerRef = useRef(null)
       const openDetail = (kind, item, ev) => {
         lastTriggerRef.current = ev?.currentTarget || (typeof document !== 'undefined' ? document.activeElement : null)
@@ -17512,6 +18372,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         document.body.style.overflow = 'hidden'
         return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
       }, [activeDetail])
+
       const mem = deriveMemoryClient(review, lang)
       const curEdits = {
         pinned: Array.isArray(edits?.pinned) ? edits.pinned : [],
@@ -17520,7 +18381,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
       }
       const pinSet = new Set(curEdits.pinned)
       const hideSet = new Set(curEdits.hidden)
-      const sortPinned = list => [...list].sort((a, b) => (pinSet.has(b.id) ? 1 : 0) - (pinSet.has(a.id) ? 1 : 0))
+      const sortPinned = list => [...list].sort((a, z) => (pinSet.has(z.id) ? 1 : 0) - (pinSet.has(a.id) ? 1 : 0))
       const togglePin = id => {
         const next = new Set(pinSet)
         if (next.has(id)) next.delete(id); else next.add(id)
@@ -17530,6 +18391,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         const next = new Set(hideSet)
         if (next.has(id)) next.delete(id); else next.add(id)
         onSaveEdits?.({ ...curEdits, hidden: [...next] })
+        if (activeDetail?.item?.id === id) closeDetail()
       }
       const saveNote = id => {
         const val = draftNote.trim().slice(0, 120)
@@ -17539,65 +18401,309 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         setEditingId('')
         setDraftNote('')
       }
-      const itemTools = id => {
-        const toolsOpen = openToolId === id || editingId === id
-        return onSaveEdits ? h(React.Fragment, null,
-          curEdits.notes[id] ? h('div', { className: 'mel-mem-note' }, curEdits.notes[id]) : null,
-          editingId === id ? h('div', { className: 'mel-mem-note-form' },
-            h('input', {
-              type: 'text', value: draftNote, maxLength: 120, placeholder: mui.notePh,
-              onInput: e => setDraftNote(e.target.value),
-              onKeyDown: e => { if (e.key === 'Enter') saveNote(id); else if (e.key === 'Escape') setEditingId('') },
-            }),
-            h('button', { type: 'button', onClick: () => saveNote(id) }, mui.save),
-            h('button', { type: 'button', onClick: () => setEditingId('') }, mui.cancel)) : null,
-          h('div', { className: 'mel-mem-more', style: { marginTop: 8 } },
-            h('button', {
-              type: 'button',
-              className: 'mel-mem-more-btn' + (toolsOpen ? ' is-on' : ''),
-              'aria-expanded': toolsOpen,
-              'aria-label': mui.pin + ' / ' + mui.noteBtn + ' / ' + mui.hide,
-              onClick: () => setOpenToolId(prev => prev === id ? '' : id),
-            }, '⋯'),
-            toolsOpen ? h('div', { className: 'mel-mem-tools', style: { marginTop: 0 } },
-              h('button', { type: 'button', className: pinSet.has(id) ? 'is-on' : '', onClick: () => togglePin(id) }, pinSet.has(id) ? '★ ' + mui.pinned : '☆ ' + mui.pin),
-              h('button', { type: 'button', onClick: () => { setEditingId(id); setDraftNote(curEdits.notes[id] || '') } }, mui.noteBtn),
-              h('button', { type: 'button', onClick: () => toggleHide(id) }, mui.hide)) : null)) : (curEdits.notes[id] ? h('div', { className: 'mel-mem-note' }, curEdits.notes[id]) : null)
-      }
 
       if (!mem) {
         return h('section', { className: 'mel-mem-hero' },
           h('div', { className: 'mel-mem-kicker' }, h('span', null, mui.kicker)),
           h('p', null, mui.empty))
       }
-      const monthly = Array.isArray(review?.meta?.rhythmDetail?.monthly_intensity) && review.meta.rhythmDetail.monthly_intensity.length === 12
-        ? review.meta.rhythmDetail.monthly_intensity.map(n => Number(n) || 0) : null
-      const maxM = monthly ? Math.max(1, ...monthly) : 1
-      const anchor = stripCodeTicks(review?.meta?.rhythmDetail?.anchor_moment || '')
-      const allItems = [...mem.threads, ...mem.drawers, ...mem.scraps, ...mem.openEnds]
-      const hiddenItems = allItems.filter(it => hideSet.has(it.id))
+
+      const rd = review?.meta?.rhythmDetail || {}
+      const ss = review?.meta?.shareStats || review?.meta?.stats?.shareStats || {}
+      const monthly = Array.isArray(rd.monthly_intensity) && rd.monthly_intensity.length === 12
+        ? rd.monthly_intensity.map(n => Number(n) || 0) : null
+      const hours24 = Array.isArray(rd.hours_24) && rd.hours_24.length === 24
+        ? rd.hours_24.map(n => Number(n) || 0) : null
+      const dailyCounts = rd.daily_counts && typeof rd.daily_counts === 'object' ? rd.daily_counts : null
+      const dailyHourly = rd.daily_hourly && typeof rd.daily_hourly === 'object' ? rd.daily_hourly : null
+      const dayEvents = Array.isArray(rd.day_events) ? rd.day_events : null
+      const peakIdx = monthly && monthly.some(v => v > 0) ? monthly.indexOf(Math.max(...monthly)) : -1
+      const daysSpan = Math.max(0, Number(ss.daysSpan || 0))
+      const parseIsoUtc = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? Date.parse(s + 'T00:00:00Z') : NaN
+      const fmtIso = ms => new Date(ms).toISOString().slice(0, 10)
+      const rangeStartMs = parseIsoUtc(rd.range_start)
+      const rangeEndMs = parseIsoUtc(rd.range_end)
+      const effectiveSpan = (Number.isFinite(rangeStartMs) && Number.isFinite(rangeEndMs) && rangeEndMs >= rangeStartMs)
+        ? Math.max(1, Math.round((rangeEndMs - rangeStartMs) / 86400_000) + 1)
+        : (daysSpan || (monthly ? 365 : 30))
+
+      const allItems = [...mem.threads, ...mem.drawers, ...(mem.works || []), ...mem.scraps, ...mem.openEnds]
+      const hiddenItems = allItems.filter(it => it && hideSet.has(it.id))
       const threads = sortPinned(mem.threads.filter(it => !hideSet.has(it.id)))
       const drawers = sortPinned(mem.drawers.filter(it => !hideSet.has(it.id)))
+      const works = sortPinned((mem.works || []).filter(it => !hideSet.has(it.id)))
+      const stages = Array.isArray(mem.stages) ? mem.stages : []
       const scraps = sortPinned(mem.scraps.filter(it => !hideSet.has(it.id)))
       const openEnds = sortPinned(mem.openEnds.filter(it => !hideSet.has(it.id)))
-      const totalParts = threads.length + drawers.length + scraps.length
-      const spanMonths = String(threads[0]?.span || '').match(/(?:\d{4}-(\d{1,2})|(\d{1,2})月)/g)
-      let spanStart = -1, spanEnd = -1
-      if (spanMonths && spanMonths.length >= 2) {
-        const ms = spanMonths.map(s => Number(s.includes('-') ? s.split('-')[1] : s.replace('月', '')) - 1).filter(n => n >= 0 && n <= 11)
-        if (ms.length >= 2) { spanStart = Math.min(...ms); spanEnd = Math.max(...ms) }
+
+      const CAT_COLOR = { build: '#ad5139', write: '#2d6f66', life: '#a6782a', setup: '#456384' }
+      const catOf = th => th.cat && CAT_COLOR[th.cat] ? th.cat : (th.group === 'life' ? 'life' : 'build')
+      const groupOf = th => th.group === 'life' ? 'life' : 'main'
+      const statusRank = { active: 1, done: 1, pivoted: 1, paused: 1 }
+
+      // Parse thread start/end positions [0..1] over effective range
+      const parseSpanRange = (spanStr, idx, total) => {
+        const s = String(spanStr || '')
+        const fullDates = [...s.matchAll(/(\d{4})-(\d{2})-(\d{2})/g)].map(m => Date.UTC(+m[1], +m[2] - 1, +m[3]))
+        if (fullDates.length && Number.isFinite(rangeStartMs) && Number.isFinite(rangeEndMs) && rangeEndMs > rangeStartMs) {
+          const totalMs = rangeEndMs - rangeStartMs
+          const a = Math.max(0, Math.min(0.96, (Math.min(...fullDates) - rangeStartMs) / totalMs))
+          const z = Math.max(a + 0.05, Math.min(1, (Math.max(...fullDates) - rangeStartMs) / totalMs))
+          return [a, z]
+        }
+        const mmMatches = [...s.matchAll(/(?:\d{4}-(\d{1,2})|(\d{1,2})(?:月|\/|\.))/g)].map(m => Number(m[1] || m[2])).filter(n => n >= 1 && n <= 12)
+        if (mmMatches.length >= 2) {
+          const a = (Math.min(...mmMatches) - 1) / 12
+          const z = Math.max(a + 0.08, Math.max(...mmMatches) / 12)
+          return [Math.max(0, a), Math.min(1, z)]
+        }
+        const step = 0.62 / Math.max(1, total)
+        const a = Math.min(0.75, idx * step)
+        return [a, Math.min(1, a + Math.max(0.2, 0.92 - a - (idx % 2) * 0.12))]
       }
-      const ridgePts = monthly ? monthly.map((v, mi) => [Math.round(10 + mi * (220 / 11)), Math.round(38 - (v / maxM) * 28)]) : []
-      const ridgeLine = ridgePts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0] + ',' + p[1]).join(' ')
-      const ridgeArea = ridgePts.length ? ridgeLine + ` L${ridgePts[ridgePts.length - 1][0]},40 L${ridgePts[0][0]},40 Z` : ''
-      const peakIdx = monthly ? monthly.indexOf(Math.max(...monthly)) : -1
-      const beatGlyph = (b, bi, total) => {
-        if (b?.kind === 'start') return '○'
-        if (b?.kind === 'turn') return '◆'
-        if (b?.kind === 'pause') return '❚'
-        if (b?.kind === 'land') return '●'
-        return bi === 0 ? '○' : bi === total - 1 ? '●' : '◆'
+
+      // Compute dynamic chronicle ticks for ANY range (1d, 7d, 45d, 12m)
+      const axisTicks = (() => {
+        if (Number.isFinite(rangeStartMs) && Number.isFinite(rangeEndMs) && rangeEndMs > rangeStartMs) {
+          if (effectiveSpan <= 2) return ['00:00', '06:00', '12:00', '18:00', '24:00']
+          if (effectiveSpan <= 180) {
+            const count = effectiveSpan <= 7 ? effectiveSpan : 5
+            return Array.from({ length: count }, (_, i) => {
+              const ms = rangeStartMs + (i * (rangeEndMs - rangeStartMs)) / Math.max(1, count - 1)
+              const d = new Date(ms)
+              return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`
+            })
+          }
+        }
+        return isZh ? ['1月', '3月', '5月', '7月', '9月', '11月', '12月'] : ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov', 'Dec']
+      })()
+
+      // Level bucketer (0..4)
+      const levelOf = (v, max) => {
+        if (!(v > 0) || !(max > 0)) return 0
+        const r = v / max
+        return r >= 0.78 ? 4 : r >= 0.5 ? 3 : r >= 0.25 ? 2 : 1
       }
+
+      // Adaptive Rhythm Visual (1d -> rail, 2-14d -> Nx24 dot matrix, 15-62d -> exact cal heatmap, 63+ -> dot matrix months)
+      const renderRhythmVisual = () => {
+        if (effectiveSpan <= 2 && dayEvents && dayEvents.length) {
+          return h('div', { className: 'mel-mb-dayrail' },
+            h('div', { className: 'mel-mb-dayline' },
+              ...dayEvents.slice(0, 10).map((ev, i) => {
+                const pct = Math.max(3, Math.min(97, ((ev.hour + (ev.minute || 0) / 60) / 24) * 100))
+                return h('button', {
+                  key: i, type: 'button', className: 'mel-mb-daynode', style: { left: pct + '%' }, title: `${ev.time} ${ev.project || ''}`,
+                  onClick: e => openDetail('event', { id: 'ev-' + i, title: ev.project || ev.time, span: ev.time, summary: ev.preview || (isZh ? '当天的一次对话记录。' : 'A session on this day.'), evidence: ev.preview ? [{ quote: ev.preview, where: ev.time }] : [] }, e),
+                }, h('span', { className: 'mel-mb-daybead' }, String(i + 1)))
+              })),
+            h('div', { className: 'mel-mb-dayaxis' }, ...['00:00', '06:00', '12:00', '18:00', '24:00'].map(t => h('span', { key: t }, t))),
+            h('div', { className: 'mel-mb-daychips' },
+              ...dayEvents.slice(0, 8).map((ev, i) => h('button', {
+                key: i, type: 'button', className: 'mel-mb-daychip',
+                onClick: e => openDetail('event', { id: 'ev-' + i, title: ev.project || ev.time, span: ev.time, summary: ev.preview || '', evidence: ev.preview ? [{ quote: ev.preview, where: ev.time }] : [] }, e),
+              }, h('b', null, String(i + 1)), h('small', null, ev.time), h('span', null, (ev.project || ev.preview || '').slice(0, 14))))))
+        }
+        if (effectiveSpan <= 14 && dailyHourly && Object.keys(dailyHourly).length) {
+          const dates = Object.keys(dailyHourly).sort().slice(-10)
+          const maxV = Math.max(1, ...dates.flatMap(dk => dailyHourly[dk] || []))
+          return h('div', { className: 'mel-mb-week' },
+            ...dates.map(dk => h('div', { key: dk, className: 'mel-mb-wrow' },
+              h('span', { className: 'mel-mb-wday' }, dk.slice(5)),
+              ...(dailyHourly[dk] || []).map((v, hr) => h('i', { key: hr, className: 'mel-mb-wcell', 'data-l': levelOf(v, maxV), title: `${dk} ${String(hr).padStart(2, '0')}:00 · ${v}` })))),
+            h('div', { className: 'mel-mb-whrs' }, h('span', null, ''), ...Array.from({ length: 24 }, (_, hr) => h('span', { key: hr }, hr % 6 === 0 ? String(hr).padStart(2, '0') : ''))))
+        }
+        if (effectiveSpan <= 62 && dailyCounts && Number.isFinite(rangeStartMs) && Number.isFinite(rangeEndMs)) {
+          const maxV = Math.max(1, ...Object.values(dailyCounts).map(Number))
+          const lead = (new Date(rangeStartMs).getUTCDay() + 6) % 7
+          const cells = []
+          for (let i = 0; i < lead; i++) cells.push(h('div', { key: 'e-' + i, className: 'mel-mb-cell is-empty' }))
+          for (let i = 0; i < effectiveSpan; i++) {
+            const ms = rangeStartMs + i * 86400_000
+            const dk = fmtIso(ms)
+            const dt = new Date(ms)
+            const cnt = Number(dailyCounts[dk] || 0)
+            const lbl = (i === 0 || dt.getUTCDate() === 1) ? `${dt.getUTCMonth() + 1}/${dt.getUTCDate()}` : String(dt.getUTCDate())
+            cells.push(h('div', { key: dk, className: 'mel-mb-cell', 'data-l': levelOf(cnt, maxV), title: `${dk} · ${cnt}` },
+              h('span', null, lbl),
+              h('em', null, cnt > 0 ? String(cnt) : '')))
+          }
+          return h('div', null,
+            h('div', { className: 'mel-mb-wd' }, ...b.dayNames.map((wd, i) => h('span', { key: i }, wd))),
+            h('div', { className: 'mel-mb-gridcal' }, ...cells))
+        }
+        if (dailyCounts && Number.isFinite(rangeStartMs) && Number.isFinite(rangeEndMs)) {
+          const months = []
+          const startD = new Date(rangeStartMs)
+          const endD = new Date(rangeEndMs)
+          let y = startD.getUTCFullYear(), mo = startD.getUTCMonth()
+          const endY = endD.getUTCFullYear(), endMo = endD.getUTCMonth()
+          const maxV = Math.max(1, ...Object.values(dailyCounts).map(Number))
+          while ((y < endY || (y === endY && mo <= endMo)) && months.length < 12) {
+            const daysInM = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate()
+            const days = []
+            let active = 0
+            for (let d = 1; d <= daysInM; d++) {
+              const dk = `${y}-${String(mo + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+              const cnt = Number(dailyCounts[dk] || 0)
+              if (cnt > 0) active++
+              days.push({ dk, d, cnt, l: levelOf(cnt, maxV) })
+            }
+            months.push({ y, m: mo + 1, days, active })
+            mo++; if (mo > 11) { mo = 0; y++ }
+          }
+          return h('div', { className: 'mel-mb-cal-months' + (months.length <= 6 ? ' is-compact' : '') },
+            ...months.map(mb => h('div', { key: `${mb.y}-${mb.m}`, className: 'mel-mb-mblock' },
+              h('div', { className: 'mel-mb-mlbl' }, h('strong', null, isZh ? `${mb.m}月` : `M${mb.m}`), h('span', null, `${mb.active}${b.daysUnit}`)),
+              h('div', { className: 'mel-mb-mdots' }, ...mb.days.map(x => h('i', { key: x.dk, className: 'mel-mb-dot', 'data-l': x.l, title: `${x.dk} · ${x.cnt}` }))))))
+        }
+        if (monthly && monthly.some(v => v > 0)) {
+          const maxM = Math.max(1, ...monthly)
+          const pts = monthly.map((v, mi) => [Math.round(10 + mi * (220 / 11)), Math.round(38 - (v / maxM) * 28)])
+          const line = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0] + ',' + p[1]).join(' ')
+          const area = line + ` L${pts[pts.length - 1][0]},40 L${pts[0][0]},40 Z`
+          return h('div', null,
+            h('svg', { className: 'mel-mem-ridge', viewBox: '0 0 240 44', preserveAspectRatio: 'none', 'aria-hidden': true },
+              h('path', { d: area, fill: 'var(--ac)', opacity: 0.14 }),
+              h('path', { d: line, fill: 'none', stroke: 'var(--ac)', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', vectorEffect: 'non-scaling-stroke' })),
+            h('div', { className: 'mel-mem-ridge-months' }, ...monthly.map((_, mi) => h('span', { key: mi }, String(mi + 1)))))
+        }
+        return null
+      }
+
+      // Life-scale volume conversion (zero token)
+      const totalChars = (Number(ss.userChars || 0) + Number(ss.aiChars || 0))
+      const volInfo = (() => {
+        if (totalChars > 0) {
+          const big = totalChars >= 10000 ? (totalChars / 10000).toFixed(1) : totalChars.toLocaleString()
+          const unit = totalChars >= 10000 ? (isZh ? '万字' : '×10k chars') : (isZh ? '字' : 'chars')
+          let analog = ''
+          if (isZh) {
+            if (totalChars >= 250000) analog = `${b.volApprox} ${Math.max(1, Math.round(totalChars / 120000))} 本厚实的精装中篇小说`
+            else if (totalChars >= 50000) analog = `${b.volApprox}一本轻巧的口袋书`
+            else if (totalChars >= 12000) analog = `${b.volApprox}两篇扎实的长篇杂志特稿`
+            else if (totalChars >= 3000) analog = `${b.volApprox}一篇深度访谈稿`
+            else analog = `${b.volApprox}一封长信`
+          } else {
+            if (totalChars >= 250000) analog = `${b.volApprox} a full short novel`
+            else if (totalChars >= 50000) analog = `${b.volApprox} a pocket booklet`
+            else if (totalChars >= 12000) analog = `${b.volApprox} a magazine feature`
+            else analog = `${b.volApprox} a long editorial note`
+          }
+          return { big, unit, note: analog }
+        }
+        const sessN = Number(ss.withUserInput || ss.sessions || review?.meta?.stats?.withUserInput || 0)
+        const msgN = Number(ss.userMessages || review?.meta?.stats?.userMessages || 0)
+        return { big: sessN > 0 ? String(sessN) : String(threads.length + drawers.length), unit: sessN > 0 ? b.chats : '', note: msgN > 0 ? `${msgN} ${b.msgs}` : '' }
+      })()
+
+      // 24h Polar SVG Dial
+      const renderPolarDial = () => {
+        const hrs = hours24 && hours24.some(v => v > 0) ? hours24 : null
+        if (!hrs) return null
+        const maxH = Math.max(1, ...hrs)
+        const cx = 56, cy = 56, r0 = 23, rMax = 44
+        return h('div', { className: 'mel-mb-dial-wrap' },
+          h('svg', { className: 'mel-mb-dial', viewBox: '0 0 112 112', 'aria-label': b.peakWindow },
+            h('circle', { cx, cy, r: 21, fill: 'none', stroke: 'var(--cv-ink2)', strokeOpacity: 0.42, strokeWidth: 1 }),
+            h('circle', { cx, cy, r: 44, fill: 'none', stroke: 'var(--cv-ink2)', strokeOpacity: 0.28, strokeWidth: 1, strokeDasharray: '2 3' }),
+            ...hrs.map((v, hr) => {
+              const ang = ((hr / 24) * Math.PI * 2) - Math.PI / 2
+              const len = r0 + (v / maxH) * (rMax - r0)
+              const isNight = hr >= 21 || hr <= 2
+              return h('line', {
+                key: hr,
+                x1: (cx + Math.cos(ang) * r0).toFixed(1), y1: (cy + Math.sin(ang) * r0).toFixed(1),
+                x2: (cx + Math.cos(ang) * len).toFixed(1), y2: (cy + Math.sin(ang) * len).toFixed(1),
+                stroke: isNight ? 'var(--ac)' : 'var(--cv-ink)', strokeWidth: v / maxH > 0.7 ? 2.6 : 1.7,
+                strokeLinecap: 'round', opacity: v === 0 ? 0.22 : (0.48 + (v / maxH) * 0.52).toFixed(2),
+              })
+            }),
+            h('text', { x: 56, y: 9, textAnchor: 'middle', fontSize: 8.5, fill: 'var(--cv-muted)' }, '00'),
+            h('text', { x: 105, y: 59, textAnchor: 'middle', fontSize: 8.5, fill: 'var(--cv-muted)' }, '06'),
+            h('text', { x: 56, y: 109, textAnchor: 'middle', fontSize: 8.5, fill: 'var(--cv-muted)' }, '12'),
+            h('text', { x: 7, y: 59, textAnchor: 'middle', fontSize: 8.5, fill: 'var(--cv-muted)' }, '18'),
+            h('text', { x: 56, y: 59, textAnchor: 'middle', fontSize: 9.5, fontWeight: 600, fill: 'var(--cv-ink)' }, '24H')),
+          h('div', { className: 'mel-mb-dial-copy' },
+            rd.peak_window ? h('strong', null, String(rd.peak_window)) : null,
+            h('span', null, b.nightHint)))
+      }
+
+      const activeDaysN = Number(ss.activeDays || 0)
+      const streakN = Number(ss.longestStreak || 0)
+      const anchorObj = rd.anchor_moment
+      const anchorText = typeof anchorObj === 'string' ? anchorObj : (anchorObj?.time || '')
+      const rhythmStats = []
+      if (effectiveSpan > 0 && effectiveSpan < 360) rhythmStats.push([b.spanDays, `${effectiveSpan} ${b.daysUnit}`])
+      if (activeDaysN > 0) rhythmStats.push([b.activeDays, `${activeDaysN} ${b.daysUnit}`])
+      if (streakN > 0) rhythmStats.push([b.streak, `${streakN} ${b.daysUnit}`])
+      if (peakIdx >= 0 && effectiveSpan > 45) rhythmStats.push([b.peakMonth, isZh ? `${peakIdx + 1} 月` : `M${peakIdx + 1}`])
+      if (rd.peak_window) rhythmStats.push([b.peakWindow, String(rd.peak_window)])
+
+      // Build unified project/event items for Chronicle & Quadrant
+      const laneItems = [...threads].map((th, idx) => {
+        const [start, end] = parseSpanRange(th.span, idx, threads.length)
+        const cat = catOf(th)
+        const beats = Array.isArray(th.beats) ? th.beats : []
+        const depth = Math.min(0.92, 0.25 + (beats.length * 0.14) + ((th.summary || '').length / 320))
+        const freq = Math.min(0.92, 0.26 + ((end - start) * 0.62) + (idx === 0 ? 0.1 : 0))
+        return { th, idx, start, end, cat, group: groupOf(th), beats, depth, freq }
+      })
+      const mainLanes = laneItems.filter(x => x.group === 'main')
+      const lifeLanes = laneItems.filter(x => x.group === 'life')
+
+      const renderLaneRow = item => {
+        const { th, start, end, cat, beats } = item
+        const col = CAT_COLOR[cat]
+        return h('button', { key: th.id, type: 'button', className: 'mel-mb-lane', onClick: e => openDetail('thread', th, e) },
+          h('div', { className: 'mel-mb-lane-info' },
+            h('div', { className: 'mel-mb-lane-t' },
+              h('i', { className: 'mel-mb-cdot', style: { background: col } }),
+              h('span', null, (pinSet.has(th.id) ? '★ ' : '') + th.title)),
+            h('div', { className: 'mel-mb-lane-m' }, [b.cats[cat] || cat, th.span].filter(Boolean).join(' · '))),
+          h('div', { className: 'mel-mb-track' },
+            h('div', { className: 'mel-mb-grids' }, ...axisTicks.map((_, gi) => h('i', { key: gi }))),
+            h('div', { className: 'mel-mb-bar', style: { left: (start * 100).toFixed(1) + '%', width: Math.max(5, (end - start) * 100).toFixed(1) + '%', background: col } }),
+            ...beats.slice(0, 6).map((bt, bi) => {
+              const bp = beats.length > 1 ? start + ((end - start) * bi) / (beats.length - 1) : (start + end) / 2
+              const cls = 'mel-mb-beat' + (bt?.kind === 'land' ? ' is-land' : bt?.kind === 'turn' ? ' is-turn' : '')
+              return h('span', { key: bi, className: cls, style: { left: (bp * 100).toFixed(1) + '%', color: col } })
+            })),
+          h('div', { className: 'mel-mb-st' }, h('em', { className: statusRank[th.status] ? 'is-' + th.status : '' }, mui.st[th.status] || th.status || '')))
+      }
+
+      // First/Last user quote slice (zero token!)
+      const firstQ = ss.firstUserQuote && ss.firstUserQuote.text ? ss.firstUserQuote : null
+      const lastQ = ss.lastUserQuote && ss.lastUserQuote.text && ss.lastUserQuote.text !== firstQ?.text ? ss.lastUserQuote : null
+      const hasFirstLast = Boolean(firstQ && lastQ)
+
+      // Featured thread (longest/deepest beat thread)
+      const feat = laneItems.length ? [...laneItems].sort((a, z) => (z.beats.length * 2 + (z.end - z.start) * 4) - (a.beats.length * 2 + (a.end - a.start) * 4))[0] : null
+      const featCurvePts = feat && feat.beats.length >= 2 ? feat.beats.slice(0, 5).map((bt, i, arr) => ({
+        x: 8 + (i * 84) / Math.max(1, arr.length - 1),
+        y: bt.kind === 'land' ? 22 : bt.kind === 'start' ? 74 : (bt.kind === 'pause' ? 66 : (i % 2 ? 46 : 56)),
+        label: String(bt.label || bt.note || '').slice(0, 8),
+        date: String(bt.date || '').replace(/^\d{4}-/, ''),
+        bt,
+      })) : []
+
+      // Open / Close tally
+      const allCounted = [...threads, ...drawers]
+      const ocDone = allCounted.filter(x => x.status === 'done').length
+      const ocActive = allCounted.filter(x => x.status === 'active').length
+      const ocPaused = allCounted.filter(x => x.status === 'paused').length
+      const ocPivoted = allCounted.filter(x => x.status === 'pivoted').length
+      const ocTotal = Math.max(1, ocDone + ocActive + ocPaused + ocPivoted)
+
+      const rhythmVisual = renderRhythmVisual()
+      const showChronicle = laneItems.length > 0
+      const showFeatured = Boolean(feat && (featCurvePts.length >= 2 || feat.th.summary))
+      const showQuadrant = laneItems.length >= 2
+      const showStages = stages.length >= 2
+      const showWorks = works.length > 0
+
+      // Clean title: avoid duplicating cover title!
+      const showHeroHeading = Boolean(mem.headline && mem.headline.trim() !== String(review?.title || '').trim())
 
       return h('section', { className: 'mel-mem', id: 'mel-panel-M', role: 'tabpanel', 'aria-labelledby': 'mel-step-memory' },
         h('header', { className: 'mel-mem-hero' },
@@ -17607,152 +18713,251 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
               h('em', { className: 'mel-mem-tag', style: { fontStyle: 'normal' } }, mem.source === 'curated' ? mui.srcCurated : mui.srcLocal),
               onGenerate ? h('button', { type: 'button', className: 'mel-lt-btn', disabled: genState?.busy, onClick: onGenerate },
                 genState?.busy ? mui.curating : (mem.source === 'curated' ? mui.recurateBtn : mui.curateBtn)) : null)),
-          mem.headline && mem.headline.trim() !== String(review?.title || '').trim() ? h('h2', null, mem.headline) : null,
+          showHeroHeading ? h('h2', null, mem.headline) : null,
           mem.lead ? h('p', null, mem.lead) : null,
-          genState?.error ? h('p', { className: 'mel-lt-err', role: 'alert' }, mui.errText) : null,
-          monthly && monthly.some(v => v > 0) ? h('div', { className: 'mel-mem-rhythm' },
-            h('div', { className: 'mel-mem-rhythm-head' },
-              h('span', null, mui.rhythmTitle),
-              anchor ? h('span', null, mui.anchorPrefix + ' · ' + anchor) : null),
-            h('div', { style: { position: 'relative', height: 48 } },
-              h('svg', { className: 'mel-mem-ridge', viewBox: '0 0 240 44', preserveAspectRatio: 'none', 'aria-hidden': true },
-                spanStart >= 0 && spanEnd >= spanStart
-                  ? h('rect', { x: 10 + spanStart * (220 / 11) - 4, y: 36, width: Math.max(8, (spanEnd - spanStart) * (220 / 11) + 8), height: 5, rx: 2.5, fill: 'var(--lt-accent)', opacity: 0.22 })
-                  : null,
-                h('path', { d: ridgeArea, fill: 'var(--lt-accent)', opacity: 0.14 }),
-                h('path', { d: ridgeLine, fill: 'none', stroke: 'var(--lt-accent)', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', vectorEffect: 'non-scaling-stroke' })),
-              peakIdx >= 0 ? h('i', { 'aria-hidden': true, style: { position: 'absolute', width: 6, height: 6, borderRadius: '50%', background: 'var(--lt-accent)', left: (ridgePts[peakIdx][0] / 240 * 100) + '%', top: (ridgePts[peakIdx][1] / 44 * 100) + '%', transform: 'translate(-50%, -50%)' } }) : null),
-            h('div', { className: 'mel-mem-ridge-months' },
-              ...monthly.map((_, mi) => h('span', { key: mi }, String(mi + 1))))) : null,
-          (() => {
-            const isZhMem = String(lang || '').toLowerCase().startsWith('zh')
-            const items = []
-            const sessN = Number(review?.meta?.usedSessions || review?.meta?.sessions || review?.meta?.sample?.used || 0)
-            const msgN = Number(review?.meta?.userMessages || review?.meta?.messages || review?.meta?.sample?.msgs || 0)
-            if (sessN > 0) items.push({ k: isZhMem ? '对话数' : 'Chats', v: isZhMem ? sessN + ' 段' : String(sessN), def: isZhMem ? '本机统计：本期纳入分析的会话总数' : 'Local stat: sessions included' })
-            if (msgN > 0) items.push({ k: isZhMem ? '发言数' : 'Messages', v: isZhMem ? msgN + ' 条' : String(msgN), def: isZhMem ? '本机统计：你发出的消息条数' : 'Local stat: your messages' })
-            const projSet = new Set()
-            ;[...drawers, ...threads].forEach(it => { if (it?.title) projSet.add(String(it.title).trim()) })
-            if (projSet.size >= 2) items.push({ k: isZhMem ? '涉及线索' : 'Threads', v: isZhMem ? projSet.size + ' 条' : String(projSet.size), def: isZhMem ? '本机统计：归纳出的主线与支线项目' : 'Local stat: main and side threads' })
-            const topCap = Array.isArray(review?.tooling?.byCapability) ? review.tooling.byCapability[0] : null
-            if (topCap && (topCap.cap || topCap.name)) items.push({ k: isZhMem ? '你的 AI 劳模' : 'Top tool', v: String(topCap.cap || topCap.name) + (topCap.calls ? ' ×' + topCap.calls : ''), def: isZhMem ? '本机统计：本期调用次数最多的工具类别' : 'Local stat: most invoked capability' })
-            const peakM = peakIdx >= 0 ? (peakIdx + 1) : 0
-            if (peakM) items.push({ k: isZhMem ? '最密月份' : 'Peak month', v: isZhMem ? peakM + ' 月' : 'M' + peakM, def: isZhMem ? '本机统计：按活跃记录分布统计' : 'Local stat: month with highest activity' })
-            return items.length ? h('div', { className: 'mel-mem-local-stats' },
-              ...items.map((it, ii) => h('span', { key: ii, className: 'mel-mem-lstat', title: it.def },
-                h('b', null, it.k), h('strong', null, it.v)))) : null
-          })()),
-        threads.length ? (() => {
-          const MEM_COLS = ['#b0614c', '#2e8b7a', '#4c749e', '#b88428']
-          const isZhMem = String(lang || '').toLowerCase().startsWith('zh')
-          return h('div', null,
-            h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.threads)),
-            ...threads.map((th, ti) => {
-              const col = MEM_COLS[ti % MEM_COLS.length]
-              const beats = Array.isArray(th.beats) ? th.beats : []
-              return h('article', {
-                key: th.id,
-                id: 'mel-mem-th-' + th.id,
-                className: 'mel-mem-thread',
-                style: { '--th-color': col },
+          genState?.error ? h('p', { className: 'mel-lt-err', role: 'alert' }, mui.errText) : null),
+
+        h('div', { className: 'mel-mem-bento' },
+          // Row 1A: Adaptive Rhythm Matrix
+          rhythmVisual || rhythmStats.length ? h('section', { className: 'mel-mb-card mel-mb-8' },
+            h('div', { className: 'mel-mb-head' },
+              h('div', { className: 'mel-mb-kicker' }, h('span', { className: 'mel-mb-no' }, '01'), h('h3', { className: 'mel-mb-title' }, b.rhythm)),
+              review?.meta?.range ? h('span', { className: 'mel-mb-sub' }, String(review.meta.range)) : null),
+            rhythmVisual,
+            (rhythmStats.length || anchorText) ? h('div', { className: 'mel-mb-strip' },
+              h('div', { className: 'mel-mb-stats' }, ...rhythmStats.map(([k, v], i) => h('div', { key: i, className: 'mel-mb-stat' }, h('small', null, k), h('strong', null, v)))),
+              anchorText ? h('button', {
+                type: 'button', className: 'mel-mb-anchor',
+                onClick: e => openDetail('anchor', { id: 'anchor', title: b.peakBadge, span: anchorText, summary: anchorObj?.turns ? `${anchorObj.turns} ${isZh ? '轮对话' : 'turns'}` : '' }, e),
+              }, `${b.peakBadge} · ${anchorText} →`) : null) : null) : null,
+
+          // Row 1B: Volume & 24h Polar Dial
+          h('section', { className: 'mel-mb-card mel-mb-4' },
+            h('div', { className: 'mel-mb-head' },
+              h('div', { className: 'mel-mb-kicker' }, h('span', { className: 'mel-mb-no' }, '01B'), h('h3', { className: 'mel-mb-title' }, b.volume))),
+            h('div', { className: 'mel-mb-vol-hero' },
+              h('span', { className: 'mel-mb-vol-big' }, volInfo.big),
+              volInfo.unit ? h('span', { className: 'mel-mb-vol-unit' }, volInfo.unit) : null),
+            volInfo.note ? h('p', { className: 'mel-mb-vol-note' }, volInfo.note) : null,
+            renderPolarDial()),
+
+          // Row 2: Project & Event Chronicle (with Grouped vs Chronological switch!)
+          showChronicle ? h('section', { className: 'mel-mb-card mel-mb-12' },
+            h('div', { className: 'mel-mb-head' },
+              h('div', { className: 'mel-mb-kicker' }, h('span', { className: 'mel-mb-no' }, '02'), h('h3', { className: 'mel-mb-title' }, b.chronicle)),
+              lifeLanes.length ? h('div', { className: 'mel-mb-seg', role: 'group' },
+                h('button', { type: 'button', className: laneMode === 'grouped' ? 'is-on' : '', onClick: () => setLaneMode('grouped') }, b.grouped),
+                h('button', { type: 'button', className: laneMode === 'chrono' ? 'is-on' : '', onClick: () => setLaneMode('chrono') }, b.chrono)) : null),
+            h('div', { className: 'mel-mb-ch-axis' },
+              h('span', null, ''),
+              h('div', { className: 'mel-mb-ch-ticks' }, ...axisTicks.map((tx, i) => h('span', { key: i }, tx))),
+              h('span', { style: { textAlign: 'right' } }, '')),
+            laneMode === 'grouped' && lifeLanes.length
+              ? h(React.Fragment, null,
+                  mainLanes.length ? h('div', { className: 'mel-mb-ch-grp' }, b.mainGroup, h('span', null, b.mainSub)) : null,
+                  ...mainLanes.map(renderLaneRow),
+                  h('div', { className: 'mel-mb-ch-grp is-sep' }, b.lifeGroup, h('span', null, b.lifeSub)),
+                  ...lifeLanes.map(renderLaneRow))
+              : [...laneItems].sort((a, z) => a.start - z.start).map(renderLaneRow),
+            h('div', { className: 'mel-mb-legend' },
+              h('div', { className: 'mel-mb-leg-cats' },
+                ...Object.entries(CAT_COLOR).map(([ck, cc]) => h('span', { key: ck }, h('i', { className: 'mel-mb-cdot', style: { background: cc } }), b.cats[ck]))),
+              h('span', null, isZh ? '○ 起念 · ◆ 转折 · ● 落定' : '○ Start · ◆ Turn · ● Land'))) : null,
+
+          // Row 3A: Featured Main Arc
+          showFeatured ? h('section', { className: 'mel-mb-card ' + (showQuadrant ? 'mel-mb-6' : 'mel-mb-12') },
+            h('div', { className: 'mel-mb-head' },
+              h('div', { className: 'mel-mb-kicker' }, h('span', { className: 'mel-mb-no' }, '03'), h('h3', { className: 'mel-mb-title' }, b.featured))),
+            h('h4', { className: 'mel-mb-feat-t' }, feat.th.title),
+            feat.th.summary ? h('p', { className: 'mel-mb-feat-d' }, feat.th.summary) : null,
+            featCurvePts.length >= 2 ? (() => {
+              const pathD = featCurvePts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.x * 3.6).toFixed(1)} ${p.y}`).join(' ')
+              const areaD = `${pathD} L ${(featCurvePts[featCurvePts.length - 1].x * 3.6).toFixed(1)} 102 L ${(featCurvePts[0].x * 3.6).toFixed(1)} 102 Z`
+              return h('div', { className: 'mel-mb-curve-box' },
+                h('svg', { className: 'mel-mb-curve', viewBox: '0 0 360 124' },
+                  h('path', { d: areaD, fill: 'var(--ac)', opacity: 0.12 }),
+                  h('path', { d: pathD, fill: 'none', stroke: 'var(--ac)', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }),
+                  ...featCurvePts.map((p, pi) => {
+                    const cx = p.x * 3.6
+                    const anchor = p.x < 16 ? 'start' : p.x > 84 ? 'end' : 'middle'
+                    const tx = p.x < 16 ? Math.max(6, cx - 4) : p.x > 84 ? Math.min(354, cx + 4) : cx
+                    const ty = p.y > 54 ? Math.min(94, p.y + 16) : Math.max(14, p.y - 11)
+                    return h('g', { key: pi, style: { cursor: 'pointer' }, onClick: e => openDetail('beat', { id: `${feat.th.id}-b${pi}`, title: p.bt.label || feat.th.title, span: p.bt.date, summary: p.bt.note || '', evidence: p.bt.evidence || [] }, e) },
+                      h('line', { x1: cx, y1: p.y, x2: cx, y2: 102, stroke: 'var(--cv-line)', strokeDasharray: '2 2' }),
+                      h('circle', { cx, cy: p.y, r: 4.2, fill: 'var(--cv-surface)', stroke: 'var(--ac)', strokeWidth: 2 }),
+                      h('text', { x: tx, y: ty, textAnchor: anchor, fontSize: 10, fill: 'var(--cv-ink)', fontWeight: 600, style: { paintOrder: 'stroke', stroke: 'var(--cv-surface)', strokeWidth: '4px', strokeLinejoin: 'round' } }, p.label),
+                      p.date ? h('text', { x: tx, y: 117, textAnchor: anchor, fontSize: 9, fill: 'var(--cv-subtle)' }, p.date) : null)
+                  })))
+            })() : null,
+            h('div', { className: 'mel-mb-fnums' },
+              h('div', { className: 'mel-mb-fnum' }, h('strong', null, feat.th.span || '—'), h('small', null, b.spanLbl)),
+              h('div', { className: 'mel-mb-fnum' }, h('strong', null, String(feat.beats.length)), h('small', null, b.nodesLbl)),
+              h('div', { className: 'mel-mb-fnum' }, h('strong', null, String(allCounted.length)), h('small', null, b.relatedLbl)))) : null,
+
+          // Row 3B: Numbered Focus Quadrant + Open/Close Scale (zero overlap!)
+          showQuadrant ? h('section', { className: 'mel-mb-card ' + (showFeatured ? 'mel-mb-6' : 'mel-mb-12') },
+            h('div', { className: 'mel-mb-head' },
+              h('div', { className: 'mel-mb-kicker' }, h('span', { className: 'mel-mb-no' }, '04'), h('h3', { className: 'mel-mb-title' }, b.quadrant))),
+            h('svg', { className: 'mel-mb-quad', viewBox: '0 0 360 184' },
+              h('line', { x1: 24, y1: 92, x2: 336, y2: 92, stroke: 'var(--cv-line-strong)', strokeDasharray: '3 3' }),
+              h('line', { x1: 180, y1: 22, x2: 180, y2: 168, stroke: 'var(--cv-line-strong)', strokeDasharray: '3 3' }),
+              h('text', { x: 26, y: 16, fontSize: 9.5, fill: 'var(--cv-subtle)' }, b.qRareDeep),
+              h('text', { x: 334, y: 16, textAnchor: 'end', fontSize: 9.5, fill: 'var(--ac)', fontWeight: 600 }, b.qMainDeep),
+              h('text', { x: 26, y: 179, fontSize: 9.5, fill: 'var(--cv-subtle)' }, b.qSpark),
+              h('text', { x: 334, y: 179, textAnchor: 'end', fontSize: 9.5, fill: 'var(--cv-subtle)' }, b.qQuick),
+              ...laneItems.map((it, qi) => {
+                const col = CAT_COLOR[it.cat]
+                const x = 42 + it.freq * 276
+                const y = 156 - it.depth * 120
+                return h('g', { key: it.th.id, style: { cursor: 'pointer' }, onClick: e => openDetail('thread', it.th, e) },
+                  h('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 16, fill: col, opacity: 0.17 }),
+                  h('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 11, fill: col, opacity: 0.92 }),
+                  h('text', { x: x.toFixed(1), y: (y + 3.5).toFixed(1), textAnchor: 'middle', fontSize: 9.5, fontWeight: 600, fill: '#fff' }, String(qi + 1)))
+              })),
+            h('div', { className: 'mel-mb-qchips' },
+              ...laneItems.map((it, qi) => h('button', { key: it.th.id, type: 'button', className: 'mel-mb-qchip', onClick: e => openDetail('thread', it.th, e) },
+                h('b', { style: { background: CAT_COLOR[it.cat] } }, String(qi + 1)),
+                h('span', null, it.th.title.slice(0, 12))))),
+            h('div', { className: 'mel-mb-oc' },
+              h('div', { className: 'mel-mb-oc-top' },
+                h('div', null, h('strong', null, String(allCounted.length)), h('span', null, b.itemsStarted)),
+                h('div', { style: { display: 'flex', gap: 10, flexWrap: 'wrap' } },
+                  ocDone ? h('span', null, `${ocDone} ${mui.st.done}`) : null,
+                  ocActive ? h('span', null, `${ocActive} ${mui.st.active}`) : null,
+                  ocPaused ? h('span', null, `${ocPaused} ${mui.st.paused}`) : null,
+                  ocPivoted ? h('span', null, `${ocPivoted} ${mui.st.pivoted}`) : null)),
+              h('div', { className: 'mel-mb-oc-bar' },
+                ocDone ? h('span', { style: { width: (ocDone / ocTotal * 100) + '%', background: '#2d6f66' } }) : null,
+                ocActive ? h('span', { style: { width: (ocActive / ocTotal * 100) + '%', background: 'var(--ac)' } }) : null,
+                ocPivoted ? h('span', { style: { width: (ocPivoted / ocTotal * 100) + '%', background: '#a6782a' } }) : null,
+                ocPaused ? h('span', { style: { width: (ocPaused / ocTotal * 100) + '%', background: 'var(--cv-line-strong)' } }) : null))) : null,
+
+          // Row 4A: Stage Trajectory Spine (zero stroke behind text!)
+          showStages ? h('section', { className: 'mel-mb-card ' + (showWorks ? 'mel-mb-5' : 'mel-mb-12') },
+            h('div', { className: 'mel-mb-head' },
+              h('div', { className: 'mel-mb-kicker' }, h('span', { className: 'mel-mb-no' }, '05'), h('h3', { className: 'mel-mb-title' }, b.stages))),
+            h('div', { className: 'mel-mb-stages' },
+              ...stages.map((st, si) => h('div', { key: si, className: 'mel-mb-stage' },
+                h('span', { className: 'mel-mb-st-when' }, st.when || ''),
+                h('span', { className: 'mel-mb-st-spine', 'aria-hidden': true }, h('i', null)),
+                h('div', null,
+                  h('span', { className: 'mel-mb-st-word' }, st.word),
+                  st.note ? h('span', { className: 'mel-mb-st-note' }, st.note) : null))))) : null,
+
+          // Row 4B: Works Index (Museum Catalog)
+          showWorks ? h('section', { className: 'mel-mb-card ' + (showStages ? 'mel-mb-7' : 'mel-mb-12') },
+            h('div', { className: 'mel-mb-head' },
+              h('div', { className: 'mel-mb-kicker' }, h('span', { className: 'mel-mb-no' }, '06'), h('h3', { className: 'mel-mb-title' }, b.works))),
+            h('div', { className: 'mel-mb-works' },
+              ...works.map((wk, wi) => h('button', { key: wk.id || wi, type: 'button', className: 'mel-mb-work mel-mem-drawer-btn', onClick: e => openDetail('work', wk, e) },
+                h('span', { className: 'mel-mb-work-no' }, String(wi + 1).padStart(2, '0')),
+                h('div', null,
+                  h('h4', null, wk.title, wk.tag ? h('span', { className: 'mel-mem-pill' }, wk.tag) : null),
+                  wk.outcome ? h('p', null, wk.outcome) : null),
+                h('span', { className: 'mel-mb-work-date' }, String(wk.date || '').replace(/^\d{4}-/, '')))))) : null,
+
+          // Secondary Drawer Boxes (legacy compatibility + clickable modal cards)
+          drawers.length ? h('section', { className: 'mel-mb-card mel-mb-12' },
+            h('div', { className: 'mel-mb-head' },
+              h('div', { className: 'mel-mb-kicker' }, h('h3', { className: 'mel-mb-title' }, mui.drawers))),
+            h('div', { className: 'mel-mem-drawers' },
+              ...drawers.map(dr => h('button', { key: dr.id, type: 'button', className: 'mel-mem-drawer mel-mem-drawer-btn', onClick: e => openDetail('drawer', dr, e) },
+                h('div', { className: 'mel-mem-drawer-top' },
+                  h('b', null, (pinSet.has(dr.id) ? '★ ' : '') + dr.title),
+                  h('span', { className: 'mel-mem-drawer-hint' },
+                    (dr.span || mui.st[dr.status]) ? h('span', { className: 'mel-mem-pill' }, dr.span || mui.st[dr.status] || '') : null,
+                    h('span', { className: 'mel-mem-chev', 'aria-hidden': true }, '›'))),
+                dr.summary ? h('p', { className: 'mel-mem-drawer-sum' }, dr.summary) : null)))) : null,
+
+          // Row 5: Memory Slices + First/Last Pair + Open Ends
+          (scraps.length || hasFirstLast || openEnds.length) ? h('section', { className: 'mel-mb-card mel-mb-12' },
+            h('div', { className: 'mel-mb-head' },
+              h('div', { className: 'mel-mb-kicker' }, h('span', { className: 'mel-mb-no' }, '07'), h('h3', { className: 'mel-mb-title' }, b.slices))),
+            (hasFirstLast || scraps.length) ? h('div', { className: 'mel-mb-slices' },
+              hasFirstLast ? h('button', {
+                type: 'button', className: 'mel-mem-scrap mel-mem-scrap-btn',
+                onClick: e => openDetail('pair', {
+                  id: 'first-last', title: b.firstLast, span: `${firstQ.date.slice(0, 10)} — ${lastQ.date.slice(0, 10)}`,
+                  summary: '', evidence: [{ quote: firstQ.text, where: firstQ.where || firstQ.date }, { quote: lastQ.text, where: lastQ.where || lastQ.date }],
+                }, e),
               },
-                h('div', { className: 'mel-mem-head' },
-                  h('div', { className: 'mel-mem-title-wrap' },
-                    h('i', { className: 'mel-mem-dot', style: { background: col } }),
-                    h('h4', null, th.title)),
+                h('div', { className: 'mel-mem-scrap-head' }, h('span', { className: 'mel-mem-pill' }, b.firstLast), h('span', { className: 'mel-mem-chev', 'aria-hidden': true }, '›')),
+                h('div', { className: 'mel-mb-pair' },
+                  h('div', { className: 'mel-mb-bubble' }, h('small', null, b.firstMsg), '「' + firstQ.text.slice(0, 56) + '」'),
+                  h('div', { className: 'mel-mb-bubble' }, h('small', null, b.lastMsg), '「' + lastQ.text.slice(0, 56) + '」'))) : null,
+              ...scraps.map(sc => h('button', {
+                key: sc.id, type: 'button',
+                className: 'mel-mem-scrap mel-mem-scrap-btn' + (sc.kind === 'mood' ? ' is-mood' : ''),
+                onClick: e => openDetail('scrap', sc, e),
+              },
+                h('div', { className: 'mel-mem-scrap-head' },
                   h('div', { className: 'mel-mem-meta' },
-                    th.status ? h('span', { className: 'mel-mem-pill is-status' }, mui.st[th.status] || th.status) : null,
-                    th.span ? h('span', null, th.span) : null)),
-                th.summary ? h('p', { className: 'mel-mem-sum' }, th.summary) : null,
-                beats.length ? h('ol', { className: 'mel-mem-vbeats' },
-                  ...beats.map((b, bi) => h('li', { key: bi, className: 'mel-mem-vbeat' },
-                    h('span', { className: 'mel-mem-vglyph', 'aria-hidden': true }, beatGlyph(b, bi, beats.length)),
-                    h('div', { className: 'mel-mem-vhead' },
-                      b.date ? h('small', null, b.date) : null,
-                      b.label ? h('strong', null, b.label) : null),
-                    b.note ? h('p', { className: 'mel-mem-vnote' }, b.note) : null,
-                    b.evidence?.[0]?.quote ? h('div', { className: 'mel-mem-vquote' }, '「' + stripCodeTicks(b.evidence[0].quote) + '」') : null))) : null,
-                curEdits.notes[th.id] ? h('div', { className: 'mel-mem-note' }, curEdits.notes[th.id]) : null)
-            }))
-        })() : null,
-        drawers.length ? h('div', null,
-          h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.drawers)),
-          h('div', { className: 'mel-mem-drawers' },
-            ...drawers.map(dr => h('button', {
-              key: dr.id,
-              type: 'button',
-              className: 'mel-mem-drawer mel-mem-drawer-btn',
-              onClick: e => openDetail('drawer', dr, e),
-            },
-              h('div', { className: 'mel-mem-drawer-top' },
-                h('b', null, (pinSet.has(dr.id) ? '★ ' : '') + dr.title),
-                h('span', { className: 'mel-mem-drawer-hint' },
-                  (dr.span || mui.st[dr.status]) ? h('span', { className: 'mel-mem-pill' }, dr.span || mui.st[dr.status] || '') : null,
-                  h('span', { className: 'mel-mem-chev', 'aria-hidden': true }, '›'))),
-              dr.summary ? h('p', { className: 'mel-mem-drawer-sum' }, dr.summary) : null)))) : null,
-        scraps.length ? h('div', null,
-          h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.scraps)),
-          h('div', { className: 'mel-mem-scraps' },
-            ...scraps.map(sc => h('button', {
-              key: sc.id,
-              type: 'button',
-              className: 'mel-mem-scrap mel-mem-scrap-btn' + (sc.kind === 'mood' ? ' is-mood' : ''),
-              onClick: e => openDetail('scrap', sc, e),
-            },
-              h('div', { className: 'mel-mem-scrap-head' },
-                h('div', { className: 'mel-mem-meta' },
-                  pinSet.has(sc.id) ? h('span', { className: 'mel-mem-pill is-pin' }, '★') : null,
-                  h('span', { className: 'mel-mem-pill' }, mui.sk[sc.kind] || sc.kind),
-                  sc.date ? h('span', null, sc.date) : null),
-                h('span', { className: 'mel-mem-chev', 'aria-hidden': true }, '›')),
-              h('h4', null, sc.title),
-              sc.note ? h('p', null, sc.note) : null)))) : null,
+                    pinSet.has(sc.id) ? h('span', { className: 'mel-mem-pill is-pin' }, '★') : null,
+                    h('span', { className: 'mel-mem-pill' }, mui.sk[sc.kind] || sc.kind),
+                    sc.date ? h('span', null, sc.date) : null),
+                  h('span', { className: 'mel-mem-chev', 'aria-hidden': true }, '›')),
+                h('h4', null, sc.title),
+                sc.note ? h('p', null, sc.note) : null))) : null,
+            openEnds.length ? h('div', { className: 'mel-mb-open-strip' },
+              h('strong', { style: { color: 'var(--cv-ink2)', fontSize: 12 } }, b.openEnds),
+              ...openEnds.map(oe => h('button', { key: oe.id, type: 'button', className: 'mel-mb-open-pill', onClick: e => openDetail('openEnd', oe, e) }, oe.title + (oe.where ? ' · ' + oe.where : '')))) : null) : null),
+
+        // Centered Global Modal Dialog (mountLayer Portal)
         activeDetail ? mountLayer(h('div', {
           className: 'mel-mem-modal-bg',
           role: 'dialog',
           'aria-modal': 'true',
           onClick: e => { if (e.target === e.currentTarget) closeDetail() },
-        },
-          (() => {
-            const { kind, item } = activeDetail
-            const evList = Array.isArray(item.evidence) ? item.evidence.filter(e => e?.quote) : []
-            const beats = kind === 'thread' && Array.isArray(item.beats) ? item.beats : []
-            return h('div', { className: 'mel-mem-modal', onClick: e => e.stopPropagation() },
-              h('div', { className: 'mel-mem-modal-head' },
-                h('div', null,
-                  h('div', { className: 'mel-mem-meta' },
-                    pinSet.has(item.id) ? h('span', { className: 'mel-mem-pill is-pin' }, '★ ' + mui.pinned) : null,
-                    h('span', { className: 'mel-mem-pill' }, kind === 'thread' ? mui.threads : kind === 'drawer' ? (mui.st[item.status] || mui.drawers) : (mui.sk[item.kind] || item.kind)),
-                    (item.span || item.date) ? h('span', null, item.span || item.date) : null),
-                  h('h3', null, item.title)),
-                h('button', { type: 'button', className: 'mel-mem-modal-close', 'aria-label': mui.cancel, onClick: closeDetail }, '✕')),
-              (item.summary || item.note) ? h('p', { style: { margin: 0, fontSize: 14, lineHeight: 1.72, color: 'var(--cv-ink2)' } }, item.summary || item.note) : null,
-              item.outcome ? h('p', { style: { margin: 0, fontSize: 12.5, lineHeight: 1.6, color: 'var(--cv-muted)' } }, item.outcome) : null,
-              beats.length ? h('ol', { className: 'mel-mem-beats', style: { marginTop: 4 } },
-                ...beats.map((b, bi) => h('li', { key: bi, className: 'mel-mem-beat' },
-                  b.date ? h('small', null, b.date) : null,
-                  b.label ? h('strong', null, b.label) : null,
-                  b.note ? h('span', null, b.note) : null,
-                  b.evidence?.[0]?.quote ? h('div', { className: 'mel-mem-quote' }, '「' + stripCodeTicks(b.evidence[0].quote) + '」') : null))) : null,
-              evList.length ? h('div', { style: { display: 'flex', flexDirection: 'column', gap: 8 } },
-                ...evList.map((ev, ei) => h('div', { key: ei, className: 'mel-mem-modal-ev' },
-                  h('p', null, '「' + stripCodeTicks(ev.quote) + '」'),
-                  ev.where ? h('small', null, ev.where) : null))) : null,
-              curEdits.notes[item.id] ? h('div', { className: 'mel-mem-note' }, curEdits.notes[item.id]) : null)
-          })())) : null,
-        openEnds.length === 1
-          ? h('div', { className: 'mel-mem-oe-line' },
-              h('b', null, mui.openEnds),
-              h('span', null, openEnds[0].title),
-              openEnds[0].where ? h('span', { style: { marginLeft: 8, fontSize: 11.5, opacity: 0.8 } }, '· ' + openEnds[0].where) : null,
-              openEnds[0].note ? h('span', { style: { marginLeft: 8, opacity: 0.85 } }, '— ' + openEnds[0].note) : null)
-          : openEnds.length > 1 ? h('div', null,
-              h('div', { className: 'mel-mem-sec-head' }, h('h3', null, mui.openEnds)),
-              h('div', { className: 'mel-mem-open' },
-                ...openEnds.map(oe => h('div', { key: oe.id, className: 'mel-mem-oe' },
-                  h('strong', { style: { color: 'var(--cv-ink)' } }, oe.title),
-                  oe.where ? h('span', { style: { marginLeft: 10, fontSize: 11.5, color: 'var(--cv-muted)' } }, '· ' + oe.where) : null,
-                  oe.note ? h('p', { style: { margin: '4px 0 0', fontSize: 12.5 } }, oe.note) : null)))) : null,
+        }, (() => {
+          const { kind, item } = activeDetail
+          const evList = Array.isArray(item.evidence) ? item.evidence.filter(e => e?.quote) : []
+          const beats = kind === 'thread' && Array.isArray(item.beats) ? item.beats : []
+          const isEditable = ['thread', 'drawer', 'work', 'scrap', 'openEnd'].includes(kind) && onSaveEdits
+          const tagLbl = kind === 'thread' ? (mui.st[item.status] || mui.threads)
+            : kind === 'work' ? (item.tag || b.works)
+            : kind === 'drawer' ? (mui.st[item.status] || mui.drawers)
+            : kind === 'scrap' ? (mui.sk[item.kind] || item.kind)
+            : kind === 'pair' ? b.firstLast
+            : kind === 'openEnd' ? b.openEnds : b.peakBadge
+          return h('div', { className: 'mel-mem-modal', onClick: e => e.stopPropagation() },
+            h('div', { className: 'mel-mem-modal-head' },
+              h('div', null,
+                h('div', { className: 'mel-mem-meta' },
+                  pinSet.has(item.id) ? h('span', { className: 'mel-mem-pill is-pin' }, '★ ' + mui.pinned) : null,
+                  h('span', { className: 'mel-mem-pill' }, tagLbl),
+                  (item.span || item.date) ? h('span', null, item.span || item.date) : null),
+                h('h3', null, item.title)),
+              h('button', { type: 'button', className: 'mel-mem-modal-close', 'aria-label': mui.cancel, onClick: closeDetail }, '✕')),
+            (item.summary || item.note || item.outcome) ? h('p', { style: { margin: 0, fontSize: 14, lineHeight: 1.7, color: 'var(--cv-ink2)' } }, item.summary || item.note || item.outcome) : null,
+            item.outcome && item.summary ? h('p', { style: { margin: 0, fontSize: 12.5, lineHeight: 1.6, color: 'var(--cv-muted)' } }, item.outcome) : null,
+            beats.length ? h('div', null,
+              h('div', { style: { fontSize: 11, fontWeight: 600, color: 'var(--cv-muted)', marginBottom: 6, letterSpacing: '.04em' } }, b.beats),
+              h('ol', { className: 'mel-mem-beats', style: { marginTop: 4 } },
+                ...beats.map((bt, bi) => h('li', { key: bi, className: 'mel-mem-beat' },
+                  bt.date ? h('small', null, bt.date) : null,
+                  bt.label ? h('strong', null, bt.label) : null,
+                  bt.note ? h('span', null, bt.note) : null,
+                  bt.evidence?.[0]?.quote ? h('div', { className: 'mel-mem-quote' }, '「' + stripCodeTicks(bt.evidence[0].quote) + '」') : null)))) : null,
+            evList.length ? h('div', { style: { display: 'flex', flexDirection: 'column', gap: 8 } },
+              h('div', { style: { fontSize: 11, fontWeight: 600, color: 'var(--cv-muted)', letterSpacing: '.04em' } }, b.evidence),
+              ...evList.map((ev, ei) => h('div', { key: ei, className: 'mel-mem-modal-ev' },
+                h('p', null, '「' + stripCodeTicks(ev.quote) + '」'),
+                ev.where ? h('small', null, ev.where) : null))) : null,
+            curEdits.notes[item.id] ? h('div', { className: 'mel-mem-note' }, curEdits.notes[item.id]) : null,
+            isEditable ? h('div', { className: 'mel-mem-tools' },
+              h('button', { type: 'button', className: pinSet.has(item.id) ? 'is-on' : '', onClick: () => togglePin(item.id) }, pinSet.has(item.id) ? '★ ' + mui.pinned : '☆ ' + mui.pin),
+              h('button', { type: 'button', onClick: () => { setEditingId(item.id); setDraftNote(curEdits.notes[item.id] || '') } }, mui.noteBtn),
+              h('button', { type: 'button', onClick: () => toggleHide(item.id) }, mui.hide)) : null,
+            editingId === item.id ? h('div', { className: 'mel-mem-note-form' },
+              h('input', {
+                type: 'text', value: draftNote, maxLength: 120, placeholder: mui.notePh,
+                onInput: e => setDraftNote(e.target.value),
+                onKeyDown: e => { if (e.key === 'Enter') saveNote(item.id); else if (e.key === 'Escape') setEditingId('') },
+              }),
+              h('button', { type: 'button', onClick: () => saveNote(item.id) }, mui.save),
+              h('button', { type: 'button', onClick: () => setEditingId('') }, mui.cancel)) : null)
+        })())) : null,
+
         hiddenItems.length && onSaveEdits ? h('details', { className: 'mel-mem-drawer' },
           h('summary', null, h('b', { style: { fontSize: 12.5, color: 'var(--cv-muted)' } }, `${mui.hiddenBox} (${hiddenItems.length})`)),
           h('div', { className: 'mel-mem-drawer-body', style: { display: 'flex', flexWrap: 'wrap', gap: 6 } },
@@ -18763,7 +19968,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         fallback()
       }
       const collabCtx = {
-        review, groups, lang, ui, metric, showRest, modalKey, evOpen, mechOpen, fullKeys, idxOpen, tipCopied, pageRef,
+        review, groups, lang, ui, styleId: style || 'greek', metric, showRest, modalKey, evOpen, mechOpen, fullKeys, idxOpen, tipCopied, pageRef,
         onMetric: id => { setMetric(id); setShowRest(false); setModalKey(null) },
         onToggleRest: () => setShowRest(value => !value),
         onOpen: openCard,
@@ -20075,10 +21280,10 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         } catch { return null }
       }
 
-      function updateLink(info, edition) {
+      function updateLink(info, edition, pkgOrHost = '') {
         if (!/^\d+\.\d+\.\d+$/.test(info?.latest)) return ''
-        const repo = edition === 'Magpie' ? 'magpie-plugin-melete'
-          : edition === 'Antigravity' ? 'agy-plugin-melete' : 'dsh-plugin-melete'
+        const repo = edition === 'Magpie' || pkgOrHost === 'Magpie' || pkgOrHost === 'magpie-plugin-melete' ? 'magpie-plugin-melete'
+          : edition === 'Antigravity' || pkgOrHost === 'Antigravity' || pkgOrHost === 'agy-plugin-melete' || REPO_URL.includes('agy-plugin-melete') ? 'agy-plugin-melete' : 'dsh-plugin-melete'
         const root = 'https://github.com/yancanny/' + repo + '/releases'
         return [root, root + '/tag/v' + info.latest, root + '/tag/' + info.latest].includes(info.url) ? info.url : ''
       }
@@ -20181,7 +21386,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           setUpdateInfo(fresh ? cached : null)
           if (checkAutomatically && state.updateChannel !== 'local' && !fresh) checkPluginUpdate('auto')
         }, [updateKey, checkAutomatically])
-        const releaseLink = updateInfo?.status === 'available' ? updateLink(updateInfo, state?.edition) : ''
+        const releaseLink = updateInfo?.status === 'available' ? updateLink(updateInfo, state?.edition, state?.packageName || state?.host || '') : ''
         const releaseStatus = updateBusy ? checkingUpdate : releaseLink ? updateTitle
           : updateInfo?.status === 'current' ? currentRelease
           : updateInfo?.status === 'unavailable' ? updateUnavailable
@@ -20476,7 +21681,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           const fw = state.framework || {}
           const fwName = typeof fw.name === 'object' ? (isZh ? fw.name.zh : fw.name.en) : (fw.name || (isZh ? '照见图谱' : 'Lens'))
           const fwVer = fw.version || state.lensVersion || (isZh ? '图谱版本未核实' : 'unverified')
-          const pkgName = state.packageName || (state.edition === 'Antigravity' ? 'agy-plugin-melete' : state.edition === 'Magpie' ? 'magpie-plugin-melete' : 'dsh-plugin-melete')
+          const pkgName = state.packageName || (state.host === 'Antigravity' || state.edition === 'Antigravity' || REPO_URL.includes('agy-plugin-melete') ? 'agy-plugin-melete' : state.host === 'Magpie' || state.edition === 'Magpie' ? 'magpie-plugin-melete' : 'dsh-plugin-melete')
           body = h('div', { className: 'mel-card' },
             h('div', { className: 'mel-set' },
               h('label', null, t('settingsLanguage')),
@@ -20498,7 +21703,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                   : 'Random: 75% chance of picking among all eight civilizations and 25% matching your nearby civilization (determined locally by language and timezone, offline).') : null,
               settingsHint ? h('span', null) : null,
               settingsHint ? h('p', { className: 'mel-err', style: { margin: 0 } }, settingsHint) : null,
-              ...(state.edition === 'Antigravity' ? [
+              ...(state.host === 'Antigravity' || state.edition === 'Antigravity' || state.packageName === 'agy-plugin-melete' || REPO_URL.includes('agy-plugin-melete') ? [
                 h('div', { className: 'mel-hr', key: 'temp-conversation-hr' }),
                 h('label', { key: 'temp-conversation-label' }, t('settingsTempConversation')),
                 h('div', { key: 'temp-conversation-control', style: { display: 'flex', flexDirection: 'column', gap: 6 } },
@@ -20696,7 +21901,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           const yearsList = []
           for (let y = 2020; y <= curYear; y++) yearsList.push(y)
           const isZh = String(lang || '').startsWith('zh')
-          const isAgy = state?.edition === 'Antigravity'
+          const isAgy = state?.host === 'Antigravity' || state?.edition === 'Antigravity' || state?.packageName === 'agy-plugin-melete' || state?.localModel?.kind === 'antigravity-cloud' || REPO_URL.includes('agy-plugin-melete')
           const availableSourceLabel = isMagpie
             ? ((state?.agents || []).filter(a => a.available && selectedSources.includes(a.id)).map(a => a.name).join(' / ') || (isZh ? '未选择可用来源' : 'No available source'))
             : (isAgy ? 'Antigravity' : 'DSH')

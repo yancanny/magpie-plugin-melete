@@ -2,6 +2,22 @@
 
 
 
+## 0.9.22 — 2026.12.29
+
+### 中文
+
+- 新增三域定义卡片（`domainProfiles`）：在 `02 协作复盘`（总览三联可点击名片与单域大卡）与分享长图 `03 / 04 / 05` 顶部展示称号（4–20 字弹性缩放换行）、定性零数字刻度轴与 8 家族本地几何底纹（随八大文明配色与明暗切换），旧复盘缺失时静默跳过。
+- 优化 `02 协作复盘` 与分享导出视觉：普通观察卡改为 2 列等高齐底网格，所有特殊卡改为通栏条带并完整保留既有功能与复制按钮；得失与「瞬间」原话统一为无框淡点（`＋ / －`）与无框衬线开引号 `“`；放宽 `collabSummary` 截断并加入跨页锚词软重排（仅影响分享默认选卡顺序）。
+- 重构 `01 记忆空间` 为艺术编辑部 Bento 流并支持任意自定义天数自适应节律图（单日时间轴、周对齐热力格、跨月点阵、12 月年历），修复采样按时间分桶与一次性测试回执降权，全站详情弹窗统一居中。
+- 修复多项分享与宿主显示 Bug：修复 Antigravity 模型选择器误显 `DSH` 的问题（按宿主字段识别平台）；修复单图预览不居中、封面标题与序言重叠、`✦ 分享与导出` 按钮高矮不齐；`07 · 自画像` 展签改为等尺寸无边框分层（浅色 `#f6f0e3` / 深色 `#252a33`）并去除叠词与 `I5.2`；补齐全部 31 类自由复盘器物静态导出，修复 `tasteProfile` `fontSize: 16`、`eventTitle` 硬截断、英文 `shareMoment` 词界截断、`domino` 折行、`AI 表现信号` 折行、`08` 空色块与千分位数字，并调优九宫格 `01` 缩略图数字可读性与 `06` 行内角标轻量化。
+
+### English
+
+- Added optional three-domain definition cards (`domainProfiles`) across `02 Collaboration Review` (clickable trio overview cards and single-domain hero cards) and share pages `03 / 04 / 05`, featuring elastic 4–20 char titles, qualitative zero-number axes, and an offline 8-family parametric geometric pattern engine adapting to all 8 civilization themes and light/dark modes (silently skipped on legacy reviews).
+- Refined `02 Collaboration Review` and share card typography: regular observation cards use an equal-height 2-column grid while all special cards span full-width horizontal bands with every existing card type and copy button intact. Unified gain/cost and moment quotes into borderless tinted `＋ / －` markers and unboxed serif opening quotes, relaxed `collabSummary` truncation, and added code-layer soft re-ranking for default share card order.
+- Upgraded `01 Memory Space` to an editorial Bento layout with adaptive rhythm charts across arbitrary date ranges (single-day timeline, week-aligned heatmap, multi-month dots, 12-month calendar), proportional time-bucket sampling with probe-noise downweighting, and centered modal dialogs globally.
+- Fixed share and host-detection bugs: Antigravity now displays `Antigravity` instead of `DSH` in the model selector via explicit `host` identification; centered single-card share previews, fixed cover headline/epigraph overlap, and matched top-bar `Share & Export` button height. Converted `07 · Self Portrait` plaques to equal-size borderless dual-mode tiles (light `#f6f0e3`, dark `#252a33`) without stacked labels or internal codes; completed static export rendering for all 31 Free Review artifact types; fixed `tasteProfile` `fontSize: 16`, `eventTitle` hard truncation, English word-boundary clipping, `domino` and `AI Signals` wrapping, removed empty `08` color blocks, formatted large stats with `Intl.NumberFormat`, improved `01` nine-grid KPI legibility, and lightened `06` inline gift badges.
+
 ## 0.9.21 — 2026.12.28
 
 ### 中文

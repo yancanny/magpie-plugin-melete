@@ -2,6 +2,13 @@
 
 
 
+## 0.9.22 — 2026.12.29
+
+- Added optional three-domain definition cards (`domainProfiles`) across `02 Collaboration Review` (clickable trio overview cards and single-domain hero cards) and share pages `03 / 04 / 05`, featuring elastic 4–20 char titles, qualitative zero-number axes, and an offline 8-family parametric geometric pattern engine adapting to all 8 civilization themes and light/dark modes (silently skipped on legacy reviews).
+- Refined `02 Collaboration Review` and share card typography: regular observation cards use an equal-height 2-column grid while all special cards span full-width horizontal bands with every existing card type and copy button intact. Unified gain/cost and moment quotes into borderless tinted `＋ / －` markers and unboxed serif opening quotes, relaxed `collabSummary` truncation, and added code-layer soft re-ranking for default share card order.
+- Upgraded `01 Memory Space` to an editorial Bento layout with adaptive rhythm charts across arbitrary date ranges (single-day timeline, week-aligned heatmap, multi-month dots, 12-month calendar), proportional time-bucket sampling with probe-noise downweighting, and centered modal dialogs globally.
+- Fixed share and host-detection bugs: Antigravity now displays `Antigravity` instead of `DSH` in the model selector via explicit `host` identification; centered single-card share previews, fixed cover headline/epigraph overlap, and matched top-bar `Share & Export` button height. Converted `07 · Self Portrait` plaques to equal-size borderless dual-mode tiles (light `#f6f0e3`, dark `#252a33`) without stacked labels or internal codes; completed static export rendering for all 31 Free Review artifact types; fixed `tasteProfile` `fontSize: 16`, `eventTitle` hard truncation, English word-boundary clipping, `domino` and `AI Signals` wrapping, removed empty `08` color blocks, formatted large stats with `Intl.NumberFormat`, improved `01` nine-grid KPI legibility, and lightened `06` inline gift badges.
+
 ## 0.9.21 — 2026.12.28
 
 - Redesigned share images and panel around a slim `430px` portrait layout with soft light/dark paper palettes, zero crescent borders, and the ringless portrait emblem (`viewBox="104 158 1000 1000"`). Unified `01 Cover` through `09 Your New World` ordering (single format, up to 9 images) exported at `2.5×` Retina resolution.

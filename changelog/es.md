@@ -2,6 +2,12 @@
 
 
 
+## 0.9.22 — 2026.12.29
+
+- Se añadieron tarjetas de definición para los 3 dominios (`domainProfiles`) en `02 Revisión colaborativa` y las láminas `03 / 04 / 05`, con títulos elásticos, ejes cualitativos sin números y 8 familias de tramas geométricas locales adaptadas a los 8 temas y modos claro/oscuro.
+- Las tarjetas normales usan una cuadrícula de 2 columnas de igual altura y las especiales ocupan bandas de ancho completo conservando todas las funciones y botones de copia. Los pros/contras y citas pasan a un estilo sin bordes (`＋ / －` y `“`), y `01 Espacio de memoria` se renueva con diseño Bento adaptable a cualquier rango de fechas.
+- Se corrigió el selector de modelo en Antigravity (mostraba `DSH`), la alineación de la vista previa de compartir, la superposición de portada y la altura del botón de exportar. Las etiquetas de `07` pasan a tarjetas sin borde de igual tamaño (`#f6f0e3` / `#252a33`); se completó la exportación estática de los 31 artefactos de Revisión libre y se corrigieron recortes, saltos de línea y formato de miles.
+
 ## 0.9.21 — 2026.12.28
 
 - Se rediseñaron las tarjetas y el panel de compartir con proporción vertical de `430px`, paletas claras/oscuras suaves, sin bordes en media luna, emblema sin anillos (`01`→`09`, máx. 9 imágenes) y exportación PNG `2.5×`.

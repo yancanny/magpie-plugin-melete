@@ -2,6 +2,12 @@
 
 
 
+## 0.9.22 — 2026.12.29
+
+- Ajout des cartes de définition des 3 domaines (`domainProfiles`) dans `02 Bilan collaboratif` et les visuels `03 / 04 / 05`, avec titres élastiques, axes qualitatifs sans chiffres et 8 familles de motifs géométriques hors ligne adaptées aux 8 thèmes et aux modes clair/sombre.
+- Les cartes d’observation utilisent une grille 2 colonnes de même hauteur tandis que les cartes spéciales s’étendent en bandeaux pleine largeur en conservant toutes les actions et boutons de copie. Gains/coûts et citations adoptent une présentation sans bordure (`＋ / －` et `“`), et `01 Espace mémoire` passe à une mise en page Bento adaptative.
+- Correction du nom d’hôte affiché dans le sélecteur Antigravity (`DSH` → `Antigravity`), du centrage de l’aperçu de partage, du chevauchement de couverture et de la hauteur du bouton d’export. Les cartels `07` deviennent sans bordure à taille égale (`#f6f0e3` / `#252a33`) ; export statique complété pour les 31 artefacts de Révision libre, corrections de césures, retours à la ligne et séparateurs de milliers.
+
 ## 0.9.21 — 2026.12.28
 
 - Refonte des images de partage et du panneau au format portrait `430px` (palettes clair/sombre douces, zéro bordure en croissant, emblème sans anneaux, ordre unifié `01`→`09`, max. 9 images, export PNG `2.5×`).

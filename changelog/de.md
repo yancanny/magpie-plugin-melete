@@ -2,6 +2,12 @@
 
 
 
+## 0.9.22 — 2026.12.29
+
+- Optionale Definitionskarten für die 3 Bereiche (`domainProfiles`) in `02 Zusammenarbeit` und den Exportkarten `03 / 04 / 05` mit elastischen Titeln, qualitativen Achsen ohne Zahlen und 8 lokalen geometrischen Musterfamilien für alle 8 Themen im Hell-/Dunkelmodus.
+- Reguläre Karten nutzen ein 2-spaltiges Raster gleicher Höhe, Sonderkarten laufen als vollbreite Bänder unter Beibehaltung aller Aktionen und Kopier-Buttons. Vorteile/Kosten und Zitate sind rahmenlos (`＋ / －` und `“`), und `01 Erinnerungsraum` erhält ein adaptives Bento-Layout für beliebige Zeiträume.
+- Fehler behoben: Antigravity zeigt im Modellwähler nun `Antigravity` statt `DSH`; Vorschau zentriert, Deckblatt-Überlappung und Button-Höhe korrigiert. `07`-Etiketten sind nun rahmenlos und gleich groß (`#f6f0e3` / `#252a33`); statischer Export für alle 31 Artefakt-Typen ergänzt sowie Schriftgrößen, Wortgrenzen-Kürzung, Zeilenumbrüche und Tausendertrennzeichen behoben.
+
 ## 0.9.21 — 2026.12.28
 
 - Teilen-Karten und Seitenpanel wurden auf ein schlankes `430px`-Hochformat umgestellt (ruhige Hell-/Dunkelpaletten, keine Sichelränder, ringloses Emblem, Reihenfolge `01`→`09`, max. 9 Bilder, `2.5×`-PNG-Export).

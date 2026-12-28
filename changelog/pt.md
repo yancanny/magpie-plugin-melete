@@ -2,6 +2,12 @@
 
 
 
+## 0.9.22 — 2026.12.29
+
+- Adicionados cartões de definição dos 3 domínios (`domainProfiles`) em `02 Revisão colaborativa` e nas imagens `03 / 04 / 05`, com títulos elásticos, eixos qualitativos sem números e 8 famílias de padrões geométricos offline para os 8 temas em modo claro e escuro.
+- Cartões comuns seguem grade de 2 colunas de mesma altura e cartões especiais ocupam faixas em largura total mantendo todas as ações e botões de cópia. Ganhos/custos e citações usam estilo sem bordas (`＋ / －` e `“`), e `01 Espaço de memória` ganha layout Bento adaptável a qualquer período.
+- Corrigido o seletor de modelo do Antigravity (exibia `DSH`), o alinhamento da prévia de compartilhamento, a sobreposição na capa e a altura do botão de exportação. As placas de `07` ficam sem borda e com tamanho igual (`#f6f0e3` / `#252a33`); exportação estática concluída para todos os 31 artefatos da Revisão livre, além de ajustes em fontes, corte por palavra, quebras e separadores de milhar.
+
 ## 0.9.21 — 2026.12.28
 
 - Imagens e painel de compartilhamento redesenhados em proporção vertical de `430px` (paletas claras/escuras suaves, sem bordas em meia-lua, emblema sem anéis, ordem `01`→`09`, máx. 9 imagens e exportação PNG `2.5×`).
