@@ -1,6 +1,6 @@
 {
   "name": "magpie-plugin-melete",
-  "version": "0.9.22",
+  "version": "0.9.23",
   "description": "Melete for Magpie by yancanny — AI collaboration debriefs in the sidebar（Magpie 侧栏 AI 协作复盘）",
   "type": "module",
   "main": "index.mjs",
@@ -31,7 +31,6 @@
     "README.de.md",
     "README.ru.md",
     "README.pt.md",
-    "docs/demo",
     "CHANGELOG.md"
   ],
   "keywords": [

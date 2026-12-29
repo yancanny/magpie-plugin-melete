@@ -1,6 +1,9 @@
 # Änderungsprotokoll
 
+## 0.9.23 — 2026.12.30
 
+- Brief der KI mit Plan C parallelisiert: Standardläufe starten Stufe 1 in Batch 1 auf Basis zeitlich gebündelter, entrauschter und maskierter Auszüge und ergänzen Stimmungshinweise in Stufe 2 nicht-blockierend; der Fortschrittsnenner steht von Beginn an fest.
+- Codebasis verschlankt und Vorschauen aktualisiert: `memEdits`, entfernte Kartentypen (`modeMeter / dotMatrix / pills`) und die alte `blocks`-Kompatibilitätsschicht entfernt, `lens/methods.json` über `/state` ausgeliefert (`dist/client.js` rund 466 KB kleiner) und den `local-sc-`-Filter beim öffentlichen Export wiederhergestellt; README-Bilder nutzen GitHub-Raw-URLs, `docs/demo` entfällt im npm-Paket und alle 8 Beispielbilder wurden neu gerendert.
 
 ## 0.9.22 — 2026.12.29
 

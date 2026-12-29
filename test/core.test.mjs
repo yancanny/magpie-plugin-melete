@@ -342,14 +342,11 @@ test('annual March 1 rule, >90d uniform sampling, full-range stats, MD dual writ
     assert(!htmlHidden.includes('星火项目'));
     assert(htmlHidden.includes('某项目'));
 
-    // Remove .json and verify MD fallback works in getReview & listReviews
+    // Remove .json and verify legacy .md-only files are ignored
     await fs.rm(path.join(dataDir, 'reviews', `${rev.meta.id}.json`));
     const list = await listReviews(dataDir);
-    assert.equal(list.length, 1);
-    assert.equal(list[0].format, 'markdown');
-    const fallbackRev = await getReview(rev.meta.id, dataDir);
-    assert.equal(fallbackRev.format, 'markdown');
-    assert(fallbackRev.markdown.includes('在 proj-alpha 保持'));
+    assert.equal(list.length, 0);
+    await assert.rejects(() => getReview(rev.meta.id, dataDir));
 
     const cfg = await settings({ rangeKind: 'year', year: 2026 }, dataDir);
     assert.equal(cfg.rangeKind, 'year');

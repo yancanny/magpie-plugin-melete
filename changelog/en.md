@@ -1,6 +1,9 @@
 # Changelog
 
+## 0.9.23 — 2026.12.30
 
+- Synced DSH 0.9.23 panel simplifications, the four-tab theme-adaptive “Your New World” redesign, and removal of Xinjiang background photos/credits while preserving Magpie’s stage/source views and 9-language copy.
+- Synced codebase slimming and privacy fix: removed `memEdits`, retired cards (`modeMeter / dotMatrix / pills`), the old `blocks` compat layer, and legacy `.md` fallback; served `lens/methods.json` via `/api/state` and restored `local-sc-` private scrap filtering on public exports. README images now use GitHub raw URLs, `docs/demo` is excluded from npm packages, and all 8 language demo screenshots were refreshed.
 
 ## 0.9.22 — 2026.12.29
 

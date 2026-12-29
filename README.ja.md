@@ -1,6 +1,6 @@
 # Melete for Magpie
 
-**Melete 2026.12.23 · Mneme Pro · 0.9.22**
+**Melete 2026.12.30 · Mneme Pro · 0.9.23**
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · 日本語 · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
@@ -22,7 +22,7 @@ Magpie 用の magpie-plugin-melete を npm からインストールして。
 
 ### 架空の事例
 
-![架空の事例 · Melete](docs/demo/ja.png)
+![架空の事例 · Melete](https://raw.githubusercontent.com/yancanny/magpie-plugin-melete/main/docs/demo/ja.png)
 
 - **会議を減らすつもりが、AI と長い打ち合わせをした。**
 - **一晩回した A/B テスト。朝になって両グループが同じ設定だったと知った。**

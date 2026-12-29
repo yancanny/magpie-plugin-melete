@@ -1,6 +1,6 @@
 # Melete for Magpie
 
-**Melete 2026.12.23 · Mneme Pro · 0.9.22**
+**Melete 2026.12.30 · Mneme Pro · 0.9.23**
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · Русский · [Português](README.pt.md)
 
@@ -22,7 +22,7 @@
 
 ### Вымышленный пример
 
-![Вымышленный пример · Melete](docs/demo/ru.png)
+![Вымышленный пример · Melete](https://raw.githubusercontent.com/yancanny/magpie-plugin-melete/main/docs/demo/ru.png)
 
 - **Хотел отменить встречу, а провёл с ИИ ещё более длинную.**
 - **Тест A/B шёл всю ночь с одинаковыми настройками в обеих группах.**

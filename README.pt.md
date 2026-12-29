@@ -1,6 +1,6 @@
 # Melete for Magpie
 
-**Melete 2026.12.23 · Mneme Pro · 0.9.22**
+**Melete 2026.12.30 · Mneme Pro · 0.9.23**
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · Português
 
@@ -22,7 +22,7 @@ Todas as versões analisam como usas a IA, o comportamento da IA, a interação 
 
 ### Exemplo fictício
 
-![Exemplo fictício · Melete](docs/demo/pt.png)
+![Exemplo fictício · Melete](https://raw.githubusercontent.com/yancanny/magpie-plugin-melete/main/docs/demo/pt.png)
 
 - **Queria cancelar uma reunião e ensaiei cinco conversas com a IA.**
 - **O teste A/B correu toda a noite com as mesmas definições para os dois grupos.**

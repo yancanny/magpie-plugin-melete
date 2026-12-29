@@ -1,6 +1,9 @@
 # 更新日志
 
+## 0.9.23 — 2026.12.30
 
+- 同步 DSH 0.9.23 界面精简、「你的新世界」四页签改版与新疆背景配图清理，并完整保留 Magpie 专属阶段/来源视图与 9 语文案。
+- 同步代码减负与隐私修复：移除 `memEdits`、停用卡片（`modeMeter / dotMatrix / pills`）、旧 `blocks` 兼容层与 `.md` 回退，方法库经 `/api/state` 下发并恢复 `local-sc-` 私有碎片公开过滤；README 截图改为 GitHub raw 链接、npm 包排除 `docs/demo`，并更新 8 语示例截图。
 
 ## 0.9.22 — 2026.12.29
 

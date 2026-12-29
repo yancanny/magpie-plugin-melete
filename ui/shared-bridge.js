@@ -93,6 +93,7 @@
       framework: s.framework || { id: 'melete-lens', name: { zh: '照见图谱', en: 'Lens', ko: '조견 도표' }, version: s.lensVersion || '' },
       changelog: s.changelog || '',
       changelogs: s.changelogs || null,
+      methods: s.methods || [],
       models: models.map(m => m.id),
       model: currentModel,
       agents: s.agents || [],
@@ -148,7 +149,6 @@
       if (sub === 'review' && method === 'GET') {
         const id = parsed.searchParams.get('id') || '';
         const report = await magpieApi('review?id=' + encodeURIComponent(id));
-        if (report.format === 'markdown') return jsonResp(report);
         const withCoordinates = cards => (cards || []).map(card => ({
           ...card,
           evidence: (card.evidence || []).map(e => ({

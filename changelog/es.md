@@ -1,6 +1,9 @@
 # Historial de cambios
 
+## 0.9.23 — 2026.12.30
 
+- Se paralelizó la Carta de la IA con el Plan C: por defecto el primer lote arranca con extractos anonimizados filtrados por tramos temporales y añade matices de autoobservación sin bloquear en la segunda fase; el denominador de progreso ahora es fijo desde el inicio.
+- Aligeramiento del código y vistas previas actualizadas: se eliminaron `memEdits`, tipos retirados (`modeMeter / dotMatrix / pills`) y la antigua capa `blocks`, `lens/methods.json` se sirve desde `/state` (`dist/client.js` baja ~466 KB) y se restauró el filtro `local-sc-` en exportaciones públicas; el README usa URLs raw de GitHub, npm excluye `docs/demo` y se renovaron las 8 capturas de ejemplo.
 
 ## 0.9.22 — 2026.12.29
 

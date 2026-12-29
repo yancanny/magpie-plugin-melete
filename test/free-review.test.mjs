@@ -80,19 +80,21 @@ test('Magpie cover meta, timezone/cross-year stability, 4-page cap, and card-onl
   assert.equal(oldReexport.subtitleDate, '2025.12.28');
   assert.equal(oldReexport.footerYear, 2025);
 
-  assert.equal(normalizeFreeReview({ profileCard: { items: [{ label: '品味', text: '仅做卡片不算交付' }] } }), null);
+  assert.equal(normalizeFreeReview({ cards: [] }), null);
 
-  const longBlocks = Array.from({ length: 16 }, (_, i) => ({
-    type: i === 2 ? 'unrecognized-block' : 'prose',
-    text: `第 ${i + 1} 段关于多端协作节奏与复盘收束的自由正文，确保分页在四页上限内清晰可读。`.repeat(3),
+  const cards = Array.from({ length: 12 }, (_, i) => ({
+    type: 'note',
+    priority: i < 4 ? 1 : 3,
+    title: `节点 ${i + 1}`,
+    text: `第 ${i + 1} 段关于多端协作节奏与复盘收束的观察卡片，确保分页在四页上限内清晰可读。`.repeat(2),
   }));
   const normalized = normalizeFreeReview({
     title: '多端协作的纹理',
-    blocks: longBlocks,
-    profileCard: { title: '顺手记下', items: [{ label: '习惯', text: '不同工具之间保持同一套验证底线。' }] },
+    cards,
   });
   assert.ok(normalized);
-  assert.equal(normalized.blocks[2].type, 'prose');
+  assert.equal(normalized.mode, 'kaleidoscope');
+  assert.equal(normalized.cards.length, 12);
   const pages = paginateFreeReview(normalized, { maxPages: 4 });
   assert.ok(pages.length >= 1 && pages.length <= 4);
 });
@@ -114,8 +116,7 @@ test('Magpie HTML export and Markdown include Free Review, 9-lang promo footer l
     self_letter: '私密信件不应进入公开导出。',
     freeReview: {
       title: '自由一页',
-      blocks: [{ type: 'prose', text: '这一年在多个工具间切换时，你依然先定边界再推进。' }],
-      profileCard: { title: '顺手记下', items: [{ label: '偏好', text: '先跑小样例。' }] },
+      cards: [{ type: 'note', title: '节奏更稳', text: '这一年在多个工具间切换时，你依然先定边界再推进。' }],
     },
   };
   const html = exportHtml(review, { includeSelf: false });
@@ -137,7 +138,7 @@ test('Magpie client UI places Free Review tab F after I, hides when absent/card-
     self: [{ dimension: 'I1.1', title: '给自己的信' }],
     freeReview: {
       title: '七月的自由正文',
-      blocks: [{ type: 'prose', text: '独立成立的自由复盘正文，去掉卡片依然完整。' }],
+      cards: [{ type: 'note', title: '独立成页', text: '独立成立的自由复盘卡片内容。' }],
     },
   };
   const tree = flatten(ReviewCards({ review: reviewWithFree, t: k => k, style: 'greek', lang: 'zh' }));
@@ -191,9 +192,9 @@ test('regression: polish isolates self_letter/I domain, marks freeReviewSource=p
     methodIdeas: [{ name: '方法建议', why: '保留原文且不变外链', try: '先试一次', url: 'https://example.com/magpie-method' }],
     freeReview: {
       title: '公开自由复盘',
-      blocks: [
-        { type: 'prose', text: 'MAGPIE_PUBLIC_FREE_BODY 来自公开协作材料。' },
-        { type: 'quote', text: '普通公开引句。', cite: 'SELF_LETTER_MAGPIE_SENTINEL' },
+      cards: [
+        { type: 'note', title: '公开自由', text: 'MAGPIE_PUBLIC_FREE_BODY 来自公开协作材料。' },
+        { type: 'stamp', text: '普通公开引句。', note: '公开引句' },
       ],
     },
   }), { enabled: false, freeReview: true, language: 'zh', quotes: built.quotes, inputCards: built.inputCards });
@@ -202,18 +203,16 @@ test('regression: polish isolates self_letter/I domain, marks freeReviewSource=p
   const publicHtml = exportHtml(polished, { includeSelf: false, hideProjects: true });
   assert.equal(isStaticHtml(publicHtml), true);
   assert.ok(publicHtml.includes('MAGPIE_PUBLIC_FREE_BODY'));
-  assert.ok(!publicHtml.includes('SELF_LETTER_MAGPIE_SENTINEL'));
   assert.ok(!publicHtml.includes('SECRET_PROJ_MAGPIE'));
   assert.ok(publicHtml.includes('https://example.com/magpie-method'));
   assert.deepEqual(publicHtml.match(/<a\s+[^>]*href="https?:\/\/[^"]+"/g) || [], ['<a href="https://github.com/yancanny/melete-skill"']);
 
   const privateHtml = exportHtml(polished, { includeSelf: true, hideProjects: false });
-  assert.ok(privateHtml.includes('SELF_LETTER_MAGPIE_SENTINEL'));
   assert.ok(privateHtml.includes('SECRET_PROJ_MAGPIE'));
 
   const legacy = {
     ...review,
-    freeReview: { title: '旧自由复盘', blocks: [{ type: 'prose', text: 'LEGACY_MAGPIE_PRIVATE_PARAPHRASE' }] },
+    freeReview: { title: '旧自由复盘', cards: [{ type: 'note', title: '旧卡片', text: 'LEGACY_MAGPIE_PRIVATE_PARAPHRASE' }] },
   };
   const legacyPub = exportHtml(legacy, { includeSelf: false });
   assert.ok(!legacyPub.includes('LEGACY_MAGPIE_PRIVATE_PARAPHRASE'));
@@ -222,13 +221,13 @@ test('regression: polish isolates self_letter/I domain, marks freeReviewSource=p
   assert.ok(legacyFull.includes('LEGACY_MAGPIE_PRIVATE_PARAPHRASE'));
 });
 
-test('audit regression: Magpie real dist/client.js respects includeSelf, shareBlocks, priority tail, and UTC/CJK cover', () => {
+test('audit regression: Magpie real dist/client.js respects includeSelf, priority packing, and UTC/CJK cover', () => {
   const { buildShareData, normalizeFreeReviewClient, paginateFreeReviewClient, buildCoverMetaClient } = loadClientExports();
   const legacyClientReview = {
     meta: { id: 'mlc-1', createdAt: '2026-01-01T00:30:00Z', range: '最近 30 天', generation: { stages: 2, freeReview: true } },
     title: '旧复盘',
     mirrors: [{ dimension: 'H1.1', title: '公开镜子', body: '公开分析正文。', evidence: [] }],
-    freeReview: { title: '未隔离自由页', blocks: [{ type: 'prose', text: 'MAGPIE_LEGACY_CLIENT_PRIVATE_SENTINEL 绝不能进入公开分享数据。' }] },
+    freeReview: { title: '未隔离自由页', cards: [{ type: 'note', title: '未隔离', text: 'MAGPIE_LEGACY_CLIENT_PRIVATE_SENTINEL 绝不能进入公开分享数据。' }] },
   };
   assert.equal(buildShareData(legacyClientReview, 'zh', {}, { includeSelf: false }).freePages.length, 0);
   assert.equal(buildShareData(legacyClientReview, 'zh', {}, { includeSelf: true }).freePages.length, 1);
@@ -238,24 +237,14 @@ test('audit regression: Magpie real dist/client.js respects includeSelf, shareBl
   assert.equal(cov.subtitleDate, '2026.01.01');
   assert.equal(cov.footerYear, 2026);
 
-  const shareFr = normalizeFreeReviewClient({
-    title: '分享版优先测试',
-    blocks: Array.from({ length: 12 }, (_, i) => ({ type: 'prose', text: `MAGPIE_FULL_${i + 1} ` + '长文段落内容用于触发超过四页上限。'.repeat(16) })),
-    shareBlocks: [{ type: 'prose', text: 'MAGPIE_AI_SHARE_READY 模型准备的精简分享版正文。' }],
-  });
-  const sharePages = paginateFreeReviewClient(shareFr, { maxPages: 4, pageBudget: 420 });
-  assert.equal(sharePages.length, 1);
-  assert.ok(sharePages[0].blocks[0].text.includes('MAGPIE_AI_SHARE_READY'));
-
   const prioFr = normalizeFreeReviewClient({
     title: '优先级测试',
-    blocks: [
-      { type: 'prose', priority: 3, text: 'LOW_DROP_1 ' + '次要背景说明。'.repeat(28) },
-      { type: 'prose', priority: 1, text: 'HIGH_HEAD_KEEP 这是开头的核心观察结论。'.repeat(4) },
-      { type: 'prose', priority: 1, text: 'HIGH_TAIL_KEEP 这是结尾的高优先级收束段落。'.repeat(5) },
+    cards: [
+      { type: 'note', priority: 3, title: '次要', text: '次要背景说明。'.repeat(12) },
+      { type: 'note', priority: 1, title: 'HIGH_HEAD_KEEP', text: '这是开头的核心观察结论。'.repeat(2) },
+      { type: 'note', priority: 1, title: 'HIGH_TAIL_KEEP', text: '这是结尾的高优先级收束段落。'.repeat(2) },
     ],
   });
-  const prioText = paginateFreeReviewClient(prioFr, { maxPages: 4, pageBudget: 420 }).flatMap(p => p.blocks).map(b => b.text || '').join('\n');
+  const prioText = paginateFreeReviewClient(prioFr, { maxPages: 4, pageBudget: 420 }).flatMap(p => p.cards).map(c => `${c.title || ''} ${c.text || ''}`).join('\n');
   assert.ok(prioText.includes('HIGH_HEAD_KEEP') && prioText.includes('HIGH_TAIL_KEEP'));
-  assert.ok(!prioText.includes('…'));
 });

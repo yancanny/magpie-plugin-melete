@@ -1,6 +1,6 @@
 # Melete for Magpie
 
-**Melete 2026.12.23 · Mneme Pro · 0.9.22**
+**Melete 2026.12.30 · Mneme Pro · 0.9.23**
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · Deutsch · [Русский](README.ru.md) · [Português](README.pt.md)
 
@@ -22,7 +22,7 @@ Alle Versionen betrachten deinen KI-Einsatz, das Verhalten der KI, das Miteinand
 
 ### Fiktives Beispiel
 
-![Fiktives Beispiel · Melete](docs/demo/de.png)
+![Fiktives Beispiel · Melete](https://raw.githubusercontent.com/yancanny/magpie-plugin-melete/main/docs/demo/de.png)
 
 - **Ich wollte ein Meeting streichen und hielt ein längeres mit der KI ab.**
 - **Der A/B-Test lief über Nacht. Beide Gruppen hatten dieselben Einstellungen.**

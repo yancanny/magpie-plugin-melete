@@ -1,6 +1,9 @@
 # Notes de version
 
+## 0.9.23 — 2026.12.30
 
+- Parallélisation de la Lettre de l’IA (plan C) : par défaut le premier lot démarre à partir d’extraits anonymisés échantillonnés par période et filtrés du bruit, puis ajoute les nuances d’auto-observation sans bloquer en phase 2 ; le dénominateur de progression est fixé dès le départ.
+- Allègement et aperçus actualisés : suppression de `memEdits`, des types retirés (`modeMeter / dotMatrix / pills`) et de l’ancienne couche `blocks`, service de `lens/methods.json` via `/state` (`dist/client.js` réduit d’environ 466 Ko) et restauration du filtre `local-sc-` à l’export public ; les images README passent en URL raw GitHub, `docs/demo` est exclu de npm et les 8 aperçus ont été régénérés.
 
 ## 0.9.22 — 2026.12.29
 

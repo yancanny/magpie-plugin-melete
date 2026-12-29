@@ -27,8 +27,6 @@ window.__ModuleLoader__.load({
     const zh = {
   loading: '正在打开……',
   tagline: '看看这段时间，你和 AI 是怎么一起做事的。',
-  intentionLabel: '这段时间你在意什么？',
-  intentionHint: '可以不填。写了意图，复盘会给出「试试这么做」的建议。',
   intentionPlaceholder: '你希望复盘时更看重什么？可以在这里告诉我。此处可以不填写。',
   chips: '想更高效|想学会新东西|想保住自己的文风|想让交出去的东西更可靠',
   rangeLabel: '回看',
@@ -40,15 +38,13 @@ window.__ModuleLoader__.load({
   changelogBtn: '更新日志', letterBtn: '制作者给你的信',
   back: '返回设置',
   changelogTitle: '更新日志',
-  changelogSub: "第1版 · 2026 年 11 月 8 日",
-  changelogItems: "## 复盘|DSH 左边栏多了一个“复盘”：只读本机会话，照见你和 AI 是怎么一起做事的。|主页一句话说明，正中是“开始复盘”；当前回看范围与所用模型随时看得见。|意图输入默认展开，可以写下这段时间在意什么，也可以点一句现成的短语；写了意图，复盘才会给出针对它的小实验。|回看范围有 7 天、30 天、90 天、1 年、全部、手选日期与按年份；默认按 3 月 1 日跨年切换，1—2 月默认上一年，记录太多时沿时间均匀抽取。|一次复盘三步走：读取本机记录 → 你选的模型书写 → 装订成卡片；通常一两分钟，可以先去做别的事。|复盘请求由插件直接发给你在 DSH 里选的模型，不新建会话，也不会出现在会话记录里。|## 卡片|一次复盘是一叠卡片：封面写清这次的范围与“谁在看谁”，下面分人用 AI、AI 对你、与社会、本心四个方向。|每面镜子先给一小段正文，出处与当时的考量折叠在后面；每条观察至少给两种读法，看不清就说看不清。|出处可以点开“查看对话原文及上下文”，就地读到当时的脱敏原话，不必回去翻会话。|正文里的核心判断用温暖荧光笔标出，再配一两枚特性胶囊，一眼看清你最近的协作习惯。|AI 这一侧、与外面的往来、一个问题各自成卡；每面镜子末尾还有一句契合当时情境的古国名言。|“本心”是一封封存的信：默认收起，暂不生成内容，留给之后的版本打开。|复盘记录里能翻看以前的复盘、删除单期；每份复盘同时存成 JSON 与 Markdown，旧复盘尽量保持可打开。|每次复盘结束显示本次 token 消耗与按所选模型预估的花费，本机计算，不联网。|## 众声|主页右侧是“众声 · 对话摘录”：多位 AI 与朋友对四个问题的回答，一问一卡，双列缓缓滚动，悬停暂停，点击读全文。|也能添加自己的对话摘录卡片：只存在本机，保存前有一份隐私自查清单。|## 你的新世界|“你的新世界：抢先预览”有新疆风景轮播，也有精选的开源 AI 工作流与 Skill 推荐，并按你最近的协作习惯标出“和你最近的做法相近”。|每张推荐卡都写着简介、契合原因、仓库、许可与可直接打开的出处；照片和推荐都随插件本地打包，运行时不上网。|页面老实说：这块地还在长，是以后方法地图的雏形。|## 分享|“分享我的复盘”默认已经排好版：明信片式预览，可切浅色或深色，可换正方形、卡片、竖版或长图尺寸。|不想要的版块或句子，移上去点一下就能藏起来；文字也能就地改。|一键复制图片、复制配文、保存长图或 HTML；完整复盘也能导出成一份 HTML。|分享里不放本心，也会避开可识别的项目名、会话出处与编号；没有社交平台按钮。|## 外观|八种古文明外衣：古希腊、中国古代、古巴比伦、古印度、古埃及、古罗马、玛雅、印加，各有配色、天色、徽记、编号、装饰与页角引文。|背景是用代码画的天地山水和建筑线描：在复盘记录里往下滑，建筑一笔一笔长出来；日月、云、人物与动物会跟鼠标互动，古国名言像弹幕一样轻轻掠过。|默认按地区挑风格，也可以固定一种；“偶尔换一换”时，一半机会露出你本地的文明，一半从其余文明里随机。|明暗跟随 DSH 或手动切；字体、减少动效都跟随 DSH 与系统；小屏、键盘操作与读屏标签也照顾到了。|## 语言|界面八种语言全量覆盖：简体中文、English、日本語、Español、Français、Deutsch、Русский、Português；众声、推荐、分享文案、名言与设置都会跟着换。|复盘正文用你当时的界面语言来写；左边栏名称跟着 DSH 的语言走，点进去标题是“Melete”加上各语言自己的那个词。|## 隐私与数据|只取你亲手写的话；邮箱、电话、密钥先在本地替换掉，再交给你自己选的模型。|复盘与设置只存在 ~/.melete/，设置页能看到位置，也能随时删除单期或全部数据。|失败时只在本机记长度、结束原因这类数字，不记内容；旧数据、缺字段、断线重试都有对应的降级与提示。|## 设置与文档|设置里有语言、外观、默认回看、隐私说明、数据位置与一键删除，以及关于（版本、照见图谱版本、许可）。|内置“制作者给你的信”和这份更新日志。|这一版是 0.1.1 Telos Ultra，照见图谱 0.4.0；代码 Apache-2.0，照见图谱 CC BY 4.0。",
   makerLetterTitle: '制作者给你的信',
   makerLetterSub: '写在喧嚣浪潮里',
   makerLetterBody: '你好，欢迎来到 Melete。|世界上有两种镜子：一种是游乐场里的哈哈镜，把你照得又高又体面，专门逗人开心；另一种是清晨梳洗时的普通水银镜，冷冰冰的，连你昨夜没睡好的黑眼圈都照得一清二楚。|社交网络上的年终盘点大抵是前一种。但当我看到有人开始用冷静的眼光，去复盘一个人在 AI 面前展现出的思考习惯与工具素养时，我感到了一种久违的痛快——这才是尊重一个有智识的人该有的样子。|Melete 就诞生于这种不服气。我们不打算做任何装模作样的包装，只想把前沿的技能、清晰的方法，以及最重要的——你自己的思维痕迹，干干净净地摊在你面前。|我从不相信什么救世主似的技术狂潮，我只相信具体的、活生生的人。希望在这里，你能通过那些曾经敲下的字符，把自己的形状摸得更清楚一些；也希望这点微小的努力，能帮你在喧嚣的浪潮里，守住属于自己的自由与清醒。',
   makerLetterSign: 'Yan Canny · 2026 年 11 月 8 日',
   start: '开始复盘',
   interrupt: '中断复盘', interrupted: '已中断本次复盘，未生成新记录。',
-  privacyNote: "在本机从所选记录摘取你的发言、AI 回复和必要的工具线索，替换邮箱、电话和密钥后，由 DSH 当前模型（{model}）处理。",
+  privacyNote: "点「开始复盘」后，从本机记录摘取你的发言、AI 回复和必要的工具线索，替换邮箱、电话和密钥，再交给当前选中的模型处理。",
   noModel: 'DSH 里还没有可用的模型，先在 DSH 里选一个模型。',
   run1: '翻开本机的记录', readingProgress: '正在读取本机记录 · {done} / {total} 段', readingScanning: '正在清点本机记录…', readingDigesting: '正在整理本机摘要…', stageConnecting: '正在连接来源…', stageSource: '源 Agent 正在读取并提炼…', stageOrganizing: '正在核对出处并整理…', stageSynthesizing: '正在联合汇总多个来源…', stagePolishing: '正在润色…', stageSaving: '正在保存复盘…', sourceQueued: '等待', sourceConnecting: '连接中', sourceDiscovering: '清点中', sourceReading: '读取并提炼', sourceVerifying: '核对出处', sourceDone: '完成', sourceFailed: '失败', run2: '{model} 正在读，正在写', run3: '装订成册',
   'error.no-records': '这段时间没有找到你亲手输入的会话。换一个更长的时间范围再试试。',
@@ -66,19 +62,13 @@ window.__ModuleLoader__.load({
   ultraNearKicker: "从你的镜子出发",
   ultraNearTitle: "镜子旁边的路",
   ultraFromMirror: "来自这面镜子：{title}",
-  ultraNearEmpty: "还没有复盘。先照一次镜子，这里才知道从哪儿出发。下面是全部方法，可以随便翻。",
   ultraNearNone: "这一次的镜子旁边，暂时没有对得上的路。下面是全部方法。",
-  ultraAllKicker: "方法库",
-  ultraAllTitle: "工作流、Skill 与技巧",
   ultraKindAll: "全部",
   ultraKindWorkflow: "Workflow 工作流",
   ultraKindSkill: "Skill 技能",
   ultraKindTechnique: "Technique 技巧",
-  ultraTry: "怎么试",
-  ultraPromptShow: "可以直接说的一段话",
   ultraCopy: "复制",
   ultraCopied: "已复制",
-  ultraSkip: "什么时候不必用",
   ultraLicPaper: "论文",
   ultraLicDocs: "官方文档",
   ultraLicNone: "未注明许可",
@@ -89,27 +79,13 @@ window.__ModuleLoader__.load({
   ultraPara1: '这块地方还没正经完工，底下其实还是一片乱砖碎瓦。我总觉得，一个人光在屏幕前忙活是不够的，总该有一片属于自己的树林子，哪怕是拿代码和想法慢慢栽出来的。',
   ultraPara2Label: '关于 Melete',
   ultraPara2: '往后，Melete 想做的事挺简单：从你平时做事的野路子或正经习惯，在全世界的网兜里扒拉点趁手的家伙和好玩的技巧交给你。AI 要点起什么样的火星，还要看你自己的心意。若能帮你在生活里多看清一点、多学到一点，把日子过得更舒展些，Melete 的使命就达到了。',
-  ultraPara3Label: '关于这片景色',
-  ultraPara3: '背景里的林子取自中国新疆。山高水阔，风光极好。世界各地的朋友有空都来走走看看——现实世界里真实的草木与山川，总归比屏幕里的好看得多。',
-  ultraCreditsKicker: '背景照片与许可',
-  ultraCreditsTitle: '新疆风景照片来源',
-  ultraCommonsLink: 'Wikimedia Commons 来源 ↗',
-  ultraDotAria: '切换至照片 {n}',
-  ultraResume: '▶ 继续轮播',
-  ultraPause: '❚❚ 暂停轮播',
-  ultraCurrent: '当前：{title}',
   usageExact: '本次消耗 {total} tokens（输入 {in} · 输出 {out}） · 按 {model} 预估花费约 {cost}（{code}）',
   usageEst: '本次消耗约 {total} tokens（输入约 {in} · 输出约 {out}） · 按 {model} 预估花费约 {cost}（{code}）',
-  intentionOpen: '添加这段时间的意图（可选）',
-  intentionFold: '收起意图',
-  pastReviews: '以前的复盘',
   mirrors: '几面镜子',
-  domainPos: '共 {n} 面',
   seen: '当时的情境',
   evidence: '出处',
   byYou: '你这边的考虑', byAi: 'AI 当时的表现与缘由', byThing: '事情本身的要求',
   readings: '出处与当时的考量',
-  aiSide: 'AI 这一侧',
   noteToAi: '给 AI 的话',
   noteToAiHint: '如果愿意，可以把它粘贴进 AI 的自定义指令。',
   society: '与外面的往来',
@@ -120,13 +96,10 @@ window.__ModuleLoader__.load({
   check: '下次看',
   letterTitle: '一封写给你自己的信',
   letterBody: '这封信还没写好。作者老实说：这一块没做好，也没想好，先不出。',
-  notCovered: '这次没展开：{list}。想看哪一面，下次复盘时写进意图里。',
   lensFoot: '照见图谱 {v} · 由 {by} 来看',
   intentionShown: '你写下的意图',
   settingsLanguage: '语言', followDsh: '跟随 DSH',
   settingsStyle: '外观', styleAuto: '随机', greek: '古希腊', chinese: '中国古代', babylonian: '古巴比伦', indian: '古印度', egyptian: '古埃及', roman: '古罗马', maya: '玛雅', inca: '印加',
-  occasional: '偶尔换一换风格',
-  settingsDays: '默认回看',
   settingsPrivacy: '隐私',
   settingsTempConversation: '云端临时会话', tempConvDelete: '自动删除', tempConvArchive: '自动归档', tempConvKeep: '保留', settingsTempConversationHint: '复盘成功后，只清理本轮新建的会话；如果宿主弹出删除确认，会自动改为归档。',
   privacyText: '复盘时，脱敏后的摘要直接交给你在 DSH 里选的模型来写，不经过普通会话，结果保存在本机。',
@@ -141,7 +114,6 @@ window.__ModuleLoader__.load({
   cancelBtn: '取消',
   deleteThisPrompt: '确定删除这一期复盘吗？此操作无法撤销。',
   settingsAbout: '关于',
-  aboutText: 'Melete {v} {ed} · 照见图谱 {lv} · MITNC-1.1',
   projectRepo: "仓库地址",
   cornerGreek: 'Melete（Μελέτη），希腊神话里掌管练习与沉思的缪斯。',
   cornerChinese: '吾日三省吾身。——《论语》',
@@ -169,34 +141,13 @@ window.__ModuleLoader__.load({
   voicesTranslated: '',
   voicesClose: '关闭',
   voicesAria: '阅读 {name} 对“{q}”的回答',
-  voicesFormTitle: '添加对话摘录卡片',
-  voicesFormName: '人物 / 模型名称 *',
-  voicesFormNamePh: '例如：Claude Opus 5.5；朋友请写昵称，不写真名',
-  voicesFormKind: '类别标签',
-  voicesFormKindPh: '例如：AI、朋友的回答',
-  voicesFormExcerpt: '卡面上的一句话 *',
-  voicesFormExcerptPh: '一句有启发的话……',
-  voicesFormFull: '问答全文 *',
-  voicesFormFullPh: '按「问题一：……」「问题二：……」分段粘贴回答，会自动拆成一个问题一张卡片。',
-  voicesFormNote: '备注（可选）',
-  voicesFormNotePh: '例如：2026 年关于人与 AI 协作的思考',
-  voicesSafety: '保存前请检查一遍：删掉真名、公司名、项目名、联系方式和任何截图里的个人信息。卡片只存在这台电脑上，不会上传；但你分享截图时，别人能看到卡面上的字。',
-  voicesSafetyOk: '我已删掉以上信息；如果是朋友的话，已征得对方同意展示',
-  voicesCancel: '取消',
-  voicesSave: '保存卡片',
-  homeRange: '当前范围：{r}',
-  homeModel: '使用模型：{m}',
   homeNoModel: '未连接模型（请在 DSH 中配置）',
   homeAdv: "更多",
   homeSource: '可用来源：{s}',
-  homeCollapse: '收起 ▴',
-  homeExpand: '展开 ▾',
   homeRangeLabel: '选择复盘范围',
   homeByYear: '按年份',
   homeCustom: '手选范围',
   homeAll: '全部记录',
-  homeYearOpt: '{y} 年',
-  homeDefault: '（默认）',
   homeYearHint: '3 月 1 日至 12 月 31 日默认回看当年 1 月 1 日至今；1—2 月默认上一完整年度并附当年近况（两段统计独立）。',
   homeIntentLabel: '写更希望复盘的内容（可选）',
   rangeYearFmt: '{y} 年（{a} 至 {b}）',
@@ -205,10 +156,6 @@ window.__ModuleLoader__.load({
   rangeDaysText: '最近 {n} 天',
   shareLight: '浅色',
   shareDark: '深色',
-  sharePhMoment: '写下一个瞬间',
-  sharePhAi: '写一句 AI 那边的事',
-  sharePhQ: '留给自己的问题',
-  shareHashtag: '#Melete复盘',
   cornerMaya: '愿所有人都站起来，不让一个人落在后面。——《波波尔·乌》',
   cornerInca: '莫偷盗，莫欺瞒，莫怠惰。——印加三箴言',
   settingsNotSaved: '这次没有保存上。完全退出 DSH（⌘Q）再打开，新风格就能用了。',
@@ -235,53 +182,19 @@ window.__ModuleLoader__.load({
   cap_ask: '询问', cap_plan: '计划', cap_memory: '记忆', cap_deliver: '交付', cap_extend: '扩展', cap_unknown: '未归类',
   domI: '自己', domIsub: '写给你自己的信',
   mirrorCount: '{n} 面镜子', sealed: '信封 · 待启封',
-  sealedHint: '以后的版本再拆开它。',
   emptyH: '这一次，这个方向没有照出什么。',
   emptyA: '这一次，AI 这一侧没有照出什么。',
   emptyS: '这段时间的记录里，没看到和外面往来的痕迹。这一面只写出现过的，没看到就不写。',
   emptyI: '这一次，这一面还没有整理出自我观察卡片。',
-  "ultraSlide_fir-forest_title": "天山 · 雪岭云杉林",
-  "ultraSlide_fir-forest_credit": "摄影：lwtt93（上海）· 许可：CC BY 2.0（需署名，可商用可演绎）",
-  "ultraSlide_moon-bay_title": "喀纳斯 · 卧龙湾林海",
-  "ultraSlide_moon-bay_credit": "摄影：Niranarm · 许可：公有领域（Public domain）",
-  "ultraSlide_foggy-lake_title": "阿勒泰 · 喀纳斯湖畔雾林",
-  "ultraSlide_foggy-lake_credit": "摄影：Muye Ma（muyema，原载 Unsplash）· 许可：CC0 1.0",
-  "ultraSlide_autumn-lake_title": "喀纳斯 · 秋林与雪峰",
-  "ultraSlide_autumn-lake_credit": "摄影：Charlie fong · 许可：公有领域（Public domain）",
   emptyReviewsHint: '这里还空着。回到主页，开始第一次复盘。',
   'error.network-error': "连接插件服务失败，请稍后重试。",
   sharePostcardBtn: '分享我的复盘',
-  exportReviewBtn: '导出这份复盘 (HTML)',
   shareTitle: '分享本次复盘',
-  shareSub: '',
-  shareCopyImg: '⧉ 复制图片',
-  shareSaveImg: '↓ 保存长图',
-  shareCopyText: '✎ 复制文案',
-  shareSaveHtml: '⌂ 生成详细版交互 HTML',
-  shareCopiedImgToast: '已复制到剪贴板，可以直接粘贴到社交平台',
   shareSavedImgToast: '已保存到 ~/.melete/shares/，可以在访达中显示',
-  shareCopiedTextToast: '已复制配文：标题、一个瞬间和 #Melete复盘',
-  shareSavedHtmlToast: '已保存 HTML 到 ~/.melete/shares/',
   shareExportedToast: '已导出完整复盘 HTML 到 ~/.melete/shares/',
   shareRevealFinder: '在访达中显示',
   shareHideBlockHint: '移到任一块上点 ◉ 即可隐藏；点文字可以直接改',
-  shareMoreOptions: '更多：风格 · 尺寸 · 外观 · 签名条',
-  shareTagCover: '这段时间',
-  shareTagLines: '三行',
-  shareTagNums: '数字',
-  shareTagPractices: '我的做法',
-  shareTagMoment: '一个瞬间',
-  shareTagSplit: '我和 AI 的分工',
-  shareTagAiNote: 'AI 那边',
-  shareTagDial: '我们一起做事的时辰',
   shareTagQuestion: '留给自己的问题',
-  shareMine: '我留给自己',
-  shareAi: '交给 AI',
-  shareSessions: '段会话',
-  shareUserMsgs: '句我亲手写的话',
-  shareToolCalls: '次 AI 替我动手',
-  shareModelsCount: '个模型轮流上阵',
-  shareSignature: '我的 AI 复盘',
   contextWhoUser: '用户',
 }
 
@@ -289,8 +202,6 @@ window.__ModuleLoader__.load({
     const en = {
   loading: 'Opening…',
   tagline: 'See how you and AI have been working together lately.',
-  intentionLabel: 'What do you care about lately?',
-  intentionHint: 'Optional. With an intention, the debrief can suggest something to try.',
   intentionPlaceholder: 'What would you like the debrief to focus on? You can tell me here, or leave it blank.',
   chips: 'Work faster|Learn something new|Keep my own voice|Make what I ship more reliable',
   rangeLabel: 'Look back',
@@ -302,15 +213,13 @@ window.__ModuleLoader__.load({
   changelogBtn: 'Changelog', letterBtn: 'A letter from the maker',
   back: 'Back to settings',
   changelogTitle: 'Changelog',
-  changelogSub: "Version 1 · 8 November 2026",
-  changelogItems: "## Debrief|A new “Debrief” entry in the DSH sidebar. It reads only your local sessions and shows how you and AI have been working together.|The home page says it in one line, with “Start debrief” at the centre; your current range and model are always in view.|The intention box is open by default: write what you care about lately, or tap a ready-made phrase. Only with an intention will the debrief suggest experiments that target it.|Ranges: 7 days, 30 days, 90 days, 1 year, all, custom dates, and by year. By default it rolls over on 1 March (January and February default to last year), and long histories are sampled evenly across time.|One debrief runs in three steps: read local records → the model you chose writes → bind the cards. It usually takes a minute or two, so you can go and do something else.|The request goes straight from the plugin to the model you picked in DSH. No session is created, so the debrief never shows up in your session logs.|## Cards|One debrief is a stack of cards: the cover states the range and “who is looking at whom”, followed by four directions — you using AI, AI toward you, you and the world, and the inner self.|Each mirror opens with a short passage; sources and considerations fold away underneath. Every observation offers at least two readings, and says so when things are unclear.|Click a source to “view the original dialog and context” and read the redacted words right there, without hunting through sessions.|Core judgements are marked with a warm highlighter, followed by one or two trait pills, so your recent working habits are visible at a glance.|The AI’s side, you and the world, and one question each get a card; every mirror ends with a line from an ancient culture that fits the moment.|“Inner self” is a sealed letter: folded by default, with no content generated yet, waiting for a later version.|Debrief records let you revisit past debriefs and delete a single one. Each debrief is saved as both JSON and Markdown, and old debriefs are kept openable where possible.|After each debrief you see the tokens used and an estimate of the cost on the chosen model, calculated locally with no network calls.|## Voices|On the right of the home page is “Voices · Conversation excerpts”: AIs and friends answering four questions, one card per answer, two columns drifting slowly, pausing on hover, full text on click.|You can add conversation cards of your own: stored only on this computer, with a privacy checklist before saving.|## Your new world|“Your new world: Sneak peek” holds a Xinjiang landscape loop and a curated set of open-source AI workflows and skills, marking the ones that match “your recent way of working”.|Each recommendation lists a summary, why it fits, its repository, licence and a link straight to the source. Photos and recommendations ship inside the plugin and make no network requests at runtime.|The page is honest about it: this ground is still growing — a first sketch of a future method map.|## Sharing|“Share my debrief” is laid out for you by default: a postcard preview with light or dark theme and square, card, portrait or long-image sizes.|Want to hide a block or sentence? Hover and click it away. Text can be edited in place.|Copy the image, copy the post text, save a long image or HTML; the full debrief can also be exported as an HTML file.|Sharing leaves out the inner self and avoids identifiable project names, session sources and IDs. There are no social buttons.|## Look and feel|Eight ancient-civilisation skins — ancient Hellas, ancient China, ancient Babylon, ancient India, ancient Egypt, ancient Rome, Maya and Inca — each with its own palette, sky, emblem, numbering, ornament and corner quotation.|The backdrop is drawn in code: landscapes and architectural line work. Scroll down a debrief record and the building grows stroke by stroke; sun, moon, clouds, figures and animals respond to the pointer, while ancient quotations drift past like faint floating comments.|The style follows your region by default and can be pinned; “occasionally switch” shows your local civilisation half the time and a random other one the rest.|Light and dark follow DSH or your choice; fonts and reduced motion follow DSH and the system; small screens, keyboard use and screen-reader labels are covered too.|## Languages|The interface is fully translated into eight languages: 简体中文, English, 日本語, Español, Français, Deutsch, Русский and Português. Voices, recommendations, share copy, quotations and settings all switch with it.|Debrief text is written in the interface language you were using; the sidebar name follows DSH, and the page title is “Melete” plus each language’s own word for debrief.|## Privacy and data|Only words you typed yourself are used; emails, phone numbers and keys are replaced locally before anything goes to the model you chose.|Debriefs and settings live only in ~/.melete/. Settings show the location and let you delete a single debrief or everything at any time.|On failure, only numbers such as length and finish reason are logged locally, never content. Old data, missing fields and dropped connections each have their own fallback and retry path.|## Settings and docs|Settings cover language, appearance, default range, privacy notes, data location and one-click delete, plus About (version, Lens version, licence).|Built in: “A letter from the maker” and this changelog.|This version is 0.1.1 Telos Ultra with Lens 0.4.0; code is Apache-2.0, the Lens is CC BY 4.0.",
   makerLetterTitle: 'A letter from the maker',
   makerLetterSub: 'Written amidst the rising tide',
   makerLetterBody: 'Hello, and welcome to Melete.|There are two kinds of mirrors in this world: one is the funhouse mirror in an amusement park, making you look tall and grand just to amuse the crowd; the other is the plain mercury mirror at your morning sink, cold and unflinching, reflecting even the dark circles under your eyes from last night’s sleeplessness.|Year-end recaps on social media are almost always the former. But when I saw people beginning to look with sober clarity at a person’s thinking habits and intellectual tools before AI, I felt a rare sense of exhilaration—this is what respecting an intelligent person ought to look like.|Melete was born out of that defiance. We have no intention of dressing things up. We simply want to lay out the cutting-edge skills, clear methods, and above all—the footprints of your own thinking, cleanly and honestly before you.|I have never believed in savior-like tech frenzies; I believe only in concrete, living individuals. I hope that through the characters you once typed, you can trace your own contours a little more clearly, and hold on to your own freedom and sober clarity amidst the clamor of the tides.',
   makerLetterSign: 'Yan Canny · November 8, 2026',
   start: 'Start debrief',
   interrupt: 'Interrupt debrief', interrupted: 'Debrief interrupted; no new review was saved.',
-  privacyNote: "Melete samples your messages, AI replies and relevant tool events on this device. Emails, phone numbers and keys are masked before the current DSH model ({model}) receives the excerpts.",
+  privacyNote: "After you click “Start debrief”, Melete excerpts your messages, AI replies, and necessary tool clues from local records, replaces email addresses, phone numbers, and keys, and passes them to the currently selected model.",
   noModel: 'No model is available in DSH yet. Choose one in DSH first.',
   run1: 'Opening the records on this machine', readingProgress: 'Reading local records · {done} / {total}', readingScanning: 'Scanning local records…', readingDigesting: 'Preparing the local digest…', stageConnecting: 'Connecting sources…', stageSource: 'Source agents are reading and distilling…', stageOrganizing: 'Verifying sources and organizing…', stageSynthesizing: 'Synthesizing the sources…', stagePolishing: 'Polishing…', stageSaving: 'Saving the review…', sourceQueued: 'Queued', sourceConnecting: 'Connecting', sourceDiscovering: 'Scanning', sourceReading: 'Reading & distilling', sourceVerifying: 'Verifying sources', sourceDone: 'Done', sourceFailed: 'Failed', run2: '{model} is reading and writing', run3: 'Binding it into a volume',
   'error.no-records': 'No sessions with your own input were found in this period. Try a longer range.',
@@ -328,19 +237,13 @@ window.__ModuleLoader__.load({
   ultraNearKicker: "From your mirrors",
   ultraNearTitle: "Paths beside your mirrors",
   ultraFromMirror: "From this mirror: {title}",
-  ultraNearEmpty: "No debrief yet. Look in the mirror once first, so this page knows where to start from. All the methods are below; browse as you like.",
   ultraNearNone: "Nothing lines up beside this debrief's mirrors for now. All the methods are below.",
-  ultraAllKicker: "Method library",
-  ultraAllTitle: "Workflows, Skills and techniques",
   ultraKindAll: "All",
   ultraKindWorkflow: "Workflows",
   ultraKindSkill: "Skill",
   ultraKindTechnique: "Techniques",
-  ultraTry: "How to try",
-  ultraPromptShow: "Words you can say as they are",
   ultraCopy: "Copy",
   ultraCopied: "Copied",
-  ultraSkip: "When you can skip it",
   ultraLicPaper: "Paper",
   ultraLicDocs: "Official docs",
   ultraLicNone: "License not stated",
@@ -351,27 +254,13 @@ window.__ModuleLoader__.load({
   ultraPara1: 'This corner isn’t properly finished yet; under the surface, it’s still a scattered pile of bricks and tiles. I’ve always felt that spending all one’s time busy in front of a screen just isn’t enough. Everyone deserves a grove of their own, even if it has to be planted one tree at a time out of code and ideas.',
   ultraPara2Label: 'About Melete',
   ultraPara2: 'Going forward, what Melete wants to do is quite simple: take your everyday habits—whether by-the-book or off-the-beaten-path—and fish out some genuinely handy tools and delightful techniques from across the global web to hand over to you. What kind of spark AI kindles is entirely up to your own heart. If it helps you see things a little more clearly, learn a little more, and live with a bit more ease and room to breathe, Melete has done its job.',
-  ultraPara3Label: 'About the scenery',
-  ultraPara3: 'The forest in the background is from Xinjiang, China. The mountains are towering and the waters wide; the scenery is magnificent. Friends from all around the world are warmly invited to come visit whenever you have time—after all, the living trees and mountains of the real world will always be far more breathtaking than anything on a screen.',
-  ultraCreditsKicker: 'Photos & Licenses',
-  ultraCreditsTitle: 'Xinjiang landscape photo credits',
-  ultraCommonsLink: 'Wikimedia Commons source ↗',
-  ultraDotAria: 'Switch to photo {n}',
-  ultraResume: '▶ Resume loop',
-  ultraPause: '❚❚ Pause loop',
-  ultraCurrent: 'Current: {title}',
   usageExact: 'Used {total} tokens ({in} in · {out} out) · Est. cost on {model}: ~{cost} ({code})',
   usageEst: 'Used ~{total} tokens (~{in} in · ~{out} out) · Est. cost on {model}: ~{cost} ({code})',
-  intentionOpen: 'Add an intention for this period (optional)',
-  intentionFold: 'Hide intention',
-  pastReviews: 'Past debriefs',
   mirrors: 'A few mirrors',
-  domainPos: 'mirrors: {n}',
   seen: 'Context',
   evidence: 'Sources',
   byYou: 'Your side', byAi: "AI's perspective", byThing: 'Nature of the task',
   readings: 'Sources and considerations',
-  aiSide: "The AI's side",
   noteToAi: 'A note for your AI',
   noteToAiHint: 'If you like, paste it into your AI’s custom instructions.',
   society: 'You and the world',
@@ -382,13 +271,10 @@ window.__ModuleLoader__.load({
   check: 'Next time, look at',
   letterTitle: 'A letter to yourself',
   letterBody: 'This letter isn’t written yet. To be honest, this part isn’t done well, or thought through yet, so it stays out for now.',
-  notCovered: 'Not covered this time: {list}. To look at one next time, mention it in your intention.',
   lensFoot: 'Lens {v} · seen by {by}',
   intentionShown: 'Your intention',
   settingsLanguage: 'Language', followDsh: 'Follow DSH',
   settingsStyle: 'Appearance', styleAuto: 'Random', greek: 'Ancient Hellas', chinese: 'Ancient China', babylonian: 'Ancient Babylon', indian: 'Ancient India', egyptian: 'Ancient Egypt', roman: 'Ancient Rome', maya: 'Maya', inca: 'Inca',
-  occasional: 'Occasionally switch style',
-  settingsDays: 'Default range',
   settingsPrivacy: 'Privacy',
   settingsTempConversation: 'Temporary cloud conversations', tempConvDelete: 'Delete automatically', tempConvArchive: 'Archive automatically', tempConvKeep: 'Keep', settingsTempConversationHint: 'After a successful review, only conversations created for this run are cleaned up. If the host asks to confirm deletion, they are archived instead.',
   privacyText: 'Redacted excerpts go directly to your configured DSH model without creating a chat session, and results are saved locally.',
@@ -403,7 +289,6 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Cancel',
   deleteThisPrompt: 'Delete this debrief? This cannot be undone.',
   settingsAbout: 'About',
-  aboutText: 'Melete {v} {ed} · Lens {lv} · MITNC-1.1',
   projectRepo: "Repository",
   cornerGreek: 'Melete (Μελέτη), the muse of practice and contemplation in Hellas.',
   cornerChinese: '"Each day I examine myself on three counts." — The Analects',
@@ -431,34 +316,13 @@ window.__ModuleLoader__.load({
   voicesTranslated: 'Translated from the original Chinese.',
   voicesClose: 'Close',
   voicesAria: 'Read {name}’s answer to “{q}”',
-  voicesFormTitle: 'Add a conversation card',
-  voicesFormName: 'Person / model name *',
-  voicesFormNamePh: 'e.g. Claude Opus 5.5; for friends, use a nickname, not a real name',
-  voicesFormKind: 'Label',
-  voicesFormKindPh: 'e.g. AI, A friend',
-  voicesFormExcerpt: 'One line for the card *',
-  voicesFormExcerptPh: 'A line that made you think…',
-  voicesFormFull: 'Full answer *',
-  voicesFormFullPh: 'Paste answers as “Q1: …”, “Q2: …”; they are split into one card per question.',
-  voicesFormNote: 'Note (optional)',
-  voicesFormNotePh: 'e.g. thoughts on working with AI, 2026',
-  voicesSafety: 'Before saving, check once: remove real names, company names, project names, contact details and any personal information in screenshots. Cards stay on this computer and are never uploaded, but anyone who sees a screenshot can read them.',
-  voicesSafetyOk: 'I’ve removed the above; for a friend’s words, I have their consent to show them',
-  voicesCancel: 'Cancel',
-  voicesSave: 'Save card',
-  homeRange: 'Range: {r}',
-  homeModel: 'Model: {m}',
   homeNoModel: 'No model connected (set one up in DSH)',
   homeAdv: "More",
   homeSource: 'Source: {s}',
-  homeCollapse: 'Hide ▴',
-  homeExpand: 'Show ▾',
   homeRangeLabel: 'Choose a range',
   homeByYear: 'By year',
   homeCustom: 'Custom',
   homeAll: 'All',
-  homeYearOpt: '{y}',
-  homeDefault: ' (default)',
   homeYearHint: 'Mar 1–Dec 31 defaults to the current year to date; Jan–Feb defaults to the previous full year plus a separate year-to-date update.',
   homeIntentLabel: 'What would you like the debrief to focus on? (optional)',
   rangeYearFmt: '{y} ({a} to {b})',
@@ -467,10 +331,6 @@ window.__ModuleLoader__.load({
   rangeDaysText: 'Last {n} days',
   shareLight: 'Light',
   shareDark: 'Dark',
-  sharePhMoment: 'A moment worth keeping',
-  sharePhAi: 'A note about the AI side',
-  sharePhQ: 'A question for myself',
-  shareHashtag: '#MeleteDebrief',
   cornerMaya: '"Let all rise up, let no one be left behind." — Popol Vuh',
   cornerInca: '"Do not steal, do not lie, do not be lazy." — Inca Triad (Ama sua, ama llulla, ama quella)',
   settingsNotSaved: 'This was not saved. Quit DSH completely (⌘Q) and reopen it, then try again.',
@@ -497,53 +357,19 @@ window.__ModuleLoader__.load({
   cap_ask: 'Ask', cap_plan: 'Plan', cap_memory: 'Memory', cap_deliver: 'Deliver', cap_extend: 'Extend', cap_unknown: 'Unsorted',
   domI: 'Yourself', domIsub: 'A letter to yourself',
   mirrorCount: '{n} mirrors', sealed: 'Letter · sealed',
-  sealedHint: 'A later version will open it.',
   emptyH: 'This time, nothing in this direction came to light.',
   emptyA: 'This time, nothing on the AI side came to light.',
   emptyS: 'The records for this period show no traces of dealings with the outside. This side only writes what appeared; what wasn’t seen isn’t written.',
   emptyI: 'No self-observation cards were organized for this review.',
-  "ultraSlide_fir-forest_title": "Tianshan · Schrenk’s Spruce Forest",
-  "ultraSlide_fir-forest_credit": "Photo: lwtt93 (Shanghai) · License: CC BY 2.0 (Attribution required, commercial & derivative allowed)",
-  "ultraSlide_moon-bay_title": "Kanas · Moon Bay Forest",
-  "ultraSlide_moon-bay_credit": "Photo: Niranarm · License: Public domain",
-  "ultraSlide_foggy-lake_title": "Altay · Misty Shore of Kanas Lake",
-  "ultraSlide_foggy-lake_credit": "Photo: Muye Ma (muyema, via Unsplash) · License: CC0 1.0",
-  "ultraSlide_autumn-lake_title": "Kanas · Autumn Woods & Snowy Peaks",
-  "ultraSlide_autumn-lake_credit": "Photo: Charlie fong · License: Public domain",
   emptyReviewsHint: 'Nothing here yet. Go back Home and start your first debrief.',
   'error.network-error': "Failed to connect to local plugin service. Please retry.",
   sharePostcardBtn: 'Share my debrief',
-  exportReviewBtn: 'Export Review (HTML)',
   shareTitle: 'Share This Review',
-  shareSub: '',
-  shareCopyImg: '⧉ Copy Image',
-  shareSaveImg: '↓ Save long image',
-  shareCopyText: '✎ Copy Text',
-  shareSaveHtml: '⌂ Export detailed interactive HTML',
-  shareCopiedImgToast: 'Copied to clipboard, ready to paste into social media',
   shareSavedImgToast: 'Saved to ~/.melete/shares/, ready to reveal in Finder',
-  shareCopiedTextToast: 'Copied post text: title, moment and #MeleteDebrief',
-  shareSavedHtmlToast: 'Saved HTML to ~/.melete/shares/',
   shareExportedToast: 'Exported full review HTML to ~/.melete/shares/',
   shareRevealFinder: 'Reveal in Finder',
   shareHideBlockHint: 'Hover to click ◉ to hide; click text to edit directly',
-  shareMoreOptions: 'More: Style · Size · Theme · Signature',
-  shareTagCover: 'This Period',
-  shareTagLines: 'Three lines',
-  shareTagNums: 'Numbers',
-  shareTagPractices: 'My Practices',
-  shareTagMoment: 'A Moment',
-  shareTagSplit: 'Division of Work',
-  shareTagAiNote: 'On the AI Side',
-  shareTagDial: 'When We Worked Together',
   shareTagQuestion: 'A Question for Myself',
-  shareMine: 'Kept for Myself',
-  shareAi: 'Handed to AI',
-  shareSessions: 'sessions',
-  shareUserMsgs: 'messages from me',
-  shareToolCalls: 'AI tool actions',
-  shareModelsCount: 'models used',
-  shareSignature: 'My AI Reflection',
   contextWhoUser: 'User',
 }
 
@@ -551,8 +377,6 @@ window.__ModuleLoader__.load({
     const ja = {
   loading: '読み込み中……',
   tagline: '最近、あなたとAIがどんなふうに一緒に取り組んできたかを振り返ります。',
-  intentionLabel: '最近、何を意識していましたか？',
-  intentionHint: '未記入でも構いません。入力すると、それに合わせた「試してみること」を提案します。',
   intentionPlaceholder: '振り返りで特に重視したいことがあれば教えてください。空欄のままでも構いません。',
   chips: '効率を高めたい|新しいことを学びたい|自分の文体を保ちたい|成果物の信頼性を上げたい',
   rangeLabel: '振り返り期間',
@@ -564,15 +388,13 @@ window.__ModuleLoader__.load({
   changelogBtn: '更新履歴', letterBtn: '制作者からの手紙',
   back: '設定に戻る',
   changelogTitle: '更新履歴',
-  changelogSub: "第1版 · 2026年11月8日",
-  changelogItems: "## 感想戦|DSH のサイドバーに「感想戦」が加わりました。ローカルのセッションだけを読み、あなたと AI がどう一緒に仕事をしてきたかを映し出します。|ホームでは一行で説明し、中央に「感想戦をはじめる」があります。現在の振り返りの範囲と使っているモデルはいつでも目に入ります。|意図の入力欄は最初から開いていて、このところ気にかけていることを書くことも、用意されたフレーズを選ぶこともできます。意図を書いたときだけ、感想戦はそれに向けた小さな実験を提案します。|振り返りの範囲は 7 日、30 日、90 日、1 年、すべて、日付の手動選択、年ごと。既定では 3 月 1 日に年が切り替わり、1〜2 月は前年が既定です。記録が多いときは時間軸に沿って均等に抽出します。|感想戦は三つの手順で進みます：ローカルの記録を読む → 選んだモデルが書く → カードを綴じる。ふつう 1〜2 分なので、その間に別のことをしていても大丈夫です。|感想戦のリクエストは、プラグインから DSH で選んだモデルへ直接送られます。新しいセッションは作られず、会話記録にも残りません。|## カード|1 回の感想戦はカードの束です。表紙に今回の範囲と「誰が誰を見ているか」が書かれ、その下に「人が AI を使う」「AI からあなたへ」「社会との関わり」「本心」の四つの方向が並びます。|どの鏡もまず短い本文から始まり、出処とそのときの考えは折りたたんで後ろに置かれます。観察にはそれぞれ少なくとも二通りの読み方を添え、はっきり見えないときはそう書きます。|出処をクリックすると「会話の原文と文脈を見る」が開き、その場で当時の伏せ字済みの言葉が読めます。セッションを探しに戻る必要はありません。|本文の核心となる判断は温かな蛍光マーカーで示され、特性タグが一つか二つ添えられて、最近の協働の癖がひと目でわかります。|AI 側の視点、外との往来、ひとつの問いがそれぞれカードになり、どの鏡の末尾にも、そのときの状況に合った古国の名言が一句添えられます。|「本心」は封じられた手紙です。既定では閉じたままで、内容はまだ生成せず、後のバージョンで開けられるようにしてあります。|感想戦記録では過去の感想戦を見返し、1 回分だけ削除できます。各感想戦は JSON と Markdown の両方で保存され、古い感想戦もできるだけ開けるようにしています。|感想戦が終わるたびに、今回消費したトークンと、選んだモデルでの概算費用が表示されます。計算は本機で行い、ネットにはつながりません。|## 声|ホームの右側には「声 · 対話の抜粋」があります。複数の AI と友人が四つの問いに答えたもので、一問につき一枚のカード、二列でゆっくり流れ、ホバーで止まり、クリックで全文が読めます。|自分の対話カードも追加できます。保存先はこのパソコンだけで、保存前にプライバシー確認のチェックリストがあります。|## あなたの新しい世界|「あなたの新しい世界：先行プレビュー」には新疆の風景のスライドショーがあり、厳選したオープンソースの AI ワークフローと Skill の推薦も並びます。最近の協働の癖に応じて「最近のやり方に近い」と印が付きます。|どの推薦カードにも、概要、合う理由、リポジトリ、ライセンス、そのまま開ける出処が書かれています。写真も推薦もプラグインに同梱され、実行時にネットへ出ません。|ページにも正直に書いてあります。この土地はまだ育っている途中で、これからの方法地図の雛形です。|## 共有|「私の感想戦をシェア」は最初からレイアウト済みです。ポストカード風のプレビューで、ライト／ダークを切り替えられ、正方形、カード、縦長、長い画像のサイズを選べます。|いらないブロックや文は、上にカーソルを置いてクリックすれば隠せます。文字もその場で直せます。|ワンクリックで画像をコピー、投稿文をコピー、長い画像や HTML の保存ができます。感想戦の全体も HTML 一枚に書き出せます。|共有には本心を入れず、特定できるプロジェクト名、会話の出処、番号も避けます。SNS のボタンはありません。|## 外観|八つの古代文明の装い：古代ギリシャ、古代中国、古代バビロニア、古代インド、古代エジプト、古代ローマ、マヤ、インカ。それぞれに配色、空の色、紋章、番号、装飾、ページ隅の引用があります。|背景はコードで描いた天地山水と建築の線画です。感想戦記録を下へスクロールすると、建物が一筆ずつ伸びていきます。太陽と月、雲、人物や動物はマウスに反応し、古国の名言が弾幕のようにそっと流れていきます。|既定では地域に合わせてスタイルを選び、一つのスタイルに固定することもできます。「たまに切り替える」では、半分の確率で自分の地域の文明が、残りはほかの文明からランダムに現れます。|明暗は DSH に従うか手動で切り替えられます。フォントと動きの軽減は DSH とシステムに従い、小さな画面、キーボード操作、読み上げラベルにも配慮しています。|## 言語|インターフェースは八つの言語を完全にカバーしています：简体中文、English、日本語、Español、Français、Deutsch、Русский、Português。声、推薦、共有の文案、名言、設定もすべて切り替わります。|感想戦の本文は、そのとき使っていたインターフェースの言語で書かれます。サイドバーの名称は DSH の言語に従い、開いた先の見出しは「Melete」に各言語でその言葉を足したものです。|## プライバシーとデータ|使うのはあなた自身が書いた言葉だけです。メールアドレス、電話番号、鍵はまず本機で置き換えてから、自分で選んだモデルに渡します。|感想戦と設定は ~/.melete/ にだけ保存されます。設定ページで場所を確認でき、いつでも 1 回分だけ、またはすべてのデータを削除できます。|失敗したときは、長さや終了理由といった数字だけを本機に記録し、内容は残しません。古いデータ、欠けた項目、接続が切れたときの再試行には、それぞれに応じたフォールバックと案内があります。|## 設定とドキュメント|設定には、言語、外観、既定の期間、プライバシー説明、データの場所、ワンクリック削除、そして Melete について（バージョン、照見図譜のバージョン、ライセンス）があります。|「制作者からの手紙」とこの更新履歴を内蔵しています。|このバージョンは 0.1.1 Telos Ultra、照見図譜 0.4.0。コードは Apache-2.0、照見図譜は CC BY 4.0 です。",
   makerLetterTitle: '制作者からの手紙',
   makerLetterSub: '喧騒の波の中で',
   makerLetterBody: 'こんにちは、Meleteへようこそ。|世の中には二種類の鏡があります。ひとつは遊園地のびっくり鏡。人を引き伸ばして立派に見せ、笑わせるためのもの。もうひとつは朝の洗面台にある普通の水銀鏡。冷徹で、昨夜の寝不足の隈までありのままに映し出します。|SNSの年末振り返りは、たいてい前者の鏡です。しかし、AIの前で見せたその人の思考の癖や道具の扱い方を、冷静な眼差しで振り返る試みを目にしたとき、私は久しぶりに胸のすく思いがしました——知性ある人を尊重するとは、まさにこういうことだと。|Meleteは、そんな意地から生まれました。飾り立てる気は毛頭ありません。最先端のスキル、明快な方法、そして何より——あなた自身の思考の痕跡を、曇りなく目の前に広げることだけを目指しています。|私は救世主のような技術の狂騒を信じません。信じるのは具体的で、今を生きる血の通った人間だけです。あなたが打ち込んできた文字を通して、自分自身の輪郭をより鮮明に確かめられるように。そしてこのささやかな試みが、喧騒の波の中で、あなた自身の自由と覚醒を守る支えとなることを願っています。',
   makerLetterSign: 'Yan Canny · 2026年11月8日',
   start: '感想戦をはじめる',
   interrupt: '感想戦を中断', interrupted: '感想戦を中断しました。新しい記録は保存されていません。',
-  privacyNote: "選んだ記録から発言、AIの応答、必要なツールの手がかりを端末内で抽出します。メールアドレス、電話番号、鍵を伏せてから、現在のDSHモデル（{model}）に渡します。",
+  privacyNote: "「感想戦をはじめる」を押すと、端末内の記録からあなたの発言、AI の返信、必要なツールの手がかりを抜粋し、メールアドレス・電話番号・鍵を置き換えてから、現在選択中のモデルに渡します。",
   noModel: 'DSHでモデルが選択されていません。先にDSHでモデルを選んでください。',
   run1: 'この端末の記録をひらいています', readingProgress: 'この端末の記録を読み込み中 · {done} / {total} 件', readingScanning: 'この端末の記録を確認中…', readingDigesting: 'ローカル要約を整理中…', stageConnecting: 'ソースに接続中…', stageSource: 'ソースエージェントが読み取り・要約中…', stageOrganizing: '出典を確認して整理中…', stageSynthesizing: '複数のソースを統合中…', stagePolishing: '推敲中…', stageSaving: '振り返りを保存中…', sourceQueued: '待機中', sourceConnecting: '接続中', sourceDiscovering: '確認中', sourceReading: '読み取り・要約', sourceVerifying: '出典を確認', sourceDone: '完了', sourceFailed: '失敗', run2: '{model} が読み、書いています', run3: '一冊に綴じています',
   'error.no-records': '指定された期間に手動入力の記録が見つかりませんでした。より長い期間でお試しください。' ,
@@ -590,19 +412,13 @@ window.__ModuleLoader__.load({
   ultraNearKicker: "あなたの鏡から",
   ultraNearTitle: "鏡のそばの道",
   ultraFromMirror: "この鏡から：{title}",
-  ultraNearEmpty: "まだ感想戦がありません。先に一度、鏡に映してみてください。そうすれば、ここもどこから出発するかが分かります。下にすべての方法があります。自由に眺めてください。",
   ultraNearNone: "今回の鏡のそばには、いまのところ合う道がありません。下にすべての方法があります。",
-  ultraAllKicker: "方法ライブラリ",
-  ultraAllTitle: "ワークフロー、Skill、コツ",
   ultraKindAll: "すべて",
   ultraKindWorkflow: "ワークフロー",
   ultraKindSkill: "Skill",
   ultraKindTechnique: "コツ",
-  ultraTry: "試し方",
-  ultraPromptShow: "そのまま伝えられる文面",
   ultraCopy: "コピー",
   ultraCopied: "コピーしました",
-  ultraSkip: "使わなくてよいとき",
   ultraLicPaper: "論文",
   ultraLicDocs: "公式ドキュメント",
   ultraLicNone: "ライセンス記載なし",
@@ -613,27 +429,13 @@ window.__ModuleLoader__.load({
   ultraPara1: 'この場所はまだまともに完成しておらず、足元はがれきの山のようなものです。けれど私は、画面の前で忙しく立ち回るばかりでは物足りない気がしてなりません。コードと考えを寄せ集めて少しずつ植えていくのだとしても、人はだれしも自分だけの森を持つべきだと思うのです。',
   ultraPara2Label: 'Melete について',
   ultraPara2: 'これから Melete がやりたいことは、いたって素朴です。いつもの我流や整った仕事のやり方に寄り添いながら、世界中の網の中から手に馴染む道具や面白い工夫を拾い集めて手渡すこと。AI でどんな火花を散らすかは、あなた自身の心次第です。暮らしのなかで少しでも物事がよく見え、新しいことを学び、肩の力を抜いて伸びやかに過ごす手助けになれば、Melete の役目は十分果たせたと言えます。',
-  ultraPara3Label: '背景の風景について',
-  ultraPara3: '背景の木々は中国・新疆で撮影されたものです。山は高く水は澄み渡り、息をのむような美しい景色が広がっています。世界中の友人に、機会があればぜひ足を運んでほしい場所です——現実の世界に息づく草木や山川は、画面に映る何ものよりも、ずっと美しいのですから。',
-  ultraCreditsKicker: '写真とライセンス',
-  ultraCreditsTitle: '新疆の風景写真 出典',
-  ultraCommonsLink: 'Wikimedia Commons 出典 ↗',
-  ultraDotAria: '写真 {n} に切り替え',
-  ultraResume: '▶ 再生',
-  ultraPause: '❚❚ 一時停止',
-  ultraCurrent: '現在：{title}',
   usageExact: '消費トークン：{total}（入力 {in} · 出力 {out}） · {model} 推定費用：約 {cost}（{code}）',
   usageEst: '消費トークン：約 {total}（入力約 {in} · 出力約 {out}） · {model} 推定費用：約 {cost}（{code}）',
-  intentionOpen: 'この期間の意図を追加（任意）',
-  intentionFold: '意図を閉じる',
-  pastReviews: 'これまでの感想戦',
   mirrors: '鏡の数々',
-  domainPos: '全 {n} 面',
   seen: '当時の文脈',
   evidence: '出処',
   byYou: 'あなたの側の視点', byAi: '当時のAIの振る舞いと背景', byThing: '課題自体の要請',
   readings: '出処と当時の考察',
-  aiSide: 'AI側の視点',
   noteToAi: 'AIへの申し送り',
   noteToAiHint: 'よろしければ、AIのカスタム指示に貼り付けてみてください。',
   society: '外との往来',
@@ -644,13 +446,10 @@ window.__ModuleLoader__.load({
   check: '次回見つめる点',
   letterTitle: 'あなた自身への手紙',
   letterBody: 'この手紙はまだ書き上がっていません。正直に言うと、ここは出来が悪く、考えもまとまっていないので、今回は出しません。',
-  notCovered: '今回取り上げなかった面：{list}。見つめたい面があれば、次回の意図に書き添えてみてください。',
   lensFoot: '照見図譜 {v} · {by} の視点',
   intentionShown: '入力された意図',
   settingsLanguage: '言語', followDsh: 'DSHに従う',
   settingsStyle: '外観', styleAuto: 'ランダム', greek: '古代ギリシャ', chinese: '古代中国', babylonian: '古代バビロニア', indian: '古代インド', egyptian: '古代エジプト', roman: '古代ローマ', maya: 'マヤ', inca: 'インカ',
-  occasional: 'たまにスタイルを切り替える',
-  settingsDays: 'デフォルト期間',
   settingsPrivacy: 'プライバシー',
   settingsTempConversation: 'クラウドの一時会話', tempConvDelete: '自動削除', tempConvArchive: '自動アーカイブ', tempConvKeep: '保持', settingsTempConversationHint: '振り返りの保存に成功した後、この回で新しく作られた会話だけを片付けます。ホストが削除の確認を表示する場合は、自動的にアーカイブします。',
   privacyText: '感想戦の際、伏せ字済みの抽出内容はDSHで選んだモデルに直接渡され、通常の会話履歴には残らず端末内に保存されます。',
@@ -665,7 +464,6 @@ window.__ModuleLoader__.load({
   cancelBtn: 'キャンセル',
   deleteThisPrompt: 'この感想戦を削除しますか？この操作は取り消せません。',
   settingsAbout: 'Meleteについて',
-  aboutText: 'Melete {v} {ed} · 照見図譜 {lv} · MITNC-1.1',
   projectRepo: "リポジトリ",
   cornerGreek: 'Melete（Μελέτη）——ギリシャ神話で練習と思索を司るムーサ。',
   cornerChinese: '吾日に三たび吾が身を省みる。——『論語』',
@@ -693,33 +491,12 @@ window.__ModuleLoader__.load({
   voicesTranslated: '中国語の原文からの翻訳です。',
   voicesClose: '閉じる',
   voicesAria: '{name} の「{q}」への答えを読む',
-  voicesFormTitle: '対話カードを追加',
-  voicesFormName: '人物 / モデル名 *',
-  voicesFormNamePh: '例：Claude Opus 5.5。友人は本名ではなくニックネームで',
-  voicesFormKind: 'ラベル',
-  voicesFormKindPh: '例：AI、友人の答え',
-  voicesFormExcerpt: 'カードに載せる一文 *',
-  voicesFormExcerptPh: '心に残った一文……',
-  voicesFormFull: '回答の全文 *',
-  voicesFormFullPh: '「問1：……」「問2：……」の形で貼り付けると、一問一枚に分けます。',
-  voicesFormNote: 'メモ（任意）',
-  voicesFormNotePh: '例：2026 年、人と AI の協働についての考え',
-  voicesSafety: '保存する前に確認してください。本名、会社名、プロジェクト名、連絡先、スクリーンショット内の個人情報を消してください。カードはこのパソコンにだけ保存され、アップロードされませんが、スクリーンショットを共有すると内容は見えます。',
-  voicesSafetyOk: '上記を消しました。友人の言葉なら、掲載の同意を得ています',
-  voicesCancel: 'キャンセル',
-  voicesSave: 'カードを保存',
-  homeRange: '範囲：{r}',
-  homeModel: 'モデル：{m}',
   homeNoModel: 'モデル未接続（DSH で設定してください）',
   homeAdv: "その他",
-  homeCollapse: '閉じる ▴',
-  homeExpand: '開く ▾',
   homeRangeLabel: '振り返りの範囲',
   homeByYear: '年ごと',
   homeCustom: '期間を指定',
   homeAll: 'すべて',
-  homeYearOpt: '{y} 年',
-  homeDefault: '（既定）',
   homeYearHint: '毎年 3 月 1 日からその年に切り替わります。1〜2 月は前年が既定です。',
   homeIntentLabel: '振り返りで重視したいこと（任意）',
   rangeYearFmt: '{y} 年（{a}〜{b}）',
@@ -728,10 +505,6 @@ window.__ModuleLoader__.load({
   rangeDaysText: '直近 {n} 日',
   shareLight: 'ライト',
   shareDark: 'ダーク',
-  sharePhMoment: '残しておきたい瞬間',
-  sharePhAi: 'AI 側について一言',
-  sharePhQ: '自分への問い',
-  shareHashtag: '#Melete感想戦',
   cornerMaya: '皆が立ち上がるように。誰ひとり取り残されないように。——『ポポル・ヴフ』',
   cornerInca: '盗むな、偽るな、怠るな。——インカの三箇条（アマ・スワ、アマ・リュリャ、アマ・ケリャ）',
   settingsNotSaved: '保存できませんでした。DSH を完全に終了（⌘Q）して開き直してから、もう一度お試しください。',
@@ -747,53 +520,19 @@ window.__ModuleLoader__.load({
   domS: '社会との関わり', domSsub: '外とのやり取り',
   domI: '自分', domIsub: '自分への手紙',
   mirrorCount: '{n} 面の鏡', sealed: '封筒 · 未開封',
-  sealedHint: '今後のバージョンで開封します。',
   emptyH: '今回は、この方向には何も映りませんでした。',
   emptyA: '今回は、AI側には何も映りませんでした。',
   emptyS: 'この期間の記録には、外とのやりとりの痕跡が見当たりませんでした。この面には現れたことだけを書き、見当たらなければ書きません。',
   emptyI: '今回の振り返りでは、自己観察カードはまだ整理されていません。',
-  "ultraSlide_fir-forest_title": "天山 · シュレンクオウヒの原生林",
-  "ultraSlide_fir-forest_credit": "撮影：lwtt93（上海）· ライセンス：CC BY 2.0（表示義務、商用・改変可）",
-  "ultraSlide_moon-bay_title": "カナス · 月亮湾の樹海",
-  "ultraSlide_moon-bay_credit": "撮影：Niranarm · ライセンス：パブリックドメイン",
-  "ultraSlide_foggy-lake_title": "アルタイ · 霧に包まれるカナス湖畔の森",
-  "ultraSlide_foggy-lake_credit": "撮影：Muye Ma（Unsplash経由）· ライセンス：CC0 1.0",
-  "ultraSlide_autumn-lake_title": "カナス · 秋の森と雪峰",
-  "ultraSlide_autumn-lake_credit": "撮影：Charlie fong · ライセンス：パブリックドメイン",
   emptyReviewsHint: 'ここはまだ空です。ホームに戻って、最初の感想戦をはじめましょう。',
   'error.network-error': "ローカルプラグインサービスへの接続に失敗しました。時間をおいて再試行してください。",
   sharePostcardBtn: '私の振り返りをシェア',
-  exportReviewBtn: 'この振り返りを書き出す (HTML)',
   shareTitle: 'この期間を共有',
-  shareSub: '',
-  shareCopyImg: '⧉ 画像をコピー',
-  shareSaveImg: '↓ 縦長画像を保存',
-  shareCopyText: '✎ 投稿文をコピー',
-  shareSaveHtml: '⌂ 詳細な対話型 HTML を生成',
-  shareCopiedImgToast: 'クリップボードにコピーしました',
   shareSavedImgToast: '保存しました (~/.melete/shares/)',
-  shareCopiedTextToast: '投稿文をコピーしました',
-  shareSavedHtmlToast: 'HTML を保存しました (~/.melete/shares/)',
   shareExportedToast: '振り返り全体を保存しました (~/.melete/shares/)',
   shareRevealFinder: 'Finder で表示',
   shareHideBlockHint: '各ブロックの ◉ をクリックすると非表示にできます',
-  shareMoreOptions: '詳細設定：スタイル・寸法・外観・署名',
-  shareTagCover: 'この期間',
-  shareTagLines: '三行',
-  shareTagNums: '数字',
-  shareTagPractices: '私の工夫',
-  shareTagMoment: 'ひとつの瞬間',
-  shareTagSplit: '私とAIの分担',
-  shareTagAiNote: 'AIの様子',
-  shareTagDial: '一緒に作業した時間帯',
   shareTagQuestion: '自分への問い',
-  shareMine: '自分で担当',
-  shareAi: 'AIに委託',
-  shareSessions: 'セッション',
-  shareUserMsgs: '件のメッセージ',
-  shareToolCalls: '回のAIツール実行',
-  shareModelsCount: '種のモデル',
-  shareSignature: 'AIとの振り返り',
   contextWhoUser: 'ユーザー',
 }
 
@@ -801,8 +540,6 @@ window.__ModuleLoader__.load({
     const es = {
   loading: 'Abriendo…',
   tagline: 'Mira cómo tú y la IA han trabajado juntos últimamente.',
-  intentionLabel: '¿Qué has tenido en mente últimamente?',
-  intentionHint: 'Opcional. Si anotas una intención, el análisis puede sugerir algo que probar.',
   intentionPlaceholder: '¿En qué te gustaría que se centre el análisis? Puedes contármelo aquí o dejarlo en blanco.',
   chips: 'Trabajar más rápido|Aprender algo nuevo|Mantener mi propia voz|Hacer entregas más fiables',
   rangeLabel: 'Periodo a revisar',
@@ -814,15 +551,13 @@ window.__ModuleLoader__.load({
   changelogBtn: 'Registro de cambios', letterBtn: 'Carta del creador',
   back: 'Volver a ajustes',
   changelogTitle: 'Registro de cambios',
-  changelogSub: "Versión 1 · 8 de noviembre de 2026",
-  changelogItems: "## Análisis|Hay una nueva entrada «Análisis» en la barra lateral de DSH. Solo lee tus sesiones locales y refleja cómo habéis trabajado juntos tú y la IA.|El inicio lo explica en una línea, con «Iniciar análisis» en el centro; el rango actual y el modelo que usas están siempre a la vista.|El campo de intención aparece abierto por defecto: puedes escribir lo que te importa últimamente o tocar una frase ya preparada. Solo si hay una intención, el análisis propondrá pequeños experimentos dirigidos a ella.|Los rangos son 7 días, 30 días, 90 días, 1 año, todo, fechas a mano y por año. Por defecto el cambio de año ocurre el 1 de marzo (enero y febrero usan el año anterior), y cuando hay muchos registros se muestrean de forma uniforme a lo largo del tiempo.|Un análisis se hace en tres pasos: leer los registros locales → el modelo que elegiste escribe → encuadernar las tarjetas. Suele tardar uno o dos minutos, así que puedes ir a hacer otra cosa.|La petición va del plugin directamente al modelo que elegiste en DSH. No se crea ninguna sesión, así que el análisis nunca aparece en tus registros de conversación.|## Tarjetas|Un análisis es un mazo de tarjetas: la portada indica el rango y «quién mira a quién», y debajo se ordenan cuatro direcciones: tú usando la IA, la IA hacia ti, tú y el mundo, y el ser interior.|Cada espejo abre con un breve texto; las fuentes y lo que se consideró entonces quedan plegados debajo. Cada observación ofrece al menos dos lecturas, y dice claramente cuando algo no se ve bien.|Al hacer clic en una fuente se abre «Ver diálogo original y contexto» y puedes leer allí mismo las palabras anonimizadas de entonces, sin volver a buscar en las sesiones.|Los juicios centrales del texto se marcan con un rotulador cálido y se acompañan de una o dos píldoras de rasgos, para que tus hábitos recientes de colaboración se vean de un vistazo.|El lado de la IA, el trato con el exterior y una pregunta tienen cada uno su tarjeta; cada espejo termina con una cita de una civilización antigua que encaja con el momento.|El «ser interior» es una carta sellada: plegada por defecto, sin contenido generado todavía, esperando a una versión posterior.|El historial de análisis permite revisar análisis anteriores y borrar uno solo. Cada análisis se guarda en JSON y en Markdown, y se procura que los antiguos sigan abriéndose.|Al terminar cada análisis se muestran los tokens consumidos y un coste estimado según el modelo elegido, calculado en tu ordenador y sin conexión.|## Voces|A la derecha del inicio está «Voces · Fragmentos de conversación»: respuestas de varias IA y amigos a cuatro preguntas, una tarjeta por pregunta, dos columnas que se deslizan despacio, se detienen al pasar el ratón y muestran el texto completo al hacer clic.|También puedes añadir tus propias tarjetas de conversación: se guardan solo en este ordenador y antes de guardar hay una lista de comprobación de privacidad.|## Tu nuevo mundo|«Tu nuevo mundo: Vista previa» incluye un carrusel de paisajes de Xinjiang y una selección de flujos de trabajo de IA y Skill de código abierto, y marca los que «se parecen a tu forma reciente de trabajar» según tus hábitos de colaboración.|Cada tarjeta de recomendación indica un resumen, por qué encaja, el repositorio, la licencia y un enlace directo a la fuente. Las fotos y las recomendaciones vienen dentro del plugin y no hacen peticiones de red al ejecutarse.|La página lo dice con sinceridad: este terreno todavía está creciendo, es el primer esbozo de un mapa de métodos futuro.|## Compartir|«Compartir mi balance» ya viene maquetado por defecto: una vista previa tipo postal, con tema claro u oscuro y tamaños cuadrado, tarjeta, vertical o imagen larga.|Si no quieres un bloque o una frase, pasa el cursor y haz clic para ocultarlo; el texto también se puede editar en el sitio.|Con un clic puedes copiar la imagen, copiar el texto de la publicación, guardar la imagen larga o el HTML; el análisis completo también se puede exportar como un archivo HTML.|Al compartir no se incluye el ser interior y se evitan nombres de proyectos identificables, fuentes de sesiones e identificadores. No hay botones de redes sociales.|## Apariencia|Ocho pieles de civilizaciones antiguas: Hélade antigua, China antigua, Babilonia antigua, India antigua, Egipto antiguo, Roma antigua, Maya e Inca, cada una con su paleta, su cielo, su emblema, su numeración, sus adornos y una cita en la esquina.|El fondo está dibujado con código: paisajes y arquitectura a línea. Al bajar por el historial de análisis, el edificio crece trazo a trazo; el sol y la luna, las nubes, las figuras y los animales responden al ratón, y las citas antiguas pasan flotando como comentarios tenues.|El estilo sigue tu región por defecto y también se puede fijar; con «cambiar de vez en cuando», la mitad de las veces aparece tu civilización local y la otra mitad una de las demás al azar.|El modo claro y oscuro sigue a DSH o se elige a mano; la tipografía y la reducción de movimiento siguen a DSH y al sistema; también se cuidan las pantallas pequeñas, el uso con teclado y las etiquetas de lector de pantalla.|## Idiomas|La interfaz está traducida por completo a ocho idiomas: 简体中文, English, 日本語, Español, Français, Deutsch, Русский y Português. Voces, recomendaciones, textos para compartir, citas y ajustes cambian con ella.|El texto del análisis se escribe en el idioma de la interfaz que estabas usando; el nombre de la barra lateral sigue a DSH, y el título al entrar es «Melete» más la palabra que cada idioma usa para el análisis.|## Privacidad y datos|Solo se usan las palabras que escribiste tú; los correos, los teléfonos y las claves se sustituyen en local antes de entregar nada al modelo que elegiste.|Los análisis y los ajustes viven solo en ~/.melete/; en los ajustes puedes ver la ubicación y borrar un análisis o todos los datos cuando quieras.|Cuando algo falla, solo se anotan en local números como la longitud y el motivo de finalización, nunca el contenido; los datos antiguos, los campos que faltan y los reintentos por desconexión tienen su propia alternativa y su aviso.|## Ajustes y documentación|Los ajustes incluyen idioma, apariencia, periodo por defecto, nota de privacidad, ubicación de los datos y borrado en un clic, además de Acerca de (versión, versión del Mapa de observación, licencia).|Incluye «Carta del creador» y este registro de cambios.|Esta versión es 0.1.1 Telos Ultra, con Mapa de observación 0.4.0; el código es Apache-2.0 y el Mapa de observación, CC BY 4.0.",
   makerLetterTitle: 'Carta del creador',
   makerLetterSub: 'Escrito en medio del clamor de las olas',
   makerLetterBody: 'Hola, bienvenido a Melete.|Hay dos tipos de espejos en este mundo: uno es el espejo de la risa de un parque de atracciones, que te hace lucir alto y elegante solo para divertir a la multitud; el otro es el espejo de mercurio corriente del lavabo por la mañana, frío e implacable, que refleja con nitidez hasta las ojeras de una mala noche.|Los balances de fin de año en las redes sociales son casi siempre lo primero. Pero cuando vi que alguien empezaba a examinar con ojos serenos los hábitos de pensamiento y el dominio de herramientas de una persona frente a la IA, sentí un regocijo largamente esperado: así es como se respeta a una persona inteligente.|Melete nació de esa rebeldía. No pretendemos disfrazar nada; solo queremos poner ante ti, con total nitidez, las habilidades de vanguardia, los métodos claros y, sobre todo, las huellas de tu propio pensamiento.|Nunca he creído en fiebres tecnológicas mesiánicas; solo creo en las personas concretas y vivas. Ojalá aquí, a través de los caracteres que tecleaste, puedas palpar los contornos de tu propia forma con mayor claridad; y que este modesto esfuerzo te ayude a guardar tu libertad y lucidez en medio del rumor del oleaje.',
   makerLetterSign: 'Yan Canny · 8 de noviembre de 2026',
   start: 'Iniciar análisis',
   interrupt: 'Interrumpir el análisis', interrupted: 'Análisis interrumpido; no se guardó ninguna revisión nueva.',
-  privacyNote: "Melete selecciona en este dispositivo tus mensajes, las respuestas de la IA y los eventos pertinentes de herramientas. Oculta correos, teléfonos y claves antes de entregar los extractos al modelo actual de DSH ({model}).",
+  privacyNote: "Al pulsar «Iniciar análisis», se extraen de los registros locales tus mensajes, las respuestas de la IA y las pistas necesarias de herramientas, se sustituyen correos, teléfonos y claves, y se envían al modelo seleccionado actualmente.",
   noModel: 'No hay modelos disponibles en DSH. Selecciona uno en DSH primero.',
   run1: 'Abriendo los registros de este equipo', readingProgress: 'Leyendo los registros locales · {done} / {total}', readingScanning: 'Revisando los registros locales…', readingDigesting: 'Preparando el resumen local…', stageConnecting: 'Conectando fuentes…', stageSource: 'Los agentes de origen están leyendo y destilando…', stageOrganizing: 'Verificando las fuentes y organizando…', stageSynthesizing: 'Sintetizando las fuentes…', stagePolishing: 'Puliendo…', stageSaving: 'Guardando el repaso…', sourceQueued: 'En cola', sourceConnecting: 'Conectando', sourceDiscovering: 'Revisando', sourceReading: 'Leyendo y destilando', sourceVerifying: 'Verificando fuentes', sourceDone: 'Hecho', sourceFailed: 'Falló', run2: '{model} está leyendo y escribiendo', run3: 'Encuadernando el volumen',
   'error.no-records': 'No se encontraron conversaciones con aportaciones tuyas en este periodo. Prueba un rango mayor.',
@@ -840,19 +575,13 @@ window.__ModuleLoader__.load({
   ultraNearKicker: "Desde tus espejos",
   ultraNearTitle: "Caminos junto a tus espejos",
   ultraFromMirror: "De este espejo: {title}",
-  ultraNearEmpty: "Aún no hay ningún análisis. Mírate primero una vez en el espejo, para que esta página sepa por dónde empezar. Abajo están todos los métodos; explóralos como quieras.",
   ultraNearNone: "Por ahora no hay nada que encaje junto a los espejos de este análisis. Abajo están todos los métodos.",
-  ultraAllKicker: "Biblioteca de métodos",
-  ultraAllTitle: "Flujos de trabajo, Skills y técnicas",
   ultraKindAll: "Todos",
   ultraKindWorkflow: "Flujos de trabajo",
   ultraKindSkill: "Skill",
   ultraKindTechnique: "Técnicas",
-  ultraTry: "Cómo probarlo",
-  ultraPromptShow: "Unas palabras que puedes decir tal cual",
   ultraCopy: "Copiar",
   ultraCopied: "Copiado",
-  ultraSkip: "Cuándo puedes omitirlo",
   ultraLicPaper: "Artículo",
   ultraLicDocs: "Documentación oficial",
   ultraLicNone: "Licencia no indicada",
@@ -863,27 +592,13 @@ window.__ModuleLoader__.load({
   ultraPara1: 'Este rincón aún no está terminado del todo; por debajo no es más que un montón de ladrillos y escombros. Siempre he creído que no basta con pasarse la vida ajetreado frente a una pantalla. Todos deberíamos tener un bosque propio, aunque tengamos que ir plantándolo poco a poco con código e ideas.',
   ultraPara2Label: 'Sobre Melete',
   ultraPara2: 'De aquí en adelante, lo que Melete pretende es muy sencillo: fijarse en tus manías cotidianas, ya sean métodos ortodoxos o atajos improvisados, y rebuscar en la red de todo el mundo herramientas útiles y trucos ingeniosos para ponértelos en la mano. La chispa que deba encender la IA dependerá siempre de lo que te dicte el corazón. Si consigue que en tu día a día veas un poco más claro, aprendas algo nuevo y vivas con más soltura y sosiego, Melete habrá cumplido su cometido.',
-  ultraPara3Label: 'Sobre el paisaje de fondo',
-  ultraPara3: 'Los bosques del fondo provienen de Sinkiang, en China. Es una tierra de montañas majestuosas y aguas inmensas, de una belleza sobrecogedora. Ojalá los amigos de cualquier rincón del mundo se animen a visitarla cuando tengan ocasión: al fin y al cabo, los árboles y ríos del mundo real siempre serán infinitamente más hermosos que los de una pantalla.',
-  ultraCreditsKicker: 'Fotografías y licencias',
-  ultraCreditsTitle: 'Créditos de las fotos de Xinjiang',
-  ultraCommonsLink: 'Fuente en Wikimedia Commons ↗',
-  ultraDotAria: 'Cambiar a foto {n}',
-  ultraResume: '▶ Reanudar carrusel',
-  ultraPause: '❚❚ Pausar carrusel',
-  ultraCurrent: 'Actual: {title}',
   usageExact: 'Consumo: {total} tokens ({in} entrada · {out} salida) · Coste estimado con {model}: ~{cost} ({code})',
   usageEst: 'Consumo: ~{total} tokens (~{in} entrada · ~{out} salida) · Coste estimado con {model}: ~{cost} ({code})',
-  intentionOpen: 'Añadir una intención para este periodo (opcional)',
-  intentionFold: 'Ocultar intención',
-  pastReviews: 'Análisis anteriores',
   mirrors: 'Espejos observados',
-  domainPos: 'Espejos: {n}',
   seen: 'Contexto de entonces',
   evidence: 'Fuentes',
   byYou: 'Tu perspectiva', byAi: 'Actitud de la IA en ese momento', byThing: 'Exigencias de la tarea',
   readings: 'Fuentes y lecturas posibles',
-  aiSide: 'El lado de la IA',
   noteToAi: 'Mensaje para tu IA',
   noteToAiHint: 'Si quieres, cópialo en las instrucciones personalizadas de tu IA.',
   society: 'Tú y el mundo exterior',
@@ -894,13 +609,10 @@ window.__ModuleLoader__.load({
   check: 'Para la próxima vez',
   letterTitle: 'Una carta para ti',
   letterBody: 'Esta carta todavía no está escrita. Con sinceridad: esta parte no está bien resuelta ni pensada, así que por ahora no sale.',
-  notCovered: 'No explorado esta vez: {list}. Si quieres ver alguno la próxima vez, menciónalo en tu intención.',
   lensFoot: 'Mapa de observación {v} · mirado por {by}',
   intentionShown: 'Tu intención anotada',
   settingsLanguage: 'Idioma', followDsh: 'Seguir a DSH',
   settingsStyle: 'Apariencia', styleAuto: 'Aleatorio', greek: 'Hélade antigua', chinese: 'China antigua', babylonian: 'Babilonia antigua', indian: 'India antigua', egyptian: 'Egipto antiguo', roman: 'Roma antigua', maya: 'Maya', inca: 'Inca',
-  occasional: 'Cambiar de estilo de vez en cuando',
-  settingsDays: 'Periodo por defecto',
   settingsPrivacy: 'Privacidad',
   settingsTempConversation: 'Conversaciones temporales en la nube', tempConvDelete: 'Eliminar automáticamente', tempConvArchive: 'Archivar automáticamente', tempConvKeep: 'Conservar', settingsTempConversationHint: 'Tras guardar el repaso, solo se limpian las conversaciones creadas en esta ejecución. Si el anfitrión pide confirmar la eliminación, se archivan en su lugar.',
   privacyText: 'En los análisis, el extracto anonimizado se envía al modelo elegido en DSH sin pasar por los registros de chat y los resultados se guardan en local.',
@@ -915,7 +627,6 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Cancelar',
   deleteThisPrompt: '¿Eliminar este análisis? Esta acción no se puede deshacer.',
   settingsAbout: 'Acerca de',
-  aboutText: 'Melete {v} {ed} · Mapa de observación {lv} · MITNC-1.1',
   projectRepo: "Repositorio",
   cornerGreek: 'Melete (Μελέτη), musa griega de la práctica y la contemplación.',
   cornerChinese: '«Cada día me examino a mí mismo en tres aspectos.» — Analectas',
@@ -943,33 +654,12 @@ window.__ModuleLoader__.load({
   voicesTranslated: 'Traducido del original en chino.',
   voicesClose: 'Cerrar',
   voicesAria: 'Leer la respuesta de {name} a «{q}»',
-  voicesFormTitle: 'Añadir una tarjeta de conversación',
-  voicesFormName: 'Persona / modelo *',
-  voicesFormNamePh: 'p. ej.: Claude Opus 5.5; para amigos, un apodo, no el nombre real',
-  voicesFormKind: 'Etiqueta',
-  voicesFormKindPh: 'p. ej.: IA, un amigo',
-  voicesFormExcerpt: 'Una frase para la tarjeta *',
-  voicesFormExcerptPh: 'Una frase que te hizo pensar…',
-  voicesFormFull: 'Respuesta completa *',
-  voicesFormFullPh: 'Pega las respuestas como «P1: …», «P2: …»; se dividen en una tarjeta por pregunta.',
-  voicesFormNote: 'Nota (opcional)',
-  voicesFormNotePh: 'p. ej.: reflexiones de 2026 sobre trabajar con IA',
-  voicesSafety: 'Antes de guardar, revisa: quita nombres reales, empresas, proyectos, datos de contacto y cualquier dato personal en capturas. Las tarjetas se quedan en este ordenador y no se suben, pero quien vea una captura podrá leerlas.',
-  voicesSafetyOk: 'He quitado lo anterior; si son palabras de un amigo, tengo su consentimiento',
-  voicesCancel: 'Cancelar',
-  voicesSave: 'Guardar tarjeta',
-  homeRange: 'Rango: {r}',
-  homeModel: 'Modelo: {m}',
   homeNoModel: 'Sin modelo conectado (configúralo en DSH)',
   homeAdv: "Más",
-  homeCollapse: 'Ocultar ▴',
-  homeExpand: 'Mostrar ▾',
   homeRangeLabel: 'Elige el rango',
   homeByYear: 'Por año',
   homeCustom: 'Personalizado',
   homeAll: 'Todo',
-  homeYearOpt: '{y}',
-  homeDefault: ' (predeterminado)',
   homeYearHint: 'Desde el 1 de marzo pasa al año en curso; en enero y febrero se usa el año anterior.',
   homeIntentLabel: '¿En qué quieres que se centre el análisis? (opcional)',
   rangeYearFmt: '{y} ({a} a {b})',
@@ -978,10 +668,6 @@ window.__ModuleLoader__.load({
   rangeDaysText: 'Últimos {n} días',
   shareLight: 'Claro',
   shareDark: 'Oscuro',
-  sharePhMoment: 'Un momento que guardar',
-  sharePhAi: 'Una nota sobre la IA',
-  sharePhQ: 'Una pregunta para mí',
-  shareHashtag: '#MeleteAnálisis',
   cornerMaya: '«Que se levanten todos, que no se quede nadie atrás». — Popol Vuh',
   cornerInca: '«Ama sua, ama llulla, ama quella (No robes, no mientas, no seas ocioso)». — Sabiduría inca',
   settingsNotSaved: 'No se guardó. Cierra DSH por completo (⌘Q), vuelve a abrirlo e inténtalo de nuevo.',
@@ -997,53 +683,19 @@ window.__ModuleLoader__.load({
   domS: 'Tú y el mundo', domSsub: 'Lo que fluye hacia afuera y adentro',
   domI: 'Tú', domIsub: 'Una carta escrita para ti',
   mirrorCount: '{n} espejos', sealed: 'Carta · sin abrir',
-  sealedHint: 'Una versión posterior la abrirá.',
   emptyH: 'Esta vez, este ámbito no reflejó nada.',
   emptyA: 'Esta vez, el lado de la IA no reflejó nada.',
   emptyS: 'En los registros de este periodo no se ve rastro de trato con el exterior. Este lado solo escribe lo que apareció; lo que no se vio, no se escribe.',
   emptyI: 'No se organizaron tarjetas de autoobservación en esta revisión.',
-  "ultraSlide_fir-forest_title": "Tianshan · Bosque de abetos de Schrenk",
-  "ultraSlide_fir-forest_credit": "Fotografía: lwtt93 (Shanghái) · Licencia: CC BY 2.0 (Atribución requerida, comercial y obras derivadas permitidas)",
-  "ultraSlide_moon-bay_title": "Kanas · Bosque de Moon Bay",
-  "ultraSlide_moon-bay_credit": "Fotografía: Niranarm · Licencia: Dominio público",
-  "ultraSlide_foggy-lake_title": "Altay · Ribera brumosa del lago Kanas",
-  "ultraSlide_foggy-lake_credit": "Fotografía: Muye Ma (vía Unsplash) · Licencia: CC0 1.0",
-  "ultraSlide_autumn-lake_title": "Kanas · Arboleda otoñal y cumbres nevadas",
-  "ultraSlide_autumn-lake_credit": "Fotografía: Charlie fong · Licencia: Dominio público",
   emptyReviewsHint: 'Aquí aún no hay nada. Vuelve al inicio y comienza tu primer análisis.',
   'error.network-error': "Error de conexión con el servicio local del plugin. Inténtalo de nuevo.",
   sharePostcardBtn: 'Compartir mi balance',
-  exportReviewBtn: 'Exportar balance (HTML)',
   shareTitle: 'Compartir este período',
-  shareSub: '',
-  shareCopyImg: '⧉ Copiar imagen',
-  shareSaveImg: '↓ Guardar imagen larga',
-  shareCopyText: '✎ Copiar texto',
-  shareSaveHtml: '⌂ Generar HTML interactivo detallado',
-  shareCopiedImgToast: 'Copiado al portapapeles',
   shareSavedImgToast: 'Guardado en ~/.melete/shares/',
-  shareCopiedTextToast: 'Texto copiado con #MeleteDebrief',
-  shareSavedHtmlToast: 'HTML guardado en ~/.melete/shares/',
   shareExportedToast: 'Balance completo guardado en ~/.melete/shares/',
   shareRevealFinder: 'Mostrar en Finder',
   shareHideBlockHint: 'Haz clic en ◉ para ocultar; edita el texto directamente',
-  shareMoreOptions: 'Más: Estilo · Tamaño · Tema · Firma',
-  shareTagCover: 'Este período',
-  shareTagLines: 'Tres líneas',
-  shareTagNums: 'Cifras',
-  shareTagPractices: 'Mis prácticas',
-  shareTagMoment: 'Un momento',
-  shareTagSplit: 'División del trabajo',
-  shareTagAiNote: 'Del lado de la IA',
-  shareTagDial: 'Horas de trabajo en común',
   shareTagQuestion: 'Una pregunta personal',
-  shareMine: 'Hecho por mí',
-  shareAi: 'Delegado a la IA',
-  shareSessions: 'sesiones',
-  shareUserMsgs: 'mensajes míos',
-  shareToolCalls: 'acciones de herramientas',
-  shareModelsCount: 'modelos usados',
-  shareSignature: 'Mi balance de IA',
   contextWhoUser: 'Usuario',
 }
 
@@ -1051,8 +703,6 @@ window.__ModuleLoader__.load({
     const fr = {
   loading: 'Ouverture…',
   tagline: 'Regardez comment vous et l’IA avez travaillé ensemble ces derniers temps.',
-  intentionLabel: 'Qu’aviez-vous à cœur ces derniers temps ?',
-  intentionHint: 'Facultatif. En précisant une intention, le débrief peut proposer quelque chose à essayer.',
   intentionPlaceholder: 'Sur quoi souhaitez-vous porter votre attention ? Vous pouvez l’écrire ici, ou laisser vide.',
   chips: 'Gagner en efficacité|Apprendre du nouveau|Préserver mon style|Rendre mes livrables plus fiables',
   rangeLabel: 'Période analysée',
@@ -1064,15 +714,13 @@ window.__ModuleLoader__.load({
   changelogBtn: 'Notes de version', letterBtn: 'Lettre de l’auteur',
   back: 'Retour aux paramètres',
   changelogTitle: 'Notes de version',
-  changelogSub: "Version 1 · 8 novembre 2026",
-  changelogItems: "## Débrief|Une nouvelle entrée « Débrief » dans la barre latérale de DSH : elle ne lit que vos sessions locales et montre comment vous et l’IA travaillez ensemble.|La page d’accueil le résume en une phrase, avec « Démarrer le débrief » au centre ; la période et le modèle en cours restent visibles à tout moment.|Le champ d’intention est ouvert par défaut : notez ce qui vous importe en ce moment, ou cliquez sur une phrase toute prête. C’est seulement avec une intention que le débrief propose de petites expériences adaptées.|La période se choisit en 7 jours, 30 jours, 90 jours, 1 an, tout l’historique, dates manuelles ou par année ; par défaut, l’année bascule au 1er mars (janvier et février comptent l’année précédente), et les historiques volumineux sont échantillonnés uniformément dans le temps.|Un débrief se déroule en trois étapes : lire les enregistrements locaux → le modèle choisi rédige → assembler les cartes ; cela prend généralement une à deux minutes, vous pouvez vaquer à autre chose.|La requête part directement du plugin vers le modèle que vous avez choisi dans DSH. Aucune session n’est créée, le débrief n’apparaît donc jamais dans l’historique de vos sessions.|## Cartes|Un débrief, c’est une pile de cartes : la couverture indique la période et « qui regarde qui », puis quatre directions — vous avec l’IA, l’IA face à vous, vous et le monde, et le soi intérieur.|Chaque miroir commence par un court passage ; les sources et les considérations d’alors se replient juste en dessous. Chaque observation propose au moins deux lectures, et le dit quand les choses restent floues.|Un clic sur une source ouvre « Voir le dialogue original et son contexte » : vous lisez sur place les mots d’origine, anonymisés, sans avoir à fouiller vos sessions.|Les jugements essentiels sont soulignés au surligneur chaleureux, accompagnés d’une ou deux pastilles de synthèse, pour voir d’un coup d’œil vos habitudes de collaboration récentes.|Le côté IA, les échanges avec l’extérieur et une question ont chacun leur carte ; chaque miroir se termine par une citation d’une civilisation ancienne qui colle au moment.|« Soi intérieur » est une lettre scellée : repliée par défaut, sans contenu généré pour l’instant, à ouvrir dans une version ultérieure.|L’historique des débriefs permet de relire les débriefs passés et d’en supprimer un seul ; chaque débrief est enregistré en JSON et en Markdown, et les anciens restent ouvrables dans la mesure du possible.|À la fin de chaque débrief, vous voyez le nombre de jetons consommés et une estimation du coût sur le modèle choisi, calculée en local, sans réseau.|## Voix|À droite de la page d’accueil, « Voix · Extraits de conversations » : plusieurs IA et amis répondent à quatre questions, une carte par question, deux colonnes qui défilent lentement, pause au survol, texte complet au clic.|Vous pouvez aussi ajouter vos propres cartes de conversation : elles restent uniquement sur cet ordinateur, avec une liste de vérification de confidentialité avant l’enregistrement.|## Votre nouveau monde|« Votre nouveau monde : Aperçu » propose un carrousel de paysages du Xinjiang, ainsi qu’une sélection de flux de travail et de Skills open source, avec la mention « proche de votre façon de faire récente » pour ceux qui correspondent à vos habitudes.|Chaque carte de recommandation indique un résumé, la raison de la correspondance, le dépôt, la licence et un lien direct vers la source ; photos et recommandations sont embarquées dans le plugin et ne font aucun appel réseau à l’exécution.|La page le dit franchement : ce terrain pousse encore, c’est la première esquisse d’une future carte des méthodes.|## Partage|« Partager mon bilan » est déjà mis en page par défaut : un aperçu façon carte postale, en clair ou en sombre, aux formats carré, carte, portrait ou image longue.|Un bloc ou une phrase de trop ? Survolez-le et cliquez pour le masquer. Le texte se modifie aussi sur place.|En un clic : copier l’image, copier le texte de publication, enregistrer une image longue ou le HTML ; le débrief complet peut aussi être exporté en HTML.|Le partage laisse de côté le soi intérieur et évite les noms de projets, les sources de sessions et les identifiants reconnaissables ; aucun bouton de réseau social.|## Apparence|Huit habits de civilisations anciennes : Hellade antique, Chine antique, Babylone antique, Inde antique, Égypte antique, Rome antique, Maya et Inca, chacun avec sa palette, son ciel, son emblème, sa numérotation, ses ornements et sa citation en coin de page.|Le fond est dessiné en code : paysages et architectures au trait. En faisant défiler un débrief, le bâtiment pousse trait après trait ; soleil, lune, nuages, silhouettes et animaux réagissent à la souris, et les citations anciennes glissent doucement comme des commentaires défilants.|Le style suit votre région par défaut, et peut être figé ; avec « Changer de style occasionnellement », la moitié du temps votre civilisation locale apparaît, l’autre moitié une civilisation tirée au hasard parmi les autres.|Le clair et le sombre suivent DSH ou votre choix ; les polices et la réduction des animations suivent DSH et le système ; petits écrans, navigation au clavier et libellés pour lecteurs d’écran sont aussi pris en compte.|## Langues|L’interface est entièrement traduite en huit langues : 简体中文, English, 日本語, Español, Français, Deutsch, Русский, Português ; Voix, recommandations, textes de partage, citations et paramètres suivent.|Le texte du débrief est écrit dans la langue d’interface que vous utilisiez ; le nom dans la barre latérale suit DSH, et une fois ouvert, le titre est « Melete » suivi du mot propre à chaque langue.|## Confidentialité et données|Seuls les mots que vous avez écrits vous-même sont utilisés ; adresses courriel, numéros de téléphone et clés sont remplacés localement avant d’être confiés au modèle que vous avez choisi.|Les débriefs et les réglages vivent uniquement dans ~/.melete/ ; la page des paramètres montre l’emplacement et permet de supprimer un débrief ou toutes les données à tout moment.|En cas d’échec, seuls des chiffres comme la longueur et la raison de fin sont consignés en local, jamais le contenu ; données anciennes, champs manquants et reconnexions ont chacun leur repli et leur message.|## Paramètres et documentation|Les paramètres réunissent langue, apparence, période par défaut, note de confidentialité, emplacement des données et suppression en un clic, plus À propos (version, version du Miroir d’observation, licence).|On y trouve aussi la « Lettre de l’auteur » et ces notes de version.|Cette version est 0.1.1 Telos Ultra, avec le Miroir d’observation 0.4.0 ; le code est sous Apache-2.0, le Miroir d’observation sous CC BY 4.0.",
   makerLetterTitle: 'Lettre de l’auteur',
   makerLetterSub: 'Écrit dans le fracas de la marée',
   makerLetterBody: 'Bonjour et bienvenue sur Melete.|Il existe deux sortes de miroirs en ce monde : le premier est le miroir déformant des fêtes foraines, qui vous grandit et vous donne belle allure pour amuser la galerie ; le second est le miroir ordinaire au réveil, froid et impitoyable, qui révèle sans fard jusqu’aux cernes d’une nuit sans sommeil.|Les rétrospectives de fin d’année sur les réseaux sociaux relèvent presque toujours du premier. Mais en voyant des regards sereins se poser enfin sur les habitudes de réflexion et la maîtrise des outils d’un être face à l’IA, j’ai éprouvé un soulagement rare : voilà enfin ce que signifie respecter l’intelligence d’une personne.|Melete est né de ce refus du faux-semblant. Nous n’avons nulle intention de travestir quoi que ce soit : nous voulons simplement poser sous vos yeux les compétences de pointe, les méthodes limpides et, avant tout, les empreintes de votre propre pensée.|Je n’ai jamais cru aux déferlantes technologiques providentielles ; je ne crois qu’aux êtres concrets et vivants. J’espère qu’à travers ces mots que vous avez frappés, vous discernerez un peu plus nettement vos propres contours, et que ce modeste effort vous aidera à préserver votre liberté et votre lucidité au cœur du tumulte.',
   makerLetterSign: 'Yan Canny · 8 novembre 2026',
   start: 'Démarrer le débrief',
   interrupt: 'Interrompre le débrief', interrupted: 'Débrief interrompu ; aucune nouvelle révision n’a été enregistrée.',
-  privacyNote: "Melete extrait sur cet appareil vos messages, les réponses de l’IA et les événements utiles liés aux outils. Les adresses courriel, les numéros et les clés sont masqués avant transmission au modèle DSH actuel ({model}).",
+  privacyNote: "Après un clic sur « Démarrer le débrief », Melete extrait des journaux locaux vos messages, les réponses de l’IA et les indices d’outils nécessaires, remplace les adresses e-mail, numéros de téléphone et clés, puis les transmet au modèle actuellement sélectionné.",
   noModel: 'Aucun modèle disponible dans DSH. Choisissez-en un d’abord dans DSH.',
   run1: 'Ouverture des traces de cet appareil', readingProgress: 'Lecture des enregistrements locaux · {done} / {total}', readingScanning: 'Repérage des enregistrements locaux…', readingDigesting: 'Préparation du résumé local…', stageConnecting: 'Connexion aux sources…', stageSource: 'Les agents sources lisent et synthétisent…', stageOrganizing: 'Vérification des sources et organisation…', stageSynthesizing: 'Synthèse des sources…', stagePolishing: 'Peaufinage…', stageSaving: 'Enregistrement du bilan…', sourceQueued: 'En attente', sourceConnecting: 'Connexion', sourceDiscovering: 'Repérage', sourceReading: 'Lecture et synthèse', sourceVerifying: 'Vérification des sources', sourceDone: 'Terminé', sourceFailed: 'Échec', run2: '{model} lit et écrit', run3: 'Mise en volume',
   'error.no-records': 'Aucune session avec vos propres saisies trouvée sur cette période. Essayez une durée plus large.',
@@ -1090,19 +738,13 @@ window.__ModuleLoader__.load({
   ultraNearKicker: "À partir de vos miroirs",
   ultraNearTitle: "Des chemins à côté de vos miroirs",
   ultraFromMirror: "De ce miroir : {title}",
-  ultraNearEmpty: "Pas encore de débrief. Regardez-vous d'abord une fois dans le miroir, pour que cette page sache par où partir. Toutes les méthodes sont ci-dessous ; parcourez-les à votre guise.",
   ultraNearNone: "Pour l'instant, rien ne correspond à côté des miroirs de ce débrief. Toutes les méthodes sont ci-dessous.",
-  ultraAllKicker: "Bibliothèque de méthodes",
-  ultraAllTitle: "Workflows, Skills et techniques",
   ultraKindAll: "Tout",
   ultraKindWorkflow: "Workflows",
   ultraKindSkill: "Skill",
   ultraKindTechnique: "Techniques",
-  ultraTry: "Comment essayer",
-  ultraPromptShow: "Des mots à dire tels quels",
   ultraCopy: "Copier",
   ultraCopied: "Copié",
-  ultraSkip: "Quand vous pouvez vous en passer",
   ultraLicPaper: "Article",
   ultraLicDocs: "Documentation officielle",
   ultraLicNone: "Licence non indiquée",
@@ -1113,27 +755,13 @@ window.__ModuleLoader__.load({
   ultraPara1: 'Cet endroit n’est pas encore tout à fait fini ; sous la surface, ce n’est encore qu’un amas de gravats et de briques. J’ai toujours pensé qu’on ne pouvait se contenter de s’agiter devant un écran. Chacun devrait avoir un petit bout de forêt à soi, quitte à le faire pousser arbre après arbre, avec quelques lignes de code et des idées.',
   ultraPara2Label: 'À propos de Melete',
   ultraPara2: 'Pour la suite, le souhait de Melete est très simple : partir de vos habitudes quotidiennes — qu’elles soient méthodiques ou tout à fait buissonnières — pour dénicher sur la vaste toile mondiale des outils commodes et des tours de main ingénieux à vous glisser entre les mains. Quelle étincelle l’IA doit allumer, cela ne dépend que de votre propre cœur. Si cela peut vous aider à y voir un peu plus clair, à apprendre un peu plus et à vivre avec un peu plus d’aisance et de souffle, Melete aura rempli sa mission.',
-  ultraPara3Label: 'À propos du paysage',
-  ultraPara3: 'La forêt en arrière-plan a été photographiée dans le Xinjiang, en Chine. Les montagnes y sont grandioses et les eaux immenses ; le paysage y est d’une beauté saisissante. Que les amis du monde entier n’hésitent pas à venir s’y promener à l’occasion — les arbres et les rivières du monde réel restent, après tout, infiniment plus beaux que tout ce que peut montrer un écran.',
-  ultraCreditsKicker: 'Photographies et licences',
-  ultraCreditsTitle: 'Crédits photographiques du Xinjiang',
-  ultraCommonsLink: 'Source Wikimedia Commons ↗',
-  ultraDotAria: 'Afficher la photo {n}',
-  ultraResume: '▶ Reprendre le défilement',
-  ultraPause: '❚❚ Suspendre le défilement',
-  ultraCurrent: 'Actuel : {title}',
   usageExact: 'Consommation : {total} jetons ({in} entrée · {out} sortie) · Coût estimé ({model}) : ~{cost} ({code})',
   usageEst: 'Consommation : ~{total} jetons (~{in} entrée · ~{out} sortie) · Coût estimé ({model}) : ~{cost} ({code})',
-  intentionOpen: 'Ajouter une intention pour cette période (facultatif)',
-  intentionFold: 'Masquer l’intention',
-  pastReviews: 'Débriefs passés',
   mirrors: 'Quelques miroirs',
-  domainPos: 'Miroirs : {n}',
   seen: 'Le contexte d’alors',
   evidence: 'Sources',
   byYou: 'Votre angle de vue', byAi: 'L’attitude de l’IA à ce moment', byThing: 'Ce que demandait le sujet',
   readings: 'Sources et lectures envisageables',
-  aiSide: 'Du côté de l’IA',
   noteToAi: 'Un mot pour votre IA',
   noteToAiHint: 'Si vous le souhaitez, insérez ce mot dans les instructions personnalisées de votre IA.',
   society: 'Vous et le monde extérieur',
@@ -1144,13 +772,10 @@ window.__ModuleLoader__.load({
   check: 'À observer la prochaine fois',
   letterTitle: 'Une lettre pour vous-même',
   letterBody: 'Cette lettre n’est pas encore écrite. En toute honnêteté : cette partie n’est ni aboutie ni réfléchie, elle ne sort donc pas pour l’instant.',
-  notCovered: 'Non abordé cette fois-ci : {list}. Si vous souhaitez explorer un aspect particulier, mentionnez-le dans votre prochaine intention.',
   lensFoot: 'Miroir d’observation {v} · examiné par {by}',
   intentionShown: 'Votre intention formulée',
   settingsLanguage: 'Langue', followDsh: 'Suivre DSH',
   settingsStyle: 'Apparence', styleAuto: 'Aléatoire', greek: 'Hellade antique', chinese: 'Chine antique', babylonian: 'Babylone antique', indian: 'Inde antique', egyptian: 'Égypte antique', roman: 'Rome antique', maya: 'Maya', inca: 'Inca',
-  occasional: 'Changer de style occasionnellement',
-  settingsDays: 'Période par défaut',
   settingsPrivacy: 'Confidentialité',
   settingsTempConversation: 'Conversations temporaires dans le cloud', tempConvDelete: 'Supprimer automatiquement', tempConvArchive: 'Archiver automatiquement', tempConvKeep: 'Conserver', settingsTempConversationHint: 'Une fois le bilan enregistré, seules les conversations créées pour cette exécution sont nettoyées. Si l’hôte demande une confirmation de suppression, elles sont archivées à la place.',
   privacyText: 'Lors d’un débrief, l’extrait masqué est transmis au modèle choisi dans DSH sans passer par vos fils de discussion ordinaires, et les résultats restent sur votre appareil.',
@@ -1165,7 +790,6 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Annuler',
   deleteThisPrompt: 'Supprimer ce débrief ? Cette action est irréversible.',
   settingsAbout: 'À propos',
-  aboutText: 'Melete {v} {ed} · Miroir d’observation {lv} · MITNC-1.1',
   projectRepo: "Dépôt",
   cornerGreek: 'Melete (Μελέτη), muse grecque de la pratique et de la méditation.',
   cornerChinese: '« Chaque jour, je m’examine sur trois points. » — Entretiens de Confucius',
@@ -1193,33 +817,12 @@ window.__ModuleLoader__.load({
   voicesTranslated: 'Traduit de l’original chinois.',
   voicesClose: 'Fermer',
   voicesAria: 'Lire la réponse de {name} à « {q} »',
-  voicesFormTitle: 'Ajouter une carte de conversation',
-  voicesFormName: 'Personne / modèle *',
-  voicesFormNamePh: 'ex. : Claude Opus 5.5 ; pour un ami, un pseudo, pas son vrai nom',
-  voicesFormKind: 'Étiquette',
-  voicesFormKindPh: 'ex. : IA, un ami',
-  voicesFormExcerpt: 'Une phrase pour la carte *',
-  voicesFormExcerptPh: 'Une phrase qui fait réfléchir…',
-  voicesFormFull: 'Réponse complète *',
-  voicesFormFullPh: 'Collez les réponses sous la forme « Q1 : … », « Q2 : … » ; elles sont réparties en une carte par question.',
-  voicesFormNote: 'Note (facultatif)',
-  voicesFormNotePh: 'ex. : réflexions de 2026 sur le travail avec l’IA',
-  voicesSafety: 'Avant d’enregistrer, vérifiez : retirez vrais noms, entreprises, projets, coordonnées et toute info personnelle dans les captures. Les cartes restent sur cet ordinateur et ne sont jamais envoyées, mais une capture partagée les rend lisibles.',
-  voicesSafetyOk: 'J’ai retiré ces informations ; pour les mots d’un ami, j’ai son accord',
-  voicesCancel: 'Annuler',
-  voicesSave: 'Enregistrer',
-  homeRange: 'Période : {r}',
-  homeModel: 'Modèle : {m}',
   homeNoModel: 'Aucun modèle connecté (à configurer dans DSH)',
   homeAdv: "Plus",
-  homeCollapse: 'Masquer ▴',
-  homeExpand: 'Afficher ▾',
   homeRangeLabel: 'Choisir la période',
   homeByYear: 'Par année',
   homeCustom: 'Personnalisé',
   homeAll: 'Tout',
-  homeYearOpt: '{y}',
-  homeDefault: ' (par défaut)',
   homeYearHint: 'À partir du 1er mars, l’année en cours est choisie ; en janvier et février, l’année précédente.',
   homeIntentLabel: 'Sur quoi le débrief doit-il porter ? (facultatif)',
   rangeYearFmt: '{y} ({a} au {b})',
@@ -1228,10 +831,6 @@ window.__ModuleLoader__.load({
   rangeDaysText: '{n} derniers jours',
   shareLight: 'Clair',
   shareDark: 'Sombre',
-  sharePhMoment: 'Un moment à garder',
-  sharePhAi: 'Un mot sur le côté IA',
-  sharePhQ: 'Une question pour moi',
-  shareHashtag: '#MeleteDébrief',
   cornerMaya: '« Que tous se lèvent, que personne ne reste en arrière. » — Popol Vuh',
   cornerInca: '« Ne vole point, ne mens point, ne sois point paresseux. » — Maxime inca (Ama sua, ama llulla, ama quella)',
   settingsNotSaved: 'Non enregistré. Quittez complètement DSH (⌘Q), rouvrez-le, puis réessayez.',
@@ -1247,53 +846,19 @@ window.__ModuleLoader__.load({
   domS: 'Vous et le monde', domSsub: 'Ce qui circule avec l’extérieur',
   domI: 'Vous-même', domIsub: 'Une lettre à vous-même',
   mirrorCount: '{n} miroirs', sealed: 'Lettre · scellée',
-  sealedHint: 'Une version ultérieure l’ouvrira.',
   emptyH: 'Cette fois, rien n’est apparu dans cette direction.',
   emptyA: 'Cette fois, rien n’est apparu du côté de l’IA.',
   emptyS: 'Les traces de cette période ne montrent aucun échange avec l’extérieur. Cette face n’écrit que ce qui est apparu ; ce qui n’a pas été vu n’est pas écrit.',
   emptyI: 'Aucune carte d’auto-observation n’a été organisée pour ce bilan.',
-  "ultraSlide_fir-forest_title": "Tianshan · Forêt d’épicéas de Schrenk",
-  "ultraSlide_fir-forest_credit": "Photo : lwtt93 (Shanghai) · Licence : CC BY 2.0 (Attribution requise, usage commercial et dérivés autorisés)",
-  "ultraSlide_moon-bay_title": "Kanas · Forêt de Moon Bay",
-  "ultraSlide_moon-bay_credit": "Photo : Niranarm · Licence : Domaine public",
-  "ultraSlide_foggy-lake_title": "Altay · Rives brumeuses du lac Kanas",
-  "ultraSlide_foggy-lake_credit": "Photo : Muye Ma (via Unsplash) · Licence : CC0 1.0",
-  "ultraSlide_autumn-lake_title": "Kanas · Forêt d’automne et sommets enneigés",
-  "ultraSlide_autumn-lake_credit": "Photo : Charlie fong · Licence : Domaine public",
   emptyReviewsHint: 'C’est encore vide ici. Retournez à l’accueil pour lancer votre premier débrief.',
   'error.network-error': "Échec de connexion au service local du plugin. Veuillez réessayer.",
   sharePostcardBtn: 'Partager mon bilan',
-  exportReviewBtn: 'Exporter le bilan (HTML)',
   shareTitle: 'Partager cette période',
-  shareSub: '',
-  shareCopyImg: '⧉ Copier l’image',
-  shareSaveImg: '↓ Enregistrer l’image longue',
-  shareCopyText: '✎ Copier le texte',
-  shareSaveHtml: '⌂ Générer le HTML interactif détaillé',
-  shareCopiedImgToast: 'Copié dans le presse-papiers',
   shareSavedImgToast: 'Enregistré dans ~/.melete/shares/',
-  shareCopiedTextToast: 'Texte copié avec #MeleteDebrief',
-  shareSavedHtmlToast: 'HTML enregistré dans ~/.melete/shares/',
   shareExportedToast: 'Bilan complet enregistré dans ~/.melete/shares/',
   shareRevealFinder: 'Afficher dans le Finder',
   shareHideBlockHint: 'Cliquez sur ◉ pour masquer ; cliquez sur le texte pour modifier',
-  shareMoreOptions: 'Plus : Style · Format · Thème · Signature',
-  shareTagCover: 'Cette période',
-  shareTagLines: 'Trois lignes',
-  shareTagNums: 'Chiffres',
-  shareTagPractices: 'Mes pratiques',
-  shareTagMoment: 'Un instant',
-  shareTagSplit: 'Répartition du travail',
-  shareTagAiNote: 'Du côté de l’IA',
-  shareTagDial: 'Nos heures de travail',
   shareTagQuestion: 'Une question pour moi',
-  shareMine: 'Gardé pour moi',
-  shareAi: 'Confié à l’IA',
-  shareSessions: 'sessions',
-  shareUserMsgs: 'messages rédigés',
-  shareToolCalls: 'actions d’outils',
-  shareModelsCount: 'modèles utilisés',
-  shareSignature: 'Mon bilan IA',
   contextWhoUser: 'Utilisateur',
 }
 
@@ -1301,8 +866,6 @@ window.__ModuleLoader__.load({
     const de = {
   loading: 'Wird geöffnet…',
   tagline: 'Sieh dir an, wie du und die KI zuletzt zusammengearbeitet habt.',
-  intentionLabel: 'Worauf hast du zuletzt geachtet?',
-  intentionHint: 'Optional. Mit einem Vorhaben kann die Nachlese etwas zum Ausprobieren vorschlagen.',
   intentionPlaceholder: 'Worauf soll die Nachlese besonders achten? Du kannst es hier notieren oder freilassen.',
   chips: 'Effizienter arbeiten|Neues lernen|Eigenen Sprachstil wahren|Ergebnisse verlässlicher machen',
   rangeLabel: 'Zeitraum',
@@ -1314,15 +877,13 @@ window.__ModuleLoader__.load({
   changelogBtn: 'Änderungsprotokoll', letterBtn: 'Brief des Entwicklers',
   back: 'Zurück zu Einstellungen',
   changelogTitle: 'Änderungsprotokoll',
-  changelogSub: "Version 1 · 8. November 2026",
-  changelogItems: "## Nachlese|Ein neuer Eintrag „Nachlese“ in der DSH-Seitenleiste: Er liest nur deine lokalen Sitzungen und zeigt, wie du und die KI zusammengearbeitet habt.|Die Startseite sagt es in einem Satz, in der Mitte steht „Nachlese starten“; der aktuelle Zeitraum und das Modell sind jederzeit sichtbar.|Das Feld für das Vorhaben ist standardmäßig geöffnet: Notiere, was dir in dieser Zeit wichtig ist, oder tippe auf einen fertigen Satz. Erst mit einem Vorhaben schlägt die Nachlese kleine Experimente dazu vor.|Zeiträume: 7 Tage, 30 Tage, 90 Tage, 1 Jahr, alles, frei gewählte Daten und nach Jahr; standardmäßig wechselt das Jahr am 1. März (Januar und Februar zählen zum Vorjahr), und bei sehr vielen Einträgen wird gleichmäßig über die Zeit ausgewählt.|Eine Nachlese läuft in drei Schritten: lokale Protokolle lesen → das gewählte Modell schreibt → Karten zusammenstellen; meist dauert das ein bis zwei Minuten, du kannst derweil etwas anderes tun.|Die Anfrage geht direkt vom Plugin an das Modell, das du in DSH gewählt hast. Es wird keine Sitzung angelegt, die Nachlese taucht also nie im Sitzungsverlauf auf.|## Karten|Eine Nachlese ist ein Stapel Karten: Das Deckblatt nennt den Zeitraum und „wer auf wen schaut“, darunter folgen vier Richtungen — du im Umgang mit KI, die KI dir gegenüber, du und die Welt, und das innere Selbst.|Jeder Spiegel beginnt mit einem kurzen Text; Quellen und die damaligen Überlegungen klappen darunter auf. Jede Beobachtung bietet mindestens zwei Lesarten und sagt es, wenn etwas unklar bleibt.|Ein Klick auf eine Quelle öffnet „Originaldialog und Kontext ansehen“: Du liest die damaligen Worte, lokal maskiert, direkt an Ort und Stelle, ohne in Sitzungen zu suchen.|Zentrale Einschätzungen sind mit einem warmen Textmarker hervorgehoben, dazu ein oder zwei Schlagwort-Karten, sodass deine jüngsten Arbeitsgewohnheiten auf einen Blick sichtbar sind.|Die KI-Seite, der Austausch mit der Außenwelt und eine Frage bekommen jeweils eine Karte; jeder Spiegel endet mit einem Zitat aus einer alten Kultur, das zum Moment passt.|Das „innere Selbst“ ist ein versiegelter Brief: standardmäßig zugeklappt, noch ohne Inhalt, wartet darauf, in einer späteren Version geöffnet zu werden.|In den Nachlese-Aufzeichnungen kannst du frühere Nachlesen ansehen und eine einzelne löschen; jede Nachlese wird als JSON und als Markdown gespeichert, alte bleiben nach Möglichkeit weiter zu öffnen.|Nach jeder Nachlese siehst du, wie viele Token verbraucht wurden, und eine Schätzung der Kosten für das gewählte Modell, lokal berechnet, ohne Netz.|## Stimmen|Rechts auf der Startseite steht „Stimmen · Gesprächsauszüge“: mehrere KIs und Freunde antworten auf vier Fragen, eine Karte pro Frage, zwei Spalten scrollen langsam, Hover pausiert, Klick zeigt den ganzen Text.|Du kannst auch eigene Gesprächskarten hinzufügen: Sie bleiben nur auf diesem Rechner, vor dem Speichern gibt es eine Datenschutz-Checkliste.|## Deine neue Welt|„Deine neue Welt: Vorschau“ bietet eine Diashow mit Landschaften aus Xinjiang sowie eine Auswahl an Open-Source-KI-Workflows und Skills und markiert die, die zu deinen jüngsten Gewohnheiten passen, mit „passt zu deiner jüngsten Arbeitsweise“.|Jede Empfehlungskarte nennt eine Kurzbeschreibung, den Grund der Passung, das Repository, die Lizenz und einen direkt anklickbaren Quellenlink; Fotos und Empfehlungen sind im Plugin mitgeliefert und laden zur Laufzeit nichts aus dem Netz.|Die Seite sagt es ehrlich: Dieses Stück Land wächst noch, es ist der erste Entwurf einer künftigen Methodenkarte.|## Teilen|„Meinen Rückblick teilen“ ist standardmäßig schon fertig gesetzt: eine Vorschau im Postkartenstil, hell oder dunkel, im Format quadratisch, Karte, Hochformat oder Langbild.|Ein Block oder Satz zu viel? Einfach darüberfahren und wegklicken. Auch Texte lassen sich direkt an Ort und Stelle ändern.|Mit einem Klick das Bild kopieren, den Begleittext kopieren, ein Langbild oder HTML speichern; die vollständige Nachlese lässt sich ebenfalls als HTML exportieren.|Beim Teilen bleibt das innere Selbst draußen, und erkennbare Projektnamen, Sitzungsquellen und Kennungen werden vermieden; keine Social-Media-Buttons.|## Erscheinungsbild|Acht Gewänder alter Zivilisationen: Antikes Hellas, Altes China, Altes Babylon, Altes Indien, Altes Ägypten, Antikes Rom, Maya und Inka, jedes mit eigener Farbpalette, Himmel, Emblem, Nummerierung, Ornament und Zitat in der Seitenecke.|Der Hintergrund ist im Code gezeichnet: Landschaften und Architektur-Strichzeichnungen. Scrollst du in einer Nachlese nach unten, wächst das Gebäude Strich für Strich; Sonne, Mond, Wolken, Figuren und Tiere reagieren auf die Maus, und alte Zitate ziehen wie flüchtige Kommentare vorbei.|Der Stil folgt standardmäßig deiner Region und lässt sich auch festlegen; bei „Stil gelegentlich wechseln“ erscheint zur Hälfte deine eigene Zivilisation, zur anderen Hälfte eine zufällige andere.|Hell und dunkel folgen DSH oder deiner Wahl; Schriften und reduzierte Animationen folgen DSH und dem System; kleine Bildschirme, Tastaturbedienung und Screenreader-Beschriftungen sind ebenfalls berücksichtigt.|## Sprachen|Die Oberfläche ist vollständig in acht Sprachen übersetzt: 简体中文, English, 日本語, Español, Français, Deutsch, Русский, Português; Stimmen, Empfehlungen, Texte zum Teilen, Zitate und Einstellungen wechseln mit.|Der Text der Nachlese wird in der Oberflächensprache geschrieben, die du damals verwendet hast; der Name in der Seitenleiste folgt DSH, und nach dem Öffnen lautet der Titel „Melete“ plus das jeweilige Wort der Sprache.|## Privatsphäre und Daten|Nur Worte, die du selbst geschrieben hast, werden verwendet; E-Mails, Telefonnummern und Schlüssel werden lokal ersetzt, bevor sie an das von dir gewählte Modell gehen.|Nachlesen und Einstellungen liegen nur in ~/.melete/; die Einstellungsseite zeigt den Ort und erlaubt jederzeit, eine einzelne Nachlese oder alle Daten zu löschen.|Bei einem Fehler werden lokal nur Zahlen wie Länge und Endgrund protokolliert, nie Inhalte; alte Daten, fehlende Felder und Verbindungsabbrüche haben jeweils ihre eigene Rückfallebene und ihren eigenen Hinweis.|## Einstellungen und Dokumentation|Die Einstellungen umfassen Sprache, Erscheinungsbild, Standard-Zeitraum, Datenschutzhinweis, Datenort und Löschen mit einem Klick sowie „Über Melete“ (Version, Spiegel-Kompass-Version, Lizenz).|Enthalten sind der „Brief des Entwicklers“ und dieses Änderungsprotokoll.|Diese Version ist 0.1.1 Telos Ultra mit Spiegel-Kompass 0.4.0; der Code steht unter Apache-2.0, der Spiegel-Kompass unter CC BY 4.0.",
   makerLetterTitle: 'Brief des Entwicklers',
   makerLetterSub: 'Geschrieben im Rauschen der Brandung',
   makerLetterBody: 'Hallo und willkommen bei Melete.|Es gibt zwei Arten von Spiegeln auf dieser Welt: Der eine ist das Zerrspiegelkabinett auf dem Jahrmarkt, das einen groß und stattlich wirken lässt, nur um das Publikum zu belustigen; der andere ist der schlichte Spiegel am morgendlichen Waschbecken – kalt, unbestechlich, und er zeigt selbst die Augenringe einer durchwachten Nacht schonungslos.|Jahresrückblicke in den sozialen Medien gehören fast ausnahmslos zur ersten Kategorie. Als ich jedoch sah, wie Menschen begannen, mit nüchternem Blick die Denkgewohnheiten und Werkzeugkompetenzen eines Menschen im Angesicht der KI zu reflektieren, empfand ich eine lang ersehnte Genugtuung: Genau so begegnet man denkenden Menschen mit echtem Respekt.|Aus diesem Widerspruchsgeist heraus entstand Melete. Wir haben nicht vor, irgendetwas zu beschönigen. Wir wollen Ihnen einfach die fortschrittlichsten Fähigkeiten, klare Methoden und vor allem die Spuren Ihres eigenen Denkens sauber und unverstellt vor Augen führen.|Ich habe nie an heilsbringende Technik-Räusche geglaubt; ich glaube allein an konkrete, lebendige Menschen. Ich hoffe, dass Sie anhand der Zeichen, die Sie einst getippt haben, Ihre eigenen Konturen ein Stück klarer ertasten können – und dass dieser kleine Beitrag Ihnen hilft, inmitten des tosenden Zeitgeists Ihre eigene Freiheit und Wachheit zu bewahren.',
   makerLetterSign: 'Yan Canny · 8. November 2026',
   start: 'Nachlese starten',
   interrupt: 'Nachlese unterbrechen', interrupted: 'Nachlese unterbrochen; es wurde keine neue Aufzeichnung gespeichert.',
-  privacyNote: "Melete wählt auf diesem Gerät Ausschnitte deiner Nachrichten, KI-Antworten und relevanter Werkzeugereignisse aus. E-Mail-Adressen, Telefonnummern und Schlüssel werden vor der Übergabe an das aktuelle DSH-Modell ({model}) maskiert.",
+  privacyNote: "Nach einem Klick auf „Nachlese starten“ werden aus lokalen Protokollen deine Nachrichten, KI-Antworten und nötige Werkzeugspuren entnommen, E-Mail-Adressen, Telefonnummern und Schlüssel ersetzt und an das aktuell ausgewählte Modell übergeben.",
   noModel: 'In DSH ist noch kein Modell gewählt. Bitte zuerst ein Modell in DSH auswählen.',
   run1: 'Die lokalen Aufzeichnungen aufschlagen', readingProgress: 'Lokale Aufzeichnungen werden gelesen · {done} / {total}', readingScanning: 'Lokale Aufzeichnungen werden erfasst…', readingDigesting: 'Lokale Zusammenfassung wird vorbereitet…', stageConnecting: 'Quellen werden verbunden…', stageSource: 'Quell-Agenten lesen und verdichten…', stageOrganizing: 'Quellen werden geprüft und geordnet…', stageSynthesizing: 'Quellen werden zusammengeführt…', stagePolishing: 'Wird ausgefeilt…', stageSaving: 'Bericht wird gespeichert…', sourceQueued: 'Wartet', sourceConnecting: 'Verbinden', sourceDiscovering: 'Erfassen', sourceReading: 'Lesen und verdichten', sourceVerifying: 'Quellen prüfen', sourceDone: 'Fertig', sourceFailed: 'Fehlgeschlagen', run2: '{model} liest und schreibt', run3: 'Zum Band binden',
   'error.no-records': 'In diesem Zeitraum wurden keine Sitzungen mit eigenen Eingaben gefunden. Wähle einen längeren Zeitraum.',
@@ -1340,19 +901,13 @@ window.__ModuleLoader__.load({
   ultraNearKicker: "Von deinen Spiegeln aus",
   ultraNearTitle: "Wege neben deinen Spiegeln",
   ultraFromMirror: "Von diesem Spiegel: {title}",
-  ultraNearEmpty: "Noch keine Nachlese. Sieh zuerst einmal in den Spiegel, damit diese Seite weiß, wo sie ansetzen soll. Unten stehen alle Methoden; blättere nach Belieben.",
   ultraNearNone: "Neben den Spiegeln dieser Nachlese passt im Moment nichts. Unten stehen alle Methoden.",
-  ultraAllKicker: "Methodenbibliothek",
-  ultraAllTitle: "Workflows, Skills und Techniken",
   ultraKindAll: "Alle",
   ultraKindWorkflow: "Workflows",
   ultraKindSkill: "Skill",
   ultraKindTechnique: "Techniken",
-  ultraTry: "So probierst du es",
-  ultraPromptShow: "Worte, die du direkt sagen kannst",
   ultraCopy: "Kopieren",
   ultraCopied: "Kopiert",
-  ultraSkip: "Wann du es weglassen kannst",
   ultraLicPaper: "Paper",
   ultraLicDocs: "Offizielle Dokumentation",
   ultraLicNone: "Lizenz nicht angegeben",
@@ -1363,27 +918,13 @@ window.__ModuleLoader__.load({
   ultraPara1: 'Dieser Winkel ist noch nicht ansatzweise fertiggestellt; darunter liegt im Grunde noch ein Haufen Schutt und Ziegel. Ich war schon immer der Meinung, dass es nicht reicht, sein Dasein nur geschäftig vor dem Bildschirm zu fristen. Jeder Mensch sollte einen eigenen Wald besitzen dürfen, und sei es einer, den man geduldig aus Zeilen von Code und Gedanken pflanzt.',
   ultraPara2Label: 'Über Melete',
   ultraPara2: 'Was Melete für die Zukunft vorhat, ist denkbar einfach: Wir schauen auf deine ganz eigenen Gewohnheiten – ob nun eigensinnige Schleichwege oder akkurate Routinen – und fischen im weltweiten Netz nach handfestem Werkzeug und klugen Kniffen, um sie dir in die Hand zu drücken. Welche Funken die KI schlagen soll, liegt ganz bei dir. Wenn es dir hilft, im Alltag etwas klarer zu sehen, ein wenig dazuzulernen und unbeschwerter durchs Leben zu gehen, hat Melete seine Bestimmung erfüllt.',
-  ultraPara3Label: 'Über die Hintergrundmotive',
-  ultraPara3: 'Die Wälder im Hintergrund stammen aus Xinjiang in China. Weite Wasser, ragende Berge und ein großartiger Ausblick. Freunde aus aller Welt sind herzlich eingeladen, dort vorbeizuschauen, wann immer Zeit dafür ist – denn die echten Wälder und Flüsse der greifbaren Welt sind am Ende ungleich schöner als alles, was ein Bildschirm abbilden kann.',
-  ultraCreditsKicker: 'Fotos & Lizenzen',
-  ultraCreditsTitle: 'Quellen der Xinjiang-Landschaftsbilder',
-  ultraCommonsLink: 'Wikimedia-Commons-Quelle ↗',
-  ultraDotAria: 'Zu Foto {n} wechseln',
-  ultraResume: '▶ Wiedergabe fortsetzen',
-  ultraPause: '❚❚ Diashow anhalten',
-  ultraCurrent: 'Aktuell: {title}',
   usageExact: 'Verbrauch: {total} Token ({in} Eingabe · {out} Ausgabe) · Geschätzte Kosten mit {model}: ~{cost} ({code})',
   usageEst: 'Verbrauch: ~{total} Token (~{in} Eingabe · ~{out} Ausgabe) · Geschätzte Kosten mit {model}: ~{cost} ({code})',
-  intentionOpen: 'Vorhaben für diesen Zeitraum hinzufügen (optional)',
-  intentionFold: 'Vorhaben ausblenden',
-  pastReviews: 'Frühere Nachlesen',
   mirrors: 'Einige Spiegel',
-  domainPos: 'Spiegel: {n}',
   seen: 'Der damalige Kontext',
   evidence: 'Quellen',
   byYou: 'Deine Perspektive', byAi: 'Verhalten der KI damals', byThing: 'Anforderungen der Aufgabe',
   readings: 'Quellen und Deutungsmöglichkeiten',
-  aiSide: 'Die Seite der KI',
   noteToAi: 'Hinweis für deine KI',
   noteToAiHint: 'Du kannst diesen Text bei Bedarf in die benutzerdefinierten Anweisungen deiner KI einfügen.',
   society: 'Du und die Außenwelt',
@@ -1394,13 +935,10 @@ window.__ModuleLoader__.load({
   check: 'Beim nächsten Mal beachten',
   letterTitle: 'Ein Brief an dich selbst',
   letterBody: 'Dieser Brief ist noch nicht geschrieben. Ehrlich gesagt: Dieser Teil ist weder gelungen noch zu Ende gedacht, deshalb bleibt er vorerst aus.',
-  notCovered: 'Diesmal nicht betrachtet: {list}. Wenn du einen Aspekt vertiefen möchtest, erwähne ihn beim nächsten Mal in deinem Vorhaben.',
   lensFoot: 'Spiegel-Kompass {v} · betrachtet von {by}',
   intentionShown: 'Dein notiertes Vorhaben',
   settingsLanguage: 'Sprache', followDsh: 'DSH folgen',
   settingsStyle: 'Erscheinungsbild', styleAuto: 'Zufällig', greek: 'Antikes Hellas', chinese: 'Altes China', babylonian: 'Altes Babylon', indian: 'Altes Indien', egyptian: 'Altes Ägypten', roman: 'Antikes Rom', maya: 'Maya', inca: 'Inka',
-  occasional: 'Stil gelegentlich wechseln',
-  settingsDays: 'Standard-Zeitraum',
   settingsPrivacy: 'Datenschutz',
   settingsTempConversation: 'Temporäre Cloud-Unterhaltungen', tempConvDelete: 'Automatisch löschen', tempConvArchive: 'Automatisch archivieren', tempConvKeep: 'Behalten', settingsTempConversationHint: 'Nach erfolgreichem Speichern werden nur Unterhaltungen aus diesem Lauf aufgeräumt. Verlangt der Host eine Löschbestätigung, werden sie stattdessen archiviert.',
   privacyText: 'Die bereinigte Zusammenfassung wird direkt an das gewählte DSH-Modell übergeben, taucht nicht im Chatverlauf auf und wird lokal gespeichert.',
@@ -1415,7 +953,6 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Abbrechen',
   deleteThisPrompt: 'Diese Nachlese löschen? Dies kann nicht rückgängig gemacht werden.',
   settingsAbout: 'Über Melete',
-  aboutText: 'Melete {v} {ed} · Spiegel-Kompass {lv} · MITNC-1.1',
   projectRepo: "Repository",
   cornerGreek: 'Melete (Μελέτη), die griechische Muse der Übung und des Nachdenkens.',
   cornerChinese: '„Dreimal täglich prüfe ich mich selbst.“ — Konfuzius, Gespräche',
@@ -1443,33 +980,12 @@ window.__ModuleLoader__.load({
   voicesTranslated: 'Aus dem chinesischen Original übersetzt.',
   voicesClose: 'Schließen',
   voicesAria: '{name}s Antwort auf „{q}“ lesen',
-  voicesFormTitle: 'Gesprächskarte hinzufügen',
-  voicesFormName: 'Person / Modell *',
-  voicesFormNamePh: 'z. B. Claude Opus 5.5; bei Freunden einen Spitznamen, nicht den echten Namen',
-  voicesFormKind: 'Bezeichnung',
-  voicesFormKindPh: 'z. B. KI, ein Freund',
-  voicesFormExcerpt: 'Ein Satz für die Karte *',
-  voicesFormExcerptPh: 'Ein Satz, der zum Nachdenken bringt …',
-  voicesFormFull: 'Vollständige Antwort *',
-  voicesFormFullPh: 'Antworten als „F1: …“, „F2: …“ einfügen; sie werden in eine Karte pro Frage geteilt.',
-  voicesFormNote: 'Notiz (optional)',
-  voicesFormNotePh: 'z. B. Gedanken 2026 zur Zusammenarbeit mit KI',
-  voicesSafety: 'Vor dem Speichern prüfen: echte Namen, Firmen, Projekte, Kontaktdaten und persönliche Angaben in Screenshots entfernen. Karten bleiben auf diesem Computer und werden nicht hochgeladen, aber wer einen Screenshot sieht, kann sie lesen.',
-  voicesSafetyOk: 'Ich habe das entfernt; bei Worten eines Freundes habe ich seine Zustimmung',
-  voicesCancel: 'Abbrechen',
-  voicesSave: 'Karte speichern',
-  homeRange: 'Zeitraum: {r}',
-  homeModel: 'Modell: {m}',
   homeNoModel: 'Kein Modell verbunden (in DSH einrichten)',
   homeAdv: "Mehr",
-  homeCollapse: 'Ausblenden ▴',
-  homeExpand: 'Einblenden ▾',
   homeRangeLabel: 'Zeitraum wählen',
   homeByYear: 'Nach Jahr',
   homeCustom: 'Benutzerdefiniert',
   homeAll: 'Alles',
-  homeYearOpt: '{y}',
-  homeDefault: ' (Standard)',
   homeYearHint: 'Ab dem 1. März wird das laufende Jahr gewählt; im Januar und Februar das Vorjahr.',
   homeIntentLabel: 'Worauf soll der Rückblick achten? (optional)',
   rangeYearFmt: '{y} ({a} bis {b})',
@@ -1478,10 +994,6 @@ window.__ModuleLoader__.load({
   rangeDaysText: 'Letzte {n} Tage',
   shareLight: 'Hell',
   shareDark: 'Dunkel',
-  sharePhMoment: 'Ein Moment zum Festhalten',
-  sharePhAi: 'Eine Notiz zur KI-Seite',
-  sharePhQ: 'Eine Frage an mich',
-  shareHashtag: '#MeleteNachlese',
   cornerMaya: '„Mögen alle sich erheben, möge keiner zurückbleiben.“ — Popol Vuh',
   cornerInca: '„Stiehl nicht, lüge nicht, sei nicht träge.“ — Inka-Dreiheit (Ama sua, ama llulla, ama quella)',
   settingsNotSaved: 'Nicht gespeichert. Beende DSH vollständig (⌘Q), öffne es erneut und versuche es noch einmal.',
@@ -1497,53 +1009,19 @@ window.__ModuleLoader__.load({
   domS: 'Du und die Welt', domSsub: 'Austausch mit der Außenwelt',
   domI: 'Du selbst', domIsub: 'Ein Brief an dich selbst',
   mirrorCount: '{n} Spiegel', sealed: 'Brief · versiegelt',
-  sealedHint: 'Eine spätere Version öffnet ihn.',
   emptyH: 'Diesmal hat sich in dieser Richtung nichts gezeigt.',
   emptyA: 'Diesmal hat sich auf Seiten der KI nichts gezeigt.',
   emptyS: 'In den Aufzeichnungen dieses Zeitraums finden sich keine Spuren von Austausch nach außen. Diese Seite schreibt nur, was vorkam; was nicht zu sehen war, wird nicht geschrieben.',
   emptyI: 'Für diese Nachlese wurden keine Selbstbeobachtungskarten erstellt.',
-  "ultraSlide_fir-forest_title": "Tianshan · Schrenk-Fichtenwald",
-  "ultraSlide_fir-forest_credit": "Foto: lwtt93 (Shanghai) · Lizenz: CC BY 2.0 (Namensnennung, kommerziell & Bearbeitung erlaubt)",
-  "ultraSlide_moon-bay_title": "Kanas · Wälder der Moon Bay",
-  "ultraSlide_moon-bay_credit": "Foto: Niranarm · Lizenz: Gemeinfrei (Public Domain)",
-  "ultraSlide_foggy-lake_title": "Altay · Nebliger Uferwald am Kanas-See",
-  "ultraSlide_foggy-lake_credit": "Foto: Muye Ma (über Unsplash) · Lizenz: CC0 1.0",
-  "ultraSlide_autumn-lake_title": "Kanas · Herbstwälder und Schneegipfel",
-  "ultraSlide_autumn-lake_credit": "Foto: Charlie fong · Lizenz: Gemeinfrei (Public Domain)",
   emptyReviewsHint: 'Hier ist noch nichts. Geh zur Startseite und beginne deine erste Nachlese.',
   'error.network-error': "Verbindung zum lokalen Plugin-Dienst fehlgeschlagen. Bitte erneut versuchen.",
   sharePostcardBtn: 'Meinen Rückblick teilen',
-  exportReviewBtn: 'Rückblick exportieren (HTML)',
   shareTitle: 'Diesen Zeitraum teilen',
-  shareSub: '',
-  shareCopyImg: '⧉ Bild kopieren',
-  shareSaveImg: '↓ Langbild speichern',
-  shareCopyText: '✎ Text kopieren',
-  shareSaveHtml: '⌂ Detailliertes interaktives HTML erstellen',
-  shareCopiedImgToast: 'In die Zwischenablage kopiert',
   shareSavedImgToast: 'Gespeichert unter ~/.melete/shares/',
-  shareCopiedTextToast: 'Text mit #MeleteDebrief kopiert',
-  shareSavedHtmlToast: 'HTML gespeichert unter ~/.melete/shares/',
   shareExportedToast: 'Vollständiger Rückblick gespeichert unter ~/.melete/shares/',
   shareRevealFinder: 'Im Finder anzeigen',
   shareHideBlockHint: 'Klicke auf ◉ zum Ausblenden; klicke auf Text zum Bearbeiten',
-  shareMoreOptions: 'Mehr: Stil · Format · Design · Signatur',
-  shareTagCover: 'Dieser Zeitraum',
-  shareTagLines: 'Drei Zeilen',
-  shareTagNums: 'Zahlen',
-  shareTagPractices: 'Meine Arbeitsweisen',
-  shareTagMoment: 'Ein Moment',
-  shareTagSplit: 'Aufgabenteilung',
-  shareTagAiNote: 'Auf Seiten der KI',
-  shareTagDial: 'Unsere Arbeitszeiten',
   shareTagQuestion: 'Eine Frage an mich selbst',
-  shareMine: 'Selbst übernommen',
-  shareAi: 'Der KI übertragen',
-  shareSessions: 'Sitzungen',
-  shareUserMsgs: 'eigene Nachrichten',
-  shareToolCalls: 'Werkzeugaufrufe',
-  shareModelsCount: 'Modelle im Einsatz',
-  shareSignature: 'Mein KI-Rückblick',
   contextWhoUser: 'Benutzer',
 }
 
@@ -1551,8 +1029,6 @@ window.__ModuleLoader__.load({
     const ru = {
   loading: 'Открываем…',
   tagline: 'Посмотрите, как вы и ИИ работали вместе в последнее время.',
-  intentionLabel: 'На что вы обращали внимание в последнее время?',
-  intentionHint: 'Необязательно. Если указать намерение, разбор предложит, что можно попробовать.',
   intentionPlaceholder: 'На чём хотелось бы сделать акцент при разборе? Напишите здесь или оставьте пустым.',
   chips: 'Работать продуктивнее|Узнать новое|Сохранить свой слог|Повысить надёжность результатов',
   rangeLabel: 'Период разбора',
@@ -1564,15 +1040,13 @@ window.__ModuleLoader__.load({
   changelogBtn: 'История изменений', letterBtn: 'Письмо автора',
   back: 'Назад к настройкам',
   changelogTitle: 'История изменений',
-  changelogSub: "Версия 1 · 8 ноября 2026 г.",
-  changelogItems: "## Разбор|В левой панели DSH появился «Разбор»: он читает только локальные сессии и показывает, как вы и ИИ работаете вместе.|На главной всё сказано одной строкой, в центре — «Начать разбор»; выбранный период и модель всегда на виду.|Поле намерения раскрыто по умолчанию: можно написать, что для вас важно сейчас, или выбрать готовую фразу. Только при наличии намерения разбор предложит небольшие эксперименты под него.|Периоды: 7 дней, 30 дней, 90 дней, 1 год, всё время, свои даты и по годам. По умолчанию год меняется 1 марта (январь и февраль относятся к прошлому году), а при большом объёме записей они равномерно выбираются по времени.|Один разбор идёт в три шага: чтение локальных записей → выбранная вами модель пишет → карточки оформляются. Обычно это занимает одну-две минуты, так что можно заняться другими делами.|Запрос идёт от плагина напрямую к модели, выбранной вами в DSH. Новая сессия не создаётся, и разбор не появляется в истории сессий.|## Карточки|Один разбор — это стопка карточек: на обложке указаны период и «кто на кого смотрит», а дальше четыре направления — вы → ИИ, ИИ → вам, вы и мир, внутреннее «я».|Каждая грань начинается с короткого текста, а цитаты и тогдашние соображения сложены под ним. У каждого наблюдения есть как минимум два прочтения; если что-то неясно, так и сказано.|Цитату можно раскрыть — «Посмотреть исходный диалог и контекст» — и прочитать обезличенные слова на месте, не разыскивая их по сессиям.|Ключевые суждения в тексте отмечены тёплым маркером, рядом — один-два кратких тега, чтобы привычки совместной работы были видны с первого взгляда.|Сторона ИИ, связи с внешним миром и один вопрос получают по карточке; каждая грань заканчивается цитатой древней культуры, подходящей к моменту.|«Внутреннее „я“» — это запечатанное письмо: по умолчанию сложено, содержимое пока не создаётся и ждёт следующей версии.|В записях разбора можно вернуться к прошлым разборам и удалить отдельный. Каждый разбор сохраняется сразу в JSON и Markdown, а старые разборы по возможности остаются открываемыми.|После каждого разбора видно, сколько токенов потрачено, и оценка стоимости по выбранной модели — расчёт идёт локально, без сети.|## Голоса|Справа на главной — «Голоса · Фрагменты разговоров»: ответы нескольких ИИ и друзей на четыре вопроса, один вопрос — одна карточка, две колонки медленно плывут, при наведении останавливаются, по клику открывается полный текст.|Можно добавить и свои карточки с фрагментами разговоров: они хранятся только на этом компьютере, а перед сохранением есть список для проверки приватности.|## Ваш новый мир|В «Вашем новом мире: Превью» есть карусель пейзажей Синьцзяна и подборка открытых рабочих процессов и Skill для ИИ, где отмечено «близко к вашим недавним привычкам».|У каждой рекомендации есть описание, причина соответствия, репозиторий, лицензия и ссылка прямо на источник; фотографии и рекомендации упакованы в плагин локально, во время работы сеть не используется.|Страница честно говорит: этот участок ещё растёт — это первый набросок будущей карты методов.|## Поделиться|«Поделиться моим разбором» уже свёрстано по умолчанию: превью в виде открытки, светлая или тёмная тема, размеры — квадрат, карточка, портрет или длинное изображение.|Ненужный блок или предложение можно убрать: наведите и щёлкните. Текст тоже правится на месте.|Копирование изображения, копирование текста для публикации, сохранение длинного изображения или HTML; полный разбор тоже экспортируется в HTML-файл.|В публикацию не попадает внутреннее «я», а также узнаваемые названия проектов, источники сессий и номера. Кнопок соцсетей нет.|## Оформление|Восемь обликов древних цивилизаций — Древняя Эллада, Древний Китай, Древний Вавилон, Древняя Индия, Древний Египет, Древний Рим, Майя и Инки — у каждой своя палитра, небо, эмблема, нумерация, орнамент и цитата в углу.|Фон нарисован кодом: пейзажи и линейные рисунки зданий. Если прокручивать запись разбора вниз, здание прорисовывается штрих за штрихом; солнце, луна, облака, фигуры и животные откликаются на курсор, а цитаты древних культур легко проплывают, словно летящие комментарии.|Стиль по умолчанию подбирается по региону, но его можно закрепить; в режиме «Иногда менять стиль» в половине случаев показывается ваша местная цивилизация, а в остальных — случайная из прочих.|Светлая или тёмная тема следует за DSH или выбирается вручную; шрифты и уменьшение анимации — за DSH и системой; небольшие экраны, работа с клавиатуры и подписи для программ чтения с экрана тоже учтены.|## Языки|Интерфейс полностью переведён на восемь языков: 简体中文, English, 日本語, Español, Français, Deutsch, Русский и Português; «Голоса», рекомендации, тексты для публикации, цитаты и настройки переключаются вместе с ним.|Текст разбора пишется на том языке интерфейса, который был у вас включён; название в левой панели следует за DSH, а заголовок страницы — «Melete» плюс своё слово для разбора в каждом языке.|## Приватность и данные|Используются только слова, написанные вами; почта, телефоны и ключи заменяются локально, прежде чем попасть к выбранной вами модели.|Разборы и настройки хранятся только в ~/.melete/; в настройках видно расположение, а также можно в любой момент удалить один разбор или все данные.|При сбое локально записываются только числа — длина, причина завершения, — но не содержимое; для старых данных, недостающих полей и обрывов связи есть свои запасные варианты, подсказки и повторные попытки.|## Настройки и документация|В настройках есть язык, оформление, период по умолчанию, пояснения о приватности, расположение данных и удаление в один клик, а также «О программе» (версия, версия Схемы наблюдений, лицензия).|Встроены «Письмо автора» и эта история изменений.|Это версия 0.1.1 Telos Ultra со Схемой наблюдений 0.4.0; код — Apache-2.0, Схема наблюдений — CC BY 4.0.",
   makerLetterTitle: 'Письмо автора',
   makerLetterSub: 'Написано в шуме прибоя',
   makerLetterBody: 'Здравствуйте и добро пожаловать в Melete.|В этом мире есть два рода зеркал: одно — кривое зеркало в парке аттракционов, делающее вас выше и краше лишь ради всеобщей забавы; другое — простое зеркало утреннего умывальника, холодное и неумолимое, в котором до мельчайших деталей видны даже круги под глазами после бессонной ночи.|Итоги года в социальных сетях почти всегда принадлежат к первому роду. Но когда я увидел, как люди начинают трезвым взглядом оценивать привычки мышления и владение инструментами человека перед лицом ИИ, я ощутил редкое чувство радости: именно так выглядит подлинное уважение к мыслящему существу.|Melete родился из этого внутреннего несогласия. Мы не намерены ничего приукрашивать. Мы хотим лишь положить перед вами передовые навыки, ясные методы и главное — следы вашей собственной мысли, в чистом и первозданном виде.|Я никогда не верил в мессианские волны технологий; я верю только в конкретных, живых людей. Надеюсь, что через набранные когда-то строки вы сможете отчетливее нащупать собственные очертания, а этот скромный труд поможет вам сохранить свободу и ясность ума среди шумных приливов времени.',
   makerLetterSign: 'Yan Canny · 8 ноября 2026 г.',
   start: 'Начать разбор',
   interrupt: 'Прервать разбор', interrupted: 'Разбор прерван; новая запись не сохранена.',
-  privacyNote: "Melete отбирает на этом устройстве ваши сообщения, ответы ИИ и важные события инструментов. Адреса электронной почты, телефоны и ключи скрываются до передачи фрагментов текущей модели DSH ({model}).",
+  privacyNote: "После нажатия «Начать разбор» из локальных записей извлекаются ваши сообщения, ответы ИИ и необходимые следы инструментов, заменяются адреса электронной почты, телефоны и ключи, затем всё передаётся текущей выбранной модели.",
   noModel: 'В DSH пока не выбрана модель. Сначала укажите модель в DSH.',
   run1: 'Открываю записи на этом устройстве', readingProgress: 'Чтение локальных записей · {done} / {total}', readingScanning: 'Поиск локальных записей…', readingDigesting: 'Подготовка локальной сводки…', stageConnecting: 'Подключение источников…', stageSource: 'Исходные агенты читают и обобщают…', stageOrganizing: 'Проверка источников и систематизация…', stageSynthesizing: 'Сведение источников…', stagePolishing: 'Шлифовка…', stageSaving: 'Сохранение обзора…', sourceQueued: 'В очереди', sourceConnecting: 'Подключение', sourceDiscovering: 'Поиск', sourceReading: 'Чтение и обобщение', sourceVerifying: 'Проверка источников', sourceDone: 'Готово', sourceFailed: 'Ошибка', run2: '{model} читает и пишет', run3: 'Переплетаю в книгу',
   'error.no-records': 'За выбранный период не найдено бесед с вашими репликами. Попробуйте увеличить интервал.',
@@ -1590,19 +1064,13 @@ window.__ModuleLoader__.load({
   ultraNearKicker: "От ваших зеркал",
   ultraNearTitle: "Пути рядом с вашими зеркалами",
   ultraFromMirror: "Из этого зеркала: {title}",
-  ultraNearEmpty: "Разбора пока нет. Сначала взгляните в зеркало один раз, чтобы эта страница знала, откуда начинать. Ниже все методы, листайте как удобно.",
   ultraNearNone: "Рядом с зеркалами этого разбора пока ничего не подошло. Ниже все методы.",
-  ultraAllKicker: "Библиотека методов",
-  ultraAllTitle: "Рабочие процессы, Skill и приёмы",
   ultraKindAll: "Все",
   ultraKindWorkflow: "Процессы",
   ultraKindSkill: "Skill",
   ultraKindTechnique: "Приёмы",
-  ultraTry: "Как попробовать",
-  ultraPromptShow: "Слова, которые можно сказать как есть",
   ultraCopy: "Копировать",
   ultraCopied: "Скопировано",
-  ultraSkip: "Когда можно обойтись",
   ultraLicPaper: "Статья",
   ultraLicDocs: "Официальная документация",
   ultraLicNone: "Лицензия не указана",
@@ -1613,27 +1081,13 @@ window.__ModuleLoader__.load({
   ultraPara1: 'Этот уголок ещё толком не достроен; под ногами здесь пока лишь груда кирпичей и щебня. Мне всегда казалось, что человеку мало просто суетиться перед экраном — у каждого должна быть собственная роща, пусть даже выращенная по крупицам из кода и мыслей.',
   ultraPara2Label: 'О Melete',
   ultraPara2: 'Впредь замысел Melete будет предельно прост: приглядеться к вашим привычкам — будь то строгие методы или окольные тропы — и выудить из мировой паутины толковые подручные инструменты и занятные приёмы, чтобы вложить их вам в руки. Какую искру высечет ИИ, зависит только от вашего собственного желания. Если это поможет чуточку яснее смотреть на вещи, узнать что-то новое и жить свободнее и спокойнее, Melete исполнит своё назначение.',
-  ultraPara3Label: 'О пейзажах на фоне',
-  ultraPara3: 'Леса на фоне сняты в Синьцзяне, в Китае. Высокие горы, просторные озёра и невероятные пейзажи. Друзьям со всего мира непременно стоит побывать там при первой возможности: живые травы, деревья и реки настоящего мира всё равно несравнимо краше любого изображения на экране.',
-  ultraCreditsKicker: 'Фотографии и лицензии',
-  ultraCreditsTitle: 'Источники фотографий Синьцзяна',
-  ultraCommonsLink: 'Источник на Викискладе ↗',
-  ultraDotAria: 'Перейти к фото {n}',
-  ultraResume: '▶ Продолжить показ',
-  ultraPause: '❚❚ Приостановить показ',
-  ultraCurrent: 'Сейчас: {title}',
   usageExact: 'Расход токенов: {total} ({in} ввод · {out} вывод) · Расчётная стоимость ({model}): ~{cost} ({code})',
   usageEst: 'Расход токенов: ~{total} (~{in} ввод · ~{out} вывод) · Расчётная стоимость ({model}): ~{cost} ({code})',
-  intentionOpen: 'Указать намерение на этот период (необязательно)',
-  intentionFold: 'Скрыть намерение',
-  pastReviews: 'Предыдущие разборы',
   mirrors: 'Грани наблюдений',
-  domainPos: 'Граней: {n}',
   seen: 'Обстановка в тот момент',
   evidence: 'Цитаты',
   byYou: 'Ваш взгляд', byAi: 'Поведение ИИ в тот момент', byThing: 'Требования самой задачи',
   readings: 'Цитаты и возможные прочтения',
-  aiSide: 'Со стороны ИИ',
   noteToAi: 'Памятка для вашего ИИ',
   noteToAiHint: 'При желании можно скопировать это в пользовательские инструкции вашего ИИ.',
   society: 'Связи с миром',
@@ -1644,13 +1098,10 @@ window.__ModuleLoader__.load({
   check: 'На что обратить внимание в следующий раз',
   letterTitle: 'Письмо самому себе',
   letterBody: 'Это письмо ещё не написано. Если честно, эта часть не доделана и не продумана, поэтому пока не выходит.',
-  notCovered: 'Не затронуто в этот раз: {list}. Если хотите разобрать какую-то грань, укажите её в следующий раз в намерении.',
   lensFoot: 'Схема наблюдений {v} · взгляд: {by}',
   intentionShown: 'Ваше намерение',
   settingsLanguage: 'Язык', followDsh: 'Как в DSH',
   settingsStyle: 'Оформление', styleAuto: 'Случайно', greek: 'Древняя Эллада', chinese: 'Древний Китай', babylonian: 'Древний Вавилон', indian: 'Древняя Индия', egyptian: 'Древний Египет', roman: 'Древний Рим', maya: 'Майя', inca: 'Инки',
-  occasional: 'Иногда менять стиль',
-  settingsDays: 'Период по умолчанию',
   settingsPrivacy: 'Конфиденциальность',
   settingsTempConversation: 'Временные облачные беседы', tempConvDelete: 'Удалять автоматически', tempConvArchive: 'Архивировать автоматически', tempConvKeep: 'Оставить', settingsTempConversationHint: 'После успешного сохранения очищаются только беседы, созданные для этого запуска. Если хост запрашивает подтверждение удаления, они автоматически архивируются.',
   privacyText: 'При разборе обезличенная выжимка передаётся выбранной модели DSH напрямую, не сохраняется в обычных чатах, а отчёт остаётся на этом устройстве.',
@@ -1665,7 +1116,6 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Отмена',
   deleteThisPrompt: 'Удалить этот разбор? Это действие нельзя отменить.',
   settingsAbout: 'О программе',
-  aboutText: 'Melete {v} {ed} · Схема наблюдений {lv} · MITNC-1.1',
   projectRepo: "Репозиторий",
   cornerGreek: 'Melete (Μελέτη) — муза упражнений и размышлений в древнегреческой мифологии.',
   cornerChinese: '«Каждый день я трижды проверяю себя.» — Конфуций, Беседы и суждения',
@@ -1693,33 +1143,12 @@ window.__ModuleLoader__.load({
   voicesTranslated: 'Перевод с китайского оригинала.',
   voicesClose: 'Закрыть',
   voicesAria: 'Прочитать ответ {name} на «{q}»',
-  voicesFormTitle: 'Добавить карточку разговора',
-  voicesFormName: 'Человек / модель *',
-  voicesFormNamePh: 'например: Claude Opus 5.5; для друзей — псевдоним, не настоящее имя',
-  voicesFormKind: 'Метка',
-  voicesFormKindPh: 'например: ИИ, друг',
-  voicesFormExcerpt: 'Одна фраза для карточки *',
-  voicesFormExcerptPh: 'Фраза, которая заставила задуматься…',
-  voicesFormFull: 'Полный ответ *',
-  voicesFormFullPh: 'Вставьте ответы как «В1: …», «В2: …» — они разделятся по карточке на вопрос.',
-  voicesFormNote: 'Примечание (необязательно)',
-  voicesFormNotePh: 'например: мысли 2026 года о работе с ИИ',
-  voicesSafety: 'Перед сохранением проверьте: уберите настоящие имена, названия компаний и проектов, контакты и личные данные на скриншотах. Карточки хранятся только на этом компьютере и никуда не загружаются, но на скриншоте их смогут прочесть.',
-  voicesSafetyOk: 'Я убрал(а) это; если это слова друга, у меня есть его согласие',
-  voicesCancel: 'Отмена',
-  voicesSave: 'Сохранить',
-  homeRange: 'Период: {r}',
-  homeModel: 'Модель: {m}',
   homeNoModel: 'Модель не подключена (настройте в DSH)',
   homeAdv: "Ещё",
-  homeCollapse: 'Скрыть ▴',
-  homeExpand: 'Показать ▾',
   homeRangeLabel: 'Выберите период',
   homeByYear: 'По году',
   homeCustom: 'Свой период',
   homeAll: 'Всё',
-  homeYearOpt: '{y}',
-  homeDefault: ' (по умолчанию)',
   homeYearHint: 'С 1 марта выбирается текущий год; в январе и феврале — предыдущий.',
   homeIntentLabel: 'На чём сосредоточить разбор? (необязательно)',
   rangeYearFmt: '{y} ({a} — {b})',
@@ -1728,10 +1157,6 @@ window.__ModuleLoader__.load({
   rangeDaysText: 'Последние {n} дн.',
   shareLight: 'Светлая',
   shareDark: 'Тёмная',
-  sharePhMoment: 'Момент, который хочется сохранить',
-  sharePhAi: 'Пара слов о стороне ИИ',
-  sharePhQ: 'Вопрос самому себе',
-  shareHashtag: '#MeleteРазбор',
   cornerMaya: '«Пусть поднимутся все, пусть никто не останется позади». — «Пополь-Вух»',
   cornerInca: '«Не воруй, не лги, не ленись». — Триада инков (Ama sua, ama llulla, ama quella)',
   settingsNotSaved: 'Не сохранилось. Полностью закройте DSH (⌘Q), откройте снова и повторите.',
@@ -1747,53 +1172,19 @@ window.__ModuleLoader__.load({
   domS: 'Вы и мир', domSsub: 'Связи с внешним миром',
   domI: 'Вы сами', domIsub: 'Письмо самому себе',
   mirrorCount: '{n} граней', sealed: 'Письмо · запечатано',
-  sealedHint: 'Одна из следующих версий его откроет.',
   emptyH: 'В этот раз в этом направлении ничего не проявилось.',
   emptyA: 'В этот раз со стороны ИИ ничего не проявилось.',
   emptyS: 'В записях за этот период нет следов обмена с внешним миром. Эта грань пишет только то, что было; чего не видно, того не пишет.',
   emptyI: 'В этом разборе карточки самонаблюдения пока не собраны.',
-  "ultraSlide_fir-forest_title": "Тянь-Шань · Еловый лес Шренка",
-  "ultraSlide_fir-forest_credit": "Фото: lwtt93 (Шанхай) · Лицензия: CC BY 2.0 (С указанием автора, коммерческое и производное использование разрешено)",
-  "ultraSlide_moon-bay_title": "Канас · Лесной залив Лунной бухты",
-  "ultraSlide_moon-bay_credit": "Фото: Niranarm · Лицензия: Общественное достояние",
-  "ultraSlide_foggy-lake_title": "Алтай · Туманный берег озера Канас",
-  "ultraSlide_foggy-lake_credit": "Фото: Muye Ma (через Unsplash) · Лицензия: CC0 1.0",
-  "ultraSlide_autumn-lake_title": "Канас · Осенний лес и снежные вершины",
-  "ultraSlide_autumn-lake_credit": "Фото: Charlie fong · Лицензия: Общественное достояние",
   emptyReviewsHint: 'Здесь пока пусто. Вернитесь на главную и начните первый разбор.',
   'error.network-error': "Не удалось связаться с локальной службой плагина. Повторите попытку.",
   sharePostcardBtn: 'Поделиться моим разбором',
-  exportReviewBtn: 'Экспортировать обзор (HTML)',
   shareTitle: 'Поделиться этим периодом',
-  shareSub: '',
-  shareCopyImg: '⧉ Скопировать изображение',
-  shareSaveImg: '↓ Сохранить длинное изображение',
-  shareCopyText: '✎ Скопировать текст',
-  shareSaveHtml: '⌂ Создать подробный интерактивный HTML',
-  shareCopiedImgToast: 'Скопировано в буфер обмена',
   shareSavedImgToast: 'Сохранено в ~/.melete/shares/',
-  shareCopiedTextToast: 'Текст скопирован с тегом #MeleteDebrief',
-  shareSavedHtmlToast: 'HTML сохранен в ~/.melete/shares/',
   shareExportedToast: 'Полный обзор сохранен в ~/.melete/shares/',
   shareRevealFinder: 'Показать в Finder',
   shareHideBlockHint: 'Нажмите ◉ чтобы скрыть блок; текст можно редактировать',
-  shareMoreOptions: 'Ещё: Стиль · Размер · Тема · Подпись',
-  shareTagCover: 'Этот период',
-  shareTagLines: 'Три строки',
-  shareTagNums: 'Цифры',
-  shareTagPractices: 'Мои подходы',
-  shareTagMoment: 'Один момент',
-  shareTagSplit: 'Разделение задач',
-  shareTagAiNote: 'Со стороны ИИ',
-  shareTagDial: 'Время нашей совместной работы',
   shareTagQuestion: 'Вопрос к себе',
-  shareMine: 'Оставил себе',
-  shareAi: 'Поручил ИИ',
-  shareSessions: 'сессий',
-  shareUserMsgs: 'моих сообщений',
-  shareToolCalls: 'действий инструментов',
-  shareModelsCount: 'моделей задействовано',
-  shareSignature: 'Мой ИИ-обзор',
   contextWhoUser: 'Пользователь',
 }
 
@@ -1801,8 +1192,6 @@ window.__ModuleLoader__.load({
     const pt = {
   loading: 'Abrindo…',
   tagline: 'Veja como você e a IA trabalharam juntos ultimamente.',
-  intentionLabel: 'Em que você esteve focado ultimamente?',
-  intentionHint: 'Opcional. Com uma intenção definida, a análise pode sugerir algo para experimentar.',
   intentionPlaceholder: 'No que você gostaria que a análise focasse? Pode anotar aqui ou deixar em branco.',
   chips: 'Trabalhar mais rápido|Aprender algo novo|Manter minha própria voz|Tornar entregas mais confiáveis',
   rangeLabel: 'Período a revisar',
@@ -1814,15 +1203,13 @@ window.__ModuleLoader__.load({
   changelogBtn: 'Notas de atualização', letterBtn: 'Carta do autor',
   back: 'Voltar às configurações',
   changelogTitle: 'Notas de atualização',
-  changelogSub: "Versão 1 · 8 de novembro de 2026",
-  changelogItems: "## Análise|Há uma nova entrada “Análise” na barra lateral do DSH: ela lê apenas as sessões locais e mostra como você e a IA vêm trabalhando juntos.|A página inicial explica em uma frase, com “Iniciar análise” no centro; o período e o modelo em uso ficam sempre à vista.|O campo de intenção já vem aberto: escreva o que importa para você ultimamente ou toque em uma frase pronta. Só com uma intenção a análise sugere pequenos experimentos voltados para ela.|Períodos: 7 dias, 30 dias, 90 dias, 1 ano, tudo, datas personalizadas e por ano. Por padrão, a virada acontece em 1º de março (janeiro e fevereiro contam como ano anterior), e históricos longos são amostrados de forma equilibrada ao longo do tempo.|Uma análise acontece em três etapas: ler os registros locais → o modelo que você escolheu escreve → os cartões são montados. Costuma levar um ou dois minutos, então dá para cuidar de outra coisa.|O pedido vai do plugin direto para o modelo que você escolheu no DSH. Nenhuma sessão é criada, então a análise nunca aparece no histórico de sessões.|## Cartões|Uma análise é uma pilha de cartões: a capa diz o período e “quem olha para quem”, e abaixo vêm quatro direções — você → IA, IA → você, você e o mundo, e o eu interior.|Cada espelho abre com um pequeno texto, e as fontes e considerações da época ficam recolhidas logo abaixo. Toda observação oferece pelo menos duas leituras e, quando algo não está claro, diz isso.|Dá para abrir uma fonte em “Ver diálogo original e contexto” e ler ali mesmo as palavras mascaradas, sem precisar voltar às sessões.|Os julgamentos centrais do texto ganham um marca-texto quente, seguidos de uma ou duas etiquetas, para que seus hábitos recentes de colaboração fiquem visíveis de imediato.|O lado da IA, a relação com o mundo e uma pergunta ganham um cartão cada; todo espelho termina com uma citação de uma cultura antiga que combina com o momento.|O “eu interior” é uma carta lacrada: recolhida por padrão, ainda sem conteúdo gerado, à espera de uma versão futura.|Os registros de análise permitem rever análises anteriores e excluir uma delas; cada análise é salva em JSON e Markdown, e as antigas continuam abríveis sempre que possível.|Ao fim de cada análise aparecem os tokens usados e uma estimativa de custo no modelo escolhido, calculada localmente e sem chamadas de rede.|## Vozes|À direita da página inicial fica “Vozes · Trechos de conversas”: IAs e amigos respondendo a quatro perguntas, um cartão por resposta, duas colunas deslizando devagar, pausa ao passar o mouse e texto completo ao clicar.|Também dá para adicionar seus próprios cartões de conversa: ficam só neste computador, com uma lista de checagem de privacidade antes de salvar.|## Seu novo mundo|“Seu novo mundo: Prévia” tem um carrossel de paisagens de Xinjiang e uma seleção de fluxos de trabalho e Skill de IA de código aberto, marcando o que está “próximo do seu jeito recente de trabalhar”.|Cada recomendação traz resumo, motivo da afinidade, repositório, licença e um link direto para a fonte; fotos e recomendações vêm empacotadas no plugin e não fazem requisições de rede em execução.|A página é honesta: este terreno ainda está crescendo — um primeiro esboço do futuro mapa de métodos.|## Compartilhar|“Compartilhar minha reflexão” já vem diagramado: prévia em formato de cartão-postal, tema claro ou escuro e tamanhos quadrado, cartão, retrato ou imagem longa.|Para esconder um bloco ou uma frase, basta passar o mouse e clicar; o texto também pode ser editado ali mesmo.|Copiar a imagem, copiar o texto da publicação, salvar uma imagem longa ou HTML; a análise completa também pode ser exportada como um arquivo HTML.|O compartilhamento deixa de fora o eu interior e evita nomes de projetos, origens de sessão e números identificáveis; não há botões de redes sociais.|## Aparência|Oito roupagens de civilizações antigas — Hélade antiga, China antiga, Babilônia antiga, Índia antiga, Egito antigo, Roma antiga, Maia e Inca — cada uma com paleta, céu, emblema, numeração, ornamento e citação de canto próprios.|O fundo é desenhado em código: paisagens e traços de arquitetura. Ao rolar um registro de análise para baixo, o edifício cresce traço a traço; sol, lua, nuvens, figuras e animais reagem ao ponteiro, e citações antigas passam suaves como comentários flutuantes.|O estilo segue a sua região por padrão e também pode ser fixado; em “Alternar estilo ocasionalmente”, metade das vezes mostra a civilização local e o restante sorteia entre as outras.|Claro e escuro seguem o DSH ou a sua escolha; fontes e redução de movimento seguem o DSH e o sistema; telas pequenas, uso do teclado e rótulos para leitores de tela também foram considerados.|## Idiomas|A interface está totalmente traduzida em oito idiomas: 简体中文, English, 日本語, Español, Français, Deutsch, Русский e Português; Vozes, recomendações, textos de compartilhamento, citações e configurações mudam junto.|O texto da análise é escrito no idioma em que você estava usando a interface; o nome na barra lateral segue o DSH, e o título da página é “Melete” mais a palavra de cada idioma para análise.|## Privacidade e dados|Só entram as palavras que você mesmo escreveu; e-mails, telefones e chaves são substituídos localmente antes de irem para o modelo que você escolheu.|Análises e configurações ficam só em ~/.melete/; a página de configurações mostra o local e permite excluir uma análise ou todos os dados a qualquer momento.|Em caso de falha, só números como duração e motivo de encerramento são registrados localmente, nunca o conteúdo; dados antigos, campos ausentes e conexões interrompidas têm seus próprios caminhos de contingência, avisos e nova tentativa.|## Configurações e documentação|As configurações reúnem idioma, aparência, período padrão, notas de privacidade, local dos dados e exclusão em um clique, além de “Sobre” (versão, versão do Mapa de observação, licença).|Vêm incluídos “Carta do autor” e estas notas de atualização.|Esta versão é 0.1.1 Telos Ultra com Mapa de observação 0.4.0; o código é Apache-2.0 e o Mapa de observação, CC BY 4.0.",
   makerLetterTitle: 'Carta do autor',
   makerLetterSub: 'Escrito no clamor das marés',
   makerLetterBody: 'Olá, boas-vindas ao Melete.|Existem dois tipos de espelhos neste mundo: um é o espelho de parque de diversões, que faz você parecer alto e imponente só para divertir os outros; o outro é o espelho de mercúrio da pia pela manhã, frio e implacável, que reflete até as olheiras de uma noite mal dormida.|As retrospectivas de fim de ano nas redes sociais quase sempre pertencem ao primeiro tipo. Mas quando vi alguém começar a olhar com serenidade para os hábitos de pensamento e a destreza com ferramentas de uma pessoa diante da IA, senti uma satisfação há muito esperada: é assim que se respeita um ser inteligente.|O Melete nasceu dessa inconformidade. Não temos a intenção de enfeitar nada; queremos apenas colocar diante de você, com total clareza, habilidades de ponta, métodos transparentes e, acima de tudo, as pegadas do seu próprio pensamento.|Nunca acreditei em euforias tecnológicas milagrosas; acredito apenas em pessoas concretas e vivas. Espero que, através dos caracteres que você digitou, possa sentir os contornos da sua própria forma com mais clareza; e que este pequeno esforço ajude você a preservar sua liberdade e sobriedade em meio ao rumor das marés.',
   makerLetterSign: 'Yan Canny · 8 de novembro de 2026',
   start: 'Iniciar análise',
   interrupt: 'Interromper a análise', interrupted: 'Análise interrompida; nenhum novo registro foi salvo.',
-  privacyNote: "O Melete seleciona neste dispositivo suas mensagens, as respostas da IA e eventos pertinentes das ferramentas. E-mails, telefones e chaves são ocultados antes do envio dos trechos ao modelo atual do DSH ({model}).",
+  privacyNote: "Ao clicar em “Iniciar análise”, são extraídos dos registros locais suas mensagens, as respostas da IA e as pistas necessárias de ferramentas, e-mails, telefones e chaves são substituídos antes de enviar ao modelo selecionado atualmente.",
   noModel: 'Nenhum modelo disponível no DSH. Escolha um modelo no DSH primeiro.',
   run1: 'Abrindo os registros desta máquina', readingProgress: 'Lendo os registros locais · {done} / {total}', readingScanning: 'Verificando os registros locais…', readingDigesting: 'Preparando o resumo local…', stageConnecting: 'Conectando fontes…', stageSource: 'Os agentes de origem estão lendo e destilando…', stageOrganizing: 'Verificando as fontes e organizando…', stageSynthesizing: 'Sintetizando as fontes…', stagePolishing: 'Polindo…', stageSaving: 'Salvando a revisão…', sourceQueued: 'Na fila', sourceConnecting: 'Conectando', sourceDiscovering: 'Verificando', sourceReading: 'Lendo e destilando', sourceVerifying: 'Verificando fontes', sourceDone: 'Concluído', sourceFailed: 'Falhou', run2: '{model} está lendo e escrevendo', run3: 'Encadernando o volume',
   'error.no-records': 'Não encontramos sessões com mensagens suas neste período. Tente um intervalo maior.',
@@ -1840,19 +1227,13 @@ window.__ModuleLoader__.load({
   ultraNearKicker: "A partir dos seus espelhos",
   ultraNearTitle: "Caminhos ao lado dos seus espelhos",
   ultraFromMirror: "Deste espelho: {title}",
-  ultraNearEmpty: "Ainda não há nenhuma análise. Olhe primeiro uma vez no espelho, para que esta página saiba por onde começar. Abaixo estão todos os métodos; navegue como quiser.",
   ultraNearNone: "Por enquanto nada combina ao lado dos espelhos desta análise. Abaixo estão todos os métodos.",
-  ultraAllKicker: "Biblioteca de métodos",
-  ultraAllTitle: "Fluxos de trabalho, Skills e técnicas",
   ultraKindAll: "Todos",
   ultraKindWorkflow: "Fluxos de trabalho",
   ultraKindSkill: "Skill",
   ultraKindTechnique: "Técnicas",
-  ultraTry: "Como experimentar",
-  ultraPromptShow: "Palavras que você pode dizer como estão",
   ultraCopy: "Copiar",
   ultraCopied: "Copiado",
-  ultraSkip: "Quando você pode dispensar",
   ultraLicPaper: "Artigo",
   ultraLicDocs: "Documentação oficial",
   ultraLicNone: "Licença não indicada",
@@ -1863,27 +1244,13 @@ window.__ModuleLoader__.load({
   ultraPara1: 'Este canto ainda não ficou pronto de verdade; por baixo, ainda é quase um montão de tijolos e cascalho. Sempre achei que não basta passar a vida atarefado diante de uma tela. Todo mundo deveria ter uma floresta para chamar de sua, mesmo que tenha de ser plantada aos poucos, com linhas de código e ideias.',
   ultraPara2Label: 'Sobre o Melete',
   ultraPara2: 'Daqui em diante, o que o Melete quer fazer é bem simples: olhar para o seu jeito de trabalhar — sejam atalhos improvisados ou métodos bem certinhos — e pescar na rede mundial ferramentas práticas e boas ideias para colocar nas suas mãos. A faísca que a IA vai acender depende unicamente da sua própria vontade. Se isso ajudar você a enxergar um pouco mais longe no dia a dia, aprender algo novo e viver com mais leveza e respiro, o Melete já terá cumprido a sua missão.',
-  ultraPara3Label: 'Sobre a paisagem de fundo',
-  ultraPara3: 'As matas do fundo foram registradas em Xinjiang, na China. Montanhas imponentes e águas sem fim; uma paisagem formidável. Amigos de todas as partes do mundo estão mais do que convidados a passear por lá quando puderem — afinal, as árvores e os rios de verdade do mundo real serão sempre infinitamente mais bonitos do que qualquer tela.',
-  ultraCreditsKicker: 'Fotos e licenças',
-  ultraCreditsTitle: 'Créditos das fotos de Xinjiang',
-  ultraCommonsLink: 'Fonte no Wikimedia Commons ↗',
-  ultraDotAria: 'Mudar para foto {n}',
-  ultraResume: '▶ Retomar reprodução',
-  ultraPause: '❚❚ Pausar carrossel',
-  ultraCurrent: 'Atual: {title}',
   usageExact: 'Consumo: {total} tokens ({in} entrada · {out} saída) · Custo estimado com {model}: ~{cost} ({code})',
   usageEst: 'Consumo: ~{total} tokens (~{in} entrada · ~{out} saída) · Custo estimado com {model}: ~{cost} ({code})',
-  intentionOpen: 'Adicionar uma intenção para este período (opcional)',
-  intentionFold: 'Ocultar intenção',
-  pastReviews: 'Análises anteriores',
   mirrors: 'Espelhos observados',
-  domainPos: 'Espelhos: {n}',
   seen: 'Contexto da época',
   evidence: 'Fontes',
   byYou: 'Sua perspectiva', byAi: 'Atitude da IA na ocasião', byThing: 'Exigências da própria tarefa',
   readings: 'Fontes e leituras possíveis',
-  aiSide: 'Do lado da IA',
   noteToAi: 'Mensagem para sua IA',
   noteToAiHint: 'Se quiser, você pode colar isso nas instruções personalizadas da sua IA.',
   society: 'Você e o mundo exterior',
@@ -1894,13 +1261,10 @@ window.__ModuleLoader__.load({
   check: 'Para observar na próxima vez',
   letterTitle: 'Uma carta para você mesmo',
   letterBody: 'Esta carta ainda não está escrita. Sendo honesto: esta parte não está bem resolvida nem pensada, por isso por enquanto não sai.',
-  notCovered: 'Não abordado desta vez: {list}. Se quiser observar algum ponto na próxima vez, anote-o em sua intenção.',
   lensFoot: 'Mapa de observação {v} · visto por {by}',
   intentionShown: 'Sua intenção registrada',
   settingsLanguage: 'Idioma', followDsh: 'Seguir o DSH',
   settingsStyle: 'Aparência', styleAuto: 'Aleatório', greek: 'Hélade antiga', chinese: 'China antiga', babylonian: 'Babilônia antiga', indian: 'Índia antiga', egyptian: 'Egito antigo', roman: 'Roma antiga', maya: 'Maya', inca: 'Inca',
-  occasional: 'Alternar estilo ocasionalmente',
-  settingsDays: 'Período padrão',
   settingsPrivacy: 'Privacidade',
   settingsTempConversation: 'Conversas temporárias na nuvem', tempConvDelete: 'Excluir automaticamente', tempConvArchive: 'Arquivar automaticamente', tempConvKeep: 'Manter', settingsTempConversationHint: 'Depois de salvar a revisão, só são limpas as conversas criadas nesta execução. Se o anfitrião pedir confirmação para excluir, elas serão arquivadas em vez disso.',
   privacyText: 'Durante a análise, o extrato higienizado é enviado ao modelo escolhido no DSH, não fica registrado nas conversas comuns e os resultados são salvos localmente.',
@@ -1915,7 +1279,6 @@ window.__ModuleLoader__.load({
   cancelBtn: 'Cancelar',
   deleteThisPrompt: 'Excluir esta análise? Esta ação não pode ser desfeita.',
   settingsAbout: 'Sobre',
-  aboutText: 'Melete {v} {ed} · Mapa de observação {lv} · MITNC-1.1',
   projectRepo: "Repositório",
   cornerGreek: 'Melete (Μελέτη), a musa grega do exercício e da contemplação.',
   cornerChinese: '“Todos os dias examino a mim mesmo em três pontos.” — Os Analectos',
@@ -1943,33 +1306,12 @@ window.__ModuleLoader__.load({
   voicesTranslated: 'Traduzido do original em chinês.',
   voicesClose: 'Fechar',
   voicesAria: 'Ler a resposta de {name} a “{q}”',
-  voicesFormTitle: 'Adicionar cartão de conversa',
-  voicesFormName: 'Pessoa / modelo *',
-  voicesFormNamePh: 'ex.: Claude Opus 5.5; para amigos, use um apelido, não o nome real',
-  voicesFormKind: 'Rótulo',
-  voicesFormKindPh: 'ex.: IA, um amigo',
-  voicesFormExcerpt: 'Uma frase para o cartão *',
-  voicesFormExcerptPh: 'Uma frase que fez você pensar…',
-  voicesFormFull: 'Resposta completa *',
-  voicesFormFullPh: 'Cole as respostas como “P1: …”, “P2: …”; elas são divididas em um cartão por pergunta.',
-  voicesFormNote: 'Nota (opcional)',
-  voicesFormNotePh: 'ex.: reflexões de 2026 sobre trabalhar com IA',
-  voicesSafety: 'Antes de salvar, confira: remova nomes reais, empresas, projetos, contatos e qualquer dado pessoal em capturas de tela. Os cartões ficam só neste computador e não são enviados, mas quem vir uma captura poderá lê-los.',
-  voicesSafetyOk: 'Removi as informações acima; se forem palavras de um amigo, tenho o consentimento dele',
-  voicesCancel: 'Cancelar',
-  voicesSave: 'Salvar cartão',
-  homeRange: 'Período: {r}',
-  homeModel: 'Modelo: {m}',
   homeNoModel: 'Nenhum modelo conectado (configure no DSH)',
   homeAdv: "Mais",
-  homeCollapse: 'Ocultar ▴',
-  homeExpand: 'Mostrar ▾',
   homeRangeLabel: 'Escolha o período',
   homeByYear: 'Por ano',
   homeCustom: 'Personalizado',
   homeAll: 'Tudo',
-  homeYearOpt: '{y}',
-  homeDefault: ' (padrão)',
   homeYearHint: 'A partir de 1º de março, muda para o ano atual; em janeiro e fevereiro, o padrão é o ano anterior.',
   homeIntentLabel: 'No que a análise deve focar? (opcional)',
   rangeYearFmt: '{y} ({a} a {b})',
@@ -1978,10 +1320,6 @@ window.__ModuleLoader__.load({
   rangeDaysText: 'Últimos {n} dias',
   shareLight: 'Claro',
   shareDark: 'Escuro',
-  sharePhMoment: 'Um momento para guardar',
-  sharePhAi: 'Uma nota sobre o lado da IA',
-  sharePhQ: 'Uma pergunta para mim',
-  shareHashtag: '#MeleteAnálise',
   cornerMaya: '“Que todos se levantem, que ninguém fique para trás.” — Popol Vuh',
   cornerInca: '“Não roubes, não mintas, não sejas preguiçoso.” — Sabedoria inca (Ama sua, ama llulla, ama quella)',
   settingsNotSaved: 'Não foi salvo. Feche o DSH por completo (⌘Q), abra de novo e tente outra vez.',
@@ -1997,53 +1335,19 @@ window.__ModuleLoader__.load({
   domS: 'Você e o mundo', domSsub: 'O que flui com o exterior',
   domI: 'Você mesmo', domIsub: 'Uma carta para você mesmo',
   mirrorCount: '{n} espelhos', sealed: 'Carta · lacrada',
-  sealedHint: 'Uma versão futura vai abri-la.',
   emptyH: 'Desta vez, esta vertente não refletiu nada.',
   emptyA: 'Desta vez, o lado da IA não refletiu nada.',
   emptyS: 'Nos registros deste período não há sinal de trato com o exterior. Este lado só escreve o que apareceu; o que não foi visto, não se escreve.',
   emptyI: 'Nenhum cartão de auto-observação foi organizado nesta revisão.',
-  "ultraSlide_fir-forest_title": "Tianshan · Floresta de abetos de Schrenk",
-  "ultraSlide_fir-forest_credit": "Foto: lwtt93 (Xangai) · Licença: CC BY 2.0 (Atribuição necessária, uso comercial e derivados permitidos)",
-  "ultraSlide_moon-bay_title": "Kanas · Bosque de Moon Bay",
-  "ultraSlide_moon-bay_credit": "Foto: Niranarm · Licença: Domínio público",
-  "ultraSlide_foggy-lake_title": "Altay · Margens enevoadas do lago Kanas",
-  "ultraSlide_foggy-lake_credit": "Foto: Muye Ma (via Unsplash) · Licença: CC0 1.0",
-  "ultraSlide_autumn-lake_title": "Kanas · Bosque de outono e picos nevados",
-  "ultraSlide_autumn-lake_credit": "Foto: Charlie fong · Licença: Domínio público",
   emptyReviewsHint: 'Aqui ainda não há nada. Volte ao início e comece sua primeira análise.',
   'error.network-error': "Falha na conexão com o serviço local do plugin. Tente novamente.",
   sharePostcardBtn: 'Compartilhar minha reflexão',
-  exportReviewBtn: 'Exportar reflexão (HTML)',
   shareTitle: 'Compartilhar este período',
-  shareSub: '',
-  shareCopyImg: '⧉ Copiar imagem',
-  shareSaveImg: '↓ Salvar imagem longa',
-  shareCopyText: '✎ Copiar texto',
-  shareSaveHtml: '⌂ Gerar HTML interativo detalhado',
-  shareCopiedImgToast: 'Copiado para a área de transferência',
   shareSavedImgToast: 'Salvo em ~/.melete/shares/',
-  shareCopiedTextToast: 'Texto copiado com #MeleteDebrief',
-  shareSavedHtmlToast: 'HTML salvo em ~/.melete/shares/',
   shareExportedToast: 'Reflexão completa salva em ~/.melete/shares/',
   shareRevealFinder: 'Mostrar no Finder',
   shareHideBlockHint: 'Clique em ◉ para ocultar; clique no texto para editar',
-  shareMoreOptions: 'Mais: Estilo · Dimensões · Tema · Assinatura',
-  shareTagCover: 'Este período',
-  shareTagLines: 'Três linhas',
-  shareTagNums: 'Números',
-  shareTagPractices: 'Minhas práticas',
-  shareTagMoment: 'Um momento',
-  shareTagSplit: 'Divisão de trabalho',
-  shareTagAiNote: 'Do lado da IA',
-  shareTagDial: 'Horas de trabalho conjunto',
   shareTagQuestion: 'Uma pergunta para mim',
-  shareMine: 'Feito por mim',
-  shareAi: 'Entregue à IA',
-  shareSessions: 'sessões',
-  shareUserMsgs: 'mensagens minhas',
-  shareToolCalls: 'ações de ferramentas',
-  shareModelsCount: 'modelos utilizados',
-  shareSignature: 'Minha reflexão com IA',
   contextWhoUser: 'Usuário',
 }
 
@@ -2051,8 +1355,6 @@ window.__ModuleLoader__.load({
     const ko = {
   "loading": "여는 중……",
   "tagline": "지난 시간 동안 당신과 AI가 어떻게 함께 일했는지 돌아봅니다.",
-  "intentionLabel": "요즘 마음에 두고 있는 것은 무엇인가요?",
-  "intentionHint": "비워 두어도 됩니다. 의도를 적으면 그에 맞춘 ‘이렇게 해 보세요’를 제안합니다.",
   "intentionPlaceholder": "복기에서 더 유심히 보고 싶은 점이 있다면 적어 주세요. 비워 두어도 괜찮습니다.",
   "chips": "더 효율적으로 일하고 싶다|새로운 것을 배우고 싶다|내 문체를 지키고 싶다|내보내는 결과물을 더 믿음직하게 만들고 싶다",
   "rangeLabel": "돌아볼 기간",
@@ -2071,15 +1373,13 @@ window.__ModuleLoader__.load({
   "letterBtn": "제작자의 편지",
   "back": "설정으로 돌아가기",
   "changelogTitle": "업데이트 기록",
-  "changelogSub": "1판 · 2026년 11월 8일",
-  "changelogItems": "## 복기|사이드바에 ‘복기’ 항목이 생겼습니다. 로컬 대화 기록만 읽어 당신과 AI가 어떻게 함께 일했는지 비춰 봅니다.|## 설정과 안내|언어, 외관, 개인정보 안내, 데이터 위치, 전체 삭제와 정보(버전, 조견 도표 버전, 라이선스)를 확인할 수 있습니다.",
   "makerLetterTitle": "제작자의 편지",
   "makerLetterSub": "소란한 물결 속에서 적다",
   "makerLetterBody": "안녕하세요, Melete에 오신 것을 환영합니다.|세상에는 두 가지 거울이 있습니다. 하나는 놀이공원의 요술 거울로, 사람을 키 크고 근사하게 비춰 기분을 띄워 줍니다. 다른 하나는 아침 세면대 앞의 평범한 수은 거울로, 차갑고 솔직하게 간밤에 잠 못 잔 눈 밑 그늘까지 그대로 비춥니다.|SNS의 연말 결산은 대개 전자에 가깝습니다. 하지만 누군가가 차분한 시선으로 AI 앞에서 드러나는 한 사람의 사고 습관과 도구 소양을 복기하기 시작했을 때, 오랜만에 통쾌함을 느꼈습니다. 지적인 한 사람을 존중하는 방식이란 본래 그래야 한다고 생각합니다.|Melete는 그런 마음에서 태어났습니다. 겉치레 포장은 하지 않고, 앞서가는 기술과 분명한 방법, 그리고 무엇보다 당신 자신의 생각의 흔적을 꾸밈없이 눈앞에 펼쳐 놓고자 합니다.|저는 구원자 같은 기술 열풍은 믿지 않습니다. 오직 구체적이고 살아 숨 쉬는 한 사람 한 사람을 믿습니다. 이곳에서 당신이 직접 써 내려간 글자들을 통해 자신의 윤곽을 조금 더 또렷이 만져 보고, 소란한 물결 속에서도 자기만의 자유와 맑은 정신을 지켜 가길 바랍니다.",
   "makerLetterSign": "Yan Canny · 2026년 11월 8일",
   "start": "복기 시작",
   "interrupt": "복기 중단", "interrupted": "복기를 중단했습니다. 새 기록은 저장되지 않았습니다.",
-  "privacyNote": "이 기기에서 선택한 기록의 사용자 발언, AI 답변과 필요한 도구 단서를 발췌하고 이메일·전화번호·비밀 키를 가린 뒤, 현재 DSH 모델({model})로 처리합니다.",
+  "privacyNote": "「복기 시작」을 누르면 이 기기의 기록에서 사용자 발언, AI 답변과 필요한 도구 단서를 발췌하고 이메일, 전화번호, 키를 치환한 뒤 현재 선택된 모델에 전달합니다.",
   "noModel": "DSH에 아직 사용할 수 있는 모델이 없습니다. 먼저 DSH에서 모델을 선택해 주세요.",
   "run1": "이 기기의 기록을 펼치는 중",
   "readingProgress": "이 기기의 기록을 읽는 중 · {done} / {total}개", "readingScanning": "기기의 기록을 살피는 중…", "readingDigesting": "기기 요약을 정리하는 중…", "stageSummary": "총평",
@@ -2103,19 +1403,13 @@ window.__ModuleLoader__.load({
   "ultraNearKicker": "당신의 거울에서 출발",
   "ultraNearTitle": "거울 곁의 길",
   "ultraFromMirror": "이 거울에서 이어짐: {title}",
-  "ultraNearEmpty": "아직 복기 기록이 없습니다. 먼저 한 번 거울을 비춰 보아야 어디서 출발할지 알 수 있습니다. 아래에서 전체 방법을 자유롭게 둘러보세요.",
   "ultraNearNone": "이번 거울 옆에는 바로 맞닿는 길이 아직 없습니다. 아래에서 전체 방법을 둘러보세요.",
-  "ultraAllKicker": "방법론 모음",
-  "ultraAllTitle": "워크플로, Skill과 기법",
   "ultraKindAll": "전체",
   "ultraKindWorkflow": "워크플로",
   "ultraKindSkill": "Skill",
   "ultraKindTechnique": "기법",
-  "ultraTry": "시도해 보기",
-  "ultraPromptShow": "바로 건네 볼 수 있는 말",
   "ultraCopy": "복사",
   "ultraCopied": "복사됨",
-  "ultraSkip": "쓰지 않아도 되는 때",
   "ultraLicPaper": "논문",
   "ultraLicDocs": "공식 문서",
   "ultraLicNone": "라이선스 미표기",
@@ -2126,29 +1420,15 @@ window.__ModuleLoader__.load({
   "ultraPara1": "이 공간은 아직 완전히 다듬어지지 않아 바닥에 벽돌과 기와가 흩어져 있는 셈입니다. 화면 앞에서만 바쁘게 지내는 것으로는 부족하고, 코드와 생각으로 천천히 가꾼 자기만의 작은 숲 하나쯤은 있어야 한다고 늘 생각했습니다.",
   "ultraPara2Label": "Melete에 대해",
   "ultraPara2": "앞으로 Melete가 하고 싶은 일은 단순합니다. 평소 일하는 방식에서 출발해 세상의 공개 지식 가운데 손에 익는 도구와 흥미로운 기법을 골라 건네는 것입니다. AI로 어떤 불씨를 일으킬지는 결국 당신의 마음에 달려 있습니다. 삶에서 조금 더 또렷이 보고, 조금 더 배우고, 하루를 한결 여유롭게 보내는 데 보탬이 된다면 Melete의 역할은 충분합니다.",
-  "ultraPara3Label": "이 풍경에 대해",
-  "ultraPara3": "배경의 숲은 중국 신장의 풍경입니다. 산이 높고 물이 넓어 경치가 빼어납니다. 세계 각지의 친구들도 시간이 나면 한 번쯤 들러 보시길 바랍니다. 현실의 살아 있는 풀과 나무, 산과 강은 언제나 화면 속보다 훨씬 아름답습니다.",
-  "ultraCreditsKicker": "배경 사진과 라이선스",
-  "ultraCreditsTitle": "신장 풍경 사진 출처",
-  "ultraCommonsLink": "Wikimedia Commons 출처 ↗",
-  "ultraDotAria": "사진 {n}(으)로 전환",
-  "ultraResume": "▶ 슬라이드 재개",
-  "ultraPause": "❚❚ 일시 정지",
-  "ultraCurrent": "현재: {title}",
   "usageExact": "이번 사용량 {total} tokens (입력 {in} · 출력 {out}) · {model} 기준 예상 비용 약 {cost} ({code})",
   "usageEst": "이번 사용량 약 {total} tokens (입력 약 {in} · 출력 약 {out}) · {model} 기준 예상 비용 약 {cost} ({code})",
-  "intentionOpen": "요즘의 의도 적기 (선택)",
-  "intentionFold": "의도 접기",
-  "pastReviews": "이전 복기",
   "mirrors": "거울 카드",
-  "domainPos": "총 {n}장",
   "seen": "그때의 상황",
   "evidence": "출처",
   "byYou": "당신 쪽의 고려",
   "byAi": "AI의 당시 행동과 이유",
   "byThing": "일 자체의 요구",
   "readings": "출처와 당시의 고려",
-  "aiSide": "AI 쪽의 모습",
   "noteToAi": "AI에게 건넬 말",
   "noteToAiHint": "원한다면 AI의 사용자 지정 지침에 그대로 붙여 넣을 수 있습니다.",
   "society": "바깥세상과의 오고감",
@@ -2159,7 +1439,6 @@ window.__ModuleLoader__.load({
   "check": "다음 확인 기준",
   "letterTitle": "나에게 쓰는 편지 한 통",
   "letterBody": "이 편지는 아직 완성되지 않았습니다. 충분히 다듬어진 뒤에 열어 보겠습니다.",
-  "notCovered": "이번에 다루지 못한 부분: {list}. 보고 싶은 면이 있다면 다음 복기 때 의도에 적어 주세요.",
   "lensFoot": "조견 도표 {v} · {by} 분석",
   "intentionShown": "적어 둔 의도",
   "settingsLanguage": "언어",
@@ -2174,8 +1453,6 @@ window.__ModuleLoader__.load({
   "roman": "고대 로마",
   "maya": "마야",
   "inca": "잉카",
-  "occasional": "가끔 스타일 바꾸기",
-  "settingsDays": "기본 돌아보기",
   "settingsPrivacy": "개인정보",
   "settingsTempConversation": "클라우드 임시 대화", "tempConvDelete": "자동 삭제", "tempConvArchive": "자동 보관", "tempConvKeep": "유지", "settingsTempConversationHint": "복기가 저장되면 이번 실행에서 새로 만든 대화만 정리합니다. 호스트가 삭제 확인을 띄우면 자동으로 보관 처리합니다.",
   "privacyText": "복기할 때 비식별화된 요약만 DSH에서 선택한 모델에 직접 전달하며, 일반 대화 기록에는 남지 않고 결과는 이 기기에 저장됩니다.",
@@ -2191,7 +1468,6 @@ window.__ModuleLoader__.load({
   "cancelBtn": "취소",
   "deleteThisPrompt": "이 복기 기록을 삭제할까요? 이 작업은 되돌릴 수 없습니다.",
   "settingsAbout": "정보",
-  "aboutText": "Melete {v} {ed} · 조견 도표 {lv} · MITNC-1.1",
   "projectRepo": "저장소 주소",
   "cornerGreek": "Melete(Μελέτη), 그리스 신화에서 연습과 사색을 관장하는 뮤즈.",
   "cornerChinese": "나는 날마다 세 가지로 내 몸을 살핀다. ——《논어》",
@@ -2219,34 +1495,13 @@ window.__ModuleLoader__.load({
   "voicesTranslated": "번역본 (원문 기준)",
   "voicesClose": "닫기",
   "voicesAria": "{name}의 “{q}” 답변 읽기",
-  "voicesFormTitle": "대화 발췌 카드 추가",
-  "voicesFormName": "인물 / 모델 이름 *",
-  "voicesFormNamePh": "예: Claude Opus 5.5 (친구는 실명 대신 별명을 적어 주세요)",
-  "voicesFormKind": "분류 태그",
-  "voicesFormKindPh": "예: AI, 친구의 답변",
-  "voicesFormExcerpt": "카드 앞면 한 문장 *",
-  "voicesFormExcerptPh": "기억에 남는 한 문장……",
-  "voicesFormFull": "문답 전문 *",
-  "voicesFormFullPh": "질문별로 문단을 나누어 붙여 넣으면 질문당 카드 한 장씩 자동으로 나뉩니다.",
-  "voicesFormNote": "메모 (선택)",
-  "voicesFormNotePh": "예: 2026년 사람과 AI 협업에 관한 생각",
-  "voicesSafety": "저장 전 확인해 주세요. 실명·회사명·프로젝트명·연락처 등 개인정보는 지워 주세요. 카드는 이 컴퓨터에만 저장되지만, 화면을 캡처해 공유하면 카드 문구가 그대로 보입니다.",
-  "voicesSafetyOk": "위 개인정보를 모두 지웠으며, 지인의 글이라면 게시 동의를 받았습니다",
-  "voicesCancel": "취소",
-  "voicesSave": "카드 저장",
-  "homeRange": "현재 범위: {r}",
-  "homeModel": "사용 모델: {m}",
   "homeNoModel": "연결된 모델 없음 (DSH에서 설정해 주세요)",
   "homeAdv": "더보기",
   "homeSource": "사용 가능한 출처: {s}",
-  "homeCollapse": "접기 ▴",
-  "homeExpand": "펼치기 ▾",
   "homeRangeLabel": "복기 범위 선택",
   "homeByYear": "연도별",
   "homeCustom": "직접 선택",
   "homeAll": "전체 기록",
-  "homeYearOpt": "{y}년",
-  "homeDefault": "(기본)",
   "homeYearHint": "3월 1일부터 12월 31일까지는 올해 1월 1일부터 오늘까지를 기본으로 돌아봅니다. 1~2월에는 지난 한 해를 기본으로 하고 올해 근황을 별도로 덧붙입니다(두 통계는 분리).",
   "homeIntentLabel": "복기에서 더 보고 싶은 점 (선택)",
   "rangeYearFmt": "{y}년 ({a} ~ {b})",
@@ -2255,10 +1510,6 @@ window.__ModuleLoader__.load({
   "rangeDaysText": "최근 {n}일",
   "shareLight": "라이트",
   "shareDark": "다크",
-  "sharePhMoment": "기억에 남는 순간 한 줄",
-  "sharePhAi": "AI 쪽에서 보인 모습 한 줄",
-  "sharePhQ": "나에게 남기는 질문",
-  "shareHashtag": "#Melete복기",
   "cornerMaya": "모두가 일어서고 단 한 사람도 뒤처지지 않기를. ——《포폴 부》",
   "cornerInca": "훔치지 말고, 거짓말하지 말고, 게으르지 말라. ——잉카 삼계명",
   "settingsNotSaved": "이번에는 저장되지 않았습니다. DSH를 완전히 종료(⌘Q)한 뒤 다시 열면 새 설정이 적용됩니다.",
@@ -2297,55 +1548,20 @@ window.__ModuleLoader__.load({
   "cap_unknown": "미분류",
   "domI": "자기 관찰",
   "domIsub": "나에게 쓰는 편지",
-  "mirrorCount": "거울 {n}장",
   "sealed": "편지 · 봉인됨",
-  "sealedHint": "다음 버전에서 열어 볼 수 있습니다.",
   "emptyH": "이번에는 이 방향에서 뚜렷한 장면이 잡히지 않았습니다.",
   "emptyA": "이번에는 AI 쪽에서 뚜렷한 장면이 잡히지 않았습니다.",
   "emptyS": "이 기간 기록에서는 바깥세상과의 오고감 흔적이 보이지 않았습니다. 이 영역은 실제 나타난 것만 적습니다.",
   "emptyI": "이번 복기에서는 자기 관찰 카드를 정리하지 못했습니다.",
-  "ultraSlide_fir-forest_title": "톈산 · 설령 가문비나무 숲",
-  "ultraSlide_fir-forest_credit": "사진: lwtt93(상하이) · 라이선스: CC BY 2.0",
-  "ultraSlide_moon-bay_title": "카나스 · 와룡만 숲바다",
-  "ultraSlide_moon-bay_credit": "사진: Niranarm · 라이선스: 퍼블릭 도메인",
-  "ultraSlide_foggy-lake_title": "알타이 · 카나스 호숫가 안개 숲",
-  "ultraSlide_foggy-lake_credit": "사진: Muye Ma(muyema, Unsplash) · 라이선스: CC0 1.0",
-  "ultraSlide_autumn-lake_title": "카나스 · 가을 숲과 설봉",
-  "ultraSlide_autumn-lake_credit": "사진: Charlie fong · 라이선스: 퍼블릭 도메인",
   "emptyReviewsHint": "아직 비어 있습니다. 홈으로 돌아가 첫 복기를 시작해 보세요.",
   "error.network-error": "플러그인 서비스에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
   "sharePostcardBtn": "복기 공유하기",
-  "exportReviewBtn": "이 복기 내보내기 (HTML)",
   "shareTitle": "이 시간 공유하기",
-  "shareSub": "",
-  "shareCopyImg": "⧉ 이미지 복사",
-  "shareSaveImg": "↓ 긴 이미지 저장",
-  "shareCopyText": "✎ 문구 복사",
-  "shareSaveHtml": "⌂ 상세 인터랙티브 HTML 생성",
-  "shareCopiedImgToast": "클립보드에 복사했습니다. 원하는 곳에 바로 붙여 넣을 수 있습니다",
   "shareSavedImgToast": "~/.melete/shares/에 저장했습니다. 파일 탐색기에서 바로 열 수 있습니다",
-  "shareCopiedTextToast": "공유 문구(제목, 한 순간, #Melete복기)를 복사했습니다",
-  "shareSavedHtmlToast": "~/.melete/shares/에 HTML을 저장했습니다",
   "shareExportedToast": "~/.melete/shares/에 전체 복기 HTML을 내보냈습니다",
   "shareRevealFinder": "폴더에서 보기",
   "shareHideBlockHint": "원하는 영역에 마우스를 올려 ◉를 누르면 숨길 수 있고, 글자를 눌러 바로 고칠 수 있습니다",
-  "shareMoreOptions": "더보기: 스타일 · 크기 · 테마 · 서명 바",
-  "shareTagCover": "이 시간",
-  "shareTagLines": "세 줄 요약",
-  "shareTagNums": "숫자",
-  "shareTagPractices": "나의 방식",
-  "shareTagMoment": "한 순간",
-  "shareTagSplit": "나와 AI의 역할 분담",
-  "shareTagAiNote": "AI 쪽 기록",
-  "shareTagDial": "함께 일한 시간대",
   "shareTagQuestion": "나에게 남기는 질문",
-  "shareMine": "내가 쥔 몫",
-  "shareAi": "AI에 맡긴 몫",
-  "shareSessions": "건 대화",
-  "shareUserMsgs": "줄 직접 쓴 말",
-  "shareToolCalls": "회 AI 도구 실행",
-  "shareModelsCount": "개 모델이 번갈아 참여",
-  "shareSignature": "나의 AI 복기",
   "contextWhoUser": "사용자"
 }
 
@@ -2867,18 +2083,12 @@ window.__ModuleLoader__.load({
 .mel-postcard .pc-kp-svg text[fill="var(--t2)"] { fill: var(--muted); }
 .mel-postcard .pc-kp-bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 3px 0 6px; }
 .mel-postcard .pc-kp-bar i { display: block; height: 100%; background: var(--ac); }
-.mel-postcard .pc-kp-pills { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
-.mel-postcard .pc-kp-pills li { padding: 7px 10px; border-radius: 8px; background: var(--soft); font-size: 11.4px; line-height: 1.48; color: var(--ink-2); overflow-wrap: anywhere; }
 .mel-postcard .pc-kp-tl { margin: 0; padding: 0 0 0 12px; border-left: 2px solid var(--ac); list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 11.4px; line-height: 1.52; color: var(--ink-2); }
 .mel-postcard .pc-kp-tl b { color: var(--ink); margin-right: 5px; }
 .mel-postcard .pc-kp-split { display: flex; height: 24px; border-radius: 7px; overflow: hidden; }
 .mel-postcard .pc-kp-split span { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: var(--ink); }
 .mel-postcard .pc-kp-split span:first-child { background: var(--ac-soft); }
 .mel-postcard .pc-kp-split span:last-child { background: var(--warm-soft); }
-.mel-postcard .pc-kp-dm { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
-.mel-postcard .pc-kp-dm i { display: block; aspect-ratio: 1; border-radius: 3px; background: var(--soft); }
-.mel-postcard .pc-kp-dm i.hot { background: var(--ac); }
-.mel-postcard .pc-kp-dm i.mid { background: var(--ac-soft); }
 .mel-postcard .pc-kp-spec { position: relative; height: 5px; border-radius: 99px; margin: 10px 6px 20px; background: linear-gradient(90deg, var(--ac), var(--sage)); }
 .mel-postcard .pc-kp-spec span { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 11px; height: 11px; border-radius: 99px; background: var(--ink); border: 2px solid var(--card); }
 .mel-postcard .pc-kp-spec em { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: 9.5px; color: var(--muted); }
@@ -3318,10 +2528,6 @@ body[data-ds-dark-theme] .mel[data-style=inca] {
   max-width: 520px;
 }
 
-.mel-medal[data-glyph=babylonian] { border-radius: 10px; font-size: 30px; }
-.mel-medal[data-glyph=egyptian] { width: 44px; height: 70px; border-radius: 22px; font-size: 28px; }
-.mel-medal[data-glyph=indian] { font-size: 32px; border-style: double; border-width: 4px; }
-.mel-medal[data-glyph=roman] { border-radius: 4px; font-family: 'Iowan Old Style', 'Palatino', 'Georgia', serif; font-size: 30px; letter-spacing: 0; }
 
 .mel-emblem {
   flex: none;
@@ -3555,8 +2761,6 @@ body[data-ds-dark-theme] .mel-highlight {
   line-height: 1.75;
   color: var(--t3);
 }
-.mel-bounds p { margin: 0 0 2px; color: var(--t2); }
-.mel-bounds-label { font-size: 11px; letter-spacing: 0.1em; color: var(--t3); margin-bottom: 4px; }
 .mel-coda {
   max-width: 560px;
   margin: var(--sp-5) auto var(--sp-3);
@@ -4437,611 +3641,221 @@ body[data-ds-dark-theme] .mel-btn-primary:hover:not(:disabled) {
 }
 
 /* ========================================================
-   你的新世界：抢先预览（固定深色 · 轮播 · AI 工作流推荐）
+   你的新世界：主题自适应编辑风 · 4 分区页签 · 分页（退役旧固定深色大照片墙）
    ======================================================== */
-.mel-ultra-container {
-  position: relative;
-  border-radius: var(--rad-lg);
-  overflow: hidden;
+.mel-ultra-root {
+  max-width: 760px;
+  width: 100%;
   margin: var(--sp-2) auto var(--sp-4);
-  max-width: 720px;
-  width: 100%;
   box-sizing: border-box;
+  border-radius: 18px;
+  border: 1px solid var(--border-subtle, var(--line));
+  background: var(--paper, var(--base));
+  color: var(--t1);
+  overflow: visible;
+  --u-card: color-mix(in srgb, var(--base) 88%, var(--paper));
+  --u-tint: color-mix(in srgb, var(--t1) 5%, transparent);
+  --u-line: var(--border-subtle, var(--line));
+  --u-line-strong: var(--line);
+  --u-ac-soft: color-mix(in srgb, var(--ac) 11%, transparent);
+  --u-gold: #8c6926;
+  --u-gold-soft: color-mix(in srgb, #b88a2e 12%, transparent);
+  --u-sage: #2f6958;
 }
-
-.mel-ultra-container[data-melete-ultra="fixed-dark"] {
-  color-scheme: dark;
-  background: #101713;
-  color: #F4F1E8;
-  --ink: #F4F1E8;
-  --ink-2: rgba(244, 241, 232, .80);
-  --ink-3: rgba(244, 241, 232, .56);
-  --line: rgba(244, 241, 232, .18);
-  --panel: rgba(14, 22, 18, .68);
-  --accent: #CFE0B4;
-  --radius: 14px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--line);
+body[data-ds-dark-theme] .mel-ultra-root {
+  --u-card: color-mix(in srgb, var(--paper) 82%, var(--base));
+  --u-tint: rgba(255, 255, 255, .055);
+  --u-gold: #deb96c;
+  --u-gold-soft: rgba(222, 185, 108, .14);
+  --u-sage: #7ab8a5;
 }
+.mel-ultra-root *, .mel-ultra-root *::before, .mel-ultra-root *::after { box-sizing: border-box; }
+.mel-ultra-hero { padding: 26px 28px 18px; display: flex; flex-direction: column; gap: 10px; }
+.mel-ultra-hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; }
+.mel-ultra-kicker { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .12em; color: var(--ac); text-transform: uppercase; }
+.mel-ultra-title { margin: 0; font-size: clamp(21px, 2.8vw, 27px); font-weight: 600; line-height: 1.32; color: var(--t1); }
+.mel-ultra-note { margin: 0; max-width: 62ch; font-size: 13px; line-height: 1.68; color: var(--t2); }
+.mel-ultra-review-bar { display: inline-flex; align-items: center; margin: 0; max-width: 100%; }
+.mel-ultra-review-bar label { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; color: var(--t3); font-size: 11.5px; white-space: nowrap; }
+.mel-ultra-review-bar select { color-scheme: light; width: auto; height: 32px; max-width: min(320px, 68vw); min-width: 150px; padding: 0 10px; border: 1px solid var(--u-line-strong); border-radius: 9px; background: var(--u-card); color: var(--t1); font: inherit; font-size: 12px; line-height: 1; transition: border-color .14s ease, background .14s ease; }
+.mel-ultra-review-bar select:hover { border-color: color-mix(in srgb, var(--ac) 48%, var(--u-line-strong)); }
+.mel-ultra-review-bar select:focus-visible { outline: 2px solid color-mix(in srgb, var(--ac) 55%, transparent); outline-offset: 1px; }
+body[data-ds-dark-theme] .mel-ultra-review-bar select { color-scheme: dark; background: var(--u-card); color: var(--t1); border-color: var(--u-line-strong); }
+.mel-ultra-review-bar select option { background: var(--paper, var(--base)); color: var(--t1); }
 
-/* 背景轮播舞台 */
-.mel-ultra-stage {
-  position: absolute;
+.mel-ultra-sec-tabs {
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  height: min(100%, 1200px);
-  z-index: 0;
-  overflow: hidden;
-  background: #101713;
-}
-
-.mel-ultra-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 1.8s cubic-bezier(.4, 0, .2, 1);
-}
-
-.mel-ultra-slide.is-active {
-  opacity: 1;
-}
-
-.mel-ultra-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.02);
-}
-
-.mel-ultra-slide.is-active img {
-  animation: mel-ultra-drift 14s ease-out forwards;
-}
-
-@keyframes mel-ultra-drift {
-  from { transform: scale(1.02); }
-  to { transform: scale(1.075); }
-}
-
-.mel-ultra-veil {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(8, 14, 11, .65) 0%, rgba(8, 14, 11, .55) 40%, rgba(12, 19, 15, .9) 78%, #101713 100%);
-}
-
-.mel-ultra-page {
-  position: relative;
-  z-index: 1;
-  padding: 36px 32px 48px;
-  box-sizing: border-box;
-}
-
-.mel-ultra-hero {
-  padding-bottom: 28px;
-}
-
-.mel-ultra-kicker {
-  margin: 0;
-  font-size: 12px;
-  letter-spacing: .22em;
-  color: var(--accent);
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
-.mel-ultra-title {
-  font-size: clamp(28px, 5vw, 42px);
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: .02em;
-  margin: 12px 0 0;
-  color: var(--ink);
-}
-
-.mel-ultra-note {
-  margin: 14px 0 0;
-  max-width: 60ch;
-  color: var(--ink-2);
-  font-size: 14.5px;
-  line-height: 1.8;
-}
-.mel-ultra-review-bar { display: flex; justify-content: flex-end; margin: 14px 0 0; }
-.mel-ultra-review-bar label { display: flex; align-items: center; gap: 8px; max-width: 100%; color: var(--ink-3); font-size: 11.5px; white-space: nowrap; flex: 0 0 auto; }
-.mel-ultra-review-bar select { max-width: 280px; min-width: 100px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: #101713; color: var(--ink-2); font: inherit; font-size: 12px; }
-
-.mel-ultra-block {
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
-}
-
-.mel-ultra-eyebrow {
-  margin: 0 0 8px;
-  font-size: 11.5px;
-  letter-spacing: .14em;
-  color: var(--accent);
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
-.mel-ultra-h2 {
-  font-size: 19px;
-  font-weight: 600;
-  margin: 0 0 16px;
-  color: var(--ink);
-}
-
-/* 方法库：筛选胶囊 */
-.mel-ultra-filters {
+  z-index: 20;
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-.mel-ultra-filter {
-  font: inherit;
-  font-size: 12.5px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 13px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(244, 241, 232, 0.06);
-  color: var(--ink-2);
-  cursor: pointer;
-  transition: all var(--dur-fast);
-}
-
-.mel-ultra-filter:hover,
-.mel-ultra-filter.is-active {
-  border-color: var(--accent);
-  color: #101713;
-  background: var(--accent);
-  font-weight: 600;
-}
-
-.mel-ultra-count {
-  font-size: 11px;
-  font-weight: 500;
-  opacity: .68;
-  font-variant-numeric: tabular-nums;
-}
-
-.mel-ultra-filter:focus-visible,
-.mel-ultra-prompt-toggle:focus-visible,
-.mel-ultra-copy:focus-visible,
-.mel-ultra-toggle:focus-visible,
-.mel-ultra-dot:focus-visible,
-.mel-ultra-link:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.mel-ultra-empty {
-  margin: 0;
-  padding: 16px 18px;
-  background: rgba(14, 22, 18, .6);
-  border: 1px dashed var(--line);
-  border-radius: var(--radius);
-  color: var(--ink-2);
-  font-size: 14px;
-  line-height: 1.85;
-}
-
-/* 方法卡片 */
-.mel-ultra-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.mel-ultra-method {
-  min-width: 0;
-  background: rgba(12, 19, 15, .86);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 20px 22px 18px;
-  overflow-wrap: anywhere;
-  word-break: normal;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.mel-ultra-from {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--accent);
-  letter-spacing: .02em;
-}
-
-.mel-ultra-method-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.mel-ultra-kind {
-  flex: none;
-  margin-top: 2px;
-  font-size: 11px;
-  line-height: 1.5;
-  padding: 1px 9px;
-  border-radius: 999px;
-  color: var(--accent);
-  border: 1px solid rgba(207, 224, 180, .6);
-  letter-spacing: .04em;
-}
-
-.mel-ultra-kind.is-workflow { border-color: rgba(207, 224, 180, .85); background: rgba(207, 224, 180, .14); }
-.mel-ultra-kind.is-skill { border-color: rgba(207, 224, 180, .55); }
-.mel-ultra-kind.is-technique { border-color: rgba(207, 224, 180, .32); color: rgba(207, 224, 180, .88); }
-
-.mel-ultra-method-title {
-  flex: 1 1 14em;
-  min-width: 0;
-  margin: 0;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--ink);
-  overflow-wrap: break-word;
-  hyphens: auto;
-}
-
-.mel-ultra-save {
-  flex: none;
-  margin-left: auto;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(244, 241, 232, .04);
-  color: var(--ink-2);
-  font: inherit;
-  font-size: 11.5px;
-  line-height: 1.4;
-  padding: 4px 10px;
-  cursor: pointer;
-}
-.mel-ultra-save:hover, .mel-ultra-save.is-saved { color: var(--accent); border-color: var(--accent); }
-
-.mel-ultra-method-what {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--ink-2);
-}
-
-.mel-ultra-label {
-  display: block;
-  margin-bottom: 3px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: .06em;
-  color: var(--accent);
-}
-
-.mel-ultra-try {
-  padding: 10px 14px 11px;
-  border-left: 2px solid var(--accent);
-  background: rgba(207, 224, 180, .09);
-  border-radius: 0 8px 8px 0;
-}
-
-.mel-ultra-try-text {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--ink);
-}
-
-.mel-ultra-try.mel-ultra-howto {
-  padding: 16px 18px 17px;
-  border-left: 3px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 13%, transparent);
-  border-radius: 0 13px 13px 0;
-}
-
-.mel-ultra-howto .mel-ultra-label { margin-bottom: 6px; font-size: 13px; letter-spacing: .08em; }
-
-.mel-ultra-howto .mel-ultra-try-text { font-size: 16px; line-height: 1.75; font-weight: 500; color: var(--ink); }
-
-.mel-ultra-try.mel-ultra-result { padding: 0 0 0 14px; background: transparent; border-left: 1px solid var(--line); }
-
-.mel-ultra-example {
-  margin: 9px 0 0;
-  padding: 9px 12px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
-  color: var(--ink-2);
-  font-size: 13px;
-  line-height: 1.65;
-}
-
-.mel-ultra-prompt-toggle {
-  font: inherit;
-  font-size: 13px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  cursor: pointer;
-  text-align: left;
-}
-
-.mel-ultra-prompt-toggle:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.mel-ultra-caret {
-  display: inline-block;
-  font-size: 12px;
-  transition: transform var(--dur-fast);
-}
-
-.mel-ultra-prompt-toggle.is-open .mel-ultra-caret {
-  transform: rotate(90deg);
-}
-
-.mel-ultra-discovery label { display: block; margin: 8px 0; }
-.mel-ultra-discovery-field {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  margin-top: 6px;
-  padding: 8px 10px;
-  border: 1px solid rgba(255,255,255,.28);
-  border-radius: 6px;
-  background: rgba(0,0,0,.28);
-  color: inherit;
-  font: inherit;
-}
-textarea.mel-ultra-discovery-field { resize: vertical; }
-.mel-ultra-quote {
-  position: relative;
-  margin-top: 8px;
-  padding: 14px 16px;
-  background: rgba(244, 241, 232, .07);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
-.mel-ultra-quote-text {
-  white-space: pre-wrap;
-  padding-right: 64px;
-  font-size: 13.5px;
-  line-height: 1.8;
-  color: var(--ink);
-}
-
-.mel-ultra-copy {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  font: inherit;
-  font-size: 12px;
-  padding: 3px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(12, 19, 15, .85);
-  color: var(--ink-2);
-  cursor: pointer;
-}
-
-.mel-ultra-copy:hover,
-.mel-ultra-copy.is-done {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.mel-ultra-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-.mel-ultra-skip {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.75;
-  color: rgba(244, 241, 232, .72);
-}
-
-.mel-ultra-skip .mel-ultra-label {
-  display: inline;
-  margin: 0 8px 0 0;
-  color: rgba(244, 241, 232, .72);
-}
-
-.mel-ultra-method-foot {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  margin-top: 2px;
-  padding-top: 12px;
-  border-top: 1px dashed rgba(244, 241, 232, .16);
-}
-
-.mel-ultra-near {
-  min-width: 0;
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.7;
-  color: rgba(244, 241, 232, .68);
-}
-
-.mel-ultra-source {
-  flex: 0 1 auto;
-  min-width: 0;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 2px 8px;
-  font-size: 12px;
-  line-height: 1.7;
-  color: rgba(244, 241, 232, .68);
-}
-
-.mel-ultra-source-lic::before {
-  content: "· ";
-}
-
-.mel-ultra-source .mel-ultra-link {
-  margin-left: 2px;
-}
-
-.mel-ultra-link {
-  font-size: 12.5px;
-  color: var(--accent);
-  text-decoration: none;
-  display: inline-flex;
   align-items: center;
   gap: 4px;
-  border-bottom: 1px solid rgba(207, 224, 180, 0.35);
+  overflow-x: auto;
+  padding: 0 28px;
+  background: var(--paper, var(--base));
+  border-top: 1px solid var(--u-line);
+  border-bottom: 1px solid var(--u-line);
 }
-
-.mel-ultra-link:hover {
-  border-bottom-color: var(--accent);
-}
-
-@media (max-width: 760px) {
-  .mel-ultra-page { padding: 28px 18px 40px; }
-  .mel-ultra-method { padding: 16px 16px 14px; }
-  .mel-ultra-quote-text { padding-right: 0; padding-top: 26px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mel-ultra-slide { transition: none; }
-  .mel-ultra-slide.is-active img { animation: none; }
-  .mel-ultra-filter, .mel-ultra-caret { transition: none; }
-}
-
-/* 三段润色说明 */
-.mel-ultra-prose-item {
-  padding: 12px 0;
-}
-
-.mel-ultra-prose-item + .mel-ultra-prose-item {
-  border-top: 1px dashed var(--line);
-}
-
-.mel-ultra-marker {
-  display: block;
-  font-size: 12px;
-  color: var(--accent);
-  margin-bottom: 4px;
+.mel-ultra-sec-tab {
+  position: relative;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--t3) !important;
+  font: inherit;
+  font-size: 12.5px !important;
   font-weight: 500;
+  padding: 12px 11px 11px !important;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 0 !important;
 }
+.mel-ultra-sec-tab:hover { color: var(--t1) !important; }
+.mel-ultra-sec-tab.is-active { color: var(--t1) !important; font-weight: 600; }
+.mel-ultra-sec-tab.is-active::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; border-radius: 999px; background: var(--ac); }
+.mel-ultra-sec-count { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--t3); background: var(--u-tint); padding: 1px 6px; border-radius: 999px; }
+.mel-ultra-sec-tab.is-active .mel-ultra-sec-count { background: var(--u-ac-soft); color: var(--ac); }
 
-.mel-ultra-prose-p {
-  margin: 0;
-  color: var(--ink-2);
-  line-height: 1.85;
-  font-size: 14px;
+.mel-ultra-filters {
+  position: sticky;
+  top: 43px;
+  z-index: 16;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 28px;
+  background: color-mix(in srgb, var(--paper, var(--base)) 95%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--u-line);
 }
+.mel-ultra-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--t2) !important;
+  font: inherit;
+  font-size: 11.8px !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .14s ease, color .14s ease, border-color .14s ease;
+}
+.mel-ultra-filter:hover { background: var(--u-tint) !important; color: var(--t1) !important; }
+.mel-ultra-filter.is-active { background: var(--u-ac-soft) !important; border-color: color-mix(in srgb, var(--ac) 26%, transparent) !important; color: var(--ac) !important; font-weight: 600; }
+.mel-ultra-count { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; opacity: .78; }
 
-/* 版权清单列表 */
-.mel-ultra-credits {
+.mel-ultra-body { padding: 20px 28px 26px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.mel-ultra-block { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.mel-ultra-block + .mel-ultra-block { padding-top: 16px; border-top: 1px dashed var(--u-line-strong); }
+.mel-ultra-eyebrow { margin: 0; font-size: 11px; letter-spacing: .08em; color: var(--ac); font-weight: 600; }
+.mel-ultra-h2 { margin: 0; font-size: 16.5px; font-weight: 600; color: var(--t1); line-height: 1.35; }
+.mel-ultra-empty { margin: 0; font-size: 12.6px; line-height: 1.66; color: var(--t3); }
+.mel-ultra-empty-box { padding: 24px 18px; border: 1px dashed var(--u-line-strong); border-radius: 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 13px; color: var(--t2); }
+.mel-ultra-grid { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+.mel-ultra-method {
+  background: var(--u-card);
+  border: 1px solid var(--u-line);
+  border-radius: 14px;
+  padding: 18px 20px 15px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 11px;
+  min-width: 0;
 }
+.mel-ultra-from { margin: 0; font-size: 11.2px; color: var(--t3); }
+.mel-ultra-method-head { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mel-ultra-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.mel-ultra-meta-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.mel-ultra-kind { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; font-size: 10.8px; font-weight: 600; background: var(--u-ac-soft); color: var(--ac); }
+.mel-ultra-origin { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; font-size: 10.8px; font-weight: 500; background: var(--u-gold-soft); color: var(--u-gold); }
+.mel-ultra-origin.is-scene { background: var(--u-tint); color: var(--t3); }
+.mel-ultra-cost { font-size: 10.8px; color: var(--t3); }
+.mel-ultra-method-title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.38; color: var(--t1); overflow-wrap: anywhere; }
+.mel-ultra-save { border: 1px solid var(--u-line) !important; background: transparent !important; color: var(--t3) !important; border-radius: 999px !important; padding: 2.5px 9px !important; font: inherit; font-size: 11px !important; cursor: pointer; white-space: nowrap; }
+.mel-ultra-save:hover { color: var(--t1) !important; border-color: var(--u-line-strong) !important; }
+.mel-ultra-save.is-saved { color: var(--u-gold) !important; background: var(--u-gold-soft) !important; border-color: color-mix(in srgb, var(--u-gold) 30%, transparent) !important; }
+.mel-ultra-method-what { margin: 0; font-size: 13px; line-height: 1.72; color: var(--t2); overflow-wrap: anywhere; }
 
-.mel-ultra-credit {
-  display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 14px;
-  align-items: center;
-  padding: 8px 0;
+.mel-ultra-stepper { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 13px 0 11px; border-top: 1px solid var(--u-line); border-bottom: 1px solid var(--u-line); }
+.mel-ultra-stepper::before { content: ''; position: absolute; top: 23px; left: 17%; right: 17%; height: 1px; background: var(--u-line-strong); }
+.mel-ultra-step { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; min-width: 0; }
+.mel-ultra-step i { width: 21px; height: 21px; border-radius: 50%; background: var(--u-card); border: 1px solid color-mix(in srgb, var(--ac) 48%, var(--u-line)); color: var(--ac); font-style: normal; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.mel-ultra-step span { font-size: 11.6px; color: var(--t1); line-height: 1.38; overflow-wrap: anywhere; }
+
+.mel-ultra-rec-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 11px 0 12px; border-top: 1px solid var(--u-line); border-bottom: 1px solid var(--u-line); }
+.mel-ultra-rec-cols b { display: block; font-size: 10.5px; font-weight: 600; color: var(--t3); letter-spacing: .04em; margin-bottom: 4px; }
+.mel-ultra-rec-cols ul { margin: 0; padding-left: 15px; font-size: 12.2px; line-height: 1.62; color: var(--t2); display: flex; flex-direction: column; gap: 3px; }
+
+.mel-ultra-howto { background: var(--u-tint); border-radius: 10px; padding: 11px 13px; display: flex; flex-direction: column; gap: 4px; }
+.mel-ultra-howto-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mel-ultra-label { font-size: 10.5px; font-weight: 600; color: var(--t3); letter-spacing: .04em; }
+.mel-ultra-try-text { margin: 0; font-size: 12.6px; line-height: 1.68; color: var(--t1); overflow-wrap: anywhere; }
+.mel-ultra-example { margin: 4px 0 0; font-size: 11.8px; line-height: 1.56; color: var(--t3); }
+
+.mel-ultra-copy { border: 1px solid var(--u-line) !important; background: var(--u-card) !important; color: var(--t2) !important; border-radius: 6px !important; padding: 2px 9px !important; font: inherit; font-size: 10.5px !important; cursor: pointer; white-space: nowrap; }
+.mel-ultra-copy:hover, .mel-ultra-copy.is-done { color: var(--ac) !important; border-color: var(--ac) !important; }
+.mel-ultra-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.mel-ultra-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 2px; font-size: 12px; }
+.mel-ultra-effect { color: var(--u-sage); line-height: 1.52; min-width: 0; flex: 1; }
+.mel-ultra-effect b { color: var(--t3); font-weight: 500; margin-right: 6px; font-size: 11px; }
+.mel-ultra-detail-btn { flex: none; border: 0 !important; background: transparent !important; color: var(--ac) !important; font: inherit; font-size: 12px !important; font-weight: 500; cursor: pointer; padding: 2px 0 !important; }
+.mel-ultra-detail-btn:hover { text-decoration: underline; }
+
+.mel-ultra-pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--u-line); }
+.mel-ultra-pager-info { font-size: 11.6px; color: var(--t3); }
+.mel-ultra-pager-btns { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.mel-ultra-pg-btn { min-width: 30px; height: 30px; padding: 0 9px !important; border: 1px solid var(--u-line) !important; background: var(--u-card) !important; color: var(--t2) !important; border-radius: 8px !important; font: inherit; font-size: 12px !important; cursor: pointer; }
+.mel-ultra-pg-btn:hover:not(:disabled) { border-color: var(--ac) !important; color: var(--ac) !important; }
+.mel-ultra-pg-btn.is-active { background: var(--ac) !important; border-color: var(--ac) !important; color: #fff !important; font-weight: 600; }
+body[data-ds-dark-theme] .mel-ultra-pg-btn.is-active { color: #121720 !important; }
+.mel-ultra-pg-btn:disabled { opacity: .42; cursor: default; }
+
+.mel-ultra-discovery { background: var(--u-card); border: 1px solid var(--u-line); border-radius: 14px; padding: 18px 20px; }
+.mel-ultra-discovery label { display: block; margin: 4px 0; font-size: 12px; color: var(--t2); }
+.mel-ultra-discovery-field { width: 100%; margin-top: 6px; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--u-line-strong); background: var(--paper, var(--base)); color: var(--t1); font: inherit; font-size: 12.6px; line-height: 1.58; box-sizing: border-box; }
+textarea.mel-ultra-discovery-field { resize: vertical; }
+.mel-ultra-quote { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 10px; background: var(--u-tint); }
+.mel-ultra-quote p { margin: 0; font-size: 11.5px; color: var(--t3); }
+
+.mel-ultra-prose { background: var(--u-card); border: 1px solid var(--u-line); border-radius: 14px; padding: 6px 20px; }
+.mel-ultra-prose-item { padding: 14px 0; }
+.mel-ultra-prose-item + .mel-ultra-prose-item { border-top: 1px dashed var(--u-line); }
+.mel-ultra-marker { display: block; font-size: 11.2px; color: var(--ac); margin-bottom: 4px; font-weight: 600; letter-spacing: .04em; }
+.mel-ultra-prose-p { margin: 0; color: var(--t2); line-height: 1.82; font-size: 13.5px; }
+
+.mel-ultra-link { font-size: 12px; color: var(--ac); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--ac) 34%, transparent); }
+.mel-ultra-link:hover { border-bottom-color: var(--ac); }
+
+.mel-ultra-ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mel-ultra-ba div { background: var(--cv-2); border-radius: 10px; padding: 10px 12px; font-size: 12.4px; line-height: 1.58; color: var(--cv-ink2); }
+.mel-ultra-ba small { display: block; font-size: 10px; font-weight: 600; color: var(--cv-muted); margin-bottom: 3px; }
+.mel-ultra-drawer-foot { padding: 12px 24px; border-top: 1px solid var(--cv-line); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; background: var(--cv-2); }
+
+.mel-ultra-backtop { position: fixed; right: 22px; bottom: 20px; z-index: 40; border: 1px solid var(--u-line-strong) !important; background: var(--u-card) !important; color: var(--t2) !important; border-radius: 999px !important; padding: 6px 13px !important; font: inherit; font-size: 11.5px !important; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, .12); }
+.mel-ultra-backtop:hover { color: var(--ac) !important; border-color: var(--ac) !important; }
+
+.mel-sh-pager { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.mel-sh-pager .mel-sh-btn-sec { width: auto; flex: 1; padding: 6px 8px; font-size: 11.5px; }
+.mel-sh-pager-info { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--sh-ink); padding: 0 4px; white-space: nowrap; }
+
+@media (max-width: 680px) {
+  .mel-ultra-hero, .mel-ultra-body { padding-left: 16px; padding-right: 16px; }
+  .mel-ultra-sec-tabs, .mel-ultra-filters { padding-left: 16px; padding-right: 16px; }
+  .mel-ultra-rec-cols, .mel-ultra-ba { grid-template-columns: 1fr; }
+  .mel-ultra-stepper { grid-template-columns: 1fr; gap: 8px; }
+  .mel-ultra-stepper::before { display: none; }
+  .mel-ultra-step { flex-direction: row; text-align: left; }
 }
-
-.mel-ultra-credit + .mel-ultra-credit {
-  border-top: 1px solid rgba(244, 241, 232, 0.1);
-}
-
-.mel-ultra-credit img {
-  width: 72px;
-  height: 50px;
-  object-fit: cover;
-  border-radius: 6px;
-  border: 1px solid rgba(244, 241, 232, 0.15);
-}
-
-.mel-ultra-credit-name {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink);
-  margin: 0 0 2px;
-}
-
-.mel-ultra-credit-meta {
-  font-size: 12px;
-  color: var(--ink-3);
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* 轮播控制条 */
-.mel-ultra-ctrl {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  font-size: 12px;
-  color: var(--ink-3);
-  flex-wrap: wrap;
-}
-
-.mel-ultra-dots {
-  display: flex;
-  gap: 8px;
-}
-
-.mel-ultra-dot {
-  width: 22px;
-  height: 4px;
-  padding: 0;
-  border: 0;
-  border-radius: 2px;
-  background: rgba(244, 241, 232, 0.25);
-  cursor: pointer;
-  transition: background var(--dur-fast);
-}
-
-.mel-ultra-dot.is-active {
-  background: var(--accent);
-}
-
-.mel-ultra-toggle {
-  background: transparent;
-  color: var(--ink-2);
-  cursor: pointer;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 4px 12px;
-  font: inherit;
-  font-size: 11.5px;
-}
-
-.mel-ultra-toggle:hover {
-  color: var(--ink);
-  border-color: var(--accent);
+@media (prefers-reduced-motion: reduce) {
+  .mel-ultra-filter, .mel-ultra-caret { transition: none; }
 }
 
 /* 响应式断点 */
@@ -5117,8 +3931,6 @@ textarea.mel-ultra-discovery-field { resize: vertical; }
   border-bottom: 1px solid var(--border-subtle, rgba(0,0,0,0.08));
   background: var(--dsw-alias-surface-panel, #fbf8f1);
 }
-.mel-share-head h2 { margin: 0; font-size: 18px; font-weight: 600; font-family: var(--font-display); }
-.mel-share-head-sub { font-size: 12.5px; color: var(--t2, #666); margin-top: 2px; }
 .mel-share-toolbar {
   padding: 10px 22px;
   display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
@@ -5295,7 +4107,6 @@ body[data-ds-dark-theme] .mel-orb-pop-desc { color: color-mix(in srgb, var(--t1,
 
 .mel-sw-endo { display: block; margin-top: 2px; font-size: 10px; color: var(--t3); letter-spacing: -0.01em; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.mel[data-w=xs] .mel-domains { grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .mel[data-w=xs] .mel-hero { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
 .mel[data-w=xs] .mel-hero .mel-emblem { width: 46px; height: 46px; }
 .mel[data-w=xs] .mel-card.mel-cover { padding-right: var(--sp-4); }
@@ -5305,7 +4116,6 @@ body[data-ds-dark-theme] .mel-orb-pop-desc { color: color-mix(in srgb, var(--t1,
 .mel[data-w=xs] .mel-card { padding: var(--sp-3); }
 .mel[data-w=xs] .mel-tab { padding: 4px 10px; }
 .mel[data-w=xs] .mel-top { gap: 2px; }
-.mel[data-w=xs] .mel-voices-head { flex-wrap: wrap; }
 
 /* ---------- 「分享我的复盘」按钮：浅色取主题色 + 柔和光晕；深色是五彩斑斓的黑 ---------- */
 .mel-share-cta {
@@ -5320,9 +4130,6 @@ body[data-ds-dark-theme] .mel-orb-pop-desc { color: color-mix(in srgb, var(--t1,
   background: conic-gradient(from 210deg, #ff8a8a, #ffd36e, #8be3a6, #72c6ff, #b893ff, #ff86d3, #ff8a8a);
   filter: blur(12px); opacity: .42; transition: opacity var(--dur-mid) var(--ease), filter var(--dur-mid) var(--ease);
 }
-.mel-share-cta:hover::before { opacity: .62; filter: blur(15px); }
-.mel-share-cta:active { transform: translateY(1px); }
-.mel-share-cta span { position: relative; }
 body[data-ds-dark-theme] .mel-share-cta {
   color: #f6f3ff;
   background:
@@ -5803,9 +4610,6 @@ button.mel-adv-head {
   color: var(--ac);
 }
 
-.mel-voice-safety { margin-top: 10px; padding: 10px 12px; border-radius: var(--rad-md); font-size: 12px; line-height: 1.6; color: var(--t2); background: color-mix(in srgb, var(--ac) 8%, transparent); border: 1px solid color-mix(in srgb, var(--ac) 22%, transparent); }
-.mel-voice-safety p { margin: 0 0 6px; }
-.mel-voice-safety label { display: flex; gap: 8px; align-items: flex-start; color: var(--t1); cursor: pointer; }
 
 .mel-voice-q {
   font-size: 11px;
@@ -6049,7 +4853,6 @@ body[data-ds-dark-theme] .mel-stage .mel-cover-v2 .mel-emblem { border-color: rg
   transition: background .22s ease;
 }
 .mel-pc-canvas-wrap.mat-night { border-radius: 28px; background: radial-gradient(ellipse at 50% 46%, #181c26 0%, #0d1016 74%, transparent 100%); box-shadow: inset 0 0 0 1px rgba(240,210,156,.14); }
-.mel-pc-caption { margin: 10px 0 0; font-size: 11.5px; color: var(--cv-muted); letter-spacing: .04em; opacity: .88; max-width: 340px; }
 .mel-sketch-canvas { width: 100%; height: 100%; display: block; background: transparent; cursor: grab; touch-action: none; }
 .mel-sketch-canvas:active { cursor: grabbing; }
 .mel-sketch-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; max-width: 100%; }
@@ -6084,9 +4887,7 @@ body[data-ds-dark-theme] .mel-placard { box-shadow: none !important; }
 .mel-pl-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
 .mel-pc-wing-l .mel-pl-head { justify-content: flex-end; }
 .mel-pc-wing-r .mel-pl-head { justify-content: flex-start; }
-.mel-pl-no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; letter-spacing: .12em; color: var(--pl-muted); opacity: .82; }
 .mel-pl-slot { font-size: 10px; letter-spacing: .08em; color: var(--pl-brass); font-weight: 650; }
-.mel-pl-badge { font-size: 9.5px; padding: 1px 6px; border-radius: 999px; background: var(--pl-brass-soft); color: var(--pl-brass); font-weight: 600; }
 .mel-pl-t { display: block; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: 14.5px; font-weight: 650; line-height: 1.35; color: var(--pl-ink); overflow-wrap: anywhere; }
 .mel-pl-p { margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--pl-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .mel-placard.is-active .mel-pl-p { -webkit-line-clamp: unset; display: block; }
@@ -6095,12 +4896,6 @@ body[data-ds-dark-theme] .mel-placard { box-shadow: none !important; }
 .mel-pl-where { display: block; margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; color: var(--pl-muted); }
 .mel-pl-alt { margin: 5px 0 0; font-size: 11px; line-height: 1.45; color: var(--pl-brass); font-style: italic; }
 .mel-pc-empty { margin: 12px 0 0; font-size: 12.5px; color: var(--cv-muted); }
-
-/* Threshold divider: playful museum wall above -> objective analytical dossier below */
-.mel-pf-threshold { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; margin: 18px 0 12px; padding: 14px 12px 6px; position: relative; }
-.mel-pf-threshold::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent 0%, var(--cv-line-strong) 18%, var(--pf-line) 50%, var(--cv-line-strong) 82%, transparent 100%); }
-.mel-pf-kicker { display: inline-flex; align-items: center; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--pf-accent); font-weight: 700; }
-.mel-pf-sub { margin: 0; max-width: 560px; font-size: 12px; line-height: 1.55; color: var(--cv-muted); }
 
 /* Bottom zone: cool, objective behavioral & psychological dossier (eased visual pressure) */
 .mel-pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 10px; min-width: 0; }
@@ -6153,8 +4948,6 @@ body[data-ds-dark-theme] .mel-stage .mel-scope-details {
 .mel-lt-sheet { position: relative; min-width: 0; padding: clamp(22px, 4cqw, 44px); border-radius: 16px; background: var(--lt-bg); border: 1px solid var(--lt-edge); color: var(--cv-ink); box-shadow: var(--cv-shadow); }
 .mel-lt-top { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; margin-bottom: 14px; }
 .mel-lt-kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--cv-muted); font-weight: 650; }
-.mel-lt-shield { font-size: 10.5px; padding: 2px 9px; border-radius: 999px; background: var(--pf-soft); color: var(--pf-accent); font-weight: 600; }
-.mel-lt-tone { font-size: 10.5px; padding: 2px 9px; border-radius: 999px; background: var(--lt-aside); color: var(--lt-accent); font-weight: 600; }
 .mel-lt-date { font-size: 12px; color: var(--cv-muted); margin: -6px 0 18px; }
 .mel-lt-title { margin: 0 0 16px; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: clamp(22px, 2.8vw, 30px); font-weight: 600; line-height: 1.32; color: var(--cv-ink); overflow-wrap: anywhere; }
 .mel-lt-sal { margin: 0 0 14px; font-size: 15.5px; font-weight: 650; color: var(--cv-ink); }
@@ -6194,7 +4987,6 @@ body[data-ds-dark-theme] .mel-lt-btn.is-primary { color: #17191d !important; }
 .mel-lt-hbar { position: relative; height: 2px; border-radius: 999px; background: color-mix(in srgb, var(--cv-line-strong) 75%, transparent); overflow: hidden; margin-bottom: 10px; }
 .mel-lt-hbar > i { display: block; height: 100%; border-radius: 999px; background: var(--lt-accent); transition: width .16s linear; }
 .mel-lt-hllabel { font-size: 10.5px; color: var(--cv-subtle); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
-.mel-lt-prog { display: none; }
 .mel-lt-toc-list { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 0; padding: 0; list-style: none; }
 .mel-lt-toc-list button { width: 100%; text-align: left; font-size: 12px; line-height: 1.48; color: var(--cv-muted); padding: 3px 6px; border-radius: 6px; border: 0; background: transparent; cursor: pointer; overflow-wrap: anywhere; }
 .mel-lt-toc-list button:hover { background: color-mix(in srgb, var(--cv-2) 70%, transparent); color: var(--cv-ink); }
@@ -6275,16 +5067,7 @@ body[data-ds-dark-theme] .mel-desk-cursor span { color: #17191d; }
 .pc-lt-gift-meta strong { display: block; font-size: 12.5px; font-weight: 600; color: var(--t1); }
 .pc-lt-gift-meta small { display: block; font-size: 11px; line-height: 1.5; color: var(--t2); margin-top: 2px; }
 .pc-lt-ps { margin-top: 10px; font-size: 12.5px; line-height: 1.65; color: var(--t2); }
-.mel-ultra-stepper { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px 0 12px; border-top: 1px solid var(--cv-line); border-bottom: 1px solid var(--cv-line); margin: 10px 0 12px; }
-.mel-ultra-stepper::before { content: ''; position: absolute; top: 24px; left: 17%; right: 17%; height: 1px; background: var(--cv-line); }
-.mel-ultra-step { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
-.mel-ultra-step i { width: 21px; height: 21px; border-radius: 50%; background: var(--cv-surface, #fff); border: 1px solid color-mix(in srgb, var(--cv-accent, #345f8c) 45%, var(--cv-line)); color: var(--cv-accent, #345f8c); font-style: normal; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
-.mel-ultra-step span { font-size: 11.5px; line-height: 1.38; color: var(--cv-ink); }
-.mel-ultra-filter-bar, .mel-ultra-tabs, .mel-ultra-filters { position: sticky; top: 0; z-index: 14; background: var(--cv-bg, var(--page)); padding-top: 8px; padding-bottom: 8px; }
-.mel-mem-local-stats { margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--cv-line); display: flex; flex-wrap: wrap; gap: 8px; }
-.mel-mem-lstat { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--cv-line); background: color-mix(in srgb, var(--cv-2) 70%, transparent); font-size: 11.5px; color: var(--cv-ink2); cursor: help; }
-.mel-mem-lstat b { color: var(--cv-muted); font-weight: 500; font-size: 10.5px; }
-.mel-mem-lstat strong { color: var(--cv-ink); font-weight: 600; }
+/* New World stepper/tabs/filters live in .mel-ultra-root CSS */
 .mel-ultra-origin { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 500; background: color-mix(in srgb, #b88a2e 14%, transparent); color: #946d20; }
 .mel-ultra-origin.is-scene { background: color-mix(in srgb, var(--cv-muted) 14%, transparent); color: var(--cv-muted); }
 .mel-ultra-detail-btn { border: 0; background: transparent; color: var(--cv-accent, #345f8c); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; padding: 2px 4px; margin-left: auto; }
@@ -6302,36 +5085,12 @@ body[data-ds-dark-theme] .mel-ultra-drawer-mask { background: rgba(5, 7, 12, .74
 .mel-mem-hero { padding: 22px 24px; border-radius: 16px; background: var(--cv-surface); border: 1px solid var(--cv-line); }
 .mel-mem-kicker { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .mel-mem-kicker span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--lt-accent); font-weight: 700; }
-.mel-mem-tag { font-size: 10.5px; padding: 2px 9px; border-radius: 999px; background: var(--cv-2); color: var(--cv-muted); border: 1px solid var(--cv-line); }
 .mel-mem-hero h2 { margin: 0 0 6px; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: clamp(20px, 2.6vw, 26px); color: var(--cv-ink); }
 .mel-mem-hero p { margin: 0; font-size: 14px; line-height: 1.72; color: var(--cv-ink2); max-width: 72ch; }
-.mel-mem-rhythm { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--cv-line); display: flex; flex-direction: column; gap: 8px; }
-.mel-mem-rhythm-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--cv-muted); gap: 8px; flex-wrap: wrap; }
 .mel-mem-ridge { display: block; width: 100%; height: 48px; overflow: visible; }
 .mel-mem-ridge-months { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 9.5px; color: var(--cv-subtle); text-align: center; margin-top: -2px; }
-.mel-mem-prop { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
-.mel-mem-prop-bar { display: flex; height: 4px; border-radius: 999px; overflow: hidden; gap: 2px; background: transparent; }
-.mel-mem-prop-bar i { display: block; height: 100%; border-radius: 999px; }
-.mel-mem-prop-leg { display: flex; flex-wrap: wrap; gap: 10px; font-size: 10.5px; color: var(--cv-muted); }
-.mel-mem-prop-leg span { display: inline-flex; align-items: center; gap: 4px; }
-.mel-mem-prop-leg em { display: inline-block; width: 7px; height: 7px; border-radius: 50%; }
-.mel-mem-more { position: relative; display: inline-flex; align-items: center; gap: 4px; }
-.mel-mem-more-btn { border: 0 !important; background: transparent !important; color: var(--cv-subtle) !important; font-size: 14px !important; line-height: 1 !important; padding: 2px 6px !important; border-radius: 6px !important; cursor: pointer; opacity: .72; }
-.mel-mem-more-btn:hover, .mel-mem-more-btn.is-on { opacity: 1; background: var(--cv-2) !important; color: var(--cv-ink) !important; }
-.mel-mem-beat-btn { border: 0 !important; background: transparent !important; padding: 0 !important; margin: 0 !important; text-align: left; font: inherit; color: inherit; cursor: pointer; display: block; width: 100%; }
-.mel-mem-beat-btn:hover strong { color: var(--lt-accent); }
 .mel-mem-beat::before { display: none; }
-.mel-mem-bmark { position: absolute; left: -21.5px; top: 3px; width: 11px; text-align: center; font-size: 9.5px; line-height: 1; color: var(--lt-accent); background: var(--cv-surface); }
-.mel-mem-oe-line { font-size: 12.5px; color: var(--cv-muted); margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--cv-line); }
-.mel-mem-oe-line b { color: var(--cv-ink2); font-weight: 600; margin-right: 6px; }
-/* Signal dot matrix + collab card micro spectrum */
-.mel-cv-sigbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--cv-surface) 80%, transparent); border: 1px solid color-mix(in srgb, var(--cv-line) 75%, transparent); font-size: 11.5px; color: var(--cv-muted); }
-.mel-cv-sigdots { display: inline-flex; align-items: center; gap: 5px; }
-.mel-cv-sigdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
-.mel-cv-sigdot.is-positive { background: #3b9c71; }
-.mel-cv-sigdot.is-mixed { background: linear-gradient(90deg, #b88428 50%, transparent 50%); border: 1.5px solid #b88428; }
-.mel-cv-sigdot.is-critical { background: #c24c3e; }
-.mel-cv-sigdot.is-neutral { background: var(--cv-line-strong); }
+/* Collab card micro spectrum */
 .mel-cv-microaxis { margin: 8px 0 4px; display: flex; flex-direction: column; gap: 3px; }
 .mel-cv-microaxis-lbls { display: flex; justify-content: space-between; font-size: 10px; color: var(--cv-subtle); }
 .mel-cv-microaxis-line { position: relative; height: 2px; border-radius: 999px; background: color-mix(in srgb, var(--cv-line-strong) 80%, transparent); margin: 3px 0; }
@@ -6346,35 +5105,7 @@ body[data-ds-dark-theme] .mel-ultra-drawer-mask { background: rgba(5, 7, 12, .74
 .mel-cv-moment span { font-family: var(--font-display, Georgia, "Songti SC", serif); color: color-mix(in srgb, var(--cv-ink) 84%, var(--cv-muted)); overflow-wrap: anywhere; }
 /* Definition card inside 02 Collab (full + mini trio) */
 .mel-def-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; align-items: stretch; margin-bottom: 18px; }
-.mel-def-card { position: relative; overflow: hidden; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--def-c, var(--ac)) 26%, var(--cv-line)); background: color-mix(in srgb, var(--cv-surface) 92%, var(--def-c, var(--ac))); padding: 22px 23px 20px; color: var(--cv-ink); isolation: isolate; display: flex; flex-direction: column; margin-bottom: 14px; transition: border-color .16s ease, transform .16s ease; }
-.mel-def-card.is-mini { border-radius: 15px; padding: 16px 16px 15px; margin-bottom: 0; cursor: pointer; text-align: left; flex: 1; width: 100%; }
-.mel-def-card.is-mini:hover { border-color: color-mix(in srgb, var(--def-c, var(--ac)) 56%, transparent); transform: translateY(-2px); }
-.mel-def-pat { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; color: var(--def-c, var(--ac)); opacity: .16; -webkit-mask-image: radial-gradient(ellipse 84% 100% at 88% 26%, #000 0%, rgba(0,0,0,.68) 44%, rgba(0,0,0,.10) 100%); mask-image: radial-gradient(ellipse 84% 100% at 88% 26%, #000 0%, rgba(0,0,0,.68) 44%, rgba(0,0,0,.10) 100%); }
 body[data-ds-dark-theme] .mel-def-pat { opacity: .27; }
-.mel-def-inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.mel-def-card.is-mini .mel-def-inner { gap: 8px; }
-.mel-def-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 10.6px; font-weight: 600; letter-spacing: .07em; color: var(--def-c, var(--ac)); }
-.mel-def-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.mel-def-head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
-.mel-def-card.is-mini .mel-def-head { flex-direction: column; align-items: flex-start; gap: 6px; }
-.mel-def-title { margin: 0; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: 28px; font-weight: 700; line-height: 1.24; letter-spacing: .015em; color: var(--cv-ink); overflow-wrap: anywhere; }
-.mel-def-title.is-long { font-size: 22px; line-height: 1.32; }
-.mel-def-card.is-mini .mel-def-title { font-size: 19px; line-height: 1.3; }
-.mel-def-card.is-mini .mel-def-title.is-long { font-size: 16.5px; line-height: 1.36; }
-.mel-def-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.4px; font-weight: 600; letter-spacing: .05em; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--def-c, var(--ac)) 14%, transparent); color: var(--def-c, var(--ac)); white-space: nowrap; }
-.mel-def-card.is-mini .mel-def-code { font-size: 9.6px; padding: 2px 6.5px; }
-.mel-def-tagline { margin: 0; font-size: 13.2px; line-height: 1.66; color: var(--cv-ink2); max-width: 54ch; overflow-wrap: anywhere; }
-.mel-def-card.is-mini .mel-def-tagline { font-size: 11.6px; line-height: 1.56; }
-.mel-def-traits { display: flex; flex-wrap: wrap; gap: 6px; }
-.mel-def-trait { font-size: 10.6px; font-weight: 500; padding: 2.5px 9px; border-radius: 999px; background: color-mix(in srgb, var(--cv-2) 72%, transparent); border: 1px solid color-mix(in srgb, var(--def-c, var(--ac)) 22%, var(--cv-line)); color: var(--cv-ink2); }
-.mel-def-card.is-mini .mel-def-trait { font-size: 9.8px; padding: 2px 7.5px; }
-.mel-def-axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 3px; padding-top: 13px; border-top: 1px dashed color-mix(in srgb, var(--def-c, var(--ac)) 22%, var(--cv-line)); }
-.mel-def-axis { display: flex; flex-direction: column; gap: 5px; }
-.mel-def-track { position: relative; height: 4px; border-radius: 99px; background: color-mix(in srgb, var(--cv-ink) 12%, transparent); }
-.mel-def-track i { position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--def-c, var(--ac)); border: 2px solid var(--cv-surface); transform: translate(-50%, -50%); }
-.mel-def-lbl { display: flex; justify-content: space-between; font-size: 10px; color: var(--cv-muted); gap: 6px; }
-.mel-def-mini-foot { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; color: var(--cv-muted); margin-top: auto; padding-top: 6px; }
-.mel-def-mini-foot b { color: var(--def-c, var(--ac)); font-weight: 500; }
 .mel-cv-metric-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
 .mel-cv-metric-badge { font-size: 9.6px; font-weight: 600; padding: 1.5px 6.5px; border-radius: 999px; background: color-mix(in srgb, var(--cv-accent) 14%, transparent); color: var(--cv-accent); white-space: nowrap; max-width: 104px; overflow: hidden; text-overflow: ellipsis; flex: none; }
 .mel-cv-metric[data-dom="H"] .mel-cv-metric-badge { background: var(--cv-h-soft); color: var(--cv-h); }
@@ -6408,43 +5139,13 @@ body[data-ds-dark-theme] .mel-def-pat { opacity: .27; }
 .mel-scope-quiet > summary:hover { color: var(--cv-ink); background: var(--cv-2); }
 .mel-scope-quiet[open] { padding: 12px 16px; border-radius: 12px; background: var(--cv-surface); border: 1px solid var(--cv-line); }
 .mel-scope-quiet p { margin: 6px 0; color: var(--cv-muted); overflow-wrap: anywhere; }
-.mel-mem-sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
-.mel-mem-sec-head h3 { margin: 0; font-size: 13px; letter-spacing: .06em; color: var(--cv-muted); font-weight: 680; }
-.mel-mem-swim { margin-bottom: 14px; padding: 14px 16px; border-radius: 16px; background: var(--cv-surface); border: 1px solid var(--cv-line); display: flex; flex-direction: column; gap: 8px; }
-.mel-mem-swim-head { display: grid; grid-template-columns: minmax(100px, 160px) 1fr; gap: 12px; align-items: center; font-size: 10px; color: var(--cv-subtle); }
-.mel-mem-swim-months { display: grid; grid-template-columns: repeat(12, 1fr); text-align: center; font-variant-numeric: tabular-nums; }
-.mel-mem-swim-row { display: grid; grid-template-columns: minmax(100px, 160px) 1fr; gap: 12px; align-items: center; padding: 4px 6px; margin: 0 -6px; border-radius: 8px; border: 0; background: transparent; cursor: pointer; text-align: left; font: inherit; color: var(--cv-ink2); transition: background .15s ease; }
-.mel-mem-swim-row:hover { background: var(--cv-2); }
-.mel-mem-swim-name { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; min-width: 0; }
-.mel-mem-swim-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mel-mem-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-.mel-mem-swim-track { position: relative; height: 14px; display: flex; align-items: center; border-radius: 999px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--cv-line) 55%, transparent) 0 1px, transparent 1px calc(100% / 12)); }
-.mel-mem-swim-bar { position: absolute; height: 6px; border-radius: 999px; opacity: .78; min-width: 8px; }
-.mel-mem-swim-tick { position: absolute; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--cv-surface); border: 1.5px solid currentColor; transform: translate(-50%, -50%); }
 .mel-mem-thread { padding: 16px 18px; border-radius: 16px; background: var(--cv-surface); border: 1px solid var(--cv-line); transition: border-color .18s ease, box-shadow .18s ease; }
 .mel-mem-thread.is-flash { border-color: var(--th-color, var(--lt-accent)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--th-color, var(--lt-accent)) 20%, transparent); }
 .mel-mem-thread + .mel-mem-thread { margin-top: 10px; }
-.mel-mem-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-.mel-mem-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.mel-mem-head h4 { margin: 0; font-size: 16px; color: var(--cv-ink); font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); overflow-wrap: anywhere; }
 .mel-mem-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; color: var(--cv-muted); }
 .mel-mem-pill { padding: 1.5px 8px; border-radius: 999px; background: var(--cv-2); border: 1px solid var(--cv-line); color: var(--cv-muted); font-size: 10.5px; font-weight: 600; }
 .mel-mem-pill.is-status { border-color: color-mix(in srgb, var(--th-color, var(--lt-accent)) 35%, var(--cv-line)); color: var(--th-color, var(--lt-accent)); background: color-mix(in srgb, var(--th-color, var(--lt-accent)) 9%, transparent); }
 .mel-mem-pill.is-pin { background: var(--lt-aside); border-color: color-mix(in srgb, var(--lt-accent) 45%, transparent); color: var(--lt-accent); }
-.mel-mem-detail-btn { border: 0 !important; background: transparent !important; color: var(--cv-muted) !important; font-size: 11.5px !important; padding: 2px 6px !important; border-radius: 6px !important; cursor: pointer; }
-.mel-mem-detail-btn:hover { background: var(--cv-2) !important; color: var(--cv-ink) !important; }
-.mel-mem-sum { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--cv-ink2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.mel-mem-track { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0 2px; }
-.mel-mem-track::before { content: ''; position: absolute; left: 8px; right: 8px; top: 50%; height: 1.5px; background: color-mix(in srgb, var(--th-color, var(--lt-accent)) 28%, var(--cv-line)); transform: translateY(1px); pointer-events: none; z-index: 0; }
-.mel-mem-node { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px !important; border-radius: 999px !important; border: 1px solid var(--cv-line) !important; background: var(--cv-surface) !important; color: var(--cv-ink2) !important; font-size: 11.5px !important; line-height: 1.3 !important; cursor: pointer; max-width: 100%; transition: border-color .15s ease, background .15s ease, color .15s ease, transform .15s ease; }
-.mel-mem-node:hover { border-color: color-mix(in srgb, var(--th-color, var(--lt-accent)) 55%, var(--cv-line)) !important; transform: translateY(-1px); }
-.mel-mem-node.is-on { border-color: var(--th-color, var(--lt-accent)) !important; background: color-mix(in srgb, var(--th-color, var(--lt-accent)) 12%, var(--cv-surface)) !important; color: var(--cv-ink) !important; }
-.mel-mem-node-glyph { color: var(--th-color, var(--lt-accent)); font-size: 9px; line-height: 1; flex: none; }
-.mel-mem-node small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: var(--cv-subtle); flex: none; }
-.mel-mem-node strong { font-weight: 600; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px; }
-.mel-mem-track-pop { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--cv-2); border: 1px solid var(--cv-line); font-size: 12.5px; line-height: 1.58; color: var(--cv-ink2); display: flex; flex-direction: column; gap: 4px; }
-.mel-mem-track-pop b { color: var(--cv-ink); font-size: 12.5px; }
-.mel-mem-track-pop q { quotes: none; font-size: 12px; color: var(--cv-muted); display: block; margin-top: 2px; }
 .mel-mem-beats { list-style: none; margin: 10px 0 0; padding: 0 0 0 16px; border-left: 1.5px solid color-mix(in srgb, var(--lt-accent) 38%, var(--cv-line)); display: flex; flex-direction: column; gap: 10px; }
 .mel-mem-beat { position: relative; font-size: 13px; line-height: 1.58; color: var(--cv-ink2); }
 .mel-mem-beat strong { color: var(--cv-ink); margin-right: 8px; }
@@ -6467,7 +5168,6 @@ body[data-ds-dark-theme] .mel-def-pat { opacity: .27; }
 .mel-mem-drawer summary b { font-size: 14.5px; color: var(--cv-ink); overflow-wrap: anywhere; }
 .mel-mem-drawer[open] { border-color: color-mix(in srgb, var(--lt-accent) 44%, var(--cv-line)); }
 .mel-mem-drawer-body { margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--cv-line); font-size: 13px; line-height: 1.62; color: var(--cv-ink2); }
-.mel-mem-scraps { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; align-items: stretch; }
 .mel-mem-scrap { border-radius: 12px; padding: 13px 14px; background: color-mix(in srgb, var(--lt-bg) 88%, var(--cv-surface)); border: 1px solid var(--lt-edge); min-width: 0; }
 .mel-mem-scrap.is-mood { border-color: color-mix(in srgb, var(--pf-accent) 34%, var(--cv-line)); background: color-mix(in srgb, var(--pf-soft) 24%, var(--cv-surface)); }
 .mel-mem-scrap-btn { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 5px; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
@@ -6486,9 +5186,6 @@ body[data-ds-dark-theme] .mel-mem-modal-bg { background: rgba(5, 7, 12, .76); --
 .mel-mem-modal-ev { padding: 11px 13px; border-radius: 10px; background: var(--cv-2); border: 1px solid var(--cv-line); display: flex; flex-direction: column; gap: 4px; }
 .mel-mem-modal-ev p { margin: 0; font-size: 13px; line-height: 1.62; color: var(--cv-ink2); }
 .mel-mem-modal-ev small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--cv-subtle); }
-.mel-mem-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
-.mel-mem-tools button { font-size: 11px !important; padding: 2px 8px !important; border-radius: 999px !important; border: 1px solid var(--cv-line) !important; background: var(--cv-2) !important; color: var(--cv-muted) !important; cursor: pointer; }
-.mel-mem-tools button.is-on, .mel-mem-tools button:hover { border-color: var(--lt-accent) !important; color: var(--lt-accent) !important; }
 
 /* Editorial Bento Memory Space (adaptive for 1d / N-day / month / year & narrow panels) */
 .mel-mem-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; min-width: 0; }
@@ -6567,7 +5264,7 @@ body[data-ds-dark-theme] .mel-mem-modal-bg { background: rgba(5, 7, 12, .76); --
 .mel-mb-ch-grp.is-sep { margin-top: 6px; padding-top: 12px; border-top: 1px dashed var(--cv-line-strong); }
 .mel-mb-ch-grp span { font-weight: 400; font-size: 10.5px; color: var(--cv-subtle); }
 .mel-mb-lane { width: 100%; border: 0 !important; background: transparent !important; text-align: left; font: inherit; color: inherit; display: grid; grid-template-columns: minmax(130px, 210px) 1fr 70px; gap: 12px; align-items: center; padding: 9px 8px; margin: 0 -8px; border-radius: 10px; cursor: pointer; transition: background .15s ease; }
-.mel-mb-lane:hover { background: var(--cv-2) !important; }
+.mel-mb-lane:hover, .mel-mb-lane:focus-visible { background: var(--cv-2) !important; outline: none; }
 .mel-mb-lane-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .mel-mb-lane-t { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--cv-ink); min-width: 0; }
 .mel-mb-lane-t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -6580,6 +5277,13 @@ body[data-ds-dark-theme] .mel-mem-modal-bg { background: rgba(5, 7, 12, .76); --
 .mel-mb-beat { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 7.5px; height: 7.5px; border-radius: 50%; background: var(--cv-surface); border: 2px solid currentColor; }
 .mel-mb-beat.is-land { background: currentColor; }
 .mel-mb-beat.is-turn { border-radius: 2px; transform: translate(-50%, -50%) rotate(45deg); width: 6.5px; height: 6.5px; }
+.mel-mb-cluster { position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 2; border: 1px solid currentColor !important; background: var(--cv-surface) !important; color: inherit; border-radius: 999px !important; padding: 1px 7px !important; font: inherit; font-size: 10px !important; font-weight: 600; line-height: 1.5; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.mel-mb-cluster:hover, .mel-mb-cluster.is-on { background: var(--cv-2) !important; }
+.mel-mb-cluster-list { margin: 2px 0 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--cv-line); background: var(--cv-2); display: flex; flex-direction: column; gap: 4px; }
+.mel-mb-cluster-item { width: 100%; border: 0 !important; background: transparent !important; text-align: left; font: inherit; color: var(--cv-ink2); display: flex; align-items: baseline; gap: 8px; padding: 5px 7px; border-radius: 7px; cursor: pointer; font-size: 12px; line-height: 1.45; }
+.mel-mb-cluster-item:hover { background: var(--cv-surface) !important; color: var(--cv-ink); }
+.mel-mb-cluster-item small { flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--cv-subtle); }
+.mel-mb-cluster-item b { font-weight: 600; color: var(--cv-ink); }
 .mel-mb-st { text-align: right; font-size: 11px; white-space: nowrap; }
 .mel-mb-st em { font-style: normal; padding: 2.5px 7px; border-radius: 999px; border: 1px solid var(--cv-line); background: var(--cv-2); color: var(--cv-muted); }
 .mel-mb-st em.is-done { color: #2d7a69; border-color: color-mix(in srgb, #2d7a69 32%, transparent); background: color-mix(in srgb, #2d7a69 10%, transparent); }
@@ -6592,12 +5296,20 @@ body[data-ds-dark-theme] .mel-mem-modal-bg { background: rgba(5, 7, 12, .76); --
 .mel-mb-feat-d { margin: 0 0 12px; font-size: 13px; line-height: 1.62; color: var(--cv-ink2); }
 .mel-mb-curve { width: 100%; height: 122px; display: block; overflow: visible; }
 .mel-mb-curve-box { border-top: 1px solid var(--cv-line); border-bottom: 1px solid var(--cv-line); padding: 10px 4px 4px; margin: 2px 0 14px; }
-.mel-mb-fnums { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.mel-mb-fnum { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; border-left: 1px solid var(--cv-line); }
-.mel-mb-fnum:first-child { padding-left: 0; border-left: 0; }
-.mel-mb-fnum strong { font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: clamp(16px, 2vw, 22px); line-height: 1.15; color: var(--cv-ink); white-space: nowrap; }
+.mel-mb-fnums { margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+.mel-mb-fnum { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-left: 12px; border-left: 1px solid var(--cv-line); }
+.mel-mb-fnum:first-child { grid-column: 1 / -1; padding-left: 0; padding-bottom: 8px; border-left: 0; border-bottom: 1px solid var(--cv-line); }
+.mel-mb-fnum:nth-child(2) { padding-left: 0; border-left: 0; }
+.mel-mb-fnum strong { font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: clamp(16px, 2vw, 22px); line-height: 1.2; color: var(--cv-ink); white-space: nowrap; }
+.mel-mb-fnum:first-child strong { font-size: 15px; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
 .mel-mb-fnum small { font-size: 11px; color: var(--cv-subtle); }
 .mel-mb-quad { width: 100%; height: 184px; display: block; }
+.mel-mb-qlist { list-style: none; margin: 2px 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.mel-mb-qlist-item { width: 100%; border: 1px solid var(--cv-line) !important; background: var(--cv-2) !important; color: var(--cv-ink) !important; border-radius: 10px !important; padding: 7px 10px !important; font: inherit; font-size: 12px !important; display: flex; align-items: center; gap: 8px; text-align: left; cursor: pointer; }
+.mel-mb-qlist-item:hover { border-color: var(--ac) !important; }
+.mel-mb-qlist-item b { flex: none; width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+.mel-mb-qlist-item span { min-width: 0; flex: 1; overflow-wrap: anywhere; font-weight: 500; }
+.mel-mb-qlist-item small { flex: none; font-size: 10.5px; color: var(--cv-subtle); }
 .mel-mb-qchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .mel-mb-qchip { border: 1px solid var(--cv-line) !important; background: var(--cv-2) !important; color: var(--cv-ink2) !important; border-radius: 999px !important; padding: 2.5px 9px !important; font: inherit; font-size: 11px !important; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
 .mel-mb-qchip b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; color: #fff; width: 14px; height: 14px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
@@ -6644,11 +5356,6 @@ body[data-ds-dark-theme] .mel-mem-modal-bg { background: rgba(5, 7, 12, .76); --
   .mel-mb-8, .mel-mb-7, .mel-mb-6, .mel-mb-5, .mel-mb-4 { grid-column: span 12; }
   .mel-mb-cal-months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.mel-mem-note { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: var(--lt-aside); font-size: 12px; color: var(--cv-ink); border: 1px solid color-mix(in srgb, var(--lt-accent) 28%, transparent); }
-.mel-mem-note-form { display: flex; gap: 6px; margin-top: 8px; }
-.mel-mem-note-form input { flex: 1; min-width: 0; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--cv-line-strong); background: var(--cv-surface); color: var(--cv-ink); font-size: 12px; }
-.mel-mem-open { display: flex; flex-direction: column; gap: 8px; }
-.mel-mem-oe { padding: 11px 14px; border-radius: 12px; background: var(--cv-2); border: 1px dashed var(--cv-line-strong); font-size: 13px; color: var(--cv-ink2); }
 @media (max-width: 660px) { .mel-mem-drawers { grid-template-columns: 1fr; } }
 
 /* Share deck styles live in POSTCARD_CSS */
@@ -6659,20 +5366,8 @@ body[data-ds-dark-theme] .mel-mem-modal-bg { background: rgba(5, 7, 12, .76); --
 .mel-postcard .pc-kp-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .mel-kp-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .mel-kp-extra-q { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; padding: 0 !important; border-radius: 50% !important; border: 1px solid color-mix(in srgb, var(--line) 90%, transparent) !important; background: transparent !important; font-size: 10px !important; line-height: 1 !important; color: var(--t3) !important; margin-left: 5px; cursor: pointer; vertical-align: 1px; transition: border-color .15s ease, color .15s ease, background .15s ease; }
-.mel-kp-extra-q:hover, .mel-kp-extra-q:focus-visible { border-color: var(--ac) !important; color: var(--ac) !important; background: color-mix(in srgb, var(--ac) 10%, transparent) !important; outline: none; }
-.mel-kp-extra-tip { position: fixed; z-index: 10050; max-width: min(300px, calc(100vw - 24px)); padding: 10px 13px; border-radius: 11px; background: #ffffff; color: #1f242c; border: 1px solid rgba(15,23,42,.12); box-shadow: 0 14px 36px rgba(0,0,0,.22); font-size: 12px; line-height: 1.55; pointer-events: auto; }
-body[data-ds-dark-theme] .mel-kp-extra-tip { background: #1d222b; color: #edf2f7; border-color: rgba(255,255,255,.16); box-shadow: 0 14px 36px rgba(0,0,0,.45); }
-.mel-kp-extra-tip b { display: block; font-size: 11.5px; font-weight: 650; margin-bottom: 3px; color: #a86c14; }
-body[data-ds-dark-theme] .mel-kp-extra-tip b { color: #f0bf68; }
-.mel-mem-vbeats { list-style: none; margin: 14px 0 0; padding: 2px 0 2px 22px; position: relative; display: flex; flex-direction: column; gap: 13px; }
-.mel-mem-vbeats::before { content: ''; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 1.5px; border-radius: 999px; background: color-mix(in srgb, var(--th-color, var(--lt-accent)) 32%, var(--cv-line)); }
-.mel-mem-vbeat { position: relative; display: flex; flex-direction: column; gap: 4px; }
-.mel-mem-vglyph { position: absolute; left: -22px; top: 3px; width: 12px; text-align: center; font-size: 9.5px; line-height: 1; color: var(--th-color, var(--lt-accent)); background: var(--cv-surface); }
-.mel-mem-vhead { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.mel-mem-vhead small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--cv-subtle); }
-.mel-mem-vhead strong { font-size: 13.5px; font-weight: 650; color: var(--cv-ink); }
-.mel-mem-vnote { font-size: 12.8px; line-height: 1.62; color: var(--cv-ink2); margin: 0; }
-.mel-mem-vquote { margin: 2px 0 0; padding: 6px 11px; border-radius: 0 8px 8px 0; border-left: 2px solid color-mix(in srgb, var(--th-color, var(--lt-accent)) 45%, var(--cv-line)); background: color-mix(in srgb, var(--cv-2) 78%, transparent); font-size: 12px; line-height: 1.56; color: var(--cv-muted); }
+.mel-kp-extra-q:hover, .mel-kp-extra-q:focus-visible, .mel-kp-extra-q.is-on { border-color: var(--ac) !important; color: var(--ac) !important; background: color-mix(in srgb, var(--ac) 10%, transparent) !important; outline: none; }
+.mel-kp-extra-def { margin: 4px 0 0; padding: 8px 10px; border-radius: 9px; border-top: 1px dashed var(--line); background: color-mix(in srgb, var(--page) 68%, transparent); font-size: 11.5px; line-height: 1.55; color: var(--t2); overflow-wrap: anywhere; }
 .mel-lt-marg { padding: 4px 0 12px; border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); min-width: 0; }
 .mel-lt-marg.is-idle { color: var(--cv-muted); }
 .mel-lt-marg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -6843,31 +5538,6 @@ body[data-ds-dark-theme] .mel .mel-share-quiet:hover { background: linear-gradie
 .mel .mel-wrap-review .mel-domains { position: sticky; top: 0; z-index: 7; max-width: none; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 8px; padding: 8px 0; gap: 6px; background: color-mix(in srgb,var(--page) 88%,transparent); backdrop-filter: blur(10px); }
 .mel .mel-wrap-review .mel-domains[data-count="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .mel[data-w=xs] .mel-wrap-review .mel-domains[data-count="5"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.mel-free-page { display: flex; flex-direction: column; gap: 16px; padding: 26px 28px; }
-.mel-free-title { margin: 0; font-family: var(--font-display); font-size: 1.4rem; line-height: 1.35; color: var(--t1); }
-.mel-free-sub { margin: -8px 0 4px; font-size: .92rem; color: var(--t2); }
-.mel-free-blocks { display: flex; flex-direction: column; gap: 14px; }
-.mel-free-h { margin: 6px 0 0; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.4; color: var(--t1); }
-.mel-free-p { margin: 0; font-size: .96rem; line-height: 1.8; color: var(--t1); white-space: pre-line; overflow-wrap: anywhere; }
-.mel-free-quote { margin: 0; padding: 12px 16px; border-inline-start: 3px solid var(--ac); background: color-mix(in srgb,var(--page) 55%,transparent); border-radius: 0 10px 10px 0; }
-.mel-free-quote p { margin: 0; font-family: var(--font-display); font-size: 1.02rem; line-height: 1.65; color: var(--t1); }
-.mel-free-quote cite { display: block; margin-top: 6px; font-style: normal; font-size: .82rem; color: var(--t3); }
-.mel-free-callout { padding: 14px 16px; border-radius: 12px; border: 1px solid color-mix(in srgb,var(--ac) 30%,var(--line)); background: color-mix(in srgb,var(--page) 45%,transparent); }
-.mel-free-k { font-size: .78rem; font-weight: 600; color: var(--ac); letter-spacing: .04em; margin-bottom: 6px; }
-.mel-free-callout p { margin: 0; font-size: .92rem; line-height: 1.68; color: var(--t2); white-space: pre-line; }
-.mel-free-list ul { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; font-size: .94rem; line-height: 1.65; color: var(--t1); }
-.mel-free-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.mel[data-w=xs] .mel-free-pair { grid-template-columns: 1fr; }
-.mel-free-pair-col { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb,var(--page) 45%,transparent); }
-.mel-free-pair-col p { margin: 0; font-size: .9rem; line-height: 1.62; color: var(--t1); }
-.mel-free-tl ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.mel-free-tl li { display: flex; gap: 10px; align-items: baseline; font-size: .93rem; line-height: 1.6; color: var(--t1); }
-.mel-free-tl-w { flex: 0 0 auto; font-weight: 600; color: var(--ac); font-variant-numeric: tabular-nums; }
-.mel-free-div { border: 0; border-top: 1px dashed var(--line); margin: 4px 0; }
-.mel-free-profile { padding: 16px 18px; border-radius: 12px; border: 1px solid color-mix(in srgb,var(--ac) 28%,var(--line)); background: color-mix(in srgb,var(--ac) 6%,var(--paper)); }
-.mel-free-profile-grid { display: flex; flex-direction: column; gap: 8px; }
-.mel-free-profile-item { font-size: .91rem; line-height: 1.6; color: var(--t1); }
-.mel-free-profile-item b { color: var(--ac); margin-inline-end: 8px; }
 .mel-free-attr { margin: 4px 0 0; font-size: .78rem; color: var(--t3); }
 .mel-info-btn { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-inline-start: 6px; border-radius: 99px; border: 1px solid color-mix(in srgb,var(--ac) 48%,var(--line)); background: color-mix(in srgb,var(--ac) 14%,transparent); color: var(--ac); font-family: Georgia, serif; font-style: italic; font-size: 11px; line-height: 1; cursor: pointer; vertical-align: middle; }
 .mel-info-pop { margin-top: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb,var(--ac) 34%,var(--line)); background: color-mix(in srgb,var(--ac) 8%,var(--paper)); font-size: 12px; line-height: 1.65; color: var(--t2); }
@@ -6876,7 +5546,7 @@ body[data-ds-dark-theme] .mel .mel-share-quiet:hover { background: linear-gradie
     /* Prisma Max 万花筒（无外层大容器，盲盒 3 选 1 布局） */
 .mel-kp-root, .mel-kp-root *, .mel-kp-root *::before, .mel-kp-root *::after { box-sizing: border-box; }
 .mel-kp-root { display: flex; flex-direction: column; gap: 15px; }
-/* === 延伸统计（零月牙 · 悬停口径提示） === */
+/* === 延伸统计 === */
 .mel-kp-extra { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
 .mel-kp-extra-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 2px; }
 .mel-kp-extra-head b { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--ac); }
@@ -6889,7 +5559,6 @@ body[data-ds-dark-theme] .mel .mel-share-quiet:hover { background: linear-gradie
 .mel-kp-extra-src.is-est { color: var(--ac); border-color: color-mix(in srgb, var(--ac) 32%, var(--line)); background: color-mix(in srgb, var(--ac) 10%, transparent); }
 .mel-kp-extra-metric { font-size: 17px; font-weight: 650; color: var(--t1); line-height: 1.3; }
 .mel-kp-extra-sum { margin: 0; font-size: 12px; line-height: 1.58; color: var(--t2); }
-.mel-kp-extra-q { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--line); font-size: 9.5px; color: var(--t3); margin-left: 5px; cursor: help; vertical-align: 1px; }
 
 .mel-kp-filters { display: flex; flex-wrap: wrap; gap: 6px; }
 .mel-kp-filters button { border: 1px solid var(--line); background: color-mix(in srgb,var(--paper) 62%,transparent); color: var(--t2); font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 99px; cursor: pointer; transition: all 160ms ease; }
@@ -6949,10 +5618,6 @@ body[data-ds-dark-theme] .mel .mel-share-quiet:hover { background: linear-gradie
 .mel-kp-seg { align-self: flex-start; display: inline-flex; padding: 2px; border-radius: 99px; background: color-mix(in srgb,var(--page) 58%,transparent); border: 1px solid var(--line); gap: 2px; }
 .mel-kp-seg button { border: 0; background: transparent; color: var(--t3); font: inherit; font-size: 11.5px; padding: 4px 10px; border-radius: 99px; cursor: pointer; }
 .mel-kp-seg button.on { background: rgba(var(--kt),.24); color: var(--t1); }
-.mel-kp-meter-t { display: flex; justify-content: space-between; font-size: 11.8px; color: var(--t2); margin-bottom: 4px; }
-.mel-kp-meter-t b { color: var(--t1); font-weight: 560; }
-.mel-kp-meter-bar { height: 6px; border-radius: 99px; background: color-mix(in srgb,var(--t1) 10%,transparent); overflow: hidden; margin-bottom: 8px; }
-.mel-kp-meter-bar i { display: block; height: 100%; border-radius: 99px; background: var(--kc); transition: width 280ms ease; }
 .mel-kp-mini { position: relative; height: 118px; border-radius: 11px; background: color-mix(in srgb,var(--page) 70%,transparent); border: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
 .mel-kp-mini-l { height: 6px; border-radius: 4px; background: color-mix(in srgb,var(--t1) 16%,transparent); }
 .mel-kp-mini-qr { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 6px; border: 1.5px solid var(--kc); background: repeating-conic-gradient(rgba(var(--kt),.75) 0 25%,transparent 0 50%) 50%/9px 9px; transition: all 260ms ease; }
@@ -6971,11 +5636,6 @@ body[data-ds-dark-theme] .mel .mel-share-quiet:hover { background: linear-gradie
 .mel-kp-bead.on { transform: translate(-50%,-50%) scale(1.28); box-shadow: 0 0 0 4px rgba(var(--kt),.34); }
 .mel-kp-bead span { position: absolute; top: 19px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10.5px; color: var(--t3); }
 .mel-kp-bead.on span { color: var(--t1); font-weight: 600; }
-.mel-kp-dm { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 6px; margin: 6px 0; }
-.mel-kp-dm button, .mel-kp-dm i { display: block; aspect-ratio: 1; border-radius: 4px; border: 0; padding: 0; background: color-mix(in srgb,var(--t1) 8%,transparent); }
-.mel-kp-dm i.mid { background: rgba(var(--kt),.24); }
-.mel-kp-dm button.hot { background: rgba(var(--kt),.58); cursor: pointer; }
-.mel-kp-dm button.hot.on { background: var(--kc); box-shadow: 0 0 10px var(--kc); }
 .mel-kp-split { display: flex; height: 32px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
 .mel-kp-split button { border: 0; font: inherit; font-size: 12px; font-weight: 600; color: var(--t1); cursor: pointer; }
 .mel-kp-split button:first-child { background: rgba(230,169,188,.34); }
@@ -6983,9 +5643,6 @@ body[data-ds-dark-theme] .mel .mel-share-quiet:hover { background: linear-gradie
 .mel-kp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .mel-kp-chips span { padding: 3px 9px; border-radius: 99px; font-size: 11.5px; border: 1px solid var(--line); color: var(--t2); }
 .mel-kp-chips span.on { border-color: rgba(var(--kt),.52); background: rgba(var(--kt),.18); color: var(--t1); }
-.mel-kp-pills { display: flex; flex-direction: column; gap: 7px; }
-.mel-kp-pill { display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; font: inherit; font-size: 12.8px; line-height: 1.5; color: var(--t1); padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb,var(--page) 54%,transparent); cursor: pointer; }
-.mel-kp-pill.done { opacity: .62; text-decoration: line-through; }
 .mel-kp-tl { display: flex; flex-direction: column; gap: 7px; padding-inline-start: 13px; border-inline-start: 1.5px solid rgba(var(--kt),.38); }
 .mel-kp-tl button { border: 0; background: transparent; text-align: left; font: inherit; padding: 3px 5px; border-radius: 8px; cursor: pointer; color: var(--t2); }
 .mel-kp-tl button b { color: var(--t1); margin-inline-end: 6px; font-size: 12.8px; }
@@ -7208,10 +5865,6 @@ body[data-ds-dark-theme] .mel .mel-share-quiet:hover { background: linear-gradie
   .mel-kp-portrait-svg { max-width: 210px; width: 100%; margin: 0 auto; }
   .mel-kp-colo-grid { grid-template-columns: 1fr; }
 }
-.mel-adv-sub { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
-.mel-adv-sub > summary { cursor: pointer; font-size: 12px; font-weight: 500; color: var(--t2); list-style: none; display: flex; align-items: center; justify-content: space-between; }
-.mel-adv-sub > summary::-webkit-details-marker { display: none; }
-.mel-adv-sub-body { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
 .mel-wrap-review .mel-domains .mel-dom { padding: 7px 8px; min-width: 0; gap: 3px; display: flex; }
 .mel-wrap-review .mel-dom-title { white-space: normal; overflow-wrap: anywhere; line-height: 1.18; }
 .mel-wrap-review .mel-dom-icon { width: 14px; height: 14px; }
@@ -7226,13 +5879,9 @@ body[data-ds-dark-theme] .mel .mel-share-quiet:hover { background: linear-gradie
 .mel-dir-reset { border: 1px solid var(--line); background: transparent; color: var(--t2); font: inherit; font-size: .74rem; padding: 2px 9px; border-radius: 999px; cursor: pointer; }
 .mel-dir-reset:hover { color: var(--t1); border-color: color-mix(in srgb,var(--dc,var(--ac)) 45%,var(--line)); }
 .mel-shape-tag { display: inline-flex; align-items: center; margin-inline-start: 6px; padding: 1px 6px; border-radius: 999px; font-size: .68rem; font-weight: 500; letter-spacing: .04em; color: var(--t3); border: 1px solid color-mix(in srgb,var(--line) 85%,transparent); vertical-align: middle; }
-.mel-archive-wrap { display: flex; justify-content: center; margin: 4px 0 14px; }
-.mel-archive-toggle { font: inherit; font-size: .84rem; color: var(--t2); background: color-mix(in srgb,var(--paper) 68%,transparent); border: 1px dashed color-mix(in srgb,var(--dc,var(--ac)) 34%,var(--line)); border-radius: 999px; padding: 8px 18px; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
-.mel-archive-toggle:hover { color: var(--t1); border-color: color-mix(in srgb,var(--dc,var(--ac)) 60%,var(--line)); background: color-mix(in srgb,var(--dc,var(--ac)) 8%,var(--paper)); }
 .mel-reviewer-note { margin: 14px 0 0; padding-top: 10px; border-top: 1px dashed color-mix(in srgb,var(--line) 75%,transparent); font-size: .75rem; color: var(--t3); }
 .mel-dir-btn.mel-direction-covered { color: var(--t1); font-weight: 500; }
 .mel-dir-btn.mel-direction-covered::before { background: var(--dc); border-color: var(--dc); opacity: 1; }
-.mel-dir-hint { margin-inline-start: auto; font-size: .74rem; color: var(--t3); opacity: .76; }
 .mel-method-pop { position: absolute; z-index: 12; inset-inline-start: 0; top: calc(100% + 7px); width: min(304px, 84cqw); box-sizing: border-box; border: 1px solid color-mix(in srgb,var(--line) 120%,transparent); background: var(--paper); color: var(--t1); border-radius: 10px; padding: 12px 14px; box-shadow: 0 10px 30px #0004; font-size: .8rem; line-height: 1.5; text-align: start; }
 body[data-ds-dark-theme] .mel .mel-method-pop { background: color-mix(in srgb,var(--paper) 98%,#000); box-shadow: 0 12px 34px #0008; }
 .mel-mp-q { font-weight: 600; color: var(--t1); margin: 0 0 7px; font-size: .84rem; line-height: 1.4; }
@@ -7241,7 +5890,6 @@ body[data-ds-dark-theme] .mel .mel-method-pop { background: color-mix(in srgb,va
 .mel-mp-src { margin: 0 0 8px; color: var(--t3); font-size: .75rem; line-height: 1.45; }
 .mel-mp-foot { padding-top: 7px; border-top: 1px solid color-mix(in srgb,var(--line) 80%,transparent); font-size: .74rem; color: var(--t3); }
 .mel-mp-foot.is-covered { color: var(--dc, var(--ac)); font-weight: 500; }
-.mel-bento { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
 .mel .mel-wrap-review .mel-card { padding: 22px 24px; }
 .mel .mel-wrap-review details.mel-card { padding: 15px 22px; }
 body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix(in srgb,var(--paper) 96%,transparent); }
@@ -7254,7 +5902,6 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
 .mel-bento .mel-observation[data-position=lead], .mel-bento .mel-observation[data-position=tail] { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1.55fr) minmax(250px,.85fr); grid-template-areas: "main aside" "more more"; gap: 16px 30px; align-content: start; align-items: start; }
 .mel-bento .mel-observation[data-position=lead] .mel-observation-detail, .mel-bento .mel-observation[data-position=tail] .mel-observation-detail { display: flex; flex-direction: column; }
 .mel-bento .mel-observation[data-position=lead] .mel-observation-foot, .mel-bento .mel-observation[data-position=tail] .mel-observation-foot { grid-column: 1 / -1; }
-.mel-observation-detail { display: flex; flex-direction: column; flex: 1; gap: 12px; }
 .mel-observation-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid color-mix(in srgb,var(--line) 80%,transparent); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .mel-evidence-link { align-self: flex-end; margin: 8px 0 0; padding: 6px 2px; border: 0; border-radius: 4px; background: transparent; color: var(--dc, var(--ac)); font: inherit; font-size: .78rem; line-height: 1.2; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .mel-evidence-link:hover, .mel-evidence-link:focus-visible { text-decoration-thickness: 2px; }
@@ -7264,10 +5911,6 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
 .mel-cite-link:hover, .mel-cite-link:focus-visible { text-decoration-style:solid; }
 .mel-evidence-body .mel-cited { border-inline-start:3px solid var(--ac); background:color-mix(in srgb,var(--ac) 9%,var(--paper)); }
 .mel-observation-more .mel-cited { border-inline-start:3px solid var(--ac); background:color-mix(in srgb,var(--ac) 9%,var(--paper)); }
-.mel-revisit[aria-pressed=true] { color: var(--ac); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
-.mel-revisit-filter { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
-.mel-revisit-filter small { color: var(--t2); }
-.mel-observation-meta { font-size: .76rem; color: var(--t3); }
 .mel-observation-main { grid-area: main; min-width: 0; }
 .mel-observation-aside { grid-area: aside; min-width: 0; align-self: stretch; display: flex; flex-direction: column; gap: 12px; padding-inline-start: 20px; border-inline-start: 1px solid color-mix(in srgb,var(--line) 80%,transparent); }
 .mel-observation-more { grid-area: more; min-width: 0; margin-top: 16px; padding-top: 16px; border-top: 1px solid color-mix(in srgb,var(--line) 80%,transparent); animation: mel-observation-open .22s ease-out both; }
@@ -7311,29 +5954,12 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
 .mel-advice-note-head span { font-size: .76rem; color: var(--t3); }
 .mel-advice-note p { margin: 0; font-size: .86rem; line-height: 1.66; color: var(--t1); white-space: pre-wrap; overflow-wrap: anywhere; }
 .mel-advice-medical { margin: 14px 0 0; padding: 10px 13px; border-radius: 8px; background: color-mix(in srgb,var(--page) 45%,var(--paper)); border: 1px solid var(--line); font-size: .78rem; color: var(--t3); line-height: 1.55; }
-.mel-scope-details { scroll-margin-top: 98px; }
-.mel-scope-details > summary { cursor: pointer; color: var(--t1); }
-.mel-scope-details > p { color: var(--t2); margin: 8px 0; overflow-wrap: anywhere; }
-.mel-evidence-overlay { position: fixed; inset: 0; overflow: hidden; z-index: 1000; display: flex; justify-content: flex-end; }
-.mel-evidence-scrim { position: absolute; inset: 0; background: #0006; }
-.mel-evidence-drawer { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: min(100%, 490px); height: 100%; background: var(--paper); color: var(--t1); box-shadow: -10px 0 38px #0004; animation: mel-evidence-enter .2s ease-out; }
-.mel-evidence-drawer header { display: flex; align-items: start; justify-content: space-between; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
-.mel-evidence-drawer header h2 { font-size: 1.2rem; margin: 0; overflow-wrap: anywhere; }
-.mel-evidence-body { overflow: auto; overscroll-behavior: contain; padding: 4px 20px 20px; overflow-wrap: anywhere; }
-.mel-evidence-body h3 { font-size: .98rem; margin: 16px 0 5px; }
 .mel-evidence-ref { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px; }
 .mel-stage-setting { display: flex; align-items: center; gap: 8px; }
 .mel-stage-setting label { display: flex; align-items: center; gap: 5px; }
-.mel .mel-stage-info { border-radius: 50%; min-width: 25px; min-height: 25px; padding: 0; }
-.mel-legacy-markdown { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
 .mel-backdrop-in { overflow: clip; }
-.mel-evidence-drawer header h2 { max-height: 20vh; overflow-y: auto; }
 @keyframes mel-sheet-enter { from { transform: translateY(100%); } }
 @container (max-width: 560px) {
-  .mel-evidence-overlay { align-items: end; }
-  .mel-evidence-drawer { width: 100%; max-height: 88dvh; border-radius: 20px 20px 0 0; padding-bottom: env(safe-area-inset-bottom); animation-name: mel-sheet-enter; }
-  .mel-evidence-drawer header { padding: 12px 16px; }
-  .mel-evidence-body { padding: 12px 16px 24px; }
 }
 @keyframes mel-evidence-enter { from { transform: translateX(100%); } }
 @container (max-width: 650px) {
@@ -7342,10 +5968,8 @@ body[data-ds-dark-theme] .mel .mel-wrap-review .mel-card { background: color-mix
   .mel-observation-aside { border-inline-start: 0; padding-inline-start: 0; padding-top: 12px; border-top: 1px solid color-mix(in srgb,var(--line) 80%,transparent); }
   .mel-wrap-review .mel-corner::before { inset-inline: 0; }
   .mel-direction-index { gap: 4px 8px; }
-  .mel-dir-hint { width: 100%; margin-inline-start: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mel-evidence-drawer { animation: none; }
   .mel-ts-rot, .mel-ts-stars, .mel-ts-seal, .mel-ts-domains li[data-s="running"] .mel-stage-icon { animation: none !important; transition: none !important; }
   .mel-backdrop.is-timewarp .mel-backdrop-in { transform: none !important; filter: none !important; }
 }
@@ -9326,15 +7950,14 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       if (Array.isArray(review.meta?.projects)) {
         review.meta.projects.forEach(p => p && projs.add(String(p).trim()))
       }
-      if (Array.isArray(review.meta?.shareStats?.projects)) {
+      if (Array.isArray(review.meta?.stats?.shareStats?.projects)) {
         review.meta.shareStats.projects.forEach(p => p && projs.add(String(p).trim()))
       }
       const allMirrors = [
         ...(review.mirrors || []),
         ...(review.ai_side?.mirrors || []),
         ...(review.society || []),
-        ...(review.inner || []),
-      ]
+        ]
       for (const m of allMirrors) {
         for (const e of (m.evidence || [])) {
           if (typeof e?.where === 'string') {
@@ -9562,7 +8185,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
     }
 
     function exportSourceNames(review) {
-      const stats = review.meta?.shareStats?.models || review.meta?.stats?.models || []
+      const stats = review.meta?.stats?.models || review.meta?.stats?.shareStats?.models || []
       const events = (review.ai_side?.mirrors || []).flatMap(card => card.evidence || [])
       return [...new Set(['DSH', 'Codex', 'Antigravity', 'DeepSeek', 'Claude', 'Gemini', 'WorkBuddy',
         ...stats, review.meta?.by, review.meta?.model,
@@ -9597,3342 +8220,10 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 
       // 方法库：别人摸索出来的工作流、Skill 与技巧。出处、许可证原样保留；文案按界面语言取，缺了回退英文。
       // dims 是照见图谱的维度编号，用来和最近一次复盘里的镜子做"相邻"匹配。
-      const ULTRA_METHODS = [
-        {
-          "id": "spec-first-then-build",
-          "kind": "workflow",
-          "dims": [
-            "H1.1",
-            "H1.3",
-            "A1.1"
-          ],
-          "source": {
-            "name": "github/spec-kit · spec-driven.md",
-            "url": "https://github.com/github/spec-kit/blob/main/spec-driven.md",
-            "license": "MIT",
-            "version": "main · checked 2026-12",
-            "compatibility": "Any chat or coding agent"
-          },
-          "text": {
-            "zh": {
-              "title": "先写规格，再让 AI 动手",
-              "what": "先用几段话写清「要什么、做到什么算完」，再让 AI 出计划，最后才开始做。这套流程把想法落成文字，AI 做的范围也随之有了边界。",
-              "try": "下次开工前，先写五行：目标、不做什么、做完的样子，再让 AI 照着出计划。",
-              "prompt": "我想做的事是：……\n不做的部分：……\n做完的样子：……\n请先只根据这三条列一份计划，不要动手，等我确认。",
-              "skip": "事情很小、一步就能做完时，不必先写规格。",
-              "near": "和「起意」「交代」两面相邻：方向先由你写下，再交给 AI。",
-              "when": "任务超过一步、容易做跑偏，或返工成本较高时。",
-              "prereq": "能用 3–5 行说清目标、不做项和完成标准，无需安装额外工具。",
-              "check": "动手后返工次数是否减少，AI 是否不再顺手改到范围外。",
-              "example": "比如：上次同规格任务返工 3 次，这次只返工 1 次，也没有顺手改出范围，就值得保留。"
-            },
-            "en": {
-              "title": "Write the spec, then build",
-              "what": "Write a short spec first: what you want, and what counts as done. Ask the AI for a plan from that spec, and start the work only after that. The spec puts your intent in words and sets the edge of what the AI does.",
-              "try": "Before your next task, write five lines: the goal, what is out of scope, and what done looks like. Then ask for a plan from those lines.",
-              "prompt": "Here is what I want: ...\nOut of scope: ...\nWhat done looks like: ...\nDraft a plan from only these three points. Do not start yet. Wait for my go-ahead.",
-              "skip": "For a small task that takes one step, a spec is extra work and you can skip it.",
-              "near": "Next to the 'origin' and 'briefing' lenses: you write the direction down first, then hand it over.",
-              "when": "Multi-step tasks that easily drift or are costly to rework.",
-              "prereq": "Able to state goal, non-goals, and done criteria in 3–5 lines; no install needed.",
-              "check": "Fewer rework rounds and fewer out-of-scope changes.",
-              "example": "For example: the same kind of task took 3 rework rounds before and 1 now, with no unrequested scope changes."
-            },
-            "ja": {
-              "title": "先に仕様を書いてから作る",
-              "what": "まず短い仕様を書きます。何が欲しいか、どこまでできたら完了か、の二点です。その仕様から AI に計画を出してもらい、作業に入るのはそのあとです。仕様にすることで、あなたの意図が言葉になり、AI が動く範囲にも縁ができます。",
-              "try": "次の作業の前に、五行書いてみてください。目標、やらないこと、完成の姿。その五行から計画を出してもらいます。",
-              "prompt": "やりたいこと：……\nやらないこと：……\n完成の姿：……\nこの三点だけをもとに計画を作ってください。まだ作業は始めず、私の了承を待ってください。",
-              "skip": "一手で終わる小さな作業なら、仕様は余分な手間です。省いて構いません。",
-              "near": "「起意」「申し送り」の鏡の隣：方向をまずあなたが書き、それから渡します。",
-              "when": "Multi-step tasks that easily drift or are costly to rework.",
-              "prereq": "Able to state goal, non-goals, and done criteria in 3–5 lines; no install needed.",
-              "check": "Fewer rework rounds and fewer out-of-scope changes."
-            },
-            "es": {
-              "title": "Escribe la especificación y luego construye",
-              "what": "Escribe primero una especificación breve: qué quieres y qué cuenta como terminado. Pide a la IA un plan a partir de esa especificación y empieza el trabajo solo después. La especificación pone tu intención en palabras y marca hasta dónde llega la IA.",
-              "try": "Antes de tu próxima tarea, escribe cinco líneas: el objetivo, lo que queda fuera y cómo se ve lo terminado. Después pide un plan a partir de esas líneas.",
-              "prompt": "Esto es lo que quiero: ...\nQueda fuera: ...\nCómo se ve lo terminado: ...\nRedacta un plan solo a partir de estos tres puntos. No empieces todavía. Espera mi visto bueno.",
-              "skip": "En una tarea pequeña que se resuelve en un paso, la especificación es trabajo de más y puedes omitirla.",
-              "near": "Junto a las lentes «origen» y «encargo»: tú escribes primero la dirección y luego la entregas.",
-              "when": "Multi-step tasks that easily drift or are costly to rework.",
-              "prereq": "Able to state goal, non-goals, and done criteria in 3–5 lines; no install needed.",
-              "check": "Fewer rework rounds and fewer out-of-scope changes."
-            },
-            "fr": {
-              "title": "Écrire la spécification, puis construire",
-              "what": "Écrivez d'abord une courte spécification : ce que vous voulez et ce qui compte comme terminé. Demandez à l'IA un plan à partir de cette spécification, et ne commencez le travail qu'ensuite. La spécification met votre intention en mots et fixe la limite de ce que fait l'IA.",
-              "try": "Avant votre prochaine tâche, écrivez cinq lignes : l'objectif, ce qui est hors périmètre, et à quoi ressemble le travail terminé. Demandez ensuite un plan à partir de ces lignes.",
-              "prompt": "Voici ce que je veux : ...\nHors périmètre : ...\nÀ quoi ressemble le travail terminé : ...\nRédige un plan à partir de ces trois points seulement. Ne commence pas encore. Attends mon feu vert.",
-              "skip": "Pour une petite tâche qui se règle en une étape, la spécification est un effort en trop : vous pouvez vous en passer.",
-              "near": "À côté des miroirs « origine » et « consigne » : vous écrivez d'abord la direction, puis vous la confiez.",
-              "when": "Multi-step tasks that easily drift or are costly to rework.",
-              "prereq": "Able to state goal, non-goals, and done criteria in 3–5 lines; no install needed.",
-              "check": "Fewer rework rounds and fewer out-of-scope changes."
-            },
-            "de": {
-              "title": "Erst die Spezifikation schreiben, dann bauen",
-              "what": "Schreib zuerst eine kurze Spezifikation: was du willst und was als fertig gilt. Lass dir von der KI aus dieser Spezifikation einen Plan machen und fang erst danach mit der Arbeit an. Die Spezifikation bringt deine Absicht in Worte und legt fest, wie weit die KI geht.",
-              "try": "Schreib vor der nächsten Aufgabe fünf Zeilen: das Ziel, was nicht dazugehört und wie das Fertige aussieht. Bitte dann um einen Plan aus diesen Zeilen.",
-              "prompt": "Das möchte ich: ...\nNicht dabei: ...\nSo sieht das Fertige aus: ...\nEntwirf einen Plan nur aus diesen drei Punkten. Fang noch nicht an. Warte auf mein Okay.",
-              "skip": "Bei einer kleinen Aufgabe, die in einem Schritt erledigt ist, ist eine Spezifikation Mehraufwand. Dann kannst du sie weglassen.",
-              "near": "Neben den Linsen „Anstoß“ und „Auftrag“: Du schreibst die Richtung zuerst auf und gibst sie dann weiter.",
-              "when": "Multi-step tasks that easily drift or are costly to rework.",
-              "prereq": "Able to state goal, non-goals, and done criteria in 3–5 lines; no install needed.",
-              "check": "Fewer rework rounds and fewer out-of-scope changes."
-            },
-            "ru": {
-              "title": "Сначала спецификация, потом работа",
-              "what": "Сначала напишите короткую спецификацию: чего вы хотите и что считается готовым. Попросите ИИ составить по ней план и начинайте работу только после этого. Спецификация переводит ваше намерение в слова и задаёт границу того, что делает ИИ.",
-              "try": "Перед следующей задачей напишите пять строк: цель, что не входит в задачу и как выглядит готовый результат. Затем попросите план по этим строкам.",
-              "prompt": "Вот что я хочу: ...\nНе входит: ...\nКак выглядит готовый результат: ...\nСоставь план только по этим трём пунктам. Пока не начинай. Дождись моего «давай».",
-              "skip": "Если задача небольшая и делается за один шаг, спецификация — лишняя работа, её можно пропустить.",
-              "near": "Рядом с гранями «замысел» и «постановка»: сначала вы записываете направление, потом передаёте его дальше.",
-              "when": "Multi-step tasks that easily drift or are costly to rework.",
-              "prereq": "Able to state goal, non-goals, and done criteria in 3–5 lines; no install needed.",
-              "check": "Fewer rework rounds and fewer out-of-scope changes."
-            },
-            "pt": {
-              "title": "Escreva a especificação e só depois construa",
-              "what": "Escreva primeiro uma especificação curta: o que você quer e o que conta como pronto. Peça à IA um plano a partir dela e comece o trabalho só depois disso. A especificação põe sua intenção em palavras e marca até onde a IA vai.",
-              "try": "Antes da sua próxima tarefa, escreva cinco linhas: o objetivo, o que fica de fora e como é o resultado pronto. Depois peça um plano a partir dessas linhas.",
-              "prompt": "Isto é o que eu quero: ...\nFica de fora: ...\nComo é o resultado pronto: ...\nFaça um plano apenas a partir destes três pontos. Não comece ainda. Espere o meu sinal.",
-              "skip": "Numa tarefa pequena, que se resolve em um passo, a especificação é trabalho a mais e você pode dispensá-la.",
-              "near": "Ao lado das lentes “origem” e “instrução”: você escreve a direção primeiro e depois a entrega.",
-              "when": "Multi-step tasks that easily drift or are costly to rework.",
-              "prereq": "Able to state goal, non-goals, and done criteria in 3–5 lines; no install needed.",
-              "check": "Fewer rework rounds and fewer out-of-scope changes."
-            },
-            "ko": {
-              "title": "사양을 먼저 적고 AI가 움직이게 하기",
-              "what": "먼저 몇 줄로 ‘무엇을 원하는지, 어디까지 하면 끝인지’ 분명히 적은 뒤 AI에게 계획을 세우게 하고, 마지막에 실행에 들어갑니다. 생각을 글로 옮기면 AI가 일할 범위의 경계도 자연스럽게 생깁니다.",
-              "when": "작업이 한 단계를 넘고 방향이 어긋나기 쉽거나, 다시 고치는 비용이 클 때.",
-              "prereq": "목표·하지 않을 일·완료 기준을 3~5줄로 적을 수 있으면 됩니다. 별도 도구는 필요 없습니다.",
-              "try": "다음에 일을 시작하기 전에 목표, 하지 않을 부분, 완료된 모습 세 가지를 다섯 줄로 먼저 적고, 이를 바탕으로 AI에게 계획부터 세워 달라고 해 보세요.",
-              "check": "실행 후 되돌려 고치는 횟수가 줄었는지, AI가 범위 밖까지 임의로 건드리지 않는지 확인합니다.",
-              "prompt": "내가 하고 싶은 일: ……\n하지 않을 부분: ……\n완료된 모습: ……\n우선 이 세 가지만 바탕으로 계획을 세워 주세요. 바로 실행하지 말고 내 확인을 기다려 주세요.",
-              "skip": "일이 작고 한 번에 끝낼 수 있을 때는 굳이 사양부터 적지 않아도 됩니다.",
-              "near": "‘방향 잡기’와 ‘전달’ 영역과 맞닿아 있습니다. 방향을 내가 먼저 적은 뒤 AI에게 넘깁니다."
-            }
-          }
-        },
-        {
-          "id": "verify-draft-independently",
-          "kind": "workflow",
-          "dims": [
-            "H2.2",
-            "A2.2",
-            "A2.1"
-          ],
-          "source": {
-            "name": "Chain-of-Verification · arXiv 2309.11495",
-            "url": "https://arxiv.org/abs/2309.11495",
-            "license": "论文",
-            "version": "arXiv:2309.11495",
-            "compatibility": "Any chat or coding agent"
-          },
-          "text": {
-            "zh": {
-              "title": "起草之后，逐条自检",
-              "what": "先让 AI 起草，再让它列出要核对的问题，各自独立作答，最后根据答案改写。关键是核对问题的回答不看初稿，避免顺着初稿说。",
-              "try": "下次拿到带事实的长回答，让 AI 列出三个核对问题，在新对话里单独回答，再对照初稿。",
-              "prompt": "第一步：针对你刚才的回答，列出 3 个可以单独核对的事实问题，先不要回答。\n（开新对话后）第二步：请分别回答下面这些问题，只凭你确知的内容，不确定就说不确定。",
-              "skip": "内容只是自己看的草稿，或本来就要逐条人工核对时，可以省掉这一圈。",
-              "near": "和「求证」这一面相邻：把核对放到初稿之外去做。",
-              "when": "长文、调研或技术方案里包含关键事实、数据或日期，错不起时。",
-              "prereq": "能另开一个干净对话窗口（不带初稿上下文）。",
-              "check": "新对话里是否抓出了初稿顺嘴编造或前后矛盾的细节。",
-              "example": "比如：初稿把日期说成 12 月 10 日，二次核对发现原文写的是 12 月 12 日——它确实抓出了错。"
-            },
-            "en": {
-              "title": "Draft, then check each claim apart",
-              "what": "Have the AI draft first. Then it lists questions that would check the draft, answers each one on its own, and rewrites using those answers. The checking answers are written without looking at the draft, so they do not echo it.",
-              "try": "Next time a long answer holds facts, ask for three checking questions. Answer them in a fresh chat, then compare with the draft.",
-              "prompt": "Step 1: For your answer above, list 3 factual questions I can check separately. Do not answer them yet.\n(In a new chat) Step 2: Answer each question below using only what you know well. Say so when you are unsure.",
-              "skip": "If the text is a private draft, or you will check every line by hand anyway, you can skip this round.",
-              "near": "Next to the 'verification' lens: the check happens outside the first draft.",
-              "when": "Long drafts or research containing facts, figures, or dates that must hold up.",
-              "prereq": "Ability to open a fresh chat without the draft in context.",
-              "check": "Whether the fresh chat catches contradictions or fabricated details in the draft.",
-              "example": "For example: the draft says Dec 10, but a second check finds the source says Dec 12 — a real catch."
-            },
-            "ja": {
-              "title": "下書きのあと、一つずつ確かめる",
-              "what": "まず AI に下書きを書かせます。次に、その下書きを確かめるための質問を挙げさせ、それぞれ単独で答えさせ、答えをもとに書き直します。確認の答えは下書きを見ずに書くので、下書きに引きずられません。",
-              "try": "事実を含む長い回答をもらったら、確認用の質問を三つ出してもらいます。新しいチャットで単独で答えさせ、下書きと見比べます。",
-              "prompt": "手順1：先ほどの回答について、個別に確かめられる事実の質問を3つ挙げてください。まだ答えないでください。\n（新しいチャットで）手順2：以下の質問にそれぞれ答えてください。確かな範囲だけで答え、不確かなときはそう伝えてください。",
-              "skip": "自分だけが読む下書きや、どのみち一行ずつ手で確かめる文章なら、この一巡は省けます。",
-              "near": "「検証」の鏡の隣：確認は最初の下書きの外で行います。",
-              "when": "Long drafts or research containing facts, figures, or dates that must hold up.",
-              "prereq": "Ability to open a fresh chat without the draft in context.",
-              "check": "Whether the fresh chat catches contradictions or fabricated details in the draft."
-            },
-            "es": {
-              "title": "Primero el borrador, luego cada afirmación por separado",
-              "what": "Pide primero un borrador a la IA. Luego ella enumera preguntas que sirvan para comprobarlo, responde cada una por separado y reescribe con esas respuestas. Las respuestas de comprobación se escriben sin mirar el borrador, así que no lo repiten.",
-              "try": "La próxima vez que una respuesta larga contenga datos, pide tres preguntas de comprobación. Respóndelas en un chat nuevo y compáralas con el borrador.",
-              "prompt": "Paso 1: Para tu respuesta anterior, enumera 3 preguntas de hechos que yo pueda comprobar por separado. No las respondas todavía.\n(En un chat nuevo) Paso 2: Responde cada pregunta de abajo usando solo lo que sepas bien. Di cuándo no estés seguro.",
-              "skip": "Si el texto es un borrador privado, o vas a revisar cada línea a mano de todos modos, puedes omitir esta ronda.",
-              "near": "Junto a la lente «verificación»: la comprobación ocurre fuera del primer borrador.",
-              "when": "Long drafts or research containing facts, figures, or dates that must hold up.",
-              "prereq": "Ability to open a fresh chat without the draft in context.",
-              "check": "Whether the fresh chat catches contradictions or fabricated details in the draft."
-            },
-            "fr": {
-              "title": "Un brouillon, puis chaque affirmation vérifiée à part",
-              "what": "Demandez d'abord un brouillon à l'IA. Elle liste ensuite des questions qui permettraient de le vérifier, répond à chacune séparément, puis réécrit à partir de ces réponses. Les réponses de vérification sont écrites sans regarder le brouillon : elles n'en sont donc pas l'écho.",
-              "try": "La prochaine fois qu'une longue réponse contient des faits, demandez trois questions de vérification. Répondez-y dans une nouvelle conversation, puis comparez avec le brouillon.",
-              "prompt": "Étape 1 : Pour ta réponse ci-dessus, liste 3 questions factuelles que je peux vérifier séparément. N'y réponds pas encore.\n(Dans une nouvelle conversation) Étape 2 : Réponds à chaque question ci-dessous en n'utilisant que ce que tu sais bien. Dis-le quand tu n'es pas sûr.",
-              "skip": "Si le texte est un brouillon privé, ou si vous vérifierez chaque ligne à la main de toute façon, vous pouvez sauter ce tour.",
-              "near": "À côté du miroir « vérification » : le contrôle a lieu en dehors du premier brouillon.",
-              "when": "Long drafts or research containing facts, figures, or dates that must hold up.",
-              "prereq": "Ability to open a fresh chat without the draft in context.",
-              "check": "Whether the fresh chat catches contradictions or fabricated details in the draft."
-            },
-            "de": {
-              "title": "Entwurf, dann jede Aussage einzeln prüfen",
-              "what": "Lass die KI zuerst einen Entwurf schreiben. Danach listet sie Fragen auf, mit denen sich der Entwurf prüfen lässt, beantwortet jede einzeln und schreibt mit diesen Antworten neu. Die Prüfantworten entstehen, ohne den Entwurf anzusehen, und wiederholen ihn deshalb nicht.",
-              "try": "Wenn eine lange Antwort Fakten enthält, bitte beim nächsten Mal um drei Prüffragen. Beantworte sie in einem neuen Chat und vergleiche dann mit dem Entwurf.",
-              "prompt": "Schritt 1: Liste zu deiner Antwort oben 3 Faktenfragen auf, die ich einzeln prüfen kann. Beantworte sie noch nicht.\n(In einem neuen Chat) Schritt 2: Beantworte jede der folgenden Fragen nur mit dem, was du sicher weißt. Sag es, wenn du dir nicht sicher bist.",
-              "skip": "Ist der Text ein privater Entwurf, oder prüfst du ohnehin jede Zeile von Hand, kannst du diese Runde auslassen.",
-              "near": "Neben der Linse „Überprüfung“: Die Prüfung findet außerhalb des ersten Entwurfs statt.",
-              "when": "Long drafts or research containing facts, figures, or dates that must hold up.",
-              "prereq": "Ability to open a fresh chat without the draft in context.",
-              "check": "Whether the fresh chat catches contradictions or fabricated details in the draft."
-            },
-            "ru": {
-              "title": "Черновик, затем проверка каждого утверждения отдельно",
-              "what": "Сначала пусть ИИ напишет черновик. Затем он перечисляет вопросы, по которым черновик можно проверить, отвечает на каждый отдельно и переписывает текст с учётом ответов. Ответы на проверочные вопросы пишутся без взгляда на черновик, поэтому не повторяют его.",
-              "try": "В следующий раз, когда в длинном ответе есть факты, попросите три проверочных вопроса. Ответьте на них в новом чате и сравните с черновиком.",
-              "prompt": "Шаг 1: Для своего ответа выше перечисли 3 фактических вопроса, которые я могу проверить отдельно. Пока не отвечай на них.\n(В новом чате) Шаг 2: Ответь на каждый из вопросов ниже, опираясь только на то, что знаешь твёрдо. Если не уверен, так и скажи.",
-              "skip": "Если текст — личный черновик или вы всё равно проверите каждую строку вручную, этот круг можно пропустить.",
-              "near": "Рядом с гранью «проверка»: проверка происходит вне первого черновика.",
-              "when": "Long drafts or research containing facts, figures, or dates that must hold up.",
-              "prereq": "Ability to open a fresh chat without the draft in context.",
-              "check": "Whether the fresh chat catches contradictions or fabricated details in the draft."
-            },
-            "pt": {
-              "title": "Primeiro o rascunho, depois cada afirmação à parte",
-              "what": "Peça à IA um rascunho primeiro. Depois ela lista perguntas que servem para conferir o rascunho, responde a cada uma separadamente e reescreve com essas respostas. As respostas de conferência são escritas sem olhar o rascunho, então não o repetem.",
-              "try": "Na próxima vez que uma resposta longa trouxer fatos, peça três perguntas de conferência. Responda a elas num chat novo e compare com o rascunho.",
-              "prompt": "Passo 1: Para a sua resposta acima, liste 3 perguntas de fato que eu possa conferir separadamente. Não responda ainda.\n(Em um chat novo) Passo 2: Responda a cada pergunta abaixo usando apenas o que você sabe bem. Diga quando não tiver certeza.",
-              "skip": "Se o texto é um rascunho só seu, ou se você vai conferir cada linha à mão de qualquer jeito, pode pular esta rodada.",
-              "near": "Ao lado da lente “verificação”: a conferência acontece fora do primeiro rascunho.",
-              "when": "Long drafts or research containing facts, figures, or dates that must hold up.",
-              "prereq": "Ability to open a fresh chat without the draft in context.",
-              "check": "Whether the fresh chat catches contradictions or fabricated details in the draft."
-            },
-            "ko": {
-              "title": "초안을 쓴 뒤 항목별로 따로 검증하기",
-              "what": "먼저 AI에게 초안을 쓰게 하고, 이어서 확인할 질문을 뽑게 한 뒤, 각 질문에 독립적으로 답하게 하고 마지막에 그 답을 바탕으로 고쳐 씁니다. 핵심은 확인 질문에 답할 때 초안을 보지 않게 해, 초안 흐름에 끌려가지 않도록 하는 것입니다.",
-              "when": "긴 글이나 조사, 기술 문서에 핵심 사실·수치·날짜가 들어가 틀리면 곤란할 때.",
-              "prereq": "초안 문맥이 없는 새 대화 창을 하나 열 수 있으면 됩니다.",
-              "try": "다음에 사실 정보가 담긴 긴 답변을 받으면 AI에게 확인할 질문 3개를 뽑게 하고, 새 대화에서 따로 답하게 한 뒤 초안과 대조해 보세요.",
-              "check": "새 대화에서 초안이 슬쩍 지어내거나 앞뒤가 어긋난 세부 사항을 잡아냈는지 확인합니다.",
-              "prompt": "1단계: 방금 답변을 바탕으로 따로 사실 확인이 가능한 질문 3개만 뽑아 주세요. 아직 답은 쓰지 마세요.\n(새 대화를 연 뒤) 2단계: 아래 질문들에 각각 답해 주세요. 확실히 아는 내용만 쓰고, 불확실하면 불확실하다고 말해 주세요.",
-              "skip": "혼자 볼 메모이거나 어차피 직접 하나씩 확인할 내용이라면 이 단계를 건너뛰어도 됩니다.",
-              "near": "‘검증’ 영역과 맞닿아 있습니다. 확인 작업을 초안 바깥으로 분리해 수행합니다."
-            }
-          }
-        },
-        {
-          "id": "draft-critique-revise",
-          "kind": "workflow",
-          "dims": [
-            "H2.3",
-            "A1.3",
-            "H1.2"
-          ],
-          "source": {
-            "name": "Self-Refine · arXiv 2303.17651",
-            "url": "https://arxiv.org/abs/2303.17651",
-            "license": "论文",
-            "version": "arXiv:2303.17651",
-            "compatibility": "Any chat or coding agent"
-          },
-          "text": {
-            "zh": {
-              "title": "写稿、点评、再改一轮",
-              "what": "让 AI 先出一稿，再按你给的标准点评这一稿，最后依点评修改。每一步分开做，你可以在任何一步看一眼、改标准。",
-              "try": "下次写文字时，先说两条标准（例如「不超过 300 字」「例子要具体」），让它按这两条点评自己的稿，再改。",
-              "prompt": "请先写初稿。然后只按这两条标准点评你的初稿：①……②……。最后依点评改一版，并说明改了哪几处。",
-              "skip": "第一稿已经合你意，或稿子很短时，不必再走这一圈。",
-              "near": "和「改动」这一面相邻：每一步修改都摆在你眼前。",
-              "when": "初稿方向对了，但表达空泛、重点不清或结构松散时。",
-              "prereq": "已有初稿，并能说出 1–2 个评判角度（如读者、逻辑或简洁度）。",
-              "check": "二稿是否比初稿明显更具体，你手动大改的段落是否变少。",
-              "example": "比如：二稿在 300 字内多了两个具体例子，你手动大改的段落也少了，就是变好。"
-            },
-            "en": {
-              "title": "Draft, critique, revise",
-              "what": "Ask the AI for a draft. Then ask it to critique that draft against criteria you name, and revise from the critique. Each step is separate, so you can look in and change the criteria at any point.",
-              "try": "Next time you write, name two criteria, such as 'under 300 words' or 'concrete examples'. Ask the AI to critique its draft on those two, then revise.",
-              "prompt": "Write a first draft. Then critique it using only these two criteria: 1) ... 2) ... Finally revise it based on the critique and list what you changed.",
-              "skip": "If the first draft already fits, or the text is very short, the extra round adds little.",
-              "near": "Next to the 'edits' lens: each revision is laid out where you can see it.",
-              "when": "The draft has the right direction but feels vague, wordy, or loosely structured.",
-              "prereq": "An existing draft and 1–2 review criteria (audience, clarity, logic).",
-              "check": "Whether the revised version is noticeably sharper and needs less manual rewriting.",
-              "example": "For example: the second draft adds two concrete examples inside 300 words and you rewrite fewer paragraphs."
-            },
-            "ja": {
-              "title": "下書き、講評、書き直し",
-              "what": "AI に下書きを頼みます。次に、あなたが挙げた基準でその下書きを講評させ、講評をもとに書き直させます。各段階が分かれているので、途中で中身を見たり、基準を変えたりできます。",
-              "try": "次に文章を書くとき、基準を二つ決めます。たとえば「300字以内」「具体例を入れる」。その二つで下書きを講評させ、書き直させます。",
-              "prompt": "まず下書きを書いてください。次に、次の二つの基準だけで講評してください：1) …… 2) ……。最後に、講評をもとに書き直し、変えた点を挙げてください。",
-              "skip": "最初の下書きで十分なときや、ごく短い文章のときは、もう一巡しても得るものは少ないです。",
-              "near": "「改稿」の鏡の隣：直した箇所の一つひとつが目に見えます。",
-              "when": "The draft has the right direction but feels vague, wordy, or loosely structured.",
-              "prereq": "An existing draft and 1–2 review criteria (audience, clarity, logic).",
-              "check": "Whether the revised version is noticeably sharper and needs less manual rewriting."
-            },
-            "es": {
-              "title": "Borrador, crítica y revisión",
-              "what": "Pide a la IA un borrador. Luego pídele que lo critique según los criterios que tú nombres y que lo revise a partir de esa crítica. Cada paso es independiente, así que puedes mirar dentro y cambiar los criterios en cualquier momento.",
-              "try": "La próxima vez que escribas, nombra dos criterios, como «menos de 300 palabras» o «ejemplos concretos». Pide a la IA que critique su borrador con esos dos y que luego lo revise.",
-              "prompt": "Escribe un primer borrador. Luego critícalo usando solo estos dos criterios: 1) ... 2) ... Por último, revísalo según la crítica y enumera lo que cambiaste.",
-              "skip": "Si el primer borrador ya sirve, o el texto es muy corto, la ronda extra aporta poco.",
-              "near": "Junto a la lente «ediciones»: cada revisión queda a la vista.",
-              "when": "The draft has the right direction but feels vague, wordy, or loosely structured.",
-              "prereq": "An existing draft and 1–2 review criteria (audience, clarity, logic).",
-              "check": "Whether the revised version is noticeably sharper and needs less manual rewriting."
-            },
-            "fr": {
-              "title": "Brouillon, critique, révision",
-              "what": "Demandez un brouillon à l'IA. Demandez-lui ensuite de le critiquer selon des critères que vous nommez, puis de le réviser à partir de cette critique. Chaque étape est séparée : vous pouvez regarder à l'intérieur et changer les critères à tout moment.",
-              "try": "La prochaine fois que vous écrivez, nommez deux critères, par exemple « moins de 300 mots » ou « des exemples concrets ». Demandez à l'IA de critiquer son brouillon selon ces deux critères, puis de le réviser.",
-              "prompt": "Écris un premier brouillon. Critique-le ensuite en utilisant seulement ces deux critères : 1) ... 2) ... Enfin, révise-le d'après la critique et liste ce que tu as changé.",
-              "skip": "Si le premier brouillon convient déjà, ou si le texte est très court, ce tour supplémentaire apporte peu.",
-              "near": "À côté du miroir « retouches » : chaque révision est posée sous vos yeux.",
-              "when": "The draft has the right direction but feels vague, wordy, or loosely structured.",
-              "prereq": "An existing draft and 1–2 review criteria (audience, clarity, logic).",
-              "check": "Whether the revised version is noticeably sharper and needs less manual rewriting."
-            },
-            "de": {
-              "title": "Entwurf, Kritik, Überarbeitung",
-              "what": "Bitte die KI um einen Entwurf. Lass sie ihn dann nach Kriterien kritisieren, die du nennst, und anhand der Kritik überarbeiten. Jeder Schritt steht für sich, sodass du jederzeit hineinsehen und die Kriterien ändern kannst.",
-              "try": "Nenne beim nächsten Schreiben zwei Kriterien, etwa „unter 300 Wörter“ oder „konkrete Beispiele“. Lass die KI ihren Entwurf nach diesen beiden kritisieren und dann überarbeiten.",
-              "prompt": "Schreibe einen ersten Entwurf. Kritisiere ihn dann nur anhand dieser zwei Kriterien: 1) ... 2) ... Überarbeite ihn zum Schluss anhand der Kritik und liste auf, was du geändert hast.",
-              "skip": "Passt der erste Entwurf schon oder ist der Text sehr kurz, bringt die zusätzliche Runde wenig.",
-              "near": "Neben der Linse „Änderungen“: Jede Überarbeitung liegt vor dir offen.",
-              "when": "The draft has the right direction but feels vague, wordy, or loosely structured.",
-              "prereq": "An existing draft and 1–2 review criteria (audience, clarity, logic).",
-              "check": "Whether the revised version is noticeably sharper and needs less manual rewriting."
-            },
-            "ru": {
-              "title": "Черновик, критика, правка",
-              "what": "Попросите ИИ написать черновик. Затем попросите его раскритиковать черновик по критериям, которые назовёте вы, и исправить текст по этой критике. Каждый шаг отдельный, поэтому вы в любой момент можете заглянуть внутрь и поменять критерии.",
-              "try": "В следующий раз назовите два критерия, например «не больше 300 слов» или «конкретные примеры». Пусть ИИ раскритикует свой черновик по этим двум и затем исправит.",
-              "prompt": "Напиши первый черновик. Потом раскритикуй его только по двум критериям: 1) ... 2) ... В конце исправь текст по критике и перечисли, что изменил.",
-              "skip": "Если первый черновик уже подходит или текст очень короткий, лишний круг мало что даёт.",
-              "near": "Рядом с гранью «правки»: каждая правка разложена у вас перед глазами.",
-              "when": "The draft has the right direction but feels vague, wordy, or loosely structured.",
-              "prereq": "An existing draft and 1–2 review criteria (audience, clarity, logic).",
-              "check": "Whether the revised version is noticeably sharper and needs less manual rewriting."
-            },
-            "pt": {
-              "title": "Rascunho, crítica, revisão",
-              "what": "Peça um rascunho à IA. Depois peça que ela o critique segundo critérios que você nomear e o revise a partir da crítica. Cada passo é separado, então você pode olhar por dentro e mudar os critérios a qualquer momento.",
-              "try": "Na próxima vez que escrever, nomeie dois critérios, como “menos de 300 palavras” ou “exemplos concretos”. Peça que a IA critique o rascunho nesses dois e depois o revise.",
-              "prompt": "Escreva um primeiro rascunho. Depois critique-o usando apenas estes dois critérios: 1) ... 2) ... Por fim, revise-o com base na crítica e liste o que você mudou.",
-              "skip": "Se o primeiro rascunho já serve, ou o texto é muito curto, a rodada extra acrescenta pouco.",
-              "near": "Ao lado da lente “alterações”: cada revisão fica à vista.",
-              "when": "The draft has the right direction but feels vague, wordy, or loosely structured.",
-              "prereq": "An existing draft and 1–2 review criteria (audience, clarity, logic).",
-              "check": "Whether the revised version is noticeably sharper and needs less manual rewriting."
-            },
-            "ko": {
-              "title": "초안·비평·수정으로 한 바퀴 돌리기",
-              "what": "AI에게 초안을 먼저 쓰게 하고, 내가 정한 기준으로 그 초안을 비평하게 한 뒤, 비평에 따라 고쳐 쓰게 합니다. 단계를 나누어 두면 어느 단계에서든 중간에 확인하고 기준을 조정할 수 있습니다.",
-              "when": "초안의 방향은 맞지만 표현이 뭉뚱그려져 있거나 핵심이 흐리고 구조가 느슨할 때.",
-              "prereq": "초안이 있고, 독자·논리·간결함 같은 평가 기준 1~2가지를 말할 수 있으면 됩니다.",
-              "try": "다음에 글을 쓸 때 기준 두 가지(예: ‘300자 이내’, ‘사례를 구체적으로’)를 먼저 제시하고, AI가 자기 초안을 그 기준으로 비평한 뒤 고치게 해 보세요.",
-              "check": "수정본이 초안보다 눈에 띄게 구체적이 되었는지, 내가 직접 크게 고쳐야 할 문단이 줄었는지 확인합니다.",
-              "prompt": "먼저 초안을 써 주세요. 그런 다음 딱 두 가지 기준(①…… ②……)으로만 초안을 비평해 주세요. 마지막으로 비평을 반영해 한 번 고쳐 쓰고, 어느 부분을 바꿨는지 알려 주세요.",
-              "skip": "첫 초안이 이미 마음에 들거나 글이 아주 짧을 때는 굳이 한 바퀴 더 돌리지 않아도 됩니다.",
-              "near": "‘수정’ 영역과 맞닿아 있습니다. 매 단계의 변경 과정이 내 눈앞에 드러납니다."
-            }
-          }
-        },
-        {
-          "id": "human-checkpoints",
-          "kind": "workflow",
-          "dims": [
-            "H1.5",
-            "H1.4",
-            "A3.3"
-          ],
-          "source": {
-            "name": "humanlayer/12-factor-agents · factor 7",
-            "url": "https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-07-contact-humans-with-tools.md",
-            "license": "CC BY-SA 4.0（内容）；Apache-2.0（代码）",
-            "version": "main · checked 2026-12",
-            "compatibility": "Coding & tool-using agents (DSH / Codex / Claude Code / Antigravity)"
-          },
-          "text": {
-            "zh": {
-              "title": "在关键处，让它先来问你",
-              "what": "给 Agent 约定几个必须停下来问你的节点，例如要花钱、要删东西、要对外发送。到了节点它就提问，等你回答后再继续。",
-              "try": "下次交给 Agent 一件长任务，先写一句：「遇到删除或对外发送，先停下问我」。",
-              "prompt": "做这件事的过程中，凡是要删除文件、花钱或对外发送内容，请先停下来，写明你要做什么，等我回答再继续。",
-              "skip": "任务在沙盒里、做错也能整个重来时，不设节点也完全合理。",
-              "near": "和「授权」「看护」两面相邻：你不在场时，它能做什么，由你事先划定。",
-              "when": "AI 需要改多处文件、发外部消息或执行不可逆命令时。",
-              "prereq": "在任务开始前约定好哪一步必须停下来等你确认。",
-              "check": "关键操作前 AI 是否如约停下，不再未经同意直接越位执行。",
-              "example": "比如：执行长任务时遇到删除文件，AI 如约先停下问你，而不是删完才报告。"
-            },
-            "en": {
-              "title": "Set points where it asks you first",
-              "what": "Agree on a few points where the agent must stop and ask: spending money, deleting things, sending something out. At such a point it asks a question and waits for your answer before it goes on.",
-              "try": "For your next long task, add one line: 'Stop and ask me before deleting or sending anything out.'",
-              "prompt": "While you do this, stop before you delete files, spend money or send anything outside. Say what you are about to do and wait for my answer.",
-              "skip": "If the task runs in a sandbox where a mistake can be fully undone, no checkpoints is a fair choice.",
-              "near": "Next to the 'delegation' and 'oversight' lenses: you set in advance what it may do while you are away.",
-              "when": "An agent will edit many files, send external messages, or run irreversible commands.",
-              "prereq": "Define upfront which step requires your explicit sign-off.",
-              "check": "Whether the agent pauses at the agreed boundaries instead of acting unasked.",
-              "example": "For example: before deleting a file, the agent stops and asks, instead of reporting the deletion afterward."
-            },
-            "ja": {
-              "title": "先に確認を取る地点を決めておく",
-              "what": "エージェントが止まって尋ねるべき地点を、いくつか取り決めておきます。お金を使う、ものを消す、外に何かを送る、など。その地点に来たら質問を出し、あなたの答えを待ってから先へ進みます。",
-              "try": "次の長い作業に、一行足します。「ファイルを消す前と、外に何かを送る前には、止まって私に聞いてください。」",
-              "prompt": "この作業の間、ファイルを削除する前、お金を使う前、外部に何かを送る前には止まってください。何をするつもりかを伝え、私の返事を待ってください。",
-              "skip": "ミスを完全に元に戻せるサンドボックスでの作業なら、確認地点を置かない選択も妥当です。",
-              "near": "「委任」「見守り」の鏡の隣：留守の間に何ができるかを、前もってあなたが決めます。",
-              "when": "An agent will edit many files, send external messages, or run irreversible commands.",
-              "prereq": "Define upfront which step requires your explicit sign-off.",
-              "check": "Whether the agent pauses at the agreed boundaries instead of acting unasked."
-            },
-            "es": {
-              "title": "Fija puntos donde te pregunte antes",
-              "what": "Acuerda unos cuantos puntos en los que el agente deba detenerse y preguntar: gastar dinero, borrar cosas, enviar algo fuera. En ese punto hace una pregunta y espera tu respuesta antes de continuar.",
-              "try": "En tu próxima tarea larga, añade una línea: «Detente y pregúntame antes de borrar algo o enviar algo fuera.»",
-              "prompt": "Mientras haces esto, detente antes de borrar archivos, gastar dinero o enviar algo al exterior. Dime qué vas a hacer y espera mi respuesta.",
-              "skip": "Si la tarea corre en un entorno aislado donde cualquier error se puede deshacer por completo, no poner puntos de control es una opción razonable.",
-              "near": "Junto a las lentes «delegación» y «supervisión»: tú fijas de antemano lo que puede hacer mientras no estás.",
-              "when": "An agent will edit many files, send external messages, or run irreversible commands.",
-              "prereq": "Define upfront which step requires your explicit sign-off.",
-              "check": "Whether the agent pauses at the agreed boundaries instead of acting unasked."
-            },
-            "fr": {
-              "title": "Fixer des points où l'agent vous demande d'abord",
-              "what": "Convenez de quelques points où l'agent doit s'arrêter et demander : dépenser de l'argent, supprimer des fichiers, envoyer quelque chose à l'extérieur. À ce point, il pose une question et attend votre réponse avant de continuer.",
-              "try": "Pour votre prochaine longue tâche, ajoutez une ligne : « Arrête-toi et demande-moi avant de supprimer ou d'envoyer quoi que ce soit à l'extérieur. »",
-              "prompt": "Pendant que tu fais cela, arrête-toi avant de supprimer des fichiers, de dépenser de l'argent ou d'envoyer quoi que ce soit à l'extérieur. Dis ce que tu comptes faire et attends ma réponse.",
-              "skip": "Si la tâche s'exécute dans un bac à sable où toute erreur peut être entièrement annulée, ne pas poser de points de contrôle est un choix raisonnable.",
-              "near": "À côté des miroirs « délégation » et « suivi » : vous fixez d'avance ce qu'il peut faire en votre absence.",
-              "when": "An agent will edit many files, send external messages, or run irreversible commands.",
-              "prereq": "Define upfront which step requires your explicit sign-off.",
-              "check": "Whether the agent pauses at the agreed boundaries instead of acting unasked."
-            },
-            "de": {
-              "title": "Haltepunkte festlegen, an denen die KI zuerst fragt",
-              "what": "Vereinbare ein paar Punkte, an denen der Agent anhalten und fragen muss: Geld ausgeben, etwas löschen, etwas nach außen schicken. An so einem Punkt stellt er eine Frage und wartet auf deine Antwort, bevor er weitermacht.",
-              "try": "Füge bei deiner nächsten langen Aufgabe eine Zeile hinzu: „Halte an und frag mich, bevor du etwas löschst oder nach außen schickst.“",
-              "prompt": "Halte dabei an, bevor du Dateien löschst, Geld ausgibst oder etwas nach außen schickst. Sag, was du vorhast, und warte auf meine Antwort.",
-              "skip": "Läuft die Aufgabe in einer Sandbox, in der sich jeder Fehler vollständig rückgängig machen lässt, ist es vertretbar, keine Haltepunkte zu setzen.",
-              "near": "Neben den Linsen „Delegation“ und „Aufsicht“: Du legst vorab fest, was die KI in deiner Abwesenheit tun darf.",
-              "when": "An agent will edit many files, send external messages, or run irreversible commands.",
-              "prereq": "Define upfront which step requires your explicit sign-off.",
-              "check": "Whether the agent pauses at the agreed boundaries instead of acting unasked."
-            },
-            "ru": {
-              "title": "Точки, где ИИ сначала спрашивает вас",
-              "what": "Договоритесь о нескольких точках, где агент должен остановиться и спросить: потратить деньги, что-то удалить, отправить что-то наружу. В такой точке он задаёт вопрос и ждёт вашего ответа, прежде чем идти дальше.",
-              "try": "В следующую длинную задачу добавьте одну строку: «Остановись и спроси меня, прежде чем что-то удалять или отправлять наружу».",
-              "prompt": "Пока ты это делаешь, останавливайся перед тем, как удалять файлы, тратить деньги или отправлять что-либо наружу. Скажи, что собираешься сделать, и дождись моего ответа.",
-              "skip": "Если задача идёт в песочнице, где любую ошибку можно полностью откатить, обойтись без точек остановки — разумный выбор.",
-              "near": "Рядом с гранями «поручение» и «присмотр»: вы заранее задаёте, что ИИ может делать, пока вас нет.",
-              "when": "An agent will edit many files, send external messages, or run irreversible commands.",
-              "prereq": "Define upfront which step requires your explicit sign-off.",
-              "check": "Whether the agent pauses at the agreed boundaries instead of acting unasked."
-            },
-            "pt": {
-              "title": "Defina pontos em que ela pergunta antes",
-              "what": "Combine alguns pontos em que o agente deve parar e perguntar: gastar dinheiro, apagar coisas, enviar algo para fora. Nesse ponto ele faz uma pergunta e espera a sua resposta antes de continuar.",
-              "try": "Na sua próxima tarefa longa, acrescente uma linha: “Pare e pergunte antes de apagar ou enviar qualquer coisa para fora.”",
-              "prompt": "Enquanto faz isto, pare antes de apagar arquivos, gastar dinheiro ou enviar qualquer coisa para fora. Diga o que vai fazer e espere a minha resposta.",
-              "skip": "Se a tarefa roda num ambiente isolado em que qualquer erro pode ser totalmente desfeito, não pôr pontos de controle é uma escolha razoável.",
-              "near": "Ao lado das lentes “delegação” e “acompanhamento”: você define de antemão o que ela pode fazer enquanto você está fora.",
-              "when": "An agent will edit many files, send external messages, or run irreversible commands.",
-              "prereq": "Define upfront which step requires your explicit sign-off.",
-              "check": "Whether the agent pauses at the agreed boundaries instead of acting unasked."
-            },
-            "ko": {
-              "title": "중요한 지점에서는 먼저 물어보게 하기",
-              "what": "비용이 들거나, 무언가를 삭제하거나, 외부로 발송하는 것처럼 꼭 멈춰서 물어봐야 할 지점을 Agent와 미리 약속해 둡니다. 그 지점에 도달하면 Agent가 질문하고, 내가 답한 뒤에 이어서 진행합니다.",
-              "when": "AI가 여러 파일을 수정하거나 외부 메시지를 보내거나 되돌리기 어려운 명령을 실행해야 할 때.",
-              "prereq": "작업을 시작하기 전에 어느 단계에서 멈춰 확인을 받을지 미리 정해 둡니다.",
-              "try": "다음에 긴 작업을 Agent에게 맡길 때 먼저 한 문장을 적어 두세요. ‘삭제나 외부 발송이 필요하면 먼저 멈추고 내게 물어봐 줘.’",
-              "check": "중요한 작업 앞에서 AI가 약속대로 멈추는지, 동의 없이 선을 넘어 실행하지 않는지 확인합니다.",
-              "prompt": "이 일을 진행하는 동안 파일을 삭제하거나 비용이 발생하거나 외부로 내용을 보내야 할 때는 먼저 멈추고 무엇을 하려는지 알려 주세요. 내가 답한 뒤에 계속 진행해 주세요.",
-              "skip": "샌드박스 안에서 진행되어 잘못돼도 통째로 다시 할 수 있는 작업이라면 굳이 멈춤 지점을 두지 않아도 괜찮습니다.",
-              "near": "‘위임’과 ‘살핌’ 영역과 맞닿아 있습니다. 내가 자리를 비웠을 때 AI가 할 수 있는 범위를 미리 정해 둡니다."
-            }
-          }
-        },
-        {
-          "id": "fresh-reader-test",
-          "kind": "workflow",
-          "dims": [
-            "S3.2",
-            "S2.2",
-            "A1.2"
-          ],
-          "source": {
-            "name": "anthropics/skills · doc-coauthoring（Stage 3: Reader Testing）",
-            "url": "https://github.com/anthropics/skills/blob/main/skills/doc-coauthoring/SKILL.md",
-            "license": "未注明许可",
-            "version": "main · checked 2026-12",
-            "compatibility": "Any chat or coding agent"
-          },
-          "text": {
-            "zh": {
-              "title": "交稿前，找个没看过的读者",
-              "what": "写完文档后，开一个全新的对话，只贴文档，不给任何背景，请 AI 当第一次读的人提问。它答不上来的地方，就是别人也可能读不懂的地方。",
-              "try": "下次交稿前，开新对话贴上全文，请它列出三处读不懂的地方，再回去改。",
-              "prompt": "你是第一次读这份文档的人，手上没有任何背景。请只根据全文，列出你读不懂或需要追问的三处。",
-              "skip": "文档只有你自己看，或读者本来就熟悉背景时，不必做这一步。",
-              "near": "和「整装」「顾及」两面相邻：出门前，先替读者读一遍。",
-              "when": "准备发给同事、客户或公开发表的文档，担心自己写太熟反而说不清时。",
-              "prereq": "一份成稿和一扇不带写作前情的新对话。",
-              "check": "新对话能否只靠文档准确复述核心意思，并指出容易误解的句子。",
-              "example": "比如：新对话只读稿件，就能准确说出你的三条核心意思，并指出一处容易误解的句子。"
-            },
-            "en": {
-              "title": "Hand it to a reader who has not seen it",
-              "what": "After writing a document, open a new chat and paste only the document, with no background. Ask the AI to read it as a first-time reader and ask questions. Where it cannot answer, other readers may stall too.",
-              "try": "Before sending your next document, paste it into a fresh chat and ask for three places that are unclear. Then go back and fix them.",
-              "prompt": "You are reading this document for the first time and have no background. Using only the text, list three places you cannot follow or would need to ask about.",
-              "skip": "If only you will read it, or the readers already know the background, skip this.",
-              "near": "Next to the 'preparation' and 'consideration' lenses: read it once as the reader, before it goes out.",
-              "when": "Before sharing a doc with colleagues, clients, or the public.",
-              "prereq": "A finished draft and a clean chat with no prior context.",
-              "check": "Whether the fresh reader accurately summarizes the doc and spots ambiguous lines.",
-              "example": "For example: a fresh chat can restate your three main points and point to one easily misread sentence."
-            },
-            "ja": {
-              "title": "まだ読んでいない読み手に渡してみる",
-              "what": "文書を書いたら、新しいチャットを開き、文書だけを貼ります。背景は添えません。初めて読む人として読み、質問を出してもらいます。AI が答えに詰まる箇所では、ほかの読み手も詰まるかもしれません。",
-              "try": "次の文書を送る前に、新しいチャットへ貼り、分かりにくい箇所を三つ挙げてもらいます。戻って直します。",
-              "prompt": "あなたはこの文書を初めて読む人で、背景は知りません。本文だけをもとに、読んで分からない箇所、または聞きたくなる箇所を三つ挙げてください。",
-              "skip": "自分しか読まない場合や、読み手がすでに背景を知っている場合は、省いて構いません。",
-              "near": "「身支度」「気配り」の鏡の隣：送り出す前に、読み手として一度読みます。",
-              "when": "Before sharing a doc with colleagues, clients, or the public.",
-              "prereq": "A finished draft and a clean chat with no prior context.",
-              "check": "Whether the fresh reader accurately summarizes the doc and spots ambiguous lines."
-            },
-            "es": {
-              "title": "Dáselo a un lector que aún no lo ha visto",
-              "what": "Cuando termines un documento, abre un chat nuevo y pega solo el documento, sin contexto. Pide a la IA que lo lea como un lector que lo ve por primera vez y que haga preguntas. Donde no pueda responder, puede que otros lectores también se atasquen.",
-              "try": "Antes de enviar tu próximo documento, pégalo en un chat nuevo y pide tres puntos poco claros. Luego vuelve y corrígelos.",
-              "prompt": "Estás leyendo este documento por primera vez y no tienes contexto. Usando solo el texto, enumera tres puntos que no puedas seguir o sobre los que tendrías que preguntar.",
-              "skip": "Si solo lo vas a leer tú, o los lectores ya conocen el contexto, omítelo.",
-              "near": "Junto a las lentes «preparación» y «consideración»: léelo una vez como lector antes de que salga.",
-              "when": "Before sharing a doc with colleagues, clients, or the public.",
-              "prereq": "A finished draft and a clean chat with no prior context.",
-              "check": "Whether the fresh reader accurately summarizes the doc and spots ambiguous lines."
-            },
-            "fr": {
-              "title": "Le confier à un lecteur qui ne l'a pas vu",
-              "what": "Une fois le document écrit, ouvrez une nouvelle conversation et collez seulement le document, sans contexte. Demandez à l'IA de le lire comme un lecteur qui le découvre et de poser des questions. Là où elle ne sait pas répondre, d'autres lecteurs risquent aussi de buter.",
-              "try": "Avant d'envoyer votre prochain document, collez-le dans une nouvelle conversation et demandez trois passages peu clairs. Revenez ensuite les corriger.",
-              "prompt": "Tu lis ce document pour la première fois et tu n'as aucun contexte. En t'appuyant seulement sur le texte, liste trois passages que tu ne peux pas suivre ou sur lesquels tu aurais besoin de poser une question.",
-              "skip": "Si vous êtes seul à le lire, ou si les lecteurs connaissent déjà le contexte, passez.",
-              "near": "À côté des miroirs « préparation » et « égards » : relisez-le une fois en lecteur avant qu'il ne parte.",
-              "when": "Before sharing a doc with colleagues, clients, or the public.",
-              "prereq": "A finished draft and a clean chat with no prior context.",
-              "check": "Whether the fresh reader accurately summarizes the doc and spots ambiguous lines."
-            },
-            "de": {
-              "title": "Einem Leser geben, der den Text noch nicht kennt",
-              "what": "Öffne nach dem Schreiben eines Dokuments einen neuen Chat und füge nur das Dokument ein, ohne Hintergrund. Bitte die KI, es als Erstleser zu lesen und Fragen zu stellen. Wo sie nicht antworten kann, stocken vielleicht auch andere Leser.",
-              "try": "Füge dein nächstes Dokument vor dem Versand in einen neuen Chat ein und bitte um drei unklare Stellen. Geh dann zurück und bessere sie aus.",
-              "prompt": "Du liest dieses Dokument zum ersten Mal und hast keinen Hintergrund. Liste allein anhand des Textes drei Stellen auf, denen du nicht folgen kannst oder zu denen du nachfragen müsstest.",
-              "skip": "Wenn nur du es liest oder die Leser den Hintergrund schon kennen, lass es aus.",
-              "near": "Neben den Linsen „Vorbereitung“ und „Rücksicht“: Lies den Text einmal als Leser, bevor er hinausgeht.",
-              "when": "Before sharing a doc with colleagues, clients, or the public.",
-              "prereq": "A finished draft and a clean chat with no prior context.",
-              "check": "Whether the fresh reader accurately summarizes the doc and spots ambiguous lines."
-            },
-            "ru": {
-              "title": "Дать тому, кто текста ещё не видел",
-              "what": "Написав документ, откройте новый чат и вставьте только сам документ, без предыстории. Попросите ИИ прочитать его как человек, который видит его впервые, и задать вопросы. Там, где он не сможет ответить, могут споткнуться и другие читатели.",
-              "try": "Перед отправкой следующего документа вставьте его в новый чат и попросите назвать три неясных места. Потом вернитесь и поправьте.",
-              "prompt": "Ты читаешь этот документ впервые и ничего о нём не знаешь. Опираясь только на текст, назови три места, которые не можешь понять или о которых пришлось бы спросить.",
-              "skip": "Если текст прочтёте только вы или читатели уже знают предысторию, пропустите это.",
-              "near": "Рядом с гранями «подготовка» и «внимание к читателю»: прочтите текст один раз глазами читателя, прежде чем отправлять.",
-              "when": "Before sharing a doc with colleagues, clients, or the public.",
-              "prereq": "A finished draft and a clean chat with no prior context.",
-              "check": "Whether the fresh reader accurately summarizes the doc and spots ambiguous lines."
-            },
-            "pt": {
-              "title": "Entregue a um leitor que ainda não viu o texto",
-              "what": "Depois de escrever um documento, abra um chat novo e cole só o documento, sem contexto. Peça à IA que o leia como quem o vê pela primeira vez e faça perguntas. Onde ela não souber responder, outros leitores também podem travar.",
-              "try": "Antes de enviar o próximo documento, cole-o num chat novo e peça três trechos pouco claros. Depois volte e corrija.",
-              "prompt": "Você está lendo este documento pela primeira vez e não tem nenhum contexto. Usando só o texto, liste três trechos que você não consegue acompanhar ou sobre os quais precisaria perguntar.",
-              "skip": "Se só você vai ler, ou os leitores já conhecem o contexto, pule.",
-              "near": "Ao lado das lentes “preparo” e “consideração”: leia uma vez como leitor antes de o texto sair.",
-              "when": "Before sharing a doc with colleagues, clients, or the public.",
-              "prereq": "A finished draft and a clean chat with no prior context.",
-              "check": "Whether the fresh reader accurately summarizes the doc and spots ambiguous lines."
-            },
-            "ko": {
-              "title": "제출 전에 처음 읽는 독자에게 시험해 보기",
-              "what": "문서를 다 쓴 뒤 완전히 새로운 대화를 열어 배경 설명 없이 문서만 붙여 넣고, 처음 읽는 사람 입장에서 질문하게 합니다. AI가 이해하지 못하는 대목은 다른 독자도 막히기 쉬운 대목입니다.",
-              "when": "동료나 고객에게 보내거나 공개할 문서인데, 내가 너무 익숙해서 설명을 빠뜨렸을까 걱정될 때.",
-              "prereq": "완성된 초안과 작성 배경이 남아 있지 않은 새 대화 창.",
-              "try": "다음에 문서를 넘기기 전, 새 대화에 전문을 붙여 넣고 이해되지 않는 부분 세 곳을 짚어 달라고 한 뒤 돌아와 고쳐 보세요.",
-              "check": "새 대화에서 문서만 보고 핵심 뜻을 정확히 요약하는지, 오해하기 쉬운 문장을 짚어 주는지 확인합니다.",
-              "prompt": "당신은 이 문서를 처음 읽는 사람이며 배경 지식이 전혀 없습니다. 오직 문서 내용만 보고 이해가 안 되거나 추가 질문이 필요한 세 곳을 적어 주세요.",
-              "skip": "나 혼자 볼 메모이거나 독자가 이미 배경을 잘 알고 있다면 생략해도 됩니다.",
-              "near": "‘다듬기’와 ‘타인 배려’ 영역과 맞닿아 있습니다. 내보내기 전에 독자 대신 한 번 읽어 봅니다."
-            }
-          }
-        },
-        {
-          "id": "skill-creator",
-          "kind": "skill",
-          "dims": [
-            "H1.3",
-            "H3.4",
-            "H4.1"
-          ],
-          "source": {
-            "name": "anthropics/skills · skill-creator",
-            "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
-            "license": "Apache-2.0",
-            "version": "main · checked 2026-12",
-            "compatibility": "Agent Skills hosts (Claude Code / Codex / Antigravity / Cursor / WorkBuddy)"
-          },
-          "text": {
-            "zh": {
-              "title": "把你的做法写成 Skill",
-              "what": "用 skill-creator 这个技能，把你反复在做的流程写成一份 SKILL.md，之后任何支持这种格式的 Agent 都能照着做。你的做法留在你自己的文件里。",
-              "try": "挑一件你已经交代过三次的事，让 AI 用 skill-creator 帮你写成一份 SKILL.md。",
-              "prompt": "请按 skill-creator 的步骤，帮我把下面这套做法写成一份 SKILL.md。先问我几个问题，再动笔：……",
-              "skip": "事情只做一两次，或每次都要看情况现想时，不必写成技能。",
-              "near": "和「交代」「去留」两面相邻：你的做法写成文件，换个 AI 也带得走。",
-              "when": "同一类流程或输出规范每周都要重复交代给 AI 时。",
-              "prereq": "宿主支持本地 Skill 目录（SKILL.md），并有 2–3 个真实样例。",
-              "check": "下次同类任务只需一句触发，输出是否稳定达到你的标准。",
-              "example": "比如：同类任务以前要交代十分钟，现在说一句触发词就能达到你的验收标准。"
-            },
-            "en": {
-              "title": "Turn your routine into a Skill",
-              "what": "Use the skill-creator skill to write a routine you repeat as a SKILL.md file. Any agent that reads this format can then follow it. Your way of working stays in a file you own.",
-              "try": "Pick one thing you have explained three times, and ask the AI to write it up as a SKILL.md with skill-creator.",
-              "prompt": "Following the skill-creator steps, help me write the routine below as a SKILL.md. Ask me a few questions first, then write: ...",
-              "skip": "If you do the task once or twice, or decide fresh each time, a skill is not needed.",
-              "near": "Next to the 'briefing' and 'portability' lenses: your routine lives in a file, and moves with you to another AI.",
-              "when": "You repeat the same multi-step workflow or style rules every week.",
-              "prereq": "A host supporting local Skill folders (SKILL.md) plus 2–3 sample tasks.",
-              "check": "Whether future runs hit your standard with a single short prompt.",
-              "example": "For example: a task that used to need a ten-minute briefing now hits your bar after one trigger sentence."
-            },
-            "ja": {
-              "title": "いつもの手順を Skill にする",
-              "what": "skill-creator という Skill を使って、繰り返している手順を SKILL.md ファイルに書き出します。この形式を読めるエージェントなら、どれでもその手順に従えます。あなたのやり方が、自分の持つファイルに残ります。",
-              "try": "三回説明したことを一つ選び、skill-creator で SKILL.md にまとめてもらいます。",
-              "prompt": "skill-creator の手順に沿って、以下の手順を SKILL.md にまとめるのを手伝ってください。まずいくつか質問し、そのあとで書いてください：……",
-              "skip": "一、二回しかやらない作業や、毎回その場で決める作業には、Skill は要りません。",
-              "near": "「申し送り」「持ち運び」の鏡の隣：手順がファイルになり、別の AI にも持っていけます。",
-              "when": "You repeat the same multi-step workflow or style rules every week.",
-              "prereq": "A host supporting local Skill folders (SKILL.md) plus 2–3 sample tasks.",
-              "check": "Whether future runs hit your standard with a single short prompt."
-            },
-            "es": {
-              "title": "Convierte tu rutina en una Skill",
-              "what": "Usa la skill skill-creator para escribir en un archivo SKILL.md una rutina que repites. Cualquier agente que lea ese formato podrá seguirla. Tu manera de trabajar queda en un archivo que es tuyo.",
-              "try": "Elige algo que ya hayas explicado tres veces y pide a la IA que lo escriba como SKILL.md con skill-creator.",
-              "prompt": "Siguiendo los pasos de skill-creator, ayúdame a escribir la siguiente rutina como SKILL.md. Hazme primero unas preguntas y luego escribe: ...",
-              "skip": "Si la tarea la haces una o dos veces, o decides de nuevo cada vez, no necesitas una skill.",
-              "near": "Junto a las lentes «encargo» y «portabilidad»: tu rutina vive en un archivo y se va contigo a otra IA.",
-              "when": "You repeat the same multi-step workflow or style rules every week.",
-              "prereq": "A host supporting local Skill folders (SKILL.md) plus 2–3 sample tasks.",
-              "check": "Whether future runs hit your standard with a single short prompt."
-            },
-            "fr": {
-              "title": "Transformer votre routine en Skill",
-              "what": "Utilisez le skill skill-creator pour écrire une routine que vous répétez dans un fichier SKILL.md. Tout agent qui lit ce format pourra ensuite la suivre. Votre façon de travailler reste dans un fichier qui vous appartient.",
-              "try": "Choisissez une chose que vous avez déjà expliquée trois fois et demandez à l'IA de la rédiger en SKILL.md avec skill-creator.",
-              "prompt": "En suivant les étapes de skill-creator, aide-moi à écrire la routine ci-dessous en SKILL.md. Pose-moi d'abord quelques questions, puis écris : ...",
-              "skip": "Si vous faites la tâche une ou deux fois, ou décidez à neuf chaque fois, un skill n'est pas nécessaire.",
-              "near": "À côté des miroirs « consigne » et « portabilité » : votre routine vit dans un fichier et vous suit chez une autre IA.",
-              "when": "You repeat the same multi-step workflow or style rules every week.",
-              "prereq": "A host supporting local Skill folders (SKILL.md) plus 2–3 sample tasks.",
-              "check": "Whether future runs hit your standard with a single short prompt."
-            },
-            "de": {
-              "title": "Die eigene Routine zu einem Skill machen",
-              "what": "Nutze den Skill skill-creator, um eine Routine, die du wiederholst, als SKILL.md-Datei aufzuschreiben. Jeder Agent, der dieses Format liest, kann ihr dann folgen. Deine Arbeitsweise bleibt in einer Datei, die dir gehört.",
-              "try": "Wähle etwas, das du schon dreimal erklärt hast, und lass es von der KI mit skill-creator als SKILL.md aufschreiben.",
-              "prompt": "Hilf mir, nach den Schritten von skill-creator die folgende Routine als SKILL.md aufzuschreiben. Stell mir zuerst ein paar Fragen und schreib dann: ...",
-              "skip": "Machst du die Aufgabe ein- oder zweimal oder entscheidest du jedes Mal neu, brauchst du keinen Skill.",
-              "near": "Neben den Linsen „Auftrag“ und „Mitnehmbarkeit“: Deine Routine liegt in einer Datei und zieht mit dir zu einer anderen KI.",
-              "when": "You repeat the same multi-step workflow or style rules every week.",
-              "prereq": "A host supporting local Skill folders (SKILL.md) plus 2–3 sample tasks.",
-              "check": "Whether future runs hit your standard with a single short prompt."
-            },
-            "ru": {
-              "title": "Превратить свою рутину в Skill",
-              "what": "Используйте skill-creator, чтобы записать повторяющуюся рутину в файл SKILL.md. Любой агент, читающий этот формат, сможет ей следовать. Ваш способ работы остаётся в файле, который принадлежит вам.",
-              "try": "Выберите то, что вы уже трижды объясняли, и попросите ИИ записать это как SKILL.md через skill-creator.",
-              "prompt": "Следуя шагам skill-creator, помоги мне записать рутину ниже как SKILL.md. Сначала задай несколько вопросов, потом пиши: ...",
-              "skip": "Если вы делаете это раз-другой или каждый раз решаете заново, Skill не нужен.",
-              "near": "Рядом с гранями «поручение» и «переносимость»: рутина живёт в файле и уходит с вами к другому ИИ.",
-              "when": "You repeat the same multi-step workflow or style rules every week.",
-              "prereq": "A host supporting local Skill folders (SKILL.md) plus 2–3 sample tasks.",
-              "check": "Whether future runs hit your standard with a single short prompt."
-            },
-            "pt": {
-              "title": "Transforme sua rotina em uma Skill",
-              "what": "Use a skill skill-creator para escrever num arquivo SKILL.md uma rotina que você repete. Qualquer agente que leia esse formato poderá segui-la. Seu jeito de trabalhar fica num arquivo que é seu.",
-              "try": "Escolha algo que você já explicou três vezes e peça à IA que o escreva como SKILL.md com o skill-creator.",
-              "prompt": "Seguindo os passos do skill-creator, ajude-me a escrever a rotina abaixo como SKILL.md. Faça-me primeiro algumas perguntas e depois escreva: ...",
-              "skip": "Se você faz a tarefa uma ou duas vezes, ou decide do zero a cada vez, uma skill não é necessária.",
-              "near": "Ao lado das lentes “instrução” e “portabilidade”: sua rotina mora num arquivo e vai com você para outra IA.",
-              "when": "You repeat the same multi-step workflow or style rules every week.",
-              "prereq": "A host supporting local Skill folders (SKILL.md) plus 2–3 sample tasks.",
-              "check": "Whether future runs hit your standard with a single short prompt."
-            },
-            "ko": {
-              "title": "내 작업 방식을 Skill로 적어 두기",
-              "what": "skill-creator를 활용해 반복해서 하는 절차를 한 편의 SKILL.md로 정리해 두면, 이 형식을 지원하는 어떤 Agent라도 그대로 따를 수 있습니다. 나만의 방식이 내 파일 안에 남습니다.",
-              "when": "같은 유형의 절차나 출력 기준을 매주 AI에게 반복해서 설명하고 있을 때.",
-              "prereq": "로컬 Skill 폴더(SKILL.md)를 지원하는 호스트와 실제 사례 2~3개.",
-              "try": "이미 세 번 이상 설명했던 일 하나를 골라, AI에게 skill-creator를 써서 SKILL.md로 정리해 달라고 해 보세요.",
-              "check": "다음에 같은 일을 한마디로 불러냈을 때 결과가 내 기준에 안정적으로 맞는지 확인합니다.",
-              "prompt": "skill-creator 절차에 따라 아래 작업 방식을 SKILL.md로 작성해 주세요. 먼저 내게 몇 가지 질문을 한 뒤 작성해 주세요: ……",
-              "skip": "한두 번만 할 일이거나 매번 상황에 따라 즉흥적으로 풀어야 하는 일은 Skill로 만들지 않아도 됩니다.",
-              "near": "‘전달’과 ‘남김’ 영역과 맞닿아 있습니다. 내 방식을 파일로 남기면 다른 AI로 옮겨도 그대로 가져갈 수 있습니다."
-            }
-          }
-        },
-        {
-          "id": "discernment-nudge",
-          "kind": "skill",
-          "dims": [
-            "H2.1",
-            "H2.2",
-            "A2.1",
-            "A5.2"
-          ],
-          "source": {
-            "name": "anthropics/skills · discernment-nudge",
-            "url": "https://github.com/anthropics/skills/tree/main/skills/discernment-nudge",
-            "license": "Apache-2.0",
-            "version": "main · checked 2026-12",
-            "compatibility": "Agent Skills hosts & any chat agent (prompt-adaptable)"
-          },
-          "text": {
-            "zh": {
-              "title": "答完之后，附三个核对问题",
-              "what": "这个技能让 AI 在给出建议、估算或事实后，附上两三个短问题，每个都对着答案里的某处，帮你核对事实、看推理、想到漏掉的背景。每段对话只问一次。",
-              "try": "装上后，下次它答完一个你要据以行动的问题，看它附的问题，挑一个去外面查。",
-              "prompt": "回答之后，请附 2 到 3 个短问题，每个对着你答案里的一个具体地方，帮我核对事实、检查推理、补上缺失的背景。",
-              "skip": "只是闲聊、写作或简单查询时，不需要这些问题。",
-              "near": "和「追问」「核对」两面相邻：它把判断的一步交还给你。",
-              "when": "发现自己频繁直接照单全收 AI 答案，或希望在关键判断上保持独立思考时。",
-              "prereq": "安装该 Skill，或在对话中直接贴入对应的追问约定。",
-              "check": "你是否更容易发现 AI 隐藏的前提假设，减少盲目采纳。",
-              "example": "比如：它答完之后多问的问题，让你发现了一个自己没想到要查的前提。"
-            },
-            "en": {
-              "title": "Add three checking questions after the answer",
-              "what": "This skill makes the AI add two or three short questions after advice, an estimate or a factual claim. Each points at a spot in the answer and helps you check facts, follow the reasoning, or notice missing context. It asks once per conversation.",
-              "try": "Once installed, read the questions it adds after the next answer you plan to act on, and pick one to check elsewhere.",
-              "prompt": "After your answer, add 2 or 3 short questions, each about a specific spot in your answer, to help me check facts, test the reasoning and fill in missing context.",
-              "skip": "For casual chat, creative writing or a simple lookup, the questions add nothing.",
-              "near": "Next to the 'follow-up' and 'verification' lenses: it hands the judging step back to you.",
-              "when": "You catch yourself accepting AI answers wholesale on important decisions.",
-              "prereq": "Install the Skill or paste its core prompt rule into your chat.",
-              "check": "Whether you spot hidden assumptions earlier and make more deliberate calls.",
-              "example": "For example: its follow-up question exposes an assumption you had not thought to check."
-            },
-            "ja": {
-              "title": "回答のあとに確認の質問を三つ添える",
-              "what": "この Skill は、助言、見積もり、事実の主張のあとに、AI が短い質問を二、三問添えるようにします。質問はそれぞれ回答のある箇所を指し、事実の確認、筋道の追跡、足りない前提への気づきを助けます。質問は会話ごとに一度だけです。",
-              "try": "入れたら、次に行動の根拠にする回答のあとに添えられた質問を読み、一つを選んで別の場所で確かめます。",
-              "prompt": "回答のあとに、回答の具体的な箇所についての短い質問を2、3問添えてください。事実の確認、筋道の検討、足りない前提の補足に使います。",
-              "skip": "雑談、創作、簡単な調べものには、質問は要りません。",
-              "near": "「追問」「検証」の鏡の隣：判断の一手をあなたに戻します。",
-              "when": "You catch yourself accepting AI answers wholesale on important decisions.",
-              "prereq": "Install the Skill or paste its core prompt rule into your chat.",
-              "check": "Whether you spot hidden assumptions earlier and make more deliberate calls."
-            },
-            "es": {
-              "title": "Tres preguntas de comprobación tras la respuesta",
-              "what": "Esta skill hace que la IA añada dos o tres preguntas breves después de un consejo, una estimación o una afirmación de hecho. Cada una señala un punto de la respuesta y te ayuda a comprobar datos, seguir el razonamiento o notar contexto que falta. Pregunta una vez por conversación.",
-              "try": "Una vez instalada, lee las preguntas que añade tras la próxima respuesta en la que vayas a basar una decisión y elige una para comprobar en otro sitio.",
-              "prompt": "Después de tu respuesta, añade 2 o 3 preguntas breves, cada una sobre un punto concreto de tu respuesta, para ayudarme a comprobar datos, probar el razonamiento y completar el contexto que falta.",
-              "skip": "Para charla informal, escritura creativa o una consulta sencilla, las preguntas no aportan nada.",
-              "near": "Junto a las lentes «repregunta» y «verificación»: devuelve el paso de juzgar a tus manos.",
-              "when": "You catch yourself accepting AI answers wholesale on important decisions.",
-              "prereq": "Install the Skill or paste its core prompt rule into your chat.",
-              "check": "Whether you spot hidden assumptions earlier and make more deliberate calls."
-            },
-            "fr": {
-              "title": "Trois questions de vérification après la réponse",
-              "what": "Ce skill fait ajouter par l'IA deux ou trois courtes questions après un conseil, une estimation ou une affirmation factuelle. Chacune désigne un endroit de la réponse et vous aide à vérifier les faits, à suivre le raisonnement ou à repérer un contexte manquant. Elle ne les pose qu'une fois par conversation.",
-              "try": "Une fois installé, lisez les questions ajoutées après la prochaine réponse sur laquelle vous comptez agir, et choisissez-en une à vérifier ailleurs.",
-              "prompt": "Après ta réponse, ajoute 2 ou 3 courtes questions, chacune portant sur un endroit précis de ta réponse, pour m'aider à vérifier les faits, à tester le raisonnement et à combler le contexte manquant.",
-              "skip": "Pour une conversation informelle, un texte créatif ou une simple recherche, les questions n'apportent rien.",
-              "near": "À côté des miroirs « relance » et « vérification » : il vous rend l'étape du jugement.",
-              "when": "You catch yourself accepting AI answers wholesale on important decisions.",
-              "prereq": "Install the Skill or paste its core prompt rule into your chat.",
-              "check": "Whether you spot hidden assumptions earlier and make more deliberate calls."
-            },
-            "de": {
-              "title": "Nach der Antwort drei Prüffragen anhängen",
-              "what": "Dieser Skill lässt die KI nach einem Rat, einer Schätzung oder einer Tatsachenbehauptung zwei oder drei kurze Fragen anfügen. Jede zeigt auf eine Stelle der Antwort und hilft dir, Fakten zu prüfen, dem Gedankengang zu folgen oder fehlenden Kontext zu bemerken. Sie fragt einmal pro Gespräch.",
-              "try": "Lies nach der Installation die Fragen, die nach der nächsten Antwort stehen, auf die du dich stützen willst, und wähle eine, die du anderswo prüfst.",
-              "prompt": "Füge nach deiner Antwort 2 oder 3 kurze Fragen an, jeweils zu einer bestimmten Stelle deiner Antwort, die mir helfen, Fakten zu prüfen, die Argumentation zu testen und fehlenden Kontext zu ergänzen.",
-              "skip": "Bei lockerem Gespräch, kreativem Schreiben oder einer einfachen Abfrage bringen die Fragen nichts.",
-              "near": "Neben den Linsen „Nachfrage“ und „Überprüfung“: Der Schritt des Urteilens geht an dich zurück.",
-              "when": "You catch yourself accepting AI answers wholesale on important decisions.",
-              "prereq": "Install the Skill or paste its core prompt rule into your chat.",
-              "check": "Whether you spot hidden assumptions earlier and make more deliberate calls."
-            },
-            "ru": {
-              "title": "Три проверочных вопроса после ответа",
-              "what": "Этот Skill заставляет ИИ добавлять два-три коротких вопроса после совета, оценки или фактического утверждения. Каждый указывает на место в ответе и помогает проверить факты, проследить рассуждение или заметить недостающий контекст. Спрашивает один раз за разговор.",
-              "try": "После установки прочтите вопросы, добавленные к следующему ответу, на который вы собираетесь опираться, и выберите один для проверки в другом месте.",
-              "prompt": "После ответа добавь 2–3 коротких вопроса, каждый о конкретном месте твоего ответа, чтобы помочь мне проверить факты, проверить рассуждение и восполнить недостающий контекст.",
-              "skip": "Для обычной беседы, творческого текста или простой справки вопросы ничего не добавят.",
-              "near": "Рядом с гранями «уточнение» и «проверка»: шаг оценки возвращается к вам.",
-              "when": "You catch yourself accepting AI answers wholesale on important decisions.",
-              "prereq": "Install the Skill or paste its core prompt rule into your chat.",
-              "check": "Whether you spot hidden assumptions earlier and make more deliberate calls."
-            },
-            "pt": {
-              "title": "Três perguntas de conferência depois da resposta",
-              "what": "Esta skill faz a IA acrescentar duas ou três perguntas curtas depois de um conselho, uma estimativa ou uma afirmação de fato. Cada uma aponta para um ponto da resposta e ajuda você a conferir fatos, acompanhar o raciocínio ou notar contexto que falta. Ela pergunta uma vez por conversa.",
-              "try": "Depois de instalar, leia as perguntas que ela acrescenta após a próxima resposta em que você pretende se basear e escolha uma para conferir em outro lugar.",
-              "prompt": "Depois da sua resposta, acrescente 2 ou 3 perguntas curtas, cada uma sobre um ponto específico da resposta, para me ajudar a conferir fatos, testar o raciocínio e completar o contexto que falta.",
-              "skip": "Em conversa casual, escrita criativa ou uma consulta simples, as perguntas não acrescentam nada.",
-              "near": "Ao lado das lentes “repergunta” e “verificação”: ela devolve a você o passo de julgar.",
-              "when": "You catch yourself accepting AI answers wholesale on important decisions.",
-              "prereq": "Install the Skill or paste its core prompt rule into your chat.",
-              "check": "Whether you spot hidden assumptions earlier and make more deliberate calls."
-            },
-            "ko": {
-              "title": "답변 끝에 확인 질문 세 개 덧붙이기",
-              "what": "AI가 조언·추정·사실을 답한 뒤, 답변 속 구체적인 대목을 가리키는 짧은 질문 두세 개를 덧붙이게 하는 Skill입니다. 사실 확인, 추론 점검, 빠진 맥락을 떠올리도록 돕고 대화당 한 번만 묻습니다.",
-              "when": "AI 답변을 그대로 받아들이는 일이 잦아졌거나, 중요한 판단에서 독립적인 사고를 지키고 싶을 때.",
-              "prereq": "해당 Skill을 설치하거나, 대화에 확인 질문 약속을 직접 붙여 넣습니다.",
-              "try": "설치한 뒤, 앞으로 실행 근거로 삼을 질문에 AI가 답하면 덧붙은 질문 중 하나를 골라 바깥에서 직접 확인해 보세요.",
-              "check": "AI 답변에 숨은 전제를 더 잘 발견하고 맹목적인 수용이 줄었는지 확인합니다.",
-              "prompt": "답변을 마친 뒤, 답변 속 구체적인 부분을 짚는 짧은 질문 2~3개를 덧붙여 주세요. 사실 확인, 추론 점검, 빠진 배경을 보완하는 데 도움이 되도록 해 주세요.",
-              "skip": "가벼운 잡담이나 글쓰기, 단순 조회에는 이런 질문이 필요하지 않습니다.",
-              "near": "‘되묻기’와 ‘확인’ 영역과 맞닿아 있습니다. 판단의 한 걸음을 다시 나에게 돌려놓습니다."
-            }
-          }
-        },
-        {
-          "id": "brainstorming-skill",
-          "kind": "skill",
-          "dims": [
-            "H1.1",
-            "H1.2",
-            "H1.3",
-            "A5.2"
-          ],
-          "source": {
-            "name": "obra/superpowers · brainstorming",
-            "url": "https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md",
-            "license": "MIT",
-            "version": "main · checked 2026-12",
-            "compatibility": "Agent Skills hosts & any chat agent"
-          },
-          "text": {
-            "zh": {
-              "title": "动手之前，先被问清楚",
-              "what": "brainstorming 是 obra/superpowers 里的一个技能。它要求 AI 在动手前先弄清你真正要什么、为什么，摆出几种做法由你选，写成短设计稿，经你认可后才进入计划。",
-              "try": "下次让 AI 做新东西，先说一句：「先用 brainstorming 的方式问我，再动手」。",
-              "prompt": "开工前，请先问我几个问题，弄清我要什么和为什么。然后摆出两到三种做法，我选定后再写短设计稿。",
-              "skip": "需求已经完整写在请求里、一步能做完时，直接做就好。",
-              "near": "和「起意」「拍板」两面相邻：方向和选择，都先由你说了算。",
-              "when": "想法还模糊、方向不止一种，不希望 AI 上来就按第一种猜想硬写代码或方案时。",
-              "prereq": "安装 superpowers 的 brainstorming Skill，或直接让 AI 先问清再给 2–3 个备选。",
-              "check": "动手前是否看清了至少两种取舍方案，避免做到一半推倒重来。",
-              "example": "比如：AI 先问清目标与约束，给出两个取舍方案后才动手，全程没有推倒重来。"
-            },
-            "en": {
-              "title": "Be asked first, then build",
-              "what": "brainstorming is a skill in obra/superpowers. It has the AI find out what you really want and why before it builds. It lays out a few approaches for you to pick, writes a short design note, and moves to a plan after you approve.",
-              "try": "Next time you ask for something new, add: 'Ask me questions first, brainstorming style, then build.'",
-              "prompt": "Before you start, ask me a few questions to find out what I want and why. Then lay out two or three approaches. After I pick one, write a short design note.",
-              "skip": "If the request already says everything and takes one step, just do it.",
-              "near": "Next to the 'origin' and 'decision' lenses: direction and choice stay with you first.",
-              "when": "Your idea is still fuzzy and you do not want the AI to lock into its first guess.",
-              "prereq": "Install superpowers/brainstorming or ask the AI to clarify and compare 2–3 options first.",
-              "check": "Whether you compare real trade-offs before building and avoid mid-way restarts.",
-              "example": "For example: it asks about goals and limits, presents two trade-off options, and only then starts work."
-            },
-            "ja": {
-              "title": "先に質問されてから作る",
-              "what": "brainstorming は obra/superpowers にある Skill です。作る前に、あなたが本当に何を、なぜ望むのかを AI に探らせます。いくつかの案を並べて選ばせ、短い設計メモを書き、あなたが承認してから計画に進みます。",
-              "try": "次に新しいことを頼むとき、一言足します。「先に質問して。brainstorming 方式で、そのあと作って。」",
-              "prompt": "始める前に、私が何を、なぜ望んでいるかを知るために、いくつか質問してください。そのあと二、三の案を示してください。私が一つ選んだら、短い設計メモを書いてください。",
-              "skip": "依頼文がすでにすべてを言っていて、一手で済むなら、そのまま実行して構いません。",
-              "near": "「起意」「決断」の鏡の隣：方向と選択を、まずあなたの手に残します。",
-              "when": "Your idea is still fuzzy and you do not want the AI to lock into its first guess.",
-              "prereq": "Install superpowers/brainstorming or ask the AI to clarify and compare 2–3 options first.",
-              "check": "Whether you compare real trade-offs before building and avoid mid-way restarts."
-            },
-            "es": {
-              "title": "Que te pregunte primero y construya después",
-              "what": "brainstorming es una skill de obra/superpowers. Hace que la IA averigüe qué quieres de verdad y por qué antes de construir. Presenta unos cuantos enfoques para que elijas, escribe una nota de diseño breve y pasa a un plan cuando lo apruebas.",
-              "try": "La próxima vez que pidas algo nuevo, añade: «Hazme preguntas primero, al estilo brainstorming, y luego construye.»",
-              "prompt": "Antes de empezar, hazme unas preguntas para saber qué quiero y por qué. Luego presenta dos o tres enfoques. Cuando elija uno, escribe una nota de diseño breve.",
-              "skip": "Si la petición ya lo dice todo y se resuelve en un paso, hazlo sin más.",
-              "near": "Junto a las lentes «origen» y «decisión»: la dirección y la elección siguen primero contigo.",
-              "when": "Your idea is still fuzzy and you do not want the AI to lock into its first guess.",
-              "prereq": "Install superpowers/brainstorming or ask the AI to clarify and compare 2–3 options first.",
-              "check": "Whether you compare real trade-offs before building and avoid mid-way restarts."
-            },
-            "fr": {
-              "title": "Être interrogé d'abord, puis construire",
-              "what": "brainstorming est un skill de obra/superpowers. Il fait chercher à l'IA ce que vous voulez vraiment, et pourquoi, avant de construire. Il présente quelques approches à choisir, écrit une courte note de conception et passe à un plan une fois que vous avez approuvé.",
-              "try": "La prochaine fois que vous demandez quelque chose de nouveau, ajoutez : « Pose-moi d'abord des questions, façon brainstorming, puis construis. »",
-              "prompt": "Avant de commencer, pose-moi quelques questions pour savoir ce que je veux et pourquoi. Présente ensuite deux ou trois approches. Quand j'en aurai choisi une, écris une courte note de conception.",
-              "skip": "Si la demande dit déjà tout et tient en une étape, faites-le simplement.",
-              "near": "À côté des miroirs « origine » et « décision » : la direction et le choix restent d'abord entre vos mains.",
-              "when": "Your idea is still fuzzy and you do not want the AI to lock into its first guess.",
-              "prereq": "Install superpowers/brainstorming or ask the AI to clarify and compare 2–3 options first.",
-              "check": "Whether you compare real trade-offs before building and avoid mid-way restarts."
-            },
-            "de": {
-              "title": "Erst gefragt werden, dann bauen",
-              "what": "brainstorming ist ein Skill aus obra/superpowers. Die KI findet damit zuerst heraus, was du wirklich willst und warum, bevor sie baut. Sie legt einige Ansätze zur Auswahl vor, schreibt eine kurze Entwurfsnotiz und geht nach deiner Zustimmung zu einem Plan über.",
-              "try": "Füge beim nächsten neuen Auftrag hinzu: „Stell mir zuerst Fragen, im Stil von brainstorming, und bau dann.“",
-              "prompt": "Stell mir vor dem Start ein paar Fragen, um herauszufinden, was ich will und warum. Zeig dann zwei oder drei Ansätze. Wenn ich einen gewählt habe, schreib eine kurze Entwurfsnotiz.",
-              "skip": "Sagt die Anfrage schon alles und ist in einem Schritt erledigt, mach es einfach.",
-              "near": "Neben den Linsen „Anstoß“ und „Entscheidung“: Richtung und Wahl liegen zuerst bei dir.",
-              "when": "Your idea is still fuzzy and you do not want the AI to lock into its first guess.",
-              "prereq": "Install superpowers/brainstorming or ask the AI to clarify and compare 2–3 options first.",
-              "check": "Whether you compare real trade-offs before building and avoid mid-way restarts."
-            },
-            "ru": {
-              "title": "Сначала вопросы вам, потом работа",
-              "what": "brainstorming — это Skill из obra/superpowers. Он заставляет ИИ перед работой выяснить, чего вы на самом деле хотите и зачем. ИИ излагает несколько подходов на выбор, пишет короткую заметку о замысле и переходит к плану после вашего одобрения.",
-              "try": "В следующий раз, когда просите что-то новое, добавьте: «Сначала задай мне вопросы, как в brainstorming, потом делай».",
-              "prompt": "Прежде чем начать, задай мне несколько вопросов, чтобы выяснить, чего я хочу и зачем. Потом изложи два-три подхода. Когда я выберу один, напиши короткую заметку о замысле.",
-              "skip": "Если запрос уже говорит всё и делается за один шаг, просто выполняйте.",
-              "near": "Рядом с гранями «замысел» и «решение»: направление и выбор сначала остаются за вами.",
-              "when": "Your idea is still fuzzy and you do not want the AI to lock into its first guess.",
-              "prereq": "Install superpowers/brainstorming or ask the AI to clarify and compare 2–3 options first.",
-              "check": "Whether you compare real trade-offs before building and avoid mid-way restarts."
-            },
-            "pt": {
-              "title": "Seja perguntado primeiro, depois construa",
-              "what": "brainstorming é uma skill do obra/superpowers. Ela faz a IA descobrir o que você realmente quer e por quê, antes de construir. Apresenta algumas abordagens para você escolher, escreve uma nota de design curta e passa a um plano depois da sua aprovação.",
-              "try": "Na próxima vez que pedir algo novo, acrescente: “Faça-me perguntas primeiro, no estilo brainstorming, e depois construa.”",
-              "prompt": "Antes de começar, faça-me algumas perguntas para descobrir o que eu quero e por quê. Depois apresente duas ou três abordagens. Quando eu escolher uma, escreva uma nota de design curta.",
-              "skip": "Se o pedido já diz tudo e se resolve em um passo, simplesmente faça.",
-              "near": "Ao lado das lentes “origem” e “decisão”: a direção e a escolha ficam primeiro com você.",
-              "when": "Your idea is still fuzzy and you do not want the AI to lock into its first guess.",
-              "prereq": "Install superpowers/brainstorming or ask the AI to clarify and compare 2–3 options first.",
-              "check": "Whether you compare real trade-offs before building and avoid mid-way restarts."
-            },
-            "ko": {
-              "title": "움직이기 전에 먼저 충분히 질문받기",
-              "what": "obra/superpowers에 들어 있는 brainstorming Skill입니다. AI가 바로 손을 대지 않고 내가 진짜 원하는 것과 이유를 먼저 파악한 뒤, 몇 가지 선택지를 제시하고 내가 고른 안으로 짧은 설계 초안을 확인받은 다음 계획으로 넘어가게 합니다.",
-              "when": "아이디어가 아직 흐릿하고 방향이 여러 가지인데, AI가 첫 짐작대로 곧장 코드나 초안을 밀어붙이는 걸 피하고 싶을 때.",
-              "prereq": "superpowers의 brainstorming Skill을 설치하거나, AI에게 먼저 질문하고 대안 2~3개를 보여 달라고 요청합니다.",
-              "try": "다음에 새 작업을 맡길 때 먼저 한마디 건네 보세요. ‘바로 시작하지 말고 brainstorming 방식으로 먼저 내게 질문해 줘.’",
-              "check": "시작 전에 최소 두 가지 이상의 절충안을 비교했는지, 중간에 갈아엎는 일이 줄었는지 확인합니다.",
-              "prompt": "시작하기 전에 먼저 내게 몇 가지 질문을 해서 내가 무엇을 왜 원하는지 파악해 주세요. 그다음 두세 가지 방안을 제시하고, 내가 고른 뒤에 짧은 설계안을 써 주세요.",
-              "skip": "요구사항이 이미 요청문에 다 적혀 있고 한 번에 끝낼 수 있는 일이라면 바로 진행하면 됩니다.",
-              "near": "‘起意(뜻 세우기)’와 ‘결정’ 영역과 맞닿아 있습니다. 방향과 선택을 내가 먼저 결정합니다."
-            }
-          }
-        },
-        {
-          "id": "self-quiz-pattern",
-          "kind": "skill",
-          "dims": [
-            "H4.2",
-            "H4.3",
-            "H3.2"
-          ],
-          "source": {
-            "name": "danielmiessler/fabric · patterns/create_quiz",
-            "url": "https://github.com/danielmiessler/Fabric/blob/main/data/patterns/create_quiz/system.md",
-            "license": "MIT",
-            "version": "main · checked 2026-12",
-            "compatibility": "Any chat agent or Fabric CLI"
-          },
-          "text": {
-            "zh": {
-              "title": "学完之后，让 AI 出题考你",
-              "what": "fabric 的 create_quiz 是一份现成的提示模板：根据你给的学习目标出复习题，而且不替你作答。题由它出，答案由你自己想。",
-              "try": "学完一块内容后，把学习目标贴给它，让它出五道题，先自己答，再对答案。",
-              "prompt": "这是我刚学的学习目标：……\n请据此出 5 道复习题。先不要给答案，等我答完再核对。",
-              "skip": "只想快速拿到一个答案、不打算记住它时，不必出题。",
-              "near": "和「原理」「回头」两面相邻：同一类事，换成你自己能答出来。",
-              "when": "用 AI 学新概念、读长文档，想确认自己是真懂了而不是「看懂了」时。",
-              "prereq": "一段刚学过的材料，无需安装工具（也可配合 Fabric CLI）。",
-              "check": "不看原文能否答对核心问题，答错之处是否精准暴露盲区。",
-              "example": "比如：合上原文答对 4/5 题；剩下那道正好是你以为懂了、却讲不清的。"
-            },
-            "en": {
-              "title": "Have the AI quiz you after you learn",
-              "what": "create_quiz in fabric is a ready prompt template. It writes review questions from learning goals you give it, and does not answer them. It asks, and you work out the answers.",
-              "try": "After you study a topic, paste your learning goals and ask for five questions. Answer first, then check.",
-              "prompt": "Here are the learning goals I just studied: ...\nWrite 5 review questions. Do not give answers yet. Wait until I answer, then check them.",
-              "skip": "If you only need an answer now and do not plan to remember it, skip the quiz.",
-              "near": "Next to the 'principles' and 'return visits' lenses: the same topic, answered from your own head.",
-              "when": "Learning a new topic with AI and checking real retention rather than surface familiarity.",
-              "prereq": "A short passage or notes you just studied; no install required.",
-              "check": "Whether you can answer without peeking and spot exact gaps.",
-              "example": "For example: you answer 4 of 5 questions correctly with the source closed; the missed one exposes a blind spot."
-            },
-            "ja": {
-              "title": "学んだあとに AI から問題を出してもらう",
-              "what": "fabric の create_quiz は、できあいのプロンプト・テンプレートです。あなたが渡す学習目標から復習の問題を作り、答えは書きません。問うのは AI、答えを導くのはあなたです。",
-              "try": "一つの話題を学んだら、学習目標を貼って五問頼みます。先に自分で答え、それから確かめます。",
-              "prompt": "今学んだ学習目標は次のとおりです：……\n復習問題を5問作ってください。まだ答えは出さず、私が答えるのを待ってから採点してください。",
-              "skip": "今すぐ答えだけが要り、覚えておくつもりがないなら、問題は要りません。",
-              "near": "「原理」「再訪」の鏡の隣：同じ話題を、自分の頭から答えます。",
-              "when": "Learning a new topic with AI and checking real retention rather than surface familiarity.",
-              "prereq": "A short passage or notes you just studied; no install required.",
-              "check": "Whether you can answer without peeking and spot exact gaps."
-            },
-            "es": {
-              "title": "Que la IA te examine después de aprender",
-              "what": "create_quiz, en fabric, es una plantilla de prompt lista para usar. Escribe preguntas de repaso a partir de los objetivos de aprendizaje que le des y no las responde. Ella pregunta y tú averiguas las respuestas.",
-              "try": "Después de estudiar un tema, pega tus objetivos de aprendizaje y pide cinco preguntas. Responde primero y comprueba después.",
-              "prompt": "Estos son los objetivos de aprendizaje que acabo de estudiar: ...\nEscribe 5 preguntas de repaso. No des las respuestas todavía. Espera a que yo responda y entonces corrígelas.",
-              "skip": "Si solo necesitas una respuesta ahora y no piensas recordarla, omite el cuestionario.",
-              "near": "Junto a las lentes «principios» y «volver a pasar»: el mismo tema, respondido desde tu propia cabeza.",
-              "when": "Learning a new topic with AI and checking real retention rather than surface familiarity.",
-              "prereq": "A short passage or notes you just studied; no install required.",
-              "check": "Whether you can answer without peeking and spot exact gaps."
-            },
-            "fr": {
-              "title": "Se faire interroger par l'IA après avoir appris",
-              "what": "create_quiz, dans fabric, est un modèle de prompt prêt à l'emploi. Il écrit des questions de révision à partir des objectifs d'apprentissage que vous donnez, sans y répondre. Il pose les questions, et vous trouvez les réponses.",
-              "try": "Après avoir étudié un sujet, collez vos objectifs d'apprentissage et demandez cinq questions. Répondez d'abord, vérifiez ensuite.",
-              "prompt": "Voici les objectifs d'apprentissage que je viens d'étudier : ...\nÉcris 5 questions de révision. Ne donne pas encore les réponses. Attends que je réponde, puis corrige.",
-              "skip": "Si vous avez seulement besoin d'une réponse maintenant et ne comptez pas la retenir, sautez le quiz.",
-              "near": "À côté des miroirs « principes » et « retours » : le même sujet, traité de tête.",
-              "when": "Learning a new topic with AI and checking real retention rather than surface familiarity.",
-              "prereq": "A short passage or notes you just studied; no install required.",
-              "check": "Whether you can answer without peeking and spot exact gaps."
-            },
-            "de": {
-              "title": "Sich nach dem Lernen von der KI abfragen lassen",
-              "what": "create_quiz in fabric ist eine fertige Prompt-Vorlage. Sie schreibt Wiederholungsfragen zu den Lernzielen, die du angibst, und beantwortet sie nicht. Sie fragt, und du erarbeitest die Antworten.",
-              "try": "Füge nach dem Lernen eines Themas deine Lernziele ein und bitte um fünf Fragen. Antworte zuerst, prüfe dann.",
-              "prompt": "Das sind die Lernziele, die ich gerade durchgearbeitet habe: ...\nSchreib 5 Wiederholungsfragen. Gib noch keine Antworten. Warte, bis ich antworte, und prüfe sie dann.",
-              "skip": "Brauchst du jetzt nur eine Antwort und willst sie dir nicht merken, lass das Quiz aus.",
-              "near": "Neben den Linsen „Prinzipien“ und „Wiederkehr“: dasselbe Thema, aus dem eigenen Kopf beantwortet.",
-              "when": "Learning a new topic with AI and checking real retention rather than surface familiarity.",
-              "prereq": "A short passage or notes you just studied; no install required.",
-              "check": "Whether you can answer without peeking and spot exact gaps."
-            },
-            "ru": {
-              "title": "Пусть ИИ проверит вас после обучения",
-              "what": "create_quiz в fabric — готовый шаблон промпта. Он пишет вопросы для повторения по заданным вами учебным целям и не отвечает на них. Он спрашивает, а ответы находите вы.",
-              "try": "Изучив тему, вставьте свои учебные цели и попросите пять вопросов. Сначала ответьте сами, потом проверьте.",
-              "prompt": "Вот учебные цели, которые я только что изучил: ...\nНапиши 5 вопросов для повторения. Ответы пока не давай. Дождись моих ответов и тогда проверь их.",
-              "skip": "Если ответ нужен только сейчас и запоминать его вы не собираетесь, пропустите проверку.",
-              "near": "Рядом с гранями «принципы» и «возвращение»: та же тема, но ответ из собственной головы.",
-              "when": "Learning a new topic with AI and checking real retention rather than surface familiarity.",
-              "prereq": "A short passage or notes you just studied; no install required.",
-              "check": "Whether you can answer without peeking and spot exact gaps."
-            },
-            "pt": {
-              "title": "Peça que a IA faça um quiz depois que você aprender",
-              "what": "create_quiz, no fabric, é um modelo de prompt pronto. Ele escreve perguntas de revisão a partir dos objetivos de aprendizagem que você der e não as responde. Ele pergunta, e você descobre as respostas.",
-              "try": "Depois de estudar um assunto, cole seus objetivos de aprendizagem e peça cinco perguntas. Responda primeiro e confira depois.",
-              "prompt": "Estes são os objetivos de aprendizagem que acabei de estudar: ...\nEscreva 5 perguntas de revisão. Não dê as respostas ainda. Espere eu responder e então corrija.",
-              "skip": "Se você só precisa de uma resposta agora e não pretende guardá-la, pule o quiz.",
-              "near": "Ao lado das lentes “princípios” e “retornos”: o mesmo assunto, respondido de cabeça.",
-              "when": "Learning a new topic with AI and checking real retention rather than surface familiarity.",
-              "prereq": "A short passage or notes you just studied; no install required.",
-              "check": "Whether you can answer without peeking and spot exact gaps."
-            },
-            "ko": {
-              "title": "공부한 뒤 AI에게 문제 내게 하기",
-              "what": "fabric의 create_quiz는 학습 목표에 맞춰 복습 문제를 내고 답은 대신 적지 않는 프롬프트 템플릿입니다. 문제는 AI가 내고, 답은 내가 직접 생각합니다.",
-              "when": "AI로 새 개념을 배우거나 긴 문서를 읽은 뒤, ‘눈으로 이해한 느낌’이 아니라 진짜 이해했는지 확인하고 싶을 때.",
-              "prereq": "방금 공부한 자료 한 단락. 별도 도구 없이도 쓸 수 있으며 Fabric CLI와 함께 써도 됩니다.",
-              "try": "한 주제를 공부한 뒤 학습 목표를 붙여 주고 문제 5개를 내 달라고 하세요. 내가 먼저 답한 뒤 정답을 맞혀 봅니다.",
-              "check": "원문을 보지 않고 핵심 질문에 답할 수 있는지, 틀린 부분이 정확히 내 빈틈을 드러내는지 확인합니다.",
-              "prompt": "방금 공부한 학습 목표는 다음과 같습니다: ……\n이를 바탕으로 복습 문제 5개를 내 주세요. 답은 먼저 알려 주지 말고, 내가 다 푼 뒤에 채점해 주세요.",
-              "skip": "당장 답 하나만 빨리 얻으면 되고 기억할 필요는 없을 때는 문제를 낼 필요가 없습니다.",
-              "near": "‘원리’와 ‘되짚기’ 영역과 맞닿아 있습니다. 같은 주제를 내가 직접 답할 수 있게 바꿉니다."
-            }
-          }
-        },
-        {
-          "id": "verify-before-done",
-          "kind": "skill",
-          "dims": [
-            "A2.3",
-            "H1.4",
-            "H2.2"
-          ],
-          "source": {
-            "name": "obra/superpowers · verification-before-completion",
-            "url": "https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md",
-            "license": "MIT",
-            "version": "main · checked 2026-12",
-            "compatibility": "Coding & tool-using agents (Claude Code / Codex / Antigravity / DSH)"
-          },
-          "text": {
-            "zh": {
-              "title": "说完成之前，先拿出证据",
-              "what": "这个技能要求 AI 在说「做好了」「测试通过」前，先真的运行验证命令、读完输出，再带着证据开口。没有新鲜的证据，就只说现状。",
-              "try": "下次让 Agent 改完东西，要它贴出刚跑过的命令和输出，再看它的结论。",
-              "prompt": "在说任务完成之前，请先运行能证明它的命令，贴出完整输出，再说结论。没跑过的，请直说没跑。",
-              "skip": "改动是一行文字、一眼就能看出对错时，不必走这一步。",
-              "near": "和「言行」这一面相邻：它说做了的，有没有做，摆出来给你看。",
-              "when": "AI 经常嘴上说「已修复/已通过」，但实际没跑测试或漏了边界情况时。",
-              "prereq": "项目有可执行的测试或检查命令；可装 Skill 或写进项目规则。",
-              "check": "AI 是否每次都先跑实际验收命令并贴出真实结果，不再口头宣称完成。",
-              "example": "比如：它说“测试通过”时，贴出了刚运行的命令和完整结果，而不只是写结论。"
-            },
-            "en": {
-              "title": "Show evidence before saying done",
-              "what": "This skill has the AI run the verifying command and read the output before it says 'done' or 'tests pass'. It speaks with that evidence. Without fresh evidence, it reports the actual state only.",
-              "try": "Next time an agent finishes an edit, ask it to paste the command it just ran and the output before you read its conclusion.",
-              "prompt": "Before you say the task is done, run the command that proves it and paste the full output. Then state the result. If you did not run it, say so.",
-              "skip": "If the change is one line of text and plainly right or wrong at a glance, skip this.",
-              "near": "Next to the 'say and do' lens: whether it did what it said is laid out for you to see.",
-              "when": "An agent claims \"fixed\" or \"passing\" without actually running verification.",
-              "prereq": "A runnable test or check command; install the Skill or add it to project rules.",
-              "check": "Whether the agent consistently runs real checks and cites actual output before declaring done.",
-              "example": "For example: when it says “tests passed,” it pastes the command it just ran and the full result."
-            },
-            "ja": {
-              "title": "完了と言う前に証拠を見せる",
-              "what": "この Skill は、AI が「完了」や「テスト通過」と言う前に、確認のコマンドを実行して出力を読むようにします。発言はその証拠に基づきます。新しい証拠がないときは、実際の状態だけを報告します。",
-              "try": "次にエージェントが編集を終えたら、結論を読む前に、実行したコマンドとその出力を貼ってもらいます。",
-              "prompt": "完了と言う前に、それを裏づけるコマンドを実行し、出力を全文貼ってください。そのあと結果を述べてください。実行していなければ、そう言ってください。",
-              "skip": "一行の文字の変更で、ひと目で正誤が分かるなら、省いて構いません。",
-              "near": "「言行」の鏡の隣：言ったとおりにしたかが、目に見える形で並びます。",
-              "when": "An agent claims \"fixed\" or \"passing\" without actually running verification.",
-              "prereq": "A runnable test or check command; install the Skill or add it to project rules.",
-              "check": "Whether the agent consistently runs real checks and cites actual output before declaring done."
-            },
-            "es": {
-              "title": "Mostrar pruebas antes de decir «hecho»",
-              "what": "Esta skill hace que la IA ejecute el comando que verifica y lea la salida antes de decir «hecho» o «las pruebas pasan». Habla con esa evidencia. Sin evidencia reciente, solo informa del estado real.",
-              "try": "La próxima vez que un agente termine una edición, pídele que pegue el comando que acaba de ejecutar y su salida antes de leer su conclusión.",
-              "prompt": "Antes de decir que la tarea está hecha, ejecuta el comando que lo demuestra y pega la salida completa. Después indica el resultado. Si no lo ejecutaste, dilo.",
-              "skip": "Si el cambio es una línea de texto y se ve de un vistazo si está bien o mal, omítelo.",
-              "near": "Junto a la lente «decir y hacer»: si hizo lo que dijo queda a la vista.",
-              "when": "An agent claims \"fixed\" or \"passing\" without actually running verification.",
-              "prereq": "A runnable test or check command; install the Skill or add it to project rules.",
-              "check": "Whether the agent consistently runs real checks and cites actual output before declaring done."
-            },
-            "fr": {
-              "title": "Montrer la preuve avant de dire « terminé »",
-              "what": "Ce skill fait lancer à l'IA la commande qui vérifie et lire la sortie avant de dire « terminé » ou « les tests passent ». Elle parle à partir de cette preuve. Sans preuve récente, elle ne rapporte que l'état réel.",
-              "try": "La prochaine fois qu'un agent termine une modification, demandez-lui de coller la commande qu'il vient de lancer et sa sortie avant de lire sa conclusion.",
-              "prompt": "Avant de dire que la tâche est terminée, lance la commande qui le prouve et colle la sortie complète. Donne ensuite le résultat. Si tu ne l'as pas lancée, dis-le.",
-              "skip": "Si le changement tient en une ligne de texte et qu'on voit d'un coup d'œil s'il est juste ou faux, passez.",
-              "near": "À côté du miroir « dire et faire » : ce qu'il a fait par rapport à ce qu'il a dit est mis sous vos yeux.",
-              "when": "An agent claims \"fixed\" or \"passing\" without actually running verification.",
-              "prereq": "A runnable test or check command; install the Skill or add it to project rules.",
-              "check": "Whether the agent consistently runs real checks and cites actual output before declaring done."
-            },
-            "de": {
-              "title": "Belege zeigen, bevor „fertig“ gesagt wird",
-              "what": "Dieser Skill lässt die KI den prüfenden Befehl ausführen und die Ausgabe lesen, bevor sie „fertig“ oder „Tests bestanden“ sagt. Sie spricht auf Grundlage dieses Belegs. Ohne frischen Beleg meldet sie nur den tatsächlichen Stand.",
-              "try": "Wenn ein Agent das nächste Mal eine Änderung beendet, bitte ihn, den eben ausgeführten Befehl und die Ausgabe einzufügen, bevor du sein Fazit liest.",
-              "prompt": "Bevor du sagst, die Aufgabe sei erledigt, führe den Befehl aus, der es belegt, und füge die vollständige Ausgabe ein. Nenne dann das Ergebnis. Wenn du ihn nicht ausgeführt hast, sag es.",
-              "skip": "Ist die Änderung eine Textzeile und auf einen Blick klar richtig oder falsch, lass es aus.",
-              "near": "Neben der Linse „Sagen und Tun“: Ob es getan hat, was es sagte, liegt vor dir.",
-              "when": "An agent claims \"fixed\" or \"passing\" without actually running verification.",
-              "prereq": "A runnable test or check command; install the Skill or add it to project rules.",
-              "check": "Whether the agent consistently runs real checks and cites actual output before declaring done."
-            },
-            "ru": {
-              "title": "Показать доказательство, прежде чем сказать «готово»",
-              "what": "Этот Skill заставляет ИИ выполнить проверяющую команду и прочитать вывод, прежде чем сказать «готово» или «тесты проходят». Он говорит, опираясь на это доказательство. Без свежего доказательства он сообщает только фактическое состояние.",
-              "try": "В следующий раз, когда агент закончит правку, попросите его вставить команду, которую он только что запускал, и её вывод — до того, как вы прочтёте его вывод.",
-              "prompt": "Прежде чем сказать, что задача готова, запусти команду, которая это доказывает, и вставь вывод целиком. Потом назови результат. Если не запускал, так и скажи.",
-              "skip": "Если правка — одна строка текста и сразу видно, верно она или нет, пропустите.",
-              "near": "Рядом с гранью «слово и дело»: сделано ли то, о чём он сказал, лежит у вас перед глазами.",
-              "when": "An agent claims \"fixed\" or \"passing\" without actually running verification.",
-              "prereq": "A runnable test or check command; install the Skill or add it to project rules.",
-              "check": "Whether the agent consistently runs real checks and cites actual output before declaring done."
-            },
-            "pt": {
-              "title": "Mostre a evidência antes de dizer “pronto”",
-              "what": "Esta skill faz a IA rodar o comando que verifica e ler a saída antes de dizer “pronto” ou “os testes passam”. Ela fala com base nessa evidência. Sem evidência recente, só informa o estado real.",
-              "try": "Na próxima vez que um agente terminar uma edição, peça que cole o comando que acabou de rodar e a saída antes de você ler a conclusão.",
-              "prompt": "Antes de dizer que a tarefa está pronta, rode o comando que comprova isso e cole a saída completa. Depois diga o resultado. Se você não o rodou, diga.",
-              "skip": "Se a mudança é uma linha de texto e se vê num relance se está certa ou errada, pule.",
-              "near": "Ao lado da lente “dizer e fazer”: se ela fez o que disse fica à sua vista.",
-              "when": "An agent claims \"fixed\" or \"passing\" without actually running verification.",
-              "prereq": "A runnable test or check command; install the Skill or add it to project rules.",
-              "check": "Whether the agent consistently runs real checks and cites actual output before declaring done."
-            },
-            "ko": {
-              "title": "완료라고 말하기 전에 증거부터 내놓기",
-              "what": "AI가 ‘다 됐습니다’, ‘테스트 통과했습니다’라고 말하기 전에 실제로 검증 명령을 실행하고 출력을 끝까지 읽은 뒤 증거와 함께 보고하게 하는 Skill입니다. 방금 얻은 증거가 없으면 현재 상태만 말합니다.",
-              "when": "AI가 말로는 ‘수정 완료/통과’라고 하면서 실제로는 테스트를 안 돌렸거나 경계 조건을 놓치는 일이 잦을 때.",
-              "prereq": "프로젝트에 실행 가능한 테스트나 점검 명령이 있어야 합니다. Skill로 설치하거나 프로젝트 규칙에 적어 둘 수 있습니다.",
-              "try": "다음에 Agent가 수정을 마치면 방금 실행한 명령과 출력을 그대로 붙여 달라고 한 뒤 결론을 확인해 보세요.",
-              "check": "AI가 매번 실제 검증 명령을 먼저 돌리고 결과를 붙여 주는지, 말로만 완료를 선언하지 않는지 확인합니다.",
-              "prompt": "작업이 끝났다고 말하기 전에, 이를 증명할 수 있는 명령을 먼저 실행하고 전체 출력을 붙여 준 뒤 결론을 말해 주세요. 실행하지 않은 항목은 실행하지 않았다고 솔직히 적어 주세요.",
-              "skip": "한 줄짜리 문구 수정처럼 눈으로 바로 맞고 틀림을 확인할 수 있을 때는 생략해도 됩니다.",
-              "near": "‘언행 일치’ 영역과 맞닿아 있습니다. 했다고 말한 일을 실제로 했는지 눈앞에 놓습니다."
-            }
-          }
-        },
-        {
-          "id": "quote-first",
-          "kind": "technique",
-          "dims": [
-            "H2.1",
-            "A2.2",
-            "S3.3"
-          ],
-          "source": {
-            "name": "Anthropic 官方文档 · Reduce hallucinations",
-            "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-            "license": "官方文档",
-            "version": "official docs · checked 2026-12",
-            "compatibility": "Any chat or coding agent"
-          },
-          "text": {
-            "zh": {
-              "title": "先摘原文，再下结论",
-              "what": "处理长材料时，先让 AI 摘出相关的原文句子，再只依据这些句子作答。结论能回到原文，你核对也只需对着那几句。",
-              "try": "下次贴长文件，加一句：「先摘原文，再只根据摘出的句子回答」。",
-              "prompt": "请先从材料里摘出与问题最相关的原文句子，逐条编号；找不到就写「没有相关原文」。然后只依据这些句子回答，并标出引用的编号。",
-              "skip": "材料很短，或你要的只是一个总的印象时，不必摘原文。",
-              "near": "和「追问」「依据」两面相邻：证据先摆出来，结论后说。",
-              "when": "让 AI 总结长文档、合同、日志或聊天记录，需要确保结论有出处时。",
-              "prereq": "把待查原文放进当前上下文，无需额外配置。",
-              "check": "每条结论旁是否都能直接核对到原文片段，明显减少脑补。",
-              "example": "比如：每条结论都能回到原文里的句子；查不到原文的说法它没有写。"
-            },
-            "en": {
-              "title": "Pull the quotes first, then conclude",
-              "what": "With a long source, ask the AI to pull out the relevant sentences word for word. Then it answers using only those sentences. The conclusion traces back to the source, and checking it means looking at a few lines.",
-              "try": "Next time you paste a long file, add: 'Quote first, then answer only from the quotes.'",
-              "prompt": "First pull the sentences from the material that bear most on my question, numbered. If none, write 'no relevant quotes'. Then answer using only those sentences, and cite the numbers.",
-              "skip": "If the material is short, or you want only a general impression, skip the quoting.",
-              "near": "Next to the 'asking for grounds' and 'sources' lenses: the evidence is laid out before the conclusion.",
-              "when": "Summarizing long docs, logs, or transcripts where every claim needs grounding.",
-              "prereq": "Source text in context; no extra setup.",
-              "check": "Whether each conclusion maps to a verifiable quote with less guesswork.",
-              "example": "For example: every claim points to an exact line in the text; claims you cannot find there do not appear."
-            },
-            "ja": {
-              "title": "まず引用を抜き出し、それから結論を出す",
-              "what": "長い資料があるとき、AI に関係する文をそのまま抜き出してもらいます。そのうえで、その文だけを使って答えさせます。結論が出典まで辿れるので、確かめるのも数行を見れば済みます。",
-              "try": "次に長いファイルを貼るとき、一言足します。「まず引用し、答えは引用だけから出して。」",
-              "prompt": "まず、資料から私の質問に最も関係する文を、番号を付けて抜き出してください。なければ「関連する引用なし」と書いてください。そのあと、その文だけを使って答え、番号を示してください。",
-              "skip": "資料が短いときや、おおまかな印象だけが欲しいときは、引用は省けます。",
-              "near": "「根拠を問う」「出典」の鏡の隣：結論の前に、証拠を並べます。",
-              "when": "Summarizing long docs, logs, or transcripts where every claim needs grounding.",
-              "prereq": "Source text in context; no extra setup.",
-              "check": "Whether each conclusion maps to a verifiable quote with less guesswork."
-            },
-            "es": {
-              "title": "Extraer las citas primero y concluir después",
-              "what": "Con una fuente larga, pide a la IA que extraiga literalmente las frases relevantes. Luego responde usando solo esas frases. La conclusión se remonta a la fuente y comprobarla significa mirar unas pocas líneas.",
-              "try": "La próxima vez que pegues un archivo largo, añade: «Cita primero y responde solo a partir de las citas.»",
-              "prompt": "Primero extrae, numeradas, las frases del material que más tengan que ver con mi pregunta. Si no hay ninguna, escribe «sin citas relevantes». Luego responde usando solo esas frases y cita los números.",
-              "skip": "Si el material es corto, o solo quieres una impresión general, omite las citas.",
-              "near": "Junto a las lentes «pedir fundamentos» y «fuentes»: la evidencia va antes que la conclusión.",
-              "when": "Summarizing long docs, logs, or transcripts where every claim needs grounding.",
-              "prereq": "Source text in context; no extra setup.",
-              "check": "Whether each conclusion maps to a verifiable quote with less guesswork."
-            },
-            "fr": {
-              "title": "Extraire les citations d'abord, conclure ensuite",
-              "what": "Avec une longue source, demandez à l'IA d'extraire mot pour mot les phrases pertinentes. Elle répond ensuite en s'appuyant uniquement sur ces phrases. La conclusion remonte à la source, et la vérifier revient à regarder quelques lignes.",
-              "try": "La prochaine fois que vous collez un long fichier, ajoutez : « Cite d'abord, puis réponds uniquement à partir des citations. »",
-              "prompt": "Commence par extraire du document, numérotées, les phrases qui touchent le plus ma question. S'il n'y en a pas, écris « aucune citation pertinente ». Réponds ensuite en utilisant seulement ces phrases et cite les numéros.",
-              "skip": "Si le document est court, ou si vous ne voulez qu'une impression générale, sautez les citations.",
-              "near": "À côté des miroirs « demander des preuves » et « sources » : les éléments de preuve passent avant la conclusion.",
-              "when": "Summarizing long docs, logs, or transcripts where every claim needs grounding.",
-              "prereq": "Source text in context; no extra setup.",
-              "check": "Whether each conclusion maps to a verifiable quote with less guesswork."
-            },
-            "de": {
-              "title": "Erst die Zitate herausziehen, dann folgern",
-              "what": "Bitte die KI bei einer langen Quelle, die einschlägigen Sätze wörtlich herauszuziehen. Dann antwortet sie nur anhand dieser Sätze. Die Schlussfolgerung lässt sich zur Quelle zurückverfolgen, und das Prüfen heißt, ein paar Zeilen anzusehen.",
-              "try": "Füge beim nächsten Mal, wenn du eine lange Datei einfügst, hinzu: „Zitiere zuerst und antworte nur aus den Zitaten.“",
-              "prompt": "Zieh zuerst die Sätze aus dem Material heraus, die meine Frage am meisten betreffen, nummeriert. Gibt es keine, schreib „keine einschlägigen Zitate“. Antworte dann nur anhand dieser Sätze und nenne die Nummern.",
-              "skip": "Ist das Material kurz oder willst du nur einen allgemeinen Eindruck, lass das Zitieren weg.",
-              "near": "Neben den Linsen „Begründung einfordern“ und „Quellen“: Die Belege liegen vor der Schlussfolgerung auf dem Tisch.",
-              "when": "Summarizing long docs, logs, or transcripts where every claim needs grounding.",
-              "prereq": "Source text in context; no extra setup.",
-              "check": "Whether each conclusion maps to a verifiable quote with less guesswork."
-            },
-            "ru": {
-              "title": "Сначала цитаты, потом вывод",
-              "what": "Если источник длинный, попросите ИИ дословно выписать подходящие предложения. Затем он отвечает, используя только эти предложения. Вывод прослеживается до источника, а чтобы его проверить, достаточно взглянуть на несколько строк.",
-              "try": "В следующий раз, вставляя длинный файл, добавьте: «Сначала процитируй, потом отвечай только по цитатам».",
-              "prompt": "Сначала выпиши из материала предложения, которые больше всего относятся к моему вопросу, с номерами. Если таких нет, напиши «подходящих цитат нет». Потом отвечай, используя только эти предложения, и укажи номера.",
-              "skip": "Если материал короткий или вам нужно лишь общее впечатление, цитаты можно не просить.",
-              "near": "Рядом с гранями «спросить об основаниях» и «источники»: доказательства выложены раньше вывода.",
-              "when": "Summarizing long docs, logs, or transcripts where every claim needs grounding.",
-              "prereq": "Source text in context; no extra setup.",
-              "check": "Whether each conclusion maps to a verifiable quote with less guesswork."
-            },
-            "pt": {
-              "title": "Extraia as citações primeiro, depois conclua",
-              "what": "Com uma fonte longa, peça à IA que extraia literalmente as frases relevantes. Depois ela responde usando só essas frases. A conclusão pode ser rastreada até a fonte, e conferir significa olhar algumas linhas.",
-              "try": "Na próxima vez que colar um arquivo longo, acrescente: “Cite primeiro e responda só a partir das citações.”",
-              "prompt": "Primeiro extraia do material as frases que mais dizem respeito à minha pergunta, numeradas. Se não houver nenhuma, escreva “sem citações relevantes”. Depois responda usando só essas frases e indique os números.",
-              "skip": "Se o material é curto, ou você quer só uma impressão geral, pule as citações.",
-              "near": "Ao lado das lentes “pedir fundamentos” e “fontes”: a evidência vem antes da conclusão.",
-              "when": "Summarizing long docs, logs, or transcripts where every claim needs grounding.",
-              "prereq": "Source text in context; no extra setup.",
-              "check": "Whether each conclusion maps to a verifiable quote with less guesswork."
-            },
-            "ko": {
-              "title": "원문을 먼저 뽑고 결론 내리기",
-              "what": "긴 자료를 다룰 때 AI에게 관련된 원문 문장부터 뽑게 하고, 그 문장들만 근거로 답하게 합니다. 결론이 원문으로 돌아갈 수 있어, 내가 확인할 때도 그 몇 문장만 대조하면 됩니다.",
-              "when": "AI에게 긴 문서·계약서·로그·대화 기록을 요약하게 하면서 결론마다 출처를 확인해야 할 때.",
-              "prereq": "확인할 원문을 현재 대화 문맥에 넣어 두면 되며 별도 설정은 필요 없습니다.",
-              "try": "다음에 긴 파일을 붙여 넣을 때 한 줄 덧붙여 보세요. ‘먼저 관련 원문을 뽑고, 뽑은 문장만 근거로 답해 줘.’",
-              "check": "모든 결론 옆에서 원문 발췌를 바로 대조할 수 있는지, 추측성 덧붙임이 눈에 띄게 줄었는지 확인합니다.",
-              "prompt": "먼저 자료에서 질문과 가장 관련된 원문 문장을 뽑아 번호를 매겨 주세요. 찾을 수 없으면 ‘관련 원문 없음’이라고 써 주세요. 그런 다음 오직 그 문장들만 근거로 답하고 인용 번호를 표시해 주세요.",
-              "skip": "자료가 아주 짧거나 전체적인 인상만 훑고 싶을 때는 원문을 따로 뽑지 않아도 됩니다.",
-              "near": "‘되묻기’와 ‘근거’ 영역과 맞닿아 있습니다. 증거를 먼저 꺼내 놓고 결론을 나중에 말합니다."
-            }
-          }
-        },
-        {
-          "id": "allow-i-dont-know",
-          "kind": "technique",
-          "dims": [
-            "A2.1",
-            "A2.2",
-            "H2.1"
-          ],
-          "source": {
-            "name": "Anthropic 官方文档 · Reduce hallucinations",
-            "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-            "license": "官方文档",
-            "version": "official docs · checked 2026-12",
-            "compatibility": "Any chat or coding agent"
-          },
-          "text": {
-            "zh": {
-              "title": "准许它说「我不确定」",
-              "what": "在问题里明说：不确定或材料里没有，就直说。这样它拿不准的地方更容易露出来，不会用顺滑的句子盖过去。",
-              "try": "下次提问末尾加一句：「拿不准或材料没写的，直接告诉我」。",
-              "prompt": "如果你对某一部分不确定，或材料里没有相关信息，请直接写「我没有足够信息判断」，不要猜。",
-              "skip": "问的是创作、发散想法，本来就没有标准答案时，不必加。",
-              "near": "和「笃定」这一面相邻：把它的把握程度也说出来。",
-              "when": "问冷门事实、内部细节或不确定问题，担心 AI 为了配合而硬编答案时。",
-              "prereq": "无需任何工具，直接在提问末尾加上允许留白的话。",
-              "check": "遇到缺材料时 AI 是否如实说「不确定」或指出缺什么信息，而不是自信瞎编。",
-              "example": "比如：你问的材料它没看过，它直接说“材料里没有”，并说明还需要补什么。"
-            },
-            "en": {
-              "title": "Give it permission to say 'not sure'",
-              "what": "State in the question that if it is unsure, or the material does not say, say so. Then the spots where it is unsure show up more easily, rather than being smoothed over.",
-              "try": "Next time, end your question with: 'If you are unsure, or the material does not say, tell me.'",
-              "prompt": "If you are unsure about any part, or the material does not hold the information, write 'I do not have enough information to judge this'. Do not guess.",
-              "skip": "For creative work or open brainstorming, where no single answer is expected, there is no need.",
-              "near": "Next to the 'confidence' lens: how sure it is gets said out loud.",
-              "when": "Asking about niche facts or incomplete context where confident guessing is risky.",
-              "prereq": "None—just add explicit permission to say \"I am not sure\".",
-              "check": "Whether the AI flags uncertainty instead of fabricating details.",
-              "example": "For example: asked about material it has not seen, it says “not in the material” and names what is missing."
-            },
-            "ja": {
-              "title": "「分からない」と言う許可を出す",
-              "what": "質問の中に、確信がないときや資料に書かれていないときは、そう言ってよいと書いておきます。すると、確信のない箇所が、ならされずに見えやすくなります。",
-              "try": "次の質問の終わりに、一言足します。「確信がないとき、資料に書かれていないときは、教えて。」",
-              "prompt": "確信が持てない部分や、資料に情報がない部分は、「これは判断するだけの情報がありません」と書いてください。推測はしないでください。",
-              "skip": "創作や自由な発想出しなど、一つの答えを求めない作業では不要です。",
-              "near": "「確信度」の鏡の隣：どのくらい確かかを、声に出して言います。",
-              "when": "Asking about niche facts or incomplete context where confident guessing is risky.",
-              "prereq": "None—just add explicit permission to say \"I am not sure\".",
-              "check": "Whether the AI flags uncertainty instead of fabricating details."
-            },
-            "es": {
-              "title": "Dale permiso para decir «no estoy seguro»",
-              "what": "Indica en la pregunta que, si no está seguro o el material no lo dice, lo diga. Así los puntos de duda se ven con más facilidad, en lugar de quedar disimulados.",
-              "try": "La próxima vez, termina tu pregunta con: «Si no estás seguro, o el material no lo dice, avísame.»",
-              "prompt": "Si no estás seguro de alguna parte, o el material no contiene la información, escribe «No tengo información suficiente para juzgar esto». No adivines.",
-              "skip": "En trabajo creativo o lluvia de ideas abierta, donde no se espera una única respuesta, no hace falta.",
-              "near": "Junto a la lente «seguridad»: cuánta certeza tiene se dice en voz alta.",
-              "when": "Asking about niche facts or incomplete context where confident guessing is risky.",
-              "prereq": "None—just add explicit permission to say \"I am not sure\".",
-              "check": "Whether the AI flags uncertainty instead of fabricating details."
-            },
-            "fr": {
-              "title": "Lui donner la permission de dire « je ne suis pas sûr »",
-              "what": "Précisez dans la question que, s'il n'est pas sûr ou si le document ne le dit pas, il doit le dire. Les endroits où il hésite deviennent alors plus faciles à repérer, au lieu d'être lissés.",
-              "try": "La prochaine fois, terminez votre question par : « Si tu n'es pas sûr, ou si le document ne le dit pas, dis-le-moi. »",
-              "prompt": "Si tu n'es pas sûr d'une partie, ou si le document ne contient pas l'information, écris « Je n'ai pas assez d'informations pour en juger ». Ne devine pas.",
-              "skip": "Pour un travail créatif ou un remue-méninges ouvert, où l'on n'attend pas de réponse unique, ce n'est pas utile.",
-              "near": "À côté du miroir « assurance » : son degré de certitude est dit à voix haute.",
-              "when": "Asking about niche facts or incomplete context where confident guessing is risky.",
-              "prereq": "None—just add explicit permission to say \"I am not sure\".",
-              "check": "Whether the AI flags uncertainty instead of fabricating details."
-            },
-            "de": {
-              "title": "Erlauben, „nicht sicher“ zu sagen",
-              "what": "Schreib in die Frage, dass die KI es sagen soll, wenn sie unsicher ist oder das Material es nicht hergibt. Dann fallen die unsicheren Stellen eher auf, statt geglättet zu werden.",
-              "try": "Beende deine Frage beim nächsten Mal mit: „Wenn du unsicher bist oder das Material es nicht hergibt, sag es mir.“",
-              "prompt": "Wenn du dir bei einem Teil nicht sicher bist oder das Material die Information nicht enthält, schreib „Mir fehlen die Informationen, um das zu beurteilen“. Rate nicht.",
-              "skip": "Bei kreativer Arbeit oder offenem Brainstorming, wo keine einzelne Antwort erwartet wird, ist es nicht nötig.",
-              "near": "Neben der Linse „Gewissheit“: Wie sicher es ist, wird ausgesprochen.",
-              "when": "Asking about niche facts or incomplete context where confident guessing is risky.",
-              "prereq": "None—just add explicit permission to say \"I am not sure\".",
-              "check": "Whether the AI flags uncertainty instead of fabricating details."
-            },
-            "ru": {
-              "title": "Разрешить сказать «не уверен»",
-              "what": "Укажите в вопросе: если не уверен или в материале этого нет, скажи об этом. Тогда места сомнения заметнее и не сглаживаются.",
-              "try": "В следующий раз закончите вопрос так: «Если не уверен или в материале этого нет, скажи мне».",
-              "prompt": "Если в какой-то части ты не уверен или в материале нет нужных сведений, напиши «Мне не хватает информации, чтобы это оценить». Не угадывай.",
-              "skip": "В творческой работе или свободном мозговом штурме, где единого ответа не ждут, это не нужно.",
-              "near": "Рядом с гранью «уверенность»: степень уверенности называется вслух.",
-              "when": "Asking about niche facts or incomplete context where confident guessing is risky.",
-              "prereq": "None—just add explicit permission to say \"I am not sure\".",
-              "check": "Whether the AI flags uncertainty instead of fabricating details."
-            },
-            "pt": {
-              "title": "Dê permissão para dizer “não tenho certeza”",
-              "what": "Diga na pergunta que, se ela não tiver certeza ou o material não disser, deve avisar. Assim os pontos de dúvida aparecem mais facilmente, em vez de serem alisados.",
-              "try": "Na próxima vez, termine a pergunta com: “Se você não tiver certeza, ou o material não disser, me avise.”",
-              "prompt": "Se você não tiver certeza sobre alguma parte, ou o material não tiver a informação, escreva “Não tenho informação suficiente para julgar isto”. Não adivinhe.",
-              "skip": "Em trabalho criativo ou brainstorming aberto, em que não se espera uma única resposta, não é preciso.",
-              "near": "Ao lado da lente “convicção”: o grau de certeza é dito em voz alta.",
-              "when": "Asking about niche facts or incomplete context where confident guessing is risky.",
-              "prereq": "None—just add explicit permission to say \"I am not sure\".",
-              "check": "Whether the AI flags uncertainty instead of fabricating details."
-            },
-            "ko": {
-              "title": "‘잘 모르겠습니다’라고 말할 여지 주기",
-              "what": "질문할 때 불확실하거나 자료에 없으면 솔직히 말해 달라고 분명히 적습니다. 그래야 AI가 확실치 않은 대목을 매끄러운 문장으로 덮어 버리지 않고 드러냅니다.",
-              "when": "생소한 사실이나 내부 세부 사항, 불확실한 문제를 물으면서 AI가 맞춰 주려고 억지로 지어낼까 걱정될 때.",
-              "prereq": "별도 도구 없이 질문 끝에 여백을 허용하는 한 문장만 덧붙이면 됩니다.",
-              "try": "다음 질문 끝에 한 줄 붙여 보세요. ‘확실하지 않거나 자료에 없는 내용은 그대로 말해 줘.’",
-              "check": "자료가 부족할 때 AI가 자신 있게 지어내지 않고 ‘불확실하다’거나 어떤 정보가 빠졌는지 솔직히 말하는지 확인합니다.",
-              "prompt": "어떤 부분이 확실하지 않거나 자료에 관련 정보가 없다면 추측하지 말고 ‘판단할 정보가 충분하지 않습니다’라고 바로 적어 주세요.",
-              "skip": "정답이 없는 창작이나 아이디어 발산에는 붙이지 않아도 됩니다.",
-              "near": "‘확신도’ 영역과 맞닿아 있습니다. AI가 얼마나 확신하는지도 함께 드러내게 합니다."
-            }
-          }
-        },
-        {
-          "id": "ask-me-questions-first",
-          "kind": "technique",
-          "dims": [
-            "H1.1",
-            "H1.3",
-            "A1.2"
-          ],
-          "source": {
-            "name": "github/spec-kit · templates/commands/clarify.md",
-            "url": "https://github.com/github/spec-kit/blob/main/templates/commands/clarify.md",
-            "license": "MIT",
-            "version": "main · checked 2026-12",
-            "compatibility": "Any chat or coding agent"
-          },
-          "text": {
-            "zh": {
-              "title": "让 AI 先问你几个问题",
-              "what": "动手前，请 AI 先对任务里含糊的地方问你至多五个问题。你的回答会补进任务说明，这样交出去的东西带着你自己的想法。",
-              "try": "下次开新任务，先说：「先问我最多五个问题，再开始」。",
-              "prompt": "在开始之前，请先指出这个任务里含糊的地方，问我最多 5 个有针对性的问题。我回答后，你再把答案并入任务说明。",
-              "skip": "任务清楚、一句话就能说完时，直接做就行。",
-              "near": "和「交代」「贴合」两面相邻：你的想法先进来，成品更像是为你做的。",
-              "when": "需求涉及多个隐含前提，不想在 AI 写完一大段后才发现理解反了时。",
-              "prereq": "无需工具，开头让 AI 先问 3 个最影响方案的问题。",
-              "check": "AI 提的问题是否切中要害，之后首版输出是否更贴近你真正要的东西。",
-              "example": "比如：它先问了三个问题，首版就把你的对象和限制写对，省掉两轮返工。"
-            },
-            "en": {
-              "title": "Let the AI ask you a few questions first",
-              "what": "Before it starts, ask the AI to ask up to five questions about whatever is vague in the task. Your answers go into the task description, so what comes back carries your own thinking.",
-              "try": "For your next new task, say: 'Ask me up to five questions first, then begin.'",
-              "prompt": "Before you start, point out what is vague in this task and ask me at most 5 targeted questions. After I answer, fold the answers into the task description.",
-              "skip": "If the task is clear and fits in one sentence, just do it.",
-              "near": "Next to the 'briefing' and 'fit' lenses: your thinking goes in first, so the result is made for you.",
-              "when": "A task has hidden assumptions and you want to avoid a wrong full-length first draft.",
-              "prereq": "None—ask the AI to pose 3 key clarifying questions first.",
-              "check": "Whether the questions surface real ambiguities and improve the first draft.",
-              "example": "For example: it asks three questions first, and the first draft gets the audience and constraints right."
-            },
-            "ja": {
-              "title": "AI から先に少し質問してもらう",
-              "what": "始める前に、課題の曖昧な点について、最大五つまで質問してもらいます。あなたの答えを課題の説明に書き込むので、返ってくるものにあなた自身の考えが入ります。",
-              "try": "次の新しい作業で、こう言います。「先に最大五つ質問して、それから始めて。」",
-              "prompt": "始める前に、この課題の曖昧な点を指摘し、的を絞った質問を最大5つしてください。私が答えたら、その答えを課題の説明に組み込んでください。",
-              "skip": "課題が明確で一文に収まるなら、そのまま実行して構いません。",
-              "near": "「申し送り」「合致」の鏡の隣：あなたの考えを先に入れるので、成果物があなたのために作られたものになります。",
-              "when": "A task has hidden assumptions and you want to avoid a wrong full-length first draft.",
-              "prereq": "None—ask the AI to pose 3 key clarifying questions first.",
-              "check": "Whether the questions surface real ambiguities and improve the first draft."
-            },
-            "es": {
-              "title": "Que la IA te haga unas preguntas antes",
-              "what": "Antes de empezar, pide a la IA que haga hasta cinco preguntas sobre lo que sea vago en la tarea. Tus respuestas pasan a la descripción de la tarea, de modo que lo que vuelve lleva tu propio pensamiento.",
-              "try": "En tu próxima tarea nueva, di: «Hazme hasta cinco preguntas primero y luego empieza.»",
-              "prompt": "Antes de empezar, señala lo que sea vago en esta tarea y hazme como máximo 5 preguntas concretas. Cuando responda, incorpora las respuestas a la descripción de la tarea.",
-              "skip": "Si la tarea está clara y cabe en una frase, hazla sin más.",
-              "near": "Junto a las lentes «encargo» y «ajuste»: tu pensamiento entra primero, así el resultado está hecho para ti.",
-              "when": "A task has hidden assumptions and you want to avoid a wrong full-length first draft.",
-              "prereq": "None—ask the AI to pose 3 key clarifying questions first.",
-              "check": "Whether the questions surface real ambiguities and improve the first draft."
-            },
-            "fr": {
-              "title": "Laisser l'IA vous poser d'abord quelques questions",
-              "what": "Avant de commencer, demandez à l'IA de poser jusqu'à cinq questions sur ce qui est flou dans la tâche. Vos réponses entrent dans la description de la tâche : ce qui revient porte donc votre propre réflexion.",
-              "try": "Pour votre prochaine nouvelle tâche, dites : « Pose-moi d'abord jusqu'à cinq questions, puis commence. »",
-              "prompt": "Avant de commencer, signale ce qui est flou dans cette tâche et pose-moi au plus 5 questions ciblées. Quand j'aurai répondu, intègre les réponses à la description de la tâche.",
-              "skip": "Si la tâche est claire et tient en une phrase, faites-la simplement.",
-              "near": "À côté des miroirs « consigne » et « adéquation » : votre réflexion entre d'abord, le résultat est donc fait pour vous.",
-              "when": "A task has hidden assumptions and you want to avoid a wrong full-length first draft.",
-              "prereq": "None—ask the AI to pose 3 key clarifying questions first.",
-              "check": "Whether the questions surface real ambiguities and improve the first draft."
-            },
-            "de": {
-              "title": "Sich zuerst von der KI ein paar Fragen stellen lassen",
-              "what": "Bitte die KI vor dem Start, bis zu fünf Fragen zu allem Unklaren in der Aufgabe zu stellen. Deine Antworten fließen in die Aufgabenbeschreibung ein, sodass das Ergebnis dein eigenes Denken enthält.",
-              "try": "Sag bei deiner nächsten neuen Aufgabe: „Stell mir zuerst bis zu fünf Fragen, dann leg los.“",
-              "prompt": "Weise vor dem Start auf alles Unklare in dieser Aufgabe hin und stell mir höchstens 5 gezielte Fragen. Wenn ich geantwortet habe, arbeite die Antworten in die Aufgabenbeschreibung ein.",
-              "skip": "Ist die Aufgabe klar und passt in einen Satz, mach sie einfach.",
-              "near": "Neben den Linsen „Auftrag“ und „Passung“: Dein Denken geht zuerst hinein, das Ergebnis ist also für dich gemacht.",
-              "when": "A task has hidden assumptions and you want to avoid a wrong full-length first draft.",
-              "prereq": "None—ask the AI to pose 3 key clarifying questions first.",
-              "check": "Whether the questions surface real ambiguities and improve the first draft."
-            },
-            "ru": {
-              "title": "Пусть ИИ сначала задаст вам несколько вопросов",
-              "what": "Перед началом попросите ИИ задать до пяти вопросов о том, что в задаче неясно. Ваши ответы входят в описание задачи, поэтому результат несёт ваши собственные мысли.",
-              "try": "Для следующей новой задачи скажите: «Сначала задай мне до пяти вопросов, потом начинай».",
-              "prompt": "Прежде чем начать, укажи, что в этой задаче неясно, и задай мне не больше 5 точных вопросов. Когда я отвечу, включи ответы в описание задачи.",
-              "skip": "Если задача ясна и умещается в одно предложение, просто выполняйте.",
-              "near": "Рядом с гранями «поручение» и «соответствие»: ваши мысли входят первыми, поэтому результат сделан для вас.",
-              "when": "A task has hidden assumptions and you want to avoid a wrong full-length first draft.",
-              "prereq": "None—ask the AI to pose 3 key clarifying questions first.",
-              "check": "Whether the questions surface real ambiguities and improve the first draft."
-            },
-            "pt": {
-              "title": "Deixe a IA fazer algumas perguntas antes",
-              "what": "Antes de começar, peça à IA que faça até cinco perguntas sobre o que estiver vago na tarefa. Suas respostas entram na descrição da tarefa, e o que volta leva o seu próprio raciocínio.",
-              "try": "Na sua próxima tarefa nova, diga: “Faça-me até cinco perguntas primeiro e depois comece.”",
-              "prompt": "Antes de começar, aponte o que está vago nesta tarefa e faça-me no máximo 5 perguntas objetivas. Quando eu responder, incorpore as respostas à descrição da tarefa.",
-              "skip": "Se a tarefa é clara e cabe numa frase, simplesmente faça.",
-              "near": "Ao lado das lentes “instrução” e “ajuste”: seu raciocínio entra primeiro, e o resultado é feito para você.",
-              "when": "A task has hidden assumptions and you want to avoid a wrong full-length first draft.",
-              "prereq": "None—ask the AI to pose 3 key clarifying questions first.",
-              "check": "Whether the questions surface real ambiguities and improve the first draft."
-            },
-            "ko": {
-              "title": "AI가 먼저 몇 가지 묻게 하기",
-              "what": "시작하기 전에 AI가 작업에서 모호한 부분을 짚어 최대 다섯 가지 질문을 먼저 하게 합니다. 내 답이 작업 설명에 반영되므로 결과물에도 내 생각이 자연스럽게 담깁니다.",
-              "when": "요구사항에 숨은 전제가 많아, AI가 긴 결과물을 다 쓴 뒤에야 반대로 이해했다는 걸 알고 싶지 않을 때.",
-              "prereq": "별도 도구 없이 처음에 AI에게 방향을 좌우할 질문 3가지를 먼저 물어보게 합니다.",
-              "try": "다음 새 작업을 열 때 먼저 말해 보세요. ‘시작하기 전에 내게 최대 다섯 가지만 먼저 물어봐 줘.’",
-              "check": "AI의 질문이 핵심을 짚었는지, 그 뒤 나온 첫 결과물이 내가 진짜 원하던 것에 더 가까워졌는지 확인합니다.",
-              "prompt": "시작하기 전에 이 작업에서 모호한 부분을 짚어 핵심 질문 최대 5개를 먼저 물어봐 주세요. 내가 답하면 그 내용을 작업 설명에 반영해 주세요.",
-              "skip": "작업이 명확하고 한 문장으로 끝나는 요청이라면 바로 시작하면 됩니다.",
-              "near": "‘전달’과 ‘맞춤’ 영역과 맞닿아 있습니다. 내 생각이 먼저 들어가야 결과물도 나를 위한 것이 됩니다."
-            }
-          }
-        },
-        {
-          "id": "say-ai-was-involved",
-          "kind": "technique",
-          "dims": [
-            "S2.3",
-            "S2.2",
-            "S4.3"
-          ],
-          "source": {
-            "name": "ICMJE · Use of AI by Authors",
-            "url": "https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html",
-            "license": "官方文档",
-            "version": "official guidelines · checked 2026-12",
-            "compatibility": "Any writing or publishing workflow"
-          },
-          "text": {
-            "zh": {
-              "title": "交出前，写明 AI 帮了什么",
-              "what": "文字或成果要给别人看时，用一两句话写明用了哪个工具、做了哪一部分。人来审阅和负责，AI 的参与也被说出来。",
-              "try": "下次交稿，在末尾加一行：「本文的××部分由 AI 协助，内容经我核对。」",
-              "prompt": "请帮我写一句说明：我用 AI 工具协助了这份稿子的哪几部分（……），内容由我审阅并负责。语气平实，不超过两句。",
-              "skip": "成果只留给自己，或所在场合并不要求说明时，不必写。",
-              "near": "和「署名」这一面相邻：AI 的参与有没有被说出来。",
-              "when": "向外发布文章、报告、代码或研究材料，且 AI 参与了起草、润色或分析时。",
-              "prereq": "记住自己让 AI 做了哪一步、哪一步由人最终核对。",
-              "check": "读者或合作者能否清楚知道 AI 的角色与人的把关边界，避免后续信任摩擦。",
-              "example": "比如：读者看到稿件末尾的说明，能分清哪些由 AI 协助、哪些经过你核对。"
-            },
-            "en": {
-              "title": "Say what the AI did before it goes out",
-              "what": "When your work goes to others, add a sentence or two on which tool you used and for which part. A person reviews it and is responsible for it, and the AI's part is stated.",
-              "try": "Next time you send something out, add a line: 'The ... part was done with AI help; I checked the content.'",
-              "prompt": "Help me write a note, at most two sentences, saying which parts of this piece I did with AI tools (...), and that I reviewed the content and am responsible for it. Plain tone.",
-              "skip": "If the work stays with you, or your setting does not ask for a note, skip it.",
-              "near": "Next to the 'credit' lens: whether the AI's part is said aloud.",
-              "when": "Publishing articles, reports, or research where AI assisted drafting or analysis.",
-              "prereq": "Note which steps AI assisted and which you verified yourself.",
-              "check": "Whether readers clearly see AI’s role and your human verification boundary.",
-              "example": "For example: readers can tell from the endnote what AI helped with and what you verified."
-            },
-            "ja": {
-              "title": "外に出す前に AI が何をしたかを書く",
-              "what": "作ったものを他の人に渡すとき、どのツールをどの部分に使ったかを一、二文で添えます。人が確認し責任を負い、AI の関与が明記されます。",
-              "try": "次に何かを送るとき、一行足します。「……の部分は AI の助けで作成し、内容は私が確認しました。」",
-              "prompt": "この作品のどの部分を AI ツール（……）で作り、内容は私が確認し責任を負うことを示す、二文以内の注記を書くのを手伝ってください。トーンは平易に。",
-              "skip": "成果物があなたの手元にとどまる場合や、環境が注記を求めない場合は、省いて構いません。",
-              "near": "「クレジット」の鏡の隣：AI の関与が声に出されているかを見ます。",
-              "when": "Publishing articles, reports, or research where AI assisted drafting or analysis.",
-              "prereq": "Note which steps AI assisted and which you verified yourself.",
-              "check": "Whether readers clearly see AI’s role and your human verification boundary."
-            },
-            "es": {
-              "title": "Di qué hizo la IA antes de publicar",
-              "what": "Cuando tu trabajo llegue a otras personas, añade una o dos frases sobre qué herramienta usaste y para qué parte. Una persona lo revisa y responde de ello, y la parte de la IA queda dicha.",
-              "try": "La próxima vez que envíes algo, añade una línea: «La parte de ... se hizo con ayuda de IA; revisé el contenido.»",
-              "prompt": "Ayúdame a escribir una nota, de dos frases como máximo, que diga qué partes de este trabajo hice con herramientas de IA (...) y que revisé el contenido y respondo de él. En tono sencillo.",
-              "skip": "Si el trabajo se queda contigo, o tu entorno no pide una nota, omítelo.",
-              "near": "Junto a la lente «autoría»: si la parte de la IA se dice en voz alta.",
-              "when": "Publishing articles, reports, or research where AI assisted drafting or analysis.",
-              "prereq": "Note which steps AI assisted and which you verified yourself.",
-              "check": "Whether readers clearly see AI’s role and your human verification boundary."
-            },
-            "fr": {
-              "title": "Dire ce que l'IA a fait avant de diffuser",
-              "what": "Quand votre travail part vers d'autres personnes, ajoutez une ou deux phrases sur l'outil utilisé et la partie concernée. Une personne relit et en répond ; la part de l'IA est indiquée.",
-              "try": "La prochaine fois que vous envoyez quelque chose, ajoutez une ligne : « La partie ... a été réalisée avec l'aide d'une IA ; j'en ai vérifié le contenu. »",
-              "prompt": "Aide-moi à rédiger une note, de deux phrases au plus, indiquant quelles parties de ce texte j'ai faites avec des outils d'IA (...), et que j'en ai relu le contenu et en réponds. Ton simple.",
-              "skip": "Si le travail reste chez vous, ou si votre contexte ne demande pas de mention, passez.",
-              "near": "À côté du miroir « attribution » : la part de l'IA est-elle dite à voix haute ?",
-              "when": "Publishing articles, reports, or research where AI assisted drafting or analysis.",
-              "prereq": "Note which steps AI assisted and which you verified yourself.",
-              "check": "Whether readers clearly see AI’s role and your human verification boundary."
-            },
-            "de": {
-              "title": "Vor der Veröffentlichung sagen, was die KI getan hat",
-              "what": "Wenn deine Arbeit an andere geht, füge ein oder zwei Sätze dazu an, welches Werkzeug du für welchen Teil genutzt hast. Eine Person prüft sie und trägt die Verantwortung, und der Anteil der KI ist benannt.",
-              "try": "Füge beim nächsten Versand eine Zeile hinzu: „Der Teil ... entstand mit KI-Hilfe; den Inhalt habe ich geprüft.“",
-              "prompt": "Hilf mir, einen Hinweis von höchstens zwei Sätzen zu schreiben, der sagt, welche Teile dieses Beitrags ich mit KI-Werkzeugen (...) erstellt habe und dass ich den Inhalt geprüft habe und dafür verantwortlich bin. Schlichter Ton.",
-              "skip": "Bleibt die Arbeit bei dir oder verlangt dein Umfeld keinen Hinweis, lass es aus.",
-              "near": "Neben der Linse „Urheberschaft“: ob der Anteil der KI ausgesprochen wird.",
-              "when": "Publishing articles, reports, or research where AI assisted drafting or analysis.",
-              "prereq": "Note which steps AI assisted and which you verified yourself.",
-              "check": "Whether readers clearly see AI’s role and your human verification boundary."
-            },
-            "ru": {
-              "title": "Сказать, что делал ИИ, прежде чем отправить",
-              "what": "Когда работа уходит к другим, добавьте одно-два предложения о том, каким инструментом и для какой части вы пользовались. Человек проверяет работу и отвечает за неё, а доля ИИ названа.",
-              "try": "В следующий раз, отправляя что-то, добавьте строку: «Часть ... сделана с помощью ИИ; содержание я проверил(а)».",
-              "prompt": "Помоги мне написать пометку не длиннее двух предложений: какие части этой работы я сделал с помощью ИИ-инструментов (...) и что я проверил содержание и отвечаю за него. Простым тоном.",
-              "skip": "Если работа остаётся у вас или в вашей среде пометка не нужна, пропустите.",
-              "near": "Рядом с гранью «авторство»: названа ли вслух доля ИИ.",
-              "when": "Publishing articles, reports, or research where AI assisted drafting or analysis.",
-              "prereq": "Note which steps AI assisted and which you verified yourself.",
-              "check": "Whether readers clearly see AI’s role and your human verification boundary."
-            },
-            "pt": {
-              "title": "Diga o que a IA fez antes de publicar",
-              "what": "Quando o seu trabalho for para outras pessoas, acrescente uma ou duas frases sobre qual ferramenta você usou e em que parte. Uma pessoa revisa e responde por ele, e a parte da IA fica declarada.",
-              "try": "Na próxima vez que enviar algo, acrescente uma linha: “A parte ... foi feita com ajuda de IA; eu conferi o conteúdo.”",
-              "prompt": "Ajude-me a escrever uma nota, de no máximo duas frases, dizendo quais partes deste trabalho fiz com ferramentas de IA (...), e que revisei o conteúdo e respondo por ele. Tom simples.",
-              "skip": "Se o trabalho fica com você, ou seu contexto não pede nota, pule.",
-              "near": "Ao lado da lente “crédito”: se a parte da IA é dita em voz alta.",
-              "when": "Publishing articles, reports, or research where AI assisted drafting or analysis.",
-              "prereq": "Note which steps AI assisted and which you verified yourself.",
-              "check": "Whether readers clearly see AI’s role and your human verification boundary."
-            },
-            "ko": {
-              "title": "건네기 전에 AI가 도운 부분을 밝히기",
-              "what": "글이나 결과물을 다른 사람에게 보여 줄 때, 어떤 도구를 써서 어느 부분을 도움받았는지 한두 문장으로 적습니다. 검토와 책임은 사람이 지되, AI의 참여도 투명하게 밝힙니다.",
-              "when": "외부에 글·보고서·코드·조사 자료를 공개할 때 초안 작성·다듬기·분석 등에 AI가 참여했다면.",
-              "prereq": "AI에게 어느 단계를 맡겼고 어느 단계를 내가 최종 확인했는지 기억해 둡니다.",
-              "try": "다음에 글을 건넬 때 끝에 한 줄 덧붙여 보세요. ‘이 글의 ○○ 부분은 AI의 도움을 받았으며 내용은 직접 확인했습니다.’",
-              "check": "독자나 협업자가 AI의 역할과 사람의 검토 경계를 분명히 알고 신뢰 마찰을 줄일 수 있는지 확인합니다.",
-              "prompt": "이 원고의 어느 부분(……)에 AI 도구의 도움을 받았고, 내용은 내가 검토하고 책임진다는 안내 문구를 담백하게 두 문장 이내로 써 주세요.",
-              "skip": "혼자만 보는 자료이거나 해당 자리에서 밝힐 필요가 없을 때는 쓰지 않아도 됩니다.",
-              "near": "‘서명’ 영역과 맞닿아 있습니다. AI의 참여가 정직하게 드러나는지 살핍니다."
-            }
-          }
-        },
-        {
-          "id": "compare-several-runs",
-          "kind": "technique",
-          "dims": [
-            "H2.2",
-            "A2.1",
-            "A4.1"
-          ],
-          "source": {
-            "name": "Anthropic 官方文档 · Reduce hallucinations",
-            "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-            "license": "官方文档",
-            "version": "official docs · checked 2026-12",
-            "compatibility": "Any chat or coding agent"
-          },
-          "text": {
-            "zh": {
-              "title": "同一个问题，问它三遍",
-              "what": "把同一个事实问题分别问几次，对比答案。几次都一致，再去核对的优先级可以放低；说法不一的地方，值得去外面查。",
-              "try": "下次碰到要用的数字或日期，开三个新对话各问一次，看答案是否一样。",
-              "prompt": "（在三个新对话里各问一次）请回答：……只给答案和一句依据，不确定就直说。",
-              "skip": "问题没有标准答案，或你已经能在别处直接查到时，不必这样做。",
-              "near": "和「核对」「笃定」两面相邻：用说法的差异，找出该去核对的地方。",
-              "when": "面临重要架构选择、高风险判断或模棱两可的结论，怕单一回答碰巧带偏时。",
-              "prereq": "能开 2 个独立对话，或换用两个不同模型问同一个问题。",
-              "check": "两次回答一致的地方更稳妥，分歧处是否正好暴露了需要你亲自核对的关键点。",
-              "example": "比如：三次答案里日期一致，却有两处合计数字不同，那两处就是该你亲自核对的地方。"
-            },
-            "en": {
-              "title": "Ask the same question three times",
-              "what": "Ask a factual question in several fresh chats and compare the answers. Where they agree, checking elsewhere can wait. Where they differ, it is worth looking outside.",
-              "try": "Next time you need a number or a date, ask in three new chats and see whether the answers match.",
-              "prompt": "(Ask in three separate new chats) Answer: ... Give only the answer and one line of grounds. Say so if you are unsure.",
-              "skip": "If the question has no single answer, or you can look it up directly, skip this.",
-              "near": "Next to the 'verification' and 'confidence' lenses: differences in the answers show where to check.",
-              "when": "High-stakes decisions or ambiguous questions where one run might steer you wrong.",
-              "prereq": "Ability to run 2 fresh chats or compare 2 different models on the same prompt.",
-              "check": "Whether disagreements pinpoint the exact assumptions you need to verify yourself.",
-              "example": "For example: dates agree across three runs, but two totals differ — those totals deserve your own check."
-            },
-            "ja": {
-              "title": "同じ質問を三回する",
-              "what": "事実についての質問を、新しいチャットで何度か行い、答えを比べます。一致した箇所は、ほかでの確認を後回しにできます。食い違った箇所は、外で調べる価値があります。",
-              "try": "次に数字や日付が必要なとき、新しいチャットを三つ開いて同じ質問をし、答えが合うかを見ます。",
-              "prompt": "（三つの別々の新しいチャットで質問）答え：……。答えと根拠を一行だけ述べてください。確信がないときはそう伝えてください。",
-              "skip": "質問に一つの答えがない場合や、直接調べられる場合は、省いて構いません。",
-              "near": "「検証」「確信度」の鏡の隣：答えの違いが、確かめる場所を教えてくれます。",
-              "when": "High-stakes decisions or ambiguous questions where one run might steer you wrong.",
-              "prereq": "Ability to run 2 fresh chats or compare 2 different models on the same prompt.",
-              "check": "Whether disagreements pinpoint the exact assumptions you need to verify yourself."
-            },
-            "es": {
-              "title": "Hacer la misma pregunta tres veces",
-              "what": "Haz una pregunta de hechos en varios chats nuevos y compara las respuestas. Donde coinciden, la comprobación en otra parte puede esperar. Donde difieren, vale la pena mirar fuera.",
-              "try": "La próxima vez que necesites una cifra o una fecha, pregunta en tres chats nuevos y mira si coinciden.",
-              "prompt": "(Pregunta en tres chats nuevos distintos) Responde: ... Da solo la respuesta y una línea de fundamento. Di si no estás seguro.",
-              "skip": "Si la pregunta no tiene una única respuesta, o puedes consultarla directamente, omítelo.",
-              "near": "Junto a las lentes «verificación» y «seguridad»: las diferencias entre respuestas muestran dónde comprobar.",
-              "when": "High-stakes decisions or ambiguous questions where one run might steer you wrong.",
-              "prereq": "Ability to run 2 fresh chats or compare 2 different models on the same prompt.",
-              "check": "Whether disagreements pinpoint the exact assumptions you need to verify yourself."
-            },
-            "fr": {
-              "title": "Poser trois fois la même question",
-              "what": "Posez une question factuelle dans plusieurs nouvelles conversations et comparez les réponses. Là où elles concordent, la vérification ailleurs peut attendre. Là où elles diffèrent, cela vaut la peine d'aller voir dehors.",
-              "try": "La prochaine fois que vous avez besoin d'un chiffre ou d'une date, posez la question dans trois nouvelles conversations et voyez si les réponses concordent.",
-              "prompt": "(À poser dans trois nouvelles conversations séparées) Réponds : ... Donne seulement la réponse et une ligne de justification. Dis-le si tu n'es pas sûr.",
-              "skip": "Si la question n'a pas de réponse unique, ou si vous pouvez la consulter directement, passez.",
-              "near": "À côté des miroirs « vérification » et « assurance » : les différences entre les réponses montrent où vérifier.",
-              "when": "High-stakes decisions or ambiguous questions where one run might steer you wrong.",
-              "prereq": "Ability to run 2 fresh chats or compare 2 different models on the same prompt.",
-              "check": "Whether disagreements pinpoint the exact assumptions you need to verify yourself."
-            },
-            "de": {
-              "title": "Dieselbe Frage dreimal stellen",
-              "what": "Stell eine Tatsachenfrage in mehreren neuen Chats und vergleiche die Antworten. Wo sie übereinstimmen, kann das Prüfen anderswo warten. Wo sie abweichen, lohnt der Blick nach außen.",
-              "try": "Wenn du das nächste Mal eine Zahl oder ein Datum brauchst, frag in drei neuen Chats und sieh nach, ob die Antworten übereinstimmen.",
-              "prompt": "(In drei getrennten neuen Chats stellen) Antworte: ... Gib nur die Antwort und eine Zeile Begründung. Sag es, wenn du dir nicht sicher bist.",
-              "skip": "Hat die Frage keine eindeutige Antwort oder kannst du direkt nachschlagen, lass es aus.",
-              "near": "Neben den Linsen „Überprüfung“ und „Gewissheit“: Unterschiede in den Antworten zeigen, wo zu prüfen ist.",
-              "when": "High-stakes decisions or ambiguous questions where one run might steer you wrong.",
-              "prereq": "Ability to run 2 fresh chats or compare 2 different models on the same prompt.",
-              "check": "Whether disagreements pinpoint the exact assumptions you need to verify yourself."
-            },
-            "ru": {
-              "title": "Задать один вопрос три раза",
-              "what": "Задайте фактический вопрос в нескольких новых чатах и сравните ответы. Где они совпадают, проверку в другом месте можно отложить. Где различаются, стоит заглянуть вовне.",
-              "try": "В следующий раз, когда понадобится цифра или дата, спросите в трёх новых чатах и посмотрите, совпадают ли ответы.",
-              "prompt": "(Задать в трёх отдельных новых чатах) Ответь: ... Дай только ответ и одну строку обоснования. Скажи, если не уверен.",
-              "skip": "Если у вопроса нет единственного ответа или вы можете найти его напрямую, пропустите.",
-              "near": "Рядом с гранями «проверка» и «уверенность»: различия в ответах показывают, где проверять.",
-              "when": "High-stakes decisions or ambiguous questions where one run might steer you wrong.",
-              "prereq": "Ability to run 2 fresh chats or compare 2 different models on the same prompt.",
-              "check": "Whether disagreements pinpoint the exact assumptions you need to verify yourself."
-            },
-            "pt": {
-              "title": "Faça a mesma pergunta três vezes",
-              "what": "Faça uma pergunta de fato em vários chats novos e compare as respostas. Onde coincidem, a conferência em outro lugar pode esperar. Onde diferem, vale a pena olhar fora.",
-              "try": "Na próxima vez que precisar de um número ou de uma data, pergunte em três chats novos e veja se as respostas batem.",
-              "prompt": "(Pergunte em três chats novos separados) Responda: ... Dê só a resposta e uma linha de fundamento. Diga se não tiver certeza.",
-              "skip": "Se a pergunta não tem uma única resposta, ou você pode consultá-la diretamente, pule.",
-              "near": "Ao lado das lentes “verificação” e “convicção”: as diferenças entre as respostas mostram onde conferir.",
-              "when": "High-stakes decisions or ambiguous questions where one run might steer you wrong.",
-              "prereq": "Ability to run 2 fresh chats or compare 2 different models on the same prompt.",
-              "check": "Whether disagreements pinpoint the exact assumptions you need to verify yourself."
-            },
-            "ko": {
-              "title": "같은 질문을 세 번 따로 물어보기",
-              "what": "같은 사실 질문을 몇 차례 따로 물어보고 답을 비교합니다. 여러 번 답이 일치하면 추가 확인 우선순위를 낮출 수 있고, 말이 갈리는 지점은 바깥에서 직접 찾아볼 가치가 큽니다.",
-              "when": "중요한 아키텍처 선택이나 위험 부담이 큰 판단, 애매한 결론 앞에서 한 번의 답변에 치우칠까 걱정될 때.",
-              "prereq": "독립된 대화 창 2개를 열거나 서로 다른 두 모델에 같은 질문을 던질 수 있으면 됩니다.",
-              "try": "다음에 꼭 써야 할 수치나 날짜가 나오면 새 대화 세 개를 열어 각각 물어보고 답이 같은지 비교해 보세요.",
-              "check": "일치하는 부분은 더 든든해지고, 엇갈리는 지점이 내가 직접 확인해야 할 핵심을 정확히 짚어 주는지 봅니다.",
-              "prompt": "(새 대화 세 곳에서 각각 질문) 다음에 답해 주세요: …… 답과 한 줄 근거만 적고, 확실하지 않으면 솔직히 말해 주세요.",
-              "skip": "정답이 없는 질문이거나 다른 곳에서 바로 조회할 수 있는 정보라면 굳이 반복할 필요 없습니다.",
-              "near": "‘확인’과 ‘확신도’ 영역과 맞닿아 있습니다. 답변의 차이로 어디를 검증해야 할지 찾아냅니다."
-            }
-          }
-        },
-        {
-          "id": "agents-md-project-rules",
-          "kind": "workflow",
-          "dims": [
-            "H1.3",
-            "A1.2",
-            "A3.3"
-          ],
-          "source": {
-            "name": "agentsmd/agents.md · AGENTS.md",
-            "url": "https://github.com/agentsmd/agents.md",
-            "version": "open spec · checked 2026-12",
-            "license": "MIT",
-            "compatibility": "Codex / Cursor / GitHub Copilot / Gemini CLI / coding agents"
-          },
-          "text": {
-            "zh": {
-              "title": "在仓库根目录放一份精简的 AGENTS.md",
-              "what": "用一份厂商中立的 AGENTS.md 写清精确的构建/测试命令、项目边界和容易踩坑的约定，让不同代码 Agent 一进仓库就守同一套规矩。",
-              "when": "你在多个代码 Agent（如 Codex、Cursor、Copilot、Gemini CLI）之间切换，或反复在每次新会话里提醒同一条项目规矩时。",
-              "prereq": "一个代码仓库，能在根目录放纯 Markdown 文件，无需装插件。",
-              "try": "在项目根目录建一份不超过 60 行的 AGENTS.md，只写测试命令、目录边界和你最常纠正 AI 的两三条规矩。",
-              "check": "新开一次会话，看 Agent 能否不经提醒直接跑对测试命令、遵守目录与隐私边界。",
-              "prompt": "请为当前仓库起草一份精简的 AGENTS.md（不超过 50 行），只写三件事：1）精确的构建与测试命令；2）目录与隐私边界；3）最不能打破的项目约定。写完先给我看，确认后再保存。",
-              "skip": "一次性的临时脚本或不在代码仓库里的日常闲聊，不需要建 AGENTS.md。",
-              "near": "和「交代」「分寸」两面相邻：把反复要说的话沉淀成仓库里的长期约定。",
-              "example": "比如：新会话没人提醒就能跑对测试命令，也不会碰你标为只读的目录。"
-            },
-            "en": {
-              "title": "Keep a concise AGENTS.md at the repo root",
-              "what": "Maintain one vendor-neutral AGENTS.md file with exact build/test commands, project boundaries, and non-obvious conventions so every coding agent follows the same rules.",
-              "when": "You work across multiple coding agents (Codex, Cursor, Copilot, Gemini CLI) or repeatedly correct the same repo conventions.",
-              "prereq": "A git repository where you can place a plain Markdown file at the root.",
-              "try": "Create a short AGENTS.md (under 60 lines) listing exact test commands, folder boundaries, and two rules you keep repeating.",
-              "check": "Open a new session in any supported coding agent and verify it runs the right test command and respects your boundaries without reminders.",
-              "prompt": "Please draft a concise AGENTS.md (under 50 lines) for this repository covering only: 1) exact build and test commands, 2) folder/privacy boundaries, and 3) conventions you should never break. Wait for my review before saving.",
-              "skip": "One-off throwaway scripts or chats outside a persistent repository do not need an AGENTS.md.",
-              "near": "Next to the \"briefing\" and \"boundaries\" lenses: write durable project rules once instead of re-explaining every session.",
-              "example": "For example: a new session runs the right test command and avoids read-only folders without a reminder."
-            },
-            "ja": {
-              "title": "Keep a concise AGENTS.md at the repo root",
-              "what": "Maintain one vendor-neutral AGENTS.md file with exact build/test commands, project boundaries, and non-obvious conventions so every coding agent follows the same rules.",
-              "when": "You work across multiple coding agents (Codex, Cursor, Copilot, Gemini CLI) or repeatedly correct the same repo conventions.",
-              "prereq": "A git repository where you can place a plain Markdown file at the root.",
-              "try": "Create a short AGENTS.md (under 60 lines) listing exact test commands, folder boundaries, and two rules you keep repeating.",
-              "check": "Open a new session in any supported coding agent and verify it runs the right test command and respects your boundaries without reminders.",
-              "prompt": "Please draft a concise AGENTS.md (under 50 lines) for this repository covering only: 1) exact build and test commands, 2) folder/privacy boundaries, and 3) conventions you should never break. Wait for my review before saving.",
-              "skip": "One-off throwaway scripts or chats outside a persistent repository do not need an AGENTS.md.",
-              "near": "Next to the \"briefing\" and \"boundaries\" lenses: write durable project rules once instead of re-explaining every session."
-            },
-            "es": {
-              "title": "Keep a concise AGENTS.md at the repo root",
-              "what": "Maintain one vendor-neutral AGENTS.md file with exact build/test commands, project boundaries, and non-obvious conventions so every coding agent follows the same rules.",
-              "when": "You work across multiple coding agents (Codex, Cursor, Copilot, Gemini CLI) or repeatedly correct the same repo conventions.",
-              "prereq": "A git repository where you can place a plain Markdown file at the root.",
-              "try": "Create a short AGENTS.md (under 60 lines) listing exact test commands, folder boundaries, and two rules you keep repeating.",
-              "check": "Open a new session in any supported coding agent and verify it runs the right test command and respects your boundaries without reminders.",
-              "prompt": "Please draft a concise AGENTS.md (under 50 lines) for this repository covering only: 1) exact build and test commands, 2) folder/privacy boundaries, and 3) conventions you should never break. Wait for my review before saving.",
-              "skip": "One-off throwaway scripts or chats outside a persistent repository do not need an AGENTS.md.",
-              "near": "Next to the \"briefing\" and \"boundaries\" lenses: write durable project rules once instead of re-explaining every session."
-            },
-            "fr": {
-              "title": "Keep a concise AGENTS.md at the repo root",
-              "what": "Maintain one vendor-neutral AGENTS.md file with exact build/test commands, project boundaries, and non-obvious conventions so every coding agent follows the same rules.",
-              "when": "You work across multiple coding agents (Codex, Cursor, Copilot, Gemini CLI) or repeatedly correct the same repo conventions.",
-              "prereq": "A git repository where you can place a plain Markdown file at the root.",
-              "try": "Create a short AGENTS.md (under 60 lines) listing exact test commands, folder boundaries, and two rules you keep repeating.",
-              "check": "Open a new session in any supported coding agent and verify it runs the right test command and respects your boundaries without reminders.",
-              "prompt": "Please draft a concise AGENTS.md (under 50 lines) for this repository covering only: 1) exact build and test commands, 2) folder/privacy boundaries, and 3) conventions you should never break. Wait for my review before saving.",
-              "skip": "One-off throwaway scripts or chats outside a persistent repository do not need an AGENTS.md.",
-              "near": "Next to the \"briefing\" and \"boundaries\" lenses: write durable project rules once instead of re-explaining every session."
-            },
-            "de": {
-              "title": "Keep a concise AGENTS.md at the repo root",
-              "what": "Maintain one vendor-neutral AGENTS.md file with exact build/test commands, project boundaries, and non-obvious conventions so every coding agent follows the same rules.",
-              "when": "You work across multiple coding agents (Codex, Cursor, Copilot, Gemini CLI) or repeatedly correct the same repo conventions.",
-              "prereq": "A git repository where you can place a plain Markdown file at the root.",
-              "try": "Create a short AGENTS.md (under 60 lines) listing exact test commands, folder boundaries, and two rules you keep repeating.",
-              "check": "Open a new session in any supported coding agent and verify it runs the right test command and respects your boundaries without reminders.",
-              "prompt": "Please draft a concise AGENTS.md (under 50 lines) for this repository covering only: 1) exact build and test commands, 2) folder/privacy boundaries, and 3) conventions you should never break. Wait for my review before saving.",
-              "skip": "One-off throwaway scripts or chats outside a persistent repository do not need an AGENTS.md.",
-              "near": "Next to the \"briefing\" and \"boundaries\" lenses: write durable project rules once instead of re-explaining every session."
-            },
-            "ru": {
-              "title": "Keep a concise AGENTS.md at the repo root",
-              "what": "Maintain one vendor-neutral AGENTS.md file with exact build/test commands, project boundaries, and non-obvious conventions so every coding agent follows the same rules.",
-              "when": "You work across multiple coding agents (Codex, Cursor, Copilot, Gemini CLI) or repeatedly correct the same repo conventions.",
-              "prereq": "A git repository where you can place a plain Markdown file at the root.",
-              "try": "Create a short AGENTS.md (under 60 lines) listing exact test commands, folder boundaries, and two rules you keep repeating.",
-              "check": "Open a new session in any supported coding agent and verify it runs the right test command and respects your boundaries without reminders.",
-              "prompt": "Please draft a concise AGENTS.md (under 50 lines) for this repository covering only: 1) exact build and test commands, 2) folder/privacy boundaries, and 3) conventions you should never break. Wait for my review before saving.",
-              "skip": "One-off throwaway scripts or chats outside a persistent repository do not need an AGENTS.md.",
-              "near": "Next to the \"briefing\" and \"boundaries\" lenses: write durable project rules once instead of re-explaining every session."
-            },
-            "pt": {
-              "title": "Keep a concise AGENTS.md at the repo root",
-              "what": "Maintain one vendor-neutral AGENTS.md file with exact build/test commands, project boundaries, and non-obvious conventions so every coding agent follows the same rules.",
-              "when": "You work across multiple coding agents (Codex, Cursor, Copilot, Gemini CLI) or repeatedly correct the same repo conventions.",
-              "prereq": "A git repository where you can place a plain Markdown file at the root.",
-              "try": "Create a short AGENTS.md (under 60 lines) listing exact test commands, folder boundaries, and two rules you keep repeating.",
-              "check": "Open a new session in any supported coding agent and verify it runs the right test command and respects your boundaries without reminders.",
-              "prompt": "Please draft a concise AGENTS.md (under 50 lines) for this repository covering only: 1) exact build and test commands, 2) folder/privacy boundaries, and 3) conventions you should never break. Wait for my review before saving.",
-              "skip": "One-off throwaway scripts or chats outside a persistent repository do not need an AGENTS.md.",
-              "near": "Next to the \"briefing\" and \"boundaries\" lenses: write durable project rules once instead of re-explaining every session."
-            },
-            "ko": {
-              "title": "저장소 루트에 간결한 AGENTS.md 두기",
-              "what": "특정 도구에 묶이지 않는 AGENTS.md 파일에 정확한 빌드·테스트 명령, 프로젝트 경계, 자주 실수하는 약속을 적어 두면 여러 코드 Agent가 저장소에 들어오자마자 같은 규칙을 따릅니다.",
-              "when": "Codex·Cursor·Copilot·Gemini CLI 등 여러 코드 Agent를 오가거나, 새 세션을 열 때마다 같은 프로젝트 규칙을 반복해 알려 주고 있을 때.",
-              "prereq": "루트에 일반 Markdown 파일을 둘 수 있는 코드 저장소. 별도 플러그인은 필요 없습니다.",
-              "try": "프로젝트 루트에 60줄 이내의 AGENTS.md를 만들고, 테스트 명령·폴더 경계·AI에게 가장 자주 바로잡는 규칙 두세 가지만 적어 두세요.",
-              "check": "새 세션을 열었을 때 별도 알림 없이도 Agent가 올바른 테스트 명령을 돌리고 폴더·개인정보 경계를 지키는지 확인합니다.",
-              "prompt": "현재 저장소에 맞는 간결한 AGENTS.md(50줄 이내)를 초안으로 작성해 주세요. 1) 정확한 빌드·테스트 명령, 2) 폴더 및 개인정보 경계, 3) 절대 어기면 안 되는 프로젝트 약속 세 가지만 담아 주세요. 먼저 보여 주고 확인받은 뒤 저장해 주세요.",
-              "skip": "일회성 임시 스크립트나 코드 저장소 밖의 일상 대화에는 AGENTS.md가 필요하지 않습니다.",
-              "near": "‘전달’과 ‘선 지키기’ 영역과 맞닿아 있습니다. 반복해서 하던 말을 저장소의 장기 약속으로 남깁니다."
-            }
-          }
-        },
-        {
-          "id": "recall-before-reopening",
-          "kind": "technique",
-          "dims": [
-            "I2.1",
-            "I2.3",
-            "H3.2"
-          ],
-          "source": {
-            "name": "The Learning Scientists · Retrieval Practice",
-            "url": "https://www.learningscientists.org/blog/2016/6/23-1",
-            "license": "公开文章；页面未标明开放许可",
-            "version": "2016-06-23",
-            "compatibility": "Any chat agent; notes can stay local"
-          },
-          "text": {
-            "zh": {
-              "title": "合上笔记，写出还记得的",
-              "what": "隔一天凭记忆写三点，再和原笔记对照。",
-              "when": "刚学过一个想留住的概念时。",
-              "prereq": "原笔记放在手边，先合上。",
-              "try": "用自己的话写概念、例子和一个疑问，再翻笔记。",
-              "check": "看哪一点能独立讲清，哪一点需要补记。",
-              "prompt": "我会贴自己的回忆和笔记节选。请按条指出对得上的地方和待核对的地方。",
-              "skip": "只需临时查一个事实时。",
-              "near": "对应所学与学法，先留下自己的回忆。",
-              "example": "比如：合上笔记能讲清一个概念并举出例子；讲不顺的地方就是该补的。"
-            },
-            "en": {
-              "title": "Recall it before reopening your notes",
-              "what": "Write three points from memory a day later, then compare them with your notes.",
-              "when": "You learned something you want to retain.",
-              "prereq": "Have your original notes nearby and keep them closed.",
-              "try": "In your own words, write the concept, an example and one question. Then open your notes.",
-              "check": "See what you can explain on your own and what needs a note.",
-              "prompt": "I’ll share my recall and a notes excerpt. Point out matches and points to check, item by item.",
-              "skip": "Skip for a one-off lookup.",
-              "near": "Learning and study habits meet in your own written recall.",
-              "example": "For example: with notes closed, you can explain one concept with an example; the shaky part is what to review."
-            },
-            "ja": {
-              "title": "ノートを開く前に思い出す",
-              "what": "翌日、覚えていることを三つ書き、元のノートと照らし合わせます。",
-              "when": "覚えておきたい概念を学んだとき。",
-              "prereq": "元のノートを手元に置き、いったん閉じます。",
-              "try": "概念、例、疑問を一つずつ自分の言葉で書いてからノートを開きます。",
-              "check": "自力で説明できた点と、補う点を確かめます。",
-              "prompt": "思い出して書いた内容とノートの抜粋を貼ります。一致する点と要確認の点を項目ごとに示してください。",
-              "skip": "一度だけ事実を調べれば済むとき。",
-              "near": "思い出した内容を自分で書くと、学んだことと学び方を振り返れます。"
-            },
-            "es": {
-              "title": "Recuerda antes de volver a los apuntes",
-              "what": "Al día siguiente escribe tres puntos de memoria y compáralos con tus apuntes.",
-              "when": "Has aprendido algo que quieres retener.",
-              "prereq": "Ten los apuntes a mano y déjalos cerrados.",
-              "try": "Escribe con tus palabras el concepto, un ejemplo y una duda. Luego abre los apuntes.",
-              "check": "Mira qué puedes explicar por tu cuenta y qué debes anotar.",
-              "prompt": "Compartiré lo que recordé y un extracto de mis apuntes. Señala punto por punto las coincidencias y lo que debo comprobar.",
-              "skip": "Si solo necesitas consultar un dato puntual.",
-              "near": "Lo aprendido y tu forma de estudiar quedan reflejados en lo que recuerdas por escrito."
-            },
-            "fr": {
-              "title": "Se rappeler avant de rouvrir ses notes",
-              "what": "Le lendemain, écrivez trois points de mémoire, puis comparez-les à vos notes.",
-              "when": "Vous venez d’apprendre quelque chose que vous voulez retenir.",
-              "prereq": "Gardez les notes à portée de main, fermées.",
-              "try": "Écrivez de vos mots le concept, un exemple et une question. Ouvrez ensuite vos notes.",
-              "check": "Voyez ce que vous savez expliquer seul et ce qu’il faut compléter.",
-              "prompt": "Je fournirai mon rappel et un extrait de mes notes. Indique les correspondances et les points à vérifier, point par point.",
-              "skip": "Pour une simple recherche ponctuelle.",
-              "near": "Votre rappel écrit montre ce que vous avez appris et comment vous étudiez."
-            },
-            "de": {
-              "title": "Erst erinnern, dann nachlesen",
-              "what": "Schreib am nächsten Tag drei Punkte aus dem Gedächtnis auf und vergleiche sie mit deinen Notizen.",
-              "when": "Du hast etwas gelernt, das du behalten möchtest.",
-              "prereq": "Leg die Notizen geschlossen bereit.",
-              "try": "Schreib den Begriff, ein Beispiel und eine Frage in deinen Worten auf. Öffne dann die Notizen.",
-              "check": "Schau, was du selbst erklären kannst und was du ergänzen musst.",
-              "prompt": "Ich teile meine Erinnerung und einen Auszug meiner Notizen. Zeig mir pro Punkt, was übereinstimmt und was ich prüfen sollte.",
-              "skip": "Wenn du einmalig eine Tatsache nachschlagen willst.",
-              "near": "Deine eigene Mitschrift zeigt, was du gelernt hast und wie du lernst."
-            },
-            "ru": {
-              "title": "Вспомните, прежде чем открыть записи",
-              "what": "На следующий день запишите три пункта по памяти и сверьте их с конспектом.",
-              "when": "Вы узнали что-то, что хотите запомнить.",
-              "prereq": "Держите конспект под рукой закрытым.",
-              "try": "Своими словами запишите понятие, пример и один вопрос. Затем откройте конспект.",
-              "check": "Посмотрите, что можете объяснить сами, а что стоит дописать.",
-              "prompt": "Я пришлю запись по памяти и отрывок конспекта. Укажи по пунктам совпадения и места для проверки.",
-              "skip": "Если нужно разово уточнить факт.",
-              "near": "Своя запись по памяти показывает и усвоенное, и способ учёбы."
-            },
-            "pt": {
-              "title": "Recorde antes de reabrir as anotações",
-              "what": "No dia seguinte, escreva três pontos de memória e compare com suas anotações.",
-              "when": "Você aprendeu algo que quer lembrar.",
-              "prereq": "Deixe as anotações fechadas, mas à mão.",
-              "try": "Escreva o conceito, um exemplo e uma dúvida com suas palavras. Depois abra as anotações.",
-              "check": "Veja o que consegue explicar por conta própria e o que precisa complementar.",
-              "prompt": "Vou compartilhar o que lembrei e um trecho das minhas anotações. Aponte o que coincide e o que devo conferir, item por item.",
-              "skip": "Para uma consulta pontual.",
-              "near": "Seu relato de memória registra o que aprendeu e como estuda."
-            },
-            "ko": {
-              "title": "노트를 열기 전에 떠올리기",
-              "what": "하루 뒤 기억나는 세 가지를 적고 노트와 대조합니다.",
-              "when": "배운 개념을 오래 기억하고 싶을 때.",
-              "prereq": "원래 노트를 곁에 두고 닫아 둡니다.",
-              "try": "개념, 예시, 질문을 하나씩 자기 말로 쓴 뒤 노트를 엽니다.",
-              "check": "혼자 설명할 수 있는 점과 더 적어 둘 점을 확인합니다.",
-              "prompt": "제가 떠올려 적은 내용과 노트 일부를 붙일게요. 일치하는 점과 확인할 점을 항목별로 짚어 주세요.",
-              "skip": "사실 하나를 잠깐 찾아보면 될 때.",
-              "near": "기억을 직접 적으며 배운 점과 공부 방식을 돌아봅니다."
-            }
-          }
-        },
-        {
-          "id": "one-hint-at-a-time",
-          "kind": "technique",
-          "dims": [
-            "I2.2",
-            "I4.3",
-            "A5.2"
-          ],
-          "source": {
-            "name": "OpenAI · Introducing study mode",
-            "url": "https://openai.com/index/chatgpt-study-mode/",
-            "license": "官方发布文章；页面未标明开放许可",
-            "version": "2025-07-29",
-            "compatibility": "Any chat agent; Study mode optional"
-          },
-          "text": {
-            "zh": {
-              "title": "卡住时只要一个提示",
-              "what": "写下卡住的那一步，让 AI 给一个线索，再自己接着做。",
-              "when": "又卡在同类练习的同一步时。",
-              "prereq": "一道练习和你已经试过的步骤。",
-              "try": "写明已走到哪一步、哪里接不上，再请求一个提示。",
-              "check": "看能否自己完成下一步，并说出为何可行。",
-              "prompt": "这是题目、我的尝试和卡住的一步。请只给一个提示，等我写完下一步。",
-              "skip": "眼下只需要结果，且没有练习目标时。",
-              "near": "先说出卡点，再决定怎么求援。",
-              "example": "比如：只说走到哪一步、哪里接不上并讨一个提示，你能自己完成下一步并说明理由。"
-            },
-            "en": {
-              "title": "Ask for one hint when stuck",
-              "what": "Write down the step where you got stuck. Get one hint from AI and carry on yourself.",
-              "when": "You keep getting stuck at the same step in similar exercises.",
-              "prereq": "An exercise and the steps you have already tried.",
-              "try": "Show how far you got and where you lost the thread. Ask for one hint.",
-              "check": "Can you finish the next step yourself and explain why it works?",
-              "prompt": "Here are the problem, my attempt and the step where I got stuck. Give me one hint and wait for my next step.",
-              "skip": "Skip if you only need the result and have no practice goal.",
-              "near": "Naming the sticking point helps you choose how to ask for help.",
-              "example": "For example: you state where you are stuck and get one hint; you finish the next step and can explain why it works."
-            },
-            "ja": {
-              "title": "詰まったらヒントを一つだけもらう",
-              "what": "詰まった手順を書き、AIからヒントを一つもらって、自分で続きを解きます。",
-              "when": "似た問題で同じ手順に何度もつまずくとき。",
-              "prereq": "練習問題と自分が試した手順。",
-              "try": "どこまで進んだか、何が分からないかを書き、ヒントを一つ求めます。",
-              "check": "次の一手を自力で進め、その理由を説明できるか確認します。",
-              "prompt": "問題と自分の解き方、詰まった箇所です。ヒントを一つだけ出して、私が次の手順を書くまで待ってください。",
-              "skip": "練習する必要がなく、結果だけが要るとき。",
-              "near": "つまずきを言葉にしてから、助けの求め方を選びます。"
-            },
-            "es": {
-              "title": "Pide una sola pista cuando te atasques",
-              "what": "Anota en qué paso te atascaste, pide una pista a la IA y continúa por tu cuenta.",
-              "when": "Te atascas en el mismo paso de ejercicios parecidos.",
-              "prereq": "Un ejercicio y los pasos que ya probaste.",
-              "try": "Muestra hasta dónde llegaste y dónde te perdiste. Pide una pista.",
-              "check": "Comprueba si puedes dar el siguiente paso y explicar por qué funciona.",
-              "prompt": "Aquí están el problema, mi intento y el paso donde me atasqué. Dame una pista y espera mi siguiente paso.",
-              "skip": "Si solo necesitas el resultado y no buscas practicar.",
-              "near": "Identificar dónde te atascas te ayuda a decidir cómo pedir ayuda."
-            },
-            "fr": {
-              "title": "Demander un seul indice en cas de blocage",
-              "what": "Notez l’étape qui vous bloque, demandez un indice à l’IA, puis reprenez par vous-même.",
-              "when": "Vous bloquez à la même étape d’exercices similaires.",
-              "prereq": "Un exercice et les étapes déjà essayées.",
-              "try": "Montrez où vous en êtes et ce qui vous échappe. Demandez un seul indice.",
-              "check": "Pouvez-vous faire l’étape suivante et expliquer pourquoi elle fonctionne ?",
-              "prompt": "Voici l’exercice, mon essai et l’étape qui me bloque. Donne-moi un seul indice et attends ma prochaine étape.",
-              "skip": "Si vous cherchez seulement le résultat, sans objectif d’entraînement.",
-              "near": "Nommer le blocage vous aide à choisir l’aide à demander."
-            },
-            "de": {
-              "title": "Bei einem Hänger nur einen Hinweis holen",
-              "what": "Schreib auf, wo du festhängst, hol dir einen Hinweis von der KI und mach selbst weiter.",
-              "when": "Du bleibst bei ähnlichen Aufgaben immer am selben Schritt hängen.",
-              "prereq": "Eine Übungsaufgabe und deine bisherigen Schritte.",
-              "try": "Zeig, wie weit du gekommen bist und was dir fehlt. Bitte um einen Hinweis.",
-              "check": "Schaffst du den nächsten Schritt selbst und kannst du erklären, warum er funktioniert?",
-              "prompt": "Hier sind die Aufgabe, mein Versuch und die Stelle, an der ich festhänge. Gib mir einen Hinweis und warte auf meinen nächsten Schritt.",
-              "skip": "Wenn du nur das Ergebnis brauchst und nicht üben willst.",
-              "near": "Wer den Knackpunkt benennt, kann gezielter Hilfe holen."
-            },
-            "ru": {
-              "title": "Если застряли, попросите одну подсказку",
-              "what": "Запишите, на чём остановились, попросите у ИИ одну подсказку и продолжите сами.",
-              "when": "В похожих заданиях вы застреваете на одном шаге.",
-              "prereq": "Упражнение и уже сделанные шаги.",
-              "try": "Покажите, до чего дошли и где потеряли нить. Попросите одну подсказку.",
-              "check": "Проверьте, можете ли сами сделать следующий шаг и объяснить, почему он работает.",
-              "prompt": "Вот задача, моя попытка и шаг, где я застрял. Дай одну подсказку и дождись моего следующего шага.",
-              "skip": "Если нужен только результат и цели тренироваться нет.",
-              "near": "Назвав трудное место, легче выбрать, о какой помощи просить."
-            },
-            "pt": {
-              "title": "Peça só uma pista quando travar",
-              "what": "Anote onde travou, peça uma pista à IA e prossiga por conta própria.",
-              "when": "Você trava na mesma etapa de exercícios parecidos.",
-              "prereq": "Um exercício e as etapas que já tentou.",
-              "try": "Mostre até onde chegou e onde perdeu o fio. Peça uma pista.",
-              "check": "Veja se consegue fazer a próxima etapa e explicar por que funciona.",
-              "prompt": "Aqui estão o problema, minha tentativa e onde travei. Dê uma pista e espere meu próximo passo.",
-              "skip": "Se precisa apenas do resultado e não quer praticar.",
-              "near": "Dar nome ao ponto de dificuldade ajuda a decidir que ajuda pedir."
-            },
-            "ko": {
-              "title": "막히면 힌트 하나만 받기",
-              "what": "막힌 단계를 적고 AI에게 힌트 하나를 받아 스스로 이어서 풉니다.",
-              "when": "비슷한 문제의 같은 단계에서 자꾸 막힐 때.",
-              "prereq": "연습 문제 하나와 이미 시도한 풀이 과정.",
-              "try": "어디까지 풀었고 무엇이 막혔는지 적은 뒤 힌트 하나를 요청합니다.",
-              "check": "다음 단계를 혼자 풀고 그 이유를 설명할 수 있는지 봅니다.",
-              "prompt": "문제, 제 풀이, 막힌 단계를 적었습니다. 힌트 하나만 주고 제가 다음 단계를 풀 때까지 기다려 주세요.",
-              "skip": "연습할 목적이 없고 결과만 필요할 때.",
-              "near": "막힌 지점을 말로 적으면 어떤 도움을 청할지 정하기 쉽습니다."
-            }
-          }
-        },
-        {
-          "id": "time-budget-before-polish",
-          "kind": "workflow",
-          "dims": [
-            "I4.2",
-            "I4.1",
-            "H1.2"
-          ],
-          "source": {
-            "name": "Basecamp · Shape Up: Set Boundaries",
-            "url": "https://basecamp.com/shapeup/1.2-chapter-03",
-            "license": "公开电子书；页面未标明开放许可",
-            "version": "Online edition · chapter 3",
-            "compatibility": "Any chat agent or a local note"
-          },
-          "text": {
-            "zh": {
-              "title": "先定时间，再决定打磨多少",
-              "what": "先给小任务定时间上限，再选在这段时间内够用的成果。",
-              "when": "你发现自己常把小事抛光太久时。",
-              "prereq": "一个范围可缩减的任务。",
-              "try": "写下 20 分钟上限和一条完成线，例如完成一页可读提纲。",
-              "check": "到点检查是否已有能用的东西，记下还想继续的理由。",
-              "prompt": "我给这件事 20 分钟。请给两种够用的做法，分别说清能交什么。由我选。",
-              "skip": "交付内容已固定，无法缩减时。",
-              "near": "照见自己什么时候愿意收手。",
-              "example": "比如：到 20 分钟时已有一页可读提纲；再想打磨，就记下理由，没到点先别继续。"
-            },
-            "en": {
-              "title": "Set the time before polishing",
-              "what": "Cap the time on a small task, then pick a usable result that fits.",
-              "when": "You often spend too long polishing small tasks.",
-              "prereq": "A task whose scope can shrink.",
-              "try": "Write down a 20-minute cap and one finish line, such as a usable one-page outline.",
-              "check": "At the cutoff, check if you have something usable and note why you want to continue.",
-              "prompt": "I have 20 minutes for this. Give me two workable approaches and what each can deliver. I’ll choose.",
-              "skip": "Skip when the deliverable is fixed and cannot be reduced.",
-              "near": "Notice when you are willing to stop.",
-              "example": "For example: at 20 minutes there is one readable outline; if you want to polish, write down why first."
-            },
-            "ja": {
-              "title": "磨き込む前に時間を決める",
-              "what": "小さな作業の上限時間を決め、その中で使える成果を選びます。",
-              "when": "小さな作業をいつも必要以上に磨き込むとき。",
-              "prereq": "作業範囲を縮められる課題。",
-              "try": "上限を20分とし、「読める1ページの構成案」など、完了条件を一つ書きます。",
-              "check": "時間が来たら使える成果があるか確認し、続けたい理由をメモします。",
-              "prompt": "この作業に使えるのは20分です。実行できる案を二つと、それぞれの成果を示してください。選ぶのは私です。",
-              "skip": "納品物が決まっていて範囲を縮められないとき。",
-              "near": "自分がどこで切り上げられるかが見えてきます。"
-            },
-            "es": {
-              "title": "Fija el tiempo antes de pulir",
-              "what": "Pon un límite de tiempo a una tarea pequeña y elige un resultado útil que quepa en él.",
-              "when": "Sueles pasar demasiado tiempo puliendo tareas pequeñas.",
-              "prereq": "Una tarea cuyo alcance se pueda reducir.",
-              "try": "Anota un límite de 20 minutos y una meta, como un esquema usable de una página.",
-              "check": "Al llegar al límite, mira si ya tienes algo usable y anota por qué querrías seguir.",
-              "prompt": "Tengo 20 minutos. Dame dos maneras viables de hacer esto y qué entregaría cada una. Yo elijo.",
-              "skip": "Si el entregable es fijo y no se puede reducir.",
-              "near": "Sirve para observar en qué momento te resulta natural parar."
-            },
-            "fr": {
-              "title": "Fixer le temps avant de peaufiner",
-              "what": "Limitez le temps d’une petite tâche, puis choisissez un résultat utilisable dans ce délai.",
-              "when": "Vous passez souvent trop de temps à peaufiner de petites tâches.",
-              "prereq": "Une tâche dont le périmètre peut être réduit.",
-              "try": "Notez 20 minutes au maximum et une condition de fin, par exemple un plan exploitable d’une page.",
-              "check": "Au terme du délai, voyez si vous avez un résultat utilisable et notez pourquoi vous voudriez continuer.",
-              "prompt": "J’ai 20 minutes. Donne-moi deux approches faisables et indique le résultat de chacune. Je choisirai.",
-              "skip": "Quand le livrable est fixé et que son périmètre ne peut être réduit.",
-              "near": "Observez à quel moment vous êtes prêt à vous arrêter."
-            },
-            "de": {
-              "title": "Vor dem Feinschliff die Zeit festlegen",
-              "what": "Begrenze die Zeit einer kleinen Aufgabe und wähle ein brauchbares Ergebnis, das hineinpasst.",
-              "when": "Du feilst oft zu lange an kleinen Aufgaben.",
-              "prereq": "Eine Aufgabe, deren Umfang du kürzen kannst.",
-              "try": "Notiere höchstens 20 Minuten und ein Ziel, etwa eine brauchbare Gliederung auf einer Seite.",
-              "check": "Prüfe beim Zeitlimit, ob etwas Brauchbares vorliegt. Notiere, warum du weiterarbeiten möchtest.",
-              "prompt": "Ich habe 20 Minuten. Zeig zwei machbare Ansätze und welches Ergebnis jeder liefert. Ich entscheide.",
-              "skip": "Wenn das Lieferergebnis feststeht und sich nicht verkleinern lässt.",
-              "near": "Beobachte, wann du aufhören kannst."
-            },
-            "ru": {
-              "title": "Задайте лимит времени до шлифовки",
-              "what": "Ограничьте время на небольшую задачу и выберите полезный результат, который в него укладывается.",
-              "when": "Вы часто слишком долго доводите до ума мелкие задачи.",
-              "prereq": "Задача, объём которой можно сократить.",
-              "try": "Запишите лимит в 20 минут и одну планку, например рабочий план на одну страницу.",
-              "check": "По истечении времени проверьте, есть ли полезный результат. Запишите, почему хочется продолжить.",
-              "prompt": "У меня 20 минут. Предложи два выполнимых подхода и скажи, что даст каждый. Выбор за мной.",
-              "skip": "Когда объём результата фиксирован и сократить его нельзя.",
-              "near": "Помогает заметить, в какой момент вы готовы остановиться."
-            },
-            "pt": {
-              "title": "Defina o tempo antes de lapidar",
-              "what": "Limite o tempo de uma tarefa pequena e escolha um resultado útil que caiba nele.",
-              "when": "Você costuma gastar tempo demais lapidando coisas pequenas.",
-              "prereq": "Uma tarefa cujo escopo possa ser reduzido.",
-              "try": "Anote o limite de 20 minutos e uma meta, como um esboço utilizável de uma página.",
-              "check": "Quando o tempo acabar, veja se já tem algo útil e anote por que gostaria de continuar.",
-              "prompt": "Tenho 20 minutos. Mostre duas abordagens viáveis e o que cada uma pode entregar. Eu escolho.",
-              "skip": "Quando o escopo da entrega é fixo e não pode diminuir.",
-              "near": "Você observa em que ponto consegue encerrar o trabalho."
-            },
-            "ko": {
-              "title": "다듬기 전에 시간부터 정하기",
-              "what": "작은 일에 쓸 시간을 제한하고, 그 안에 쓸 만한 결과를 정합니다.",
-              "when": "작은 일을 오래 다듬는 일이 잦을 때.",
-              "prereq": "범위를 줄일 수 있는 일 하나.",
-              "try": "20분 상한과 완료 기준 하나를 적습니다. 예를 들어 읽을 만한 한 쪽짜리 개요입니다.",
-              "check": "시간이 되면 쓸 만한 결과가 있는지 보고, 더 하고 싶은 이유를 적습니다.",
-              "prompt": "이 일에는 20분을 쓸 수 있어요. 가능한 방식 두 가지와 각각의 결과를 알려 주세요. 선택은 제가 할게요.",
-              "skip": "결과물의 범위를 줄일 수 없을 때.",
-              "near": "내가 어느 지점에서 멈출 수 있는지 살펴봅니다."
-            }
-          }
-        },
-        {
-          "id": "follow-one-reading-reference",
-          "kind": "workflow",
-          "dims": [
-            "I3.1",
-            "I3.2",
-            "A5.2"
-          ],
-          "source": {
-            "name": "danielmiessler/Fabric · extract_wisdom (references)",
-            "url": "https://github.com/danielmiessler/Fabric/blob/main/data/patterns/extract_wisdom/system.md",
-            "license": "MIT",
-            "version": "main · rolling",
-            "compatibility": "Any chat agent or Fabric CLI"
-          },
-          "text": {
-            "zh": {
-              "title": "顺着一条出处去读",
-              "what": "从文章或访谈中找出你想追问的一条出处，打开原文继续读。",
-              "when": "在陌生领域遇到一个真想弄懂的说法时。",
-              "prereq": "一段可分享的正文或逐字稿。",
-              "try": "先写自己的问题，再让 AI 定位材料里一条相关出处。亲自读那一小段原文。",
-              "check": "写一句原文让你多明白了什么，或留下什么新问题。",
-              "prompt": "这是我的问题和节选。只找其中实际提到的一条相关作品，给出提及的位置。找不到就说明。",
-              "skip": "原文不可取得，或你只需要当前材料的摘要时。",
-              "near": "把自己的好奇带到一次实际阅读里。",
-              "example": "比如：读完那一段，你写出一句新的收获或一个更具体的问题，而不是只会复述摘要。"
-            },
-            "en": {
-              "title": "Follow one reference into the source",
-              "what": "Find one reference in an article or interview that you want to pursue, then read the original.",
-              "when": "You come across an idea in an unfamiliar field that you genuinely want to understand.",
-              "prereq": "A shareable passage or transcript.",
-              "try": "Write your question first. Have AI locate one relevant reference in the material and read a short part of the original yourself.",
-              "check": "Write one sentence about what you now understand or what new question arose.",
-              "prompt": "Here are my question and the excerpt. Find one relevant work actually mentioned and show where it appears. Say if you find none.",
-              "skip": "Skip if the original is unavailable or you only need a summary of the current material.",
-              "near": "Follow your own curiosity into an actual reading.",
-              "example": "For example: after reading that passage you write one new insight or a sharper question, not just a summary."
-            },
-            "ja": {
-              "title": "出典を一つたどって読む",
-              "what": "記事やインタビューで気になった出典を一つ選び、元の資料を開いて読みます。",
-              "when": "知らない分野で本当に理解したい話に出会ったとき。",
-              "prereq": "共有できる本文や文字起こしの抜粋。",
-              "try": "まず自分の疑問を書きます。AIに関連する出典を一つ見つけてもらい、元の資料を少し読みます。",
-              "check": "新しく分かったことか、次の疑問を一文で書きます。",
-              "prompt": "私の疑問と抜粋です。実際に言及されている作品から関係のあるものを一つ探し、言及箇所を示してください。なければそう伝えてください。",
-              "skip": "元の資料が手に入らないか、今の資料の要約だけが必要なとき。",
-              "near": "自分の好奇心を、実際の読書につなげます。"
-            },
-            "es": {
-              "title": "Sigue una referencia hasta la fuente",
-              "what": "Elige una referencia de un artículo o entrevista que quieras explorar y lee el original.",
-              "when": "Encuentras una idea de un campo nuevo que de verdad quieres entender.",
-              "prereq": "Un fragmento o una transcripción que puedas compartir.",
-              "try": "Escribe primero tu pregunta. Pide a la IA que localice una referencia pertinente y lee un fragmento del original por tu cuenta.",
-              "check": "Escribe una frase sobre lo que entendiste o la duda nueva que surgió.",
-              "prompt": "Aquí están mi pregunta y el fragmento. Encuentra una obra pertinente que se mencione y señala dónde aparece. Si no encuentras ninguna, indícalo.",
-              "skip": "Si el original no está disponible o solo necesitas resumir el material actual.",
-              "near": "Tu curiosidad se convierte en una lectura concreta."
-            },
-            "fr": {
-              "title": "Remonter à une source et la lire",
-              "what": "Repérez une référence qui vous intéresse dans un article ou un entretien, puis lisez l’original.",
-              "when": "Une idée d’un domaine inconnu vous donne envie d’en savoir plus.",
-              "prereq": "Un passage ou une transcription que vous pouvez partager.",
-              "try": "Notez votre question. Demandez à l’IA de repérer une référence pertinente dans le passage, puis lisez un extrait de l’original.",
-              "check": "Écrivez en une phrase ce que vous avez compris ou la nouvelle question qui se pose.",
-              "prompt": "Voici ma question et l’extrait. Trouve une œuvre pertinente effectivement mentionnée et indique le passage. Dis-moi si tu n’en trouves aucune.",
-              "skip": "Si l’original est inaccessible ou que vous avez seulement besoin d’un résumé du document actuel.",
-              "near": "Votre curiosité débouche sur une lecture concrète."
-            },
-            "de": {
-              "title": "Einer Referenz bis zur Quelle folgen",
-              "what": "Such dir eine Referenz aus einem Artikel oder Interview aus und lies im Original nach.",
-              "when": "Du willst eine Idee aus einem fremden Gebiet wirklich verstehen.",
-              "prereq": "Ein Textausschnitt oder Transkript, den oder das du teilen darfst.",
-              "try": "Schreib deine Frage auf. Lass die KI eine passende Referenz finden und lies selbst ein Stück des Originals.",
-              "check": "Schreib in einem Satz, was du jetzt verstehst oder welche neue Frage auftaucht.",
-              "prompt": "Hier sind meine Frage und der Auszug. Finde ein dort tatsächlich erwähntes, passendes Werk und zeige die Stelle. Sag Bescheid, falls es keines gibt.",
-              "skip": "Wenn das Original nicht zugänglich ist oder dir eine Zusammenfassung des vorliegenden Materials reicht.",
-              "near": "Aus eigener Neugier wird eine konkrete Lektüre."
-            },
-            "ru": {
-              "title": "Проследите одну ссылку до первоисточника",
-              "what": "Выберите интересный источник из статьи или интервью и почитайте оригинал.",
-              "when": "Вы хотите разобраться в идее из незнакомой области.",
-              "prereq": "Отрывок текста или расшифровки, которым можно поделиться.",
-              "try": "Запишите свой вопрос. Попросите ИИ найти подходящий источник в отрывке и сами прочтите часть оригинала.",
-              "check": "Одной фразой запишите, что теперь ясно или какой вопрос возник.",
-              "prompt": "Вот мой вопрос и отрывок. Найди одну подходящую работу, которая действительно здесь упоминается, и покажи место. Если такой нет, скажи.",
-              "skip": "Если оригинал недоступен или нужен только пересказ текущего материала.",
-              "near": "Любопытство превращается в конкретное чтение."
-            },
-            "pt": {
-              "title": "Siga uma referência até a fonte",
-              "what": "Escolha uma referência de um artigo ou entrevista que queira explorar e leia o original.",
-              "when": "Você quer mesmo entender uma ideia de uma área nova.",
-              "prereq": "Um trecho ou uma transcrição que possa compartilhar.",
-              "try": "Escreva sua pergunta. Peça à IA que localize uma referência pertinente e leia um trecho do original por conta própria.",
-              "check": "Escreva uma frase sobre o que entendeu ou sobre a nova dúvida que surgiu.",
-              "prompt": "Aqui estão minha pergunta e o trecho. Encontre uma obra pertinente de fato mencionada e mostre onde aparece. Avise se não houver nenhuma.",
-              "skip": "Se o original estiver inacessível ou você só precisar de um resumo do material atual.",
-              "near": "Sua curiosidade leva a uma leitura concreta."
-            },
-            "ko": {
-              "title": "출처 하나를 따라가 읽기",
-              "what": "기사나 인터뷰에서 더 궁금한 출처 하나를 골라 원문을 읽습니다.",
-              "when": "낯선 분야에서 꼭 이해하고 싶은 내용을 만났을 때.",
-              "prereq": "공유할 수 있는 본문이나 녹취 일부.",
-              "try": "먼저 질문을 적고, AI에게 관련 출처 하나를 찾아 달라고 한 뒤 원문 일부를 직접 읽습니다.",
-              "check": "새로 이해한 점이나 새로 생긴 질문을 한 문장으로 적습니다.",
-              "prompt": "제 질문과 발췌문입니다. 실제로 언급된 관련 자료 하나를 찾아 언급된 위치를 알려 주세요. 없으면 없다고 해 주세요.",
-              "skip": "원문을 구할 수 없거나 지금 자료의 요약만 필요할 때.",
-              "near": "내 호기심을 실제 읽기로 이어 갑니다."
-            }
-          }
-        },
-        {
-          "id": "triage-review-with-evidence",
-          "kind": "skill",
-          "dims": [
-            "S4.2",
-            "S5.3",
-            "A4.2"
-          ],
-          "source": {
-            "name": "obra/superpowers · receiving-code-review",
-            "url": "https://github.com/obra/superpowers/blob/main/skills/receiving-code-review/SKILL.md",
-            "license": "MIT",
-            "version": "main · rolling",
-            "compatibility": "Agent Skills hosts or any chat agent with approved excerpts"
-          },
-          "text": {
-            "zh": {
-              "title": "先核对评审意见，再回应",
-              "what": "让 AI 对照现有实现核对一条评审意见，帮你准备下一次与评审者的沟通。",
-              "when": "收到含糊或可能影响兼容性的意见时。",
-              "prereq": "一条可分享的意见和相关代码或测试。",
-              "try": "先看证据，再由你决定采纳、问清或说明异议。",
-              "check": "发出回复前，检查是否写清证据和下一步。",
-              "prompt": "把这条评审意见和现有实现对照。给出证据、待澄清的问题和一条回复草稿，等我审阅。",
-              "skip": "明显可改的拼写问题可直接修。",
-              "near": "把反馈变成和评审者可继续讨论的问题。",
-              "example": "比如：回复前写清“这条意见有复现步骤；我改了哪一行；下一步请谁在什么环境验证”。"
-            },
-            "en": {
-              "title": "Check reviewer feedback before replying",
-              "what": "Have AI check one review comment against the implementation and help prepare your next exchange with the reviewer.",
-              "when": "A comment is ambiguous or may affect compatibility.",
-              "prereq": "One shareable comment and the relevant code or tests.",
-              "try": "Read the evidence, then decide whether to adopt it, ask a question or explain a disagreement.",
-              "check": "Before replying, check that the evidence and next step are clear.",
-              "prompt": "Compare this review comment with the current implementation. Give me evidence, a question to clarify and a draft reply for review.",
-              "skip": "Fix an obvious typo directly.",
-              "near": "Turn feedback into something you can discuss with the reviewer.",
-              "example": "For example: reply with the reproduction step, the line you changed, and who should verify it next."
-            },
-            "ja": {
-              "title": "レビューの指摘を確かめてから返す",
-              "what": "一つの指摘を現行実装と照合し、レビュー担当者との次のやり取りに備えます。",
-              "when": "指摘が曖昧か、変更で互換性に影響が出そうなとき。",
-              "prereq": "共有できる指摘一つと、関係するコードやテスト。",
-              "try": "根拠を読み、採用するか、質問するか、異論を説明するか決めます。",
-              "check": "返信前に、根拠と次の行動が明確か確認します。",
-              "prompt": "この指摘を現行実装と照らし合わせ、根拠、確認したい質問、私が確認するための返信案を出してください。",
-              "skip": "明らかな誤字はそのまま直します。",
-              "near": "受け取った意見を、相手と話し合える論点にします。"
-            },
-            "es": {
-              "title": "Comprueba el comentario antes de responder",
-              "what": "Pide a la IA que contraste un comentario de revisión con la implementación y te ayude a preparar la conversación.",
-              "when": "El comentario es ambiguo o puede afectar a la compatibilidad.",
-              "prereq": "Un comentario que puedas compartir y el código o las pruebas pertinentes.",
-              "try": "Lee las pruebas y decide si aceptar el cambio, pedir aclaraciones o explicar tu desacuerdo.",
-              "check": "Antes de responder, comprueba que las pruebas y el siguiente paso queden claros.",
-              "prompt": "Contrasta este comentario con la implementación actual. Dame pruebas, una pregunta para aclararlo y un borrador de respuesta para revisar.",
-              "skip": "Corrige directamente una errata evidente.",
-              "near": "Convierte el comentario en un punto que puedas tratar con quien revisó."
-            },
-            "fr": {
-              "title": "Vérifier le retour avant de répondre",
-              "what": "Demandez à l’IA de confronter un commentaire de revue à l’implémentation et de préparer votre prochain échange.",
-              "when": "Un commentaire est ambigu ou risque de toucher à la compatibilité.",
-              "prereq": "Un commentaire partageable et le code ou les tests concernés.",
-              "try": "Lisez les éléments de preuve, puis choisissez d’appliquer, de demander une précision ou d’expliquer un désaccord.",
-              "check": "Avant de répondre, vérifiez que les preuves et la suite sont claires.",
-              "prompt": "Compare ce commentaire à l’implémentation actuelle. Donne des preuves, une question à clarifier et un brouillon de réponse que je relirai.",
-              "skip": "Corrigez directement une coquille évidente.",
-              "near": "Vous faites du retour un sujet à discuter avec la personne qui a relu."
-            },
-            "de": {
-              "title": "Review-Hinweise vor der Antwort prüfen",
-              "what": "Lass einen Review-Kommentar mit der bestehenden Umsetzung vergleichen und bereite das Gespräch vor.",
-              "when": "Ein Kommentar ist unklar oder die Änderung könnte die Kompatibilität beeinflussen.",
-              "prereq": "Ein teilbarer Kommentar und der betreffende Code oder die Tests.",
-              "try": "Lies die Belege und entscheide, ob du etwas übernimmst, nachfragst oder widersprichst.",
-              "check": "Prüfe vor der Antwort, ob Belege und nächster Schritt klar sind.",
-              "prompt": "Vergleiche diesen Kommentar mit der aktuellen Umsetzung. Gib mir einen Beleg, eine Rückfrage und einen Antwortentwurf zur Durchsicht.",
-              "skip": "Einen offensichtlichen Tippfehler kannst du direkt beheben.",
-              "near": "Aus dem Feedback wird ein konkreter Gesprächspunkt."
-            },
-            "ru": {
-              "title": "Проверьте замечание перед ответом",
-              "what": "Попросите ИИ сверить замечание с реализацией и помочь подготовить следующий разговор с рецензентом.",
-              "when": "Замечание неоднозначно или может затронуть совместимость.",
-              "prereq": "Замечание, которым можно поделиться, и нужный код или тесты.",
-              "try": "Ознакомьтесь с фактами и решите, принять замечание, уточнить его или обосновать несогласие.",
-              "check": "Перед ответом убедитесь, что понятны подтверждение и следующий шаг.",
-              "prompt": "Сверь замечание с текущей реализацией. Дай подтверждение, вопрос для уточнения и черновик ответа на мою проверку.",
-              "skip": "Явную опечатку можно исправить сразу.",
-              "near": "Замечание становится предметом разговора с рецензентом."
-            },
-            "pt": {
-              "title": "Confira o comentário antes de responder",
-              "what": "Peça à IA que confira um comentário de revisão frente à implementação e ajude a preparar a conversa.",
-              "when": "O comentário é ambíguo ou pode afetar a compatibilidade.",
-              "prereq": "Um comentário que possa compartilhar e o código ou os testes relevantes.",
-              "try": "Leia as evidências e decida se aceita, pede esclarecimentos ou explica a divergência.",
-              "check": "Antes de responder, confira se a evidência e o próximo passo estão claros.",
-              "prompt": "Compare este comentário com a implementação atual. Dê evidências, uma pergunta que esclareça o ponto e um rascunho de resposta para eu revisar.",
-              "skip": "Corrija diretamente um erro de digitação evidente.",
-              "near": "O retorno vira um ponto que você pode discutir com quem revisou."
-            },
-            "ko": {
-              "title": "검토 의견을 확인하고 답하기",
-              "what": "검토 의견 하나를 현재 구현과 대조하고 검토자와의 다음 대화를 준비합니다.",
-              "when": "의견이 모호하거나 호환성에 영향이 있을 수 있을 때.",
-              "prereq": "공유 가능한 의견 하나와 관련 코드나 테스트.",
-              "try": "근거를 보고 수용할지, 질문할지, 다른 의견을 설명할지 정합니다.",
-              "check": "답변 전에 근거와 다음 단계가 분명한지 확인합니다.",
-              "prompt": "이 검토 의견을 현재 구현과 대조해 주세요. 근거, 확인할 질문, 제가 검토할 답변 초안을 주세요.",
-              "skip": "명백한 오타는 바로 고칩니다.",
-              "near": "피드백을 검토자와 이어서 이야기할 주제로 바꿉니다."
-            }
-          }
-        },
-        {
-          "id": "draft-a-maintainer-ready-issue",
-          "kind": "workflow",
-          "dims": [
-            "S5.2",
-            "S1.2",
-            "S2.2"
-          ],
-          "source": {
-            "name": "GitHub Docs · Syntax for issue forms",
-            "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms",
-            "license": "CC-BY-4.0 (documentation)",
-            "version": "Official docs · rolling",
-            "compatibility": "GitHub issue forms and any chat agent"
-          },
-          "text": {
-            "zh": {
-              "title": "按维护者的表单写问题单",
-              "what": "把自己遇到的普通功能问题整理成维护者能接手的草稿。",
-              "when": "要给开源项目反馈一个界面或功能问题时。",
-              "prereq": "项目实际表单和可公开的现象记录。",
-              "try": "找项目表单，把操作步骤、预期、实测和版本填到相应栏。",
-              "check": "逐栏查缺项，确认没有私人信息，再由你提交。",
-              "prompt": "按这个表单和我的记录起草问题单。缺项标待补。只给草稿，等我确认。",
-              "skip": "已有一模一样的问题单，适合到原帖补充时。",
-              "near": "按社区的标准，把观察变成能帮维护者的材料。",
-              "example": "比如：环境、步骤、预期、实际逐栏填完，无空白项，也确认不含 token 或本机路径。"
-            },
-            "en": {
-              "title": "Draft an issue a maintainer can use",
-              "what": "Turn an ordinary feature problem you encountered into a draft a maintainer can pick up.",
-              "when": "You want to report a UI or feature issue to an open-source project.",
-              "prereq": "The project’s actual form and observations you can make public.",
-              "try": "Find the form and place steps, expected behavior, observed behavior and version in the matching fields.",
-              "check": "Check gaps and remove private details before you submit it yourself.",
-              "prompt": "Draft an issue from this form and my notes. Mark missing information. Give me the draft and wait for my review.",
-              "skip": "Skip if a matching issue already exists and you can add to it.",
-              "near": "Use the community’s format to give maintainers something they can act on.",
-              "example": "For example: environment, steps, expected and actual are all filled in, with no token or local path included."
-            },
-            "ja": {
-              "title": "メンテナーが使える報告案を書く",
-              "what": "一般的な機能上の問題を、メンテナーが引き継げる報告案にします。",
-              "when": "オープンソースに画面や機能の問題を伝えるとき。",
-              "prereq": "実際の報告フォームと公開できる観察メモ。",
-              "try": "フォームを探し、操作手順、期待した動作、実際の動作、版を該当欄に入れます。",
-              "check": "抜けと個人情報を確認してから、自分で投稿します。",
-              "prompt": "このフォームとメモで報告の下書きを作ってください。不足は要追記とし、案を出したら確認を待ってください。",
-              "skip": "同じ報告があり、そこに情報を足せるとき。",
-              "near": "コミュニティの形式に沿って、観察をメンテナーが使える情報にします。"
-            },
-            "es": {
-              "title": "Prepara un reporte útil para mantenimiento",
-              "what": "Convierte un problema habitual de una función en un borrador que el equipo pueda retomar.",
-              "when": "Quieres informar de un problema de interfaz o de una función en un proyecto abierto.",
-              "prereq": "El formulario real del proyecto y observaciones que puedas publicar.",
-              "try": "Ubica el formulario y coloca los pasos, lo esperado, lo observado y la versión en sus campos.",
-              "check": "Revisa los datos que faltan y retira la información privada antes de enviarlo tú.",
-              "prompt": "Redacta un reporte con este formulario y mis notas. Marca lo que falta. Entrégame un borrador y espera mi revisión.",
-              "skip": "Si ya hay una incidencia igual a la que puedes aportar datos.",
-              "near": "Usa el formato de la comunidad para aportar algo que el equipo pueda atender."
-            },
-            "fr": {
-              "title": "Préparer un ticket utile à la maintenance",
-              "what": "Transformez un dysfonctionnement courant en un brouillon que l’équipe peut prendre en charge.",
-              "when": "Vous voulez signaler un souci d’interface ou de fonctionnalité à un projet libre.",
-              "prereq": "Le formulaire du projet et des observations publiables.",
-              "try": "Trouvez le formulaire et renseignez les étapes, le résultat attendu, le résultat observé et la version.",
-              "check": "Vérifiez les champs manquants et retirez les données privées avant de poster vous-même.",
-              "prompt": "Rédige un ticket à partir du formulaire et de mes notes. Signale les données manquantes. Donne-moi le brouillon et attends ma relecture.",
-              "skip": "Si un ticket identique existe et que vous pouvez le compléter.",
-              "near": "Le format de la communauté aide l’équipe à exploiter votre observation."
-            },
-            "de": {
-              "title": "Eine brauchbare Fehlermeldung entwerfen",
-              "what": "Mach aus einem gewöhnlichen Funktionsproblem einen Entwurf, mit dem das Projektteam arbeiten kann.",
-              "when": "Du willst einem Open-Source-Projekt ein Problem in der Oberfläche oder einer Funktion melden.",
-              "prereq": "Das tatsächliche Formular und Beobachtungen, die öffentlich sein dürfen.",
-              "try": "Trag Schritte, erwartetes und beobachtetes Verhalten sowie die Version in die passenden Felder ein.",
-              "check": "Prüfe Lücken und entferne private Angaben, bevor du selbst absendest.",
-              "prompt": "Erstelle aus Formular und Notizen einen Entwurf. Markiere fehlende Angaben. Zeig mir den Entwurf und warte auf meine Prüfung.",
-              "skip": "Wenn es schon ein passendes Issue gibt, das du ergänzen kannst.",
-              "near": "Im Format der Community wird aus deiner Beobachtung eine nutzbare Meldung."
-            },
-            "ru": {
-              "title": "Подготовьте полезный для команды отчёт",
-              "what": "Превратите обычную проблему с функцией в черновик, который команда сможет взять в работу.",
-              "when": "Вы хотите сообщить открытому проекту о проблеме интерфейса или функции.",
-              "prereq": "Форма проекта и наблюдения, которые можно опубликовать.",
-              "try": "Внесите шаги, ожидаемое и наблюдаемое поведение и версию в поля формы.",
-              "check": "Проверьте пропуски и уберите личные данные, прежде чем отправить отчёт самостоятельно.",
-              "prompt": "Составь черновик по форме и моим заметкам. Отметь пропуски. Покажи черновик и дождись моей проверки.",
-              "skip": "Если уже есть подходящая заявка и её можно дополнить.",
-              "near": "Формат сообщества помогает превратить наблюдение в полезный вклад."
-            },
-            "pt": {
-              "title": "Prepare um relato útil para a manutenção",
-              "what": "Transforme um problema comum de funcionalidade em um rascunho com que a equipe possa trabalhar.",
-              "when": "Você quer relatar um problema de interface ou função a um projeto de código aberto.",
-              "prereq": "O formulário real do projeto e observações que possam ser publicadas.",
-              "try": "Localize o formulário e preencha os campos com etapas, comportamento esperado, observado e versão.",
-              "check": "Confira lacunas e remova dados privados antes de enviar pessoalmente.",
-              "prompt": "Redija um relato com este formulário e minhas notas. Marque as lacunas. Entregue o rascunho e aguarde minha revisão.",
-              "skip": "Se já houver uma issue igual e você puder complementar a original.",
-              "near": "Use o formato da comunidade para tornar sua observação aproveitável pela manutenção."
-            },
-            "ko": {
-              "title": "유지보수자가 바로 쓸 수 있는 이슈 쓰기",
-              "what": "일반 기능에서 겪은 문제를 프로젝트 팀이 확인할 수 있는 초안으로 정리합니다.",
-              "when": "오픈소스 프로젝트에 화면이나 기능 문제를 알릴 때.",
-              "prereq": "프로젝트의 실제 양식과 공개 가능한 기록.",
-              "try": "양식의 해당 칸에 조작 단계, 기대한 동작, 실제 동작, 버전을 넣습니다.",
-              "check": "빠진 항목과 개인정보를 확인한 뒤 직접 제출합니다.",
-              "prompt": "이 양식과 기록으로 이슈 초안을 써 주세요. 빠진 정보는 표시하고, 초안을 보여 준 뒤 제 검토를 기다려 주세요.",
-              "skip": "같은 이슈가 있어 그 글에 정보를 보탤 수 있을 때.",
-              "near": "커뮤니티의 양식에 맞춰 관찰한 내용을 팀이 쓸 수 있게 전합니다."
-            }
-          }
-        },
-        {
-          "id": "trace-and-credit-cc-material",
-          "kind": "technique",
-          "dims": [
-            "S3.3",
-            "S5.1",
-            "S2.2"
-          ],
-          "source": {
-            "name": "Creative Commons · Finding and Reusing CC-Licensed Work",
-            "url": "https://creativecommons.org/course/cc-cert-edu/unit-4-using-cc-licenses-and-cc-licensed-works/4-3-finding-and-reusing-cc-licensed-work/",
-            "license": "CC-BY-4.0",
-            "version": "Certificate course · unit 4.3",
-            "compatibility": "Any publishing workflow or chat agent"
-          },
-          "text": {
-            "zh": {
-              "title": "给用到的作品补齐出处",
-              "what": "准备发布时，用原始页面核对作者、标题、来源和许可。",
-              "when": "AI 帮你找到一件想放进文章或幻灯片的 CC 作品时。",
-              "prereq": "作品原始页面、拟用方式和可见的许可说明。",
-              "try": "手动核对原页，请 AI 整理署名行。有改动一并标明，许可不明先搁置。",
-              "check": "确认读者能顺着署名找到作品和许可页面。",
-              "prompt": "只用我给的原页信息，起草含标题、作者、出处和许可的署名行。列出待我核对的使用条件和缺项。",
-              "skip": "只为自己记录链接、暂不复用时。",
-              "near": "让被取用的作品和创作者能被读者找到。",
-              "example": "比如：读者能沿署名找到原作品页面和许可说明，也能看见你改写了哪一段。"
-            },
-            "en": {
-              "title": "Credit the work you reuse",
-              "what": "Check the title, creator, source and license against the original page before publication.",
-              "when": "AI helped find a CC work you want to include in an article or slides.",
-              "prereq": "The original work page, intended use and visible license information.",
-              "try": "Check the page yourself and ask AI to format a credit. Note changes and set material aside if the license is unclear.",
-              "check": "Check that readers can follow the credit to the work and its license.",
-              "prompt": "Use only these details from the original page to draft a credit with title, creator, source and license. List any conditions and gaps for me to verify.",
-              "skip": "Skip if you are just saving the link for yourself and have no reuse planned.",
-              "near": "Help readers find the original work and its creator.",
-              "example": "For example: a reader can follow the credit to the original and its licence, and see what you changed."
-            },
-            "ja": {
-              "title": "再利用する作品の出典を整える",
-              "what": "公開前に元のページで題名、作者、出典、ライセンスを確認します。",
-              "when": "AIが見つけたCC作品を記事やスライドに使いたいとき。",
-              "prereq": "作品の元ページ、用途、表示されているライセンス。",
-              "try": "元ページを自分で確認し、AIにクレジット案を頼みます。変更点を記し、条件が不明なら保留します。",
-              "check": "読者がクレジットから作品とライセンスにたどれるか確認します。",
-              "prompt": "元ページから私が渡す情報だけで、題名、作者、出典、ライセンスを含むクレジット案を作ってください。私が確認すべき条件や不足も挙げてください。",
-              "skip": "自分用にリンクを保存するだけで、再利用の予定がないとき。",
-              "near": "読者が元の作品と作者を見つけられるようにします。"
-            },
-            "es": {
-              "title": "Acredita la obra que reutilizas",
-              "what": "Antes de publicar, verifica en la página original el título, autoría, fuente y licencia.",
-              "when": "La IA encontró una obra CC que quieres incluir en un artículo o presentación.",
-              "prereq": "La página original, el uso previsto y la información visible de licencia.",
-              "try": "Revisa la página y pide a la IA que prepare el crédito. Indica los cambios y aparta la obra si la licencia no está clara.",
-              "check": "Comprueba que el crédito permita llegar a la obra y su licencia.",
-              "prompt": "Usa solo estos datos de la página original para redactar el crédito con título, autoría, fuente y licencia. Enumera las condiciones y los datos que deba verificar.",
-              "skip": "Si solo guardas el enlace para ti y no vas a reutilizar la obra.",
-              "near": "Ayuda al público a encontrar la obra original y a quien la creó."
-            },
-            "fr": {
-              "title": "Attribuer l’œuvre réutilisée",
-              "what": "Avant publication, vérifiez sur la page d’origine le titre, le nom de l’auteur, la source et la licence.",
-              "when": "L’IA vous a aidé à trouver une œuvre CC pour un article ou des diapositives.",
-              "prereq": "La page d’origine, l’usage prévu et les informations visibles sur la licence.",
-              "try": "Vérifiez la page et demandez à l’IA de rédiger le crédit. Signalez les modifications et mettez de côté l’œuvre si la licence reste floue.",
-              "check": "Vérifiez que le crédit mène à l’œuvre et à la licence.",
-              "prompt": "Utilise seulement les informations de la page d’origine pour rédiger un crédit avec titre, auteur, source et licence. Liste les conditions et les éléments que je dois vérifier.",
-              "skip": "Si vous gardez simplement le lien pour vous, sans réutilisation prévue.",
-              "near": "Le public peut ainsi retrouver l’œuvre et son auteur."
-            },
-            "de": {
-              "title": "Das wiederverwendete Werk angeben",
-              "what": "Prüfe vor der Veröffentlichung Titel, Urheber, Quelle und Lizenz auf der Originalseite.",
-              "when": "Die KI hat ein CC-Werk gefunden, das du in einem Artikel oder auf Folien nutzen willst.",
-              "prereq": "Die Originalseite, die geplante Nutzung und sichtbare Lizenzangaben.",
-              "try": "Prüfe die Seite selbst und lass einen Quellenhinweis formulieren. Gib Änderungen an. Bei unklarer Lizenz leg das Werk beiseite.",
-              "check": "Prüfe, ob die Angabe zum Werk und seiner Lizenz führt.",
-              "prompt": "Erstelle nur aus diesen Angaben der Originalseite einen Hinweis mit Titel, Urheber, Quelle und Lizenz. Liste Bedingungen und Lücken für meine Prüfung.",
-              "skip": "Wenn du nur einen Link für dich speicherst und keine Wiederverwendung planst.",
-              "near": "So können Leser das Werk und seine Urheber finden."
-            },
-            "ru": {
-              "title": "Укажите источник используемой работы",
-              "what": "До публикации сверьте название, автора, источник и лицензию с исходной страницей.",
-              "when": "ИИ нашёл работу под лицензией CC, которую вы хотите включить в статью или слайды.",
-              "prereq": "Исходная страница, предполагаемое использование и видимые сведения о лицензии.",
-              "try": "Проверьте страницу сами и попросите ИИ оформить подпись. Укажите изменения. Если лицензия неясна, отложите материал.",
-              "check": "Убедитесь, что по подписи можно найти работу и лицензию.",
-              "prompt": "Составь подпись с названием, автором, источником и лицензией только по этим данным с исходной страницы. Перечисли условия и пробелы, которые мне нужно проверить.",
-              "skip": "Если вы лишь сохраняете ссылку для себя и не планируете использовать работу.",
-              "near": "Читателю будет проще найти оригинал и его автора."
-            },
-            "pt": {
-              "title": "Dê crédito à obra reutilizada",
-              "what": "Antes de publicar, confira título, autoria, fonte e licença na página original.",
-              "when": "A IA encontrou uma obra CC que você quer incluir em um artigo ou em slides.",
-              "prereq": "A página original, o uso previsto e os dados visíveis da licença.",
-              "try": "Confira a página e peça à IA que redija o crédito. Indique alterações e deixe a obra de lado se a licença for incerta.",
-              "check": "Confira se quem lê consegue chegar à obra e à licença a partir do crédito.",
-              "prompt": "Use apenas os dados da página original para redigir o crédito com título, autoria, fonte e licença. Liste condições e lacunas que devo conferir.",
-              "skip": "Se estiver apenas guardando o link para si, sem plano de reutilizar a obra.",
-              "near": "Quem lê consegue encontrar a obra e quem a criou."
-            },
-            "ko": {
-              "title": "재사용하는 작품의 출처 밝히기",
-              "what": "공개 전에 원본 페이지에서 제목, 창작자, 출처, 라이선스를 확인합니다.",
-              "when": "AI가 찾은 CC 작품을 글이나 발표 자료에 넣고 싶을 때.",
-              "prereq": "작품 원본 페이지, 쓰려는 방식, 표시된 라이선스 정보.",
-              "try": "원본을 직접 확인한 뒤 AI에게 출처 표기 초안을 부탁합니다. 바꾼 부분을 적고 라이선스가 불분명하면 보류합니다.",
-              "check": "출처 표기를 따라 작품과 라이선스 페이지에 갈 수 있는지 확인합니다.",
-              "prompt": "제가 준 원본 페이지 정보만 사용해 제목, 창작자, 출처, 라이선스를 담은 표기 초안을 써 주세요. 제가 확인할 조건과 빠진 정보도 알려 주세요.",
-              "skip": "개인용으로 링크만 저장하고 재사용 계획이 없을 때.",
-              "near": "독자가 원래 작품과 창작자를 찾을 수 있게 합니다."
-            }
-          }
-        },
-        {
-          "id": "cross-check-spec-plan-tasks",
-          "kind": "workflow",
-          "dims": [
-            "A2.4",
-            "A4.2",
-            "H1.4"
-          ],
-          "source": {
-            "name": "github/spec-kit · analyze",
-            "url": "https://github.com/github/spec-kit/blob/main/templates/commands/analyze.md",
-            "license": "MIT",
-            "version": "main · rolling",
-            "compatibility": "Spec Kit or any chat/coding agent with the three documents"
-          },
-          "text": {
-            "zh": {
-              "title": "对照规格、计划和任务单",
-              "what": "开工前逐项把验收条件对应到计划和任务，找没落地或互相打架的地方。",
-              "when": "三份材料都已成稿，团队准备执行时。",
-              "prereq": "一份规格、一份计划和一份任务单。",
-              "try": "选三条重要验收条件，让 AI 给出对应任务编号和空缺。",
-              "check": "抽查一条对应关系，确认任务做完后确实能验收。",
-              "prompt": "请只读对照三份材料。逐条列出验收条件、任务编号和冲突或空缺，附上位置。",
-              "skip": "只有一项可直接核对的小任务时。",
-              "near": "在开工前守住验收的尺子。",
-              "example": "比如：规格第 3 条能对上任务 7，但任务 7 没有验收步骤，一眼就能看出缺口。"
-            },
-            "en": {
-              "title": "Cross-check spec, plan and tasks",
-              "what": "Map acceptance criteria to the plan and task list before work starts. Flag conflicts and gaps.",
-              "when": "The three documents are drafted and implementation is next.",
-              "prereq": "A spec, a plan and a task list.",
-              "try": "Pick three priority criteria and ask AI for matching task IDs and gaps.",
-              "check": "Spot-check one mapping to see whether its task can actually satisfy the criterion.",
-              "prompt": "Compare the three documents read-only. List each criterion, task ID, conflict or gap, and the relevant locations.",
-              "skip": "Skip for a single small task you can check directly.",
-              "near": "Keep acceptance criteria visible before work starts.",
-              "example": "For example: spec item 3 maps to task 7, but task 7 has no acceptance step — the gap is visible."
-            },
-            "ja": {
-              "title": "仕様・計画・タスクを照合する",
-              "what": "着手前に受け入れ条件と計画、タスクを照合し、抜けや矛盾を探します。",
-              "when": "三つの資料がそろい、実装に入るとき。",
-              "prereq": "仕様書、計画書、タスクリスト。",
-              "try": "重要な条件を三つ選び、対応するタスク番号と抜けをAIに示してもらいます。",
-              "check": "一組を抜き出し、タスクを終えれば条件を実際に満たせるか確認します。",
-              "prompt": "三つの資料を読み取り専用で照合し、条件、タスク番号、矛盾や抜けを根拠箇所とともに列挙してください。",
-              "skip": "その場で直接確認できる小さなタスクが一つだけのとき。",
-              "near": "実装前に受け入れの基準を確かめます。"
-            },
-            "es": {
-              "title": "Contrasta especificación, plan y tareas",
-              "what": "Antes de empezar, relaciona cada criterio de aceptación con el plan y las tareas. Marca vacíos y conflictos.",
-              "when": "Los tres documentos están listos y toca implementar.",
-              "prereq": "Una especificación, un plan y una lista de tareas.",
-              "try": "Elige tres criterios prioritarios y pide a la IA los identificadores de tareas y los vacíos.",
-              "check": "Revisa una relación para ver si esa tarea realmente satisface el criterio.",
-              "prompt": "Compara los tres documentos en modo de solo lectura. Enumera criterios, identificadores, conflictos o vacíos y las ubicaciones pertinentes.",
-              "skip": "Si solo hay una tarea pequeña que puedes comprobar directamente.",
-              "near": "Mantén visibles los criterios de aceptación antes de empezar."
-            },
-            "fr": {
-              "title": "Croiser spécification, plan et tâches",
-              "what": "Avant de commencer, reliez les critères d’acceptation au plan et aux tâches. Relevez les écarts et contradictions.",
-              "when": "Les trois documents sont prêts et la mise en œuvre approche.",
-              "prereq": "Une spécification, un plan et une liste de tâches.",
-              "try": "Choisissez trois critères prioritaires. Demandez à l’IA les identifiants correspondants et les manques.",
-              "check": "Vérifiez un lien pour vous assurer que la tâche satisfait bien le critère.",
-              "prompt": "Compare les trois documents en lecture seule. Liste les critères, identifiants, conflits ou manques, avec leurs emplacements.",
-              "skip": "Pour une seule petite tâche que vous pouvez vérifier directement.",
-              "near": "Gardez les critères d’acceptation visibles avant de démarrer."
-            },
-            "de": {
-              "title": "Spezifikation, Plan und Aufgaben abgleichen",
-              "what": "Ordne vor dem Start die Abnahmekriterien dem Plan und den Aufgaben zu. Markiere Lücken und Widersprüche.",
-              "when": "Alle drei Dokumente liegen vor und die Umsetzung steht an.",
-              "prereq": "Eine Spezifikation, ein Plan und eine Aufgabenliste.",
-              "try": "Wähle drei wichtige Kriterien und lass dir Aufgaben-IDs und Lücken nennen.",
-              "check": "Prüfe bei einer Zuordnung, ob die Aufgabe das Kriterium wirklich erfüllt.",
-              "prompt": "Lies die drei Dokumente ohne Änderungen. Liste Kriterien, Aufgaben-IDs, Konflikte oder Lücken und die jeweiligen Fundstellen auf.",
-              "skip": "Bei einer einzelnen kleinen Aufgabe, die du direkt prüfen kannst.",
-              "near": "Die Abnahmekriterien sind schon vor dem Start sichtbar."
-            },
-            "ru": {
-              "title": "Сверьте спецификацию, план и задачи",
-              "what": "До начала работ сопоставьте критерии приёмки с планом и задачами. Отметьте пробелы и противоречия.",
-              "when": "Все три документа готовы и пора переходить к реализации.",
-              "prereq": "Спецификация, план и список задач.",
-              "try": "Выберите три важных критерия и попросите ИИ назвать номера задач и пробелы.",
-              "check": "Выборочно проверьте, действительно ли выполнение задачи удовлетворяет критерию.",
-              "prompt": "Сверь три документа в режиме чтения. Перечисли критерии, номера задач, пробелы или противоречия и укажи места.",
-              "skip": "Если есть одна небольшая задача, которую можно проверить напрямую.",
-              "near": "Критерии приёмки остаются видны до начала работ."
-            },
-            "pt": {
-              "title": "Cruze especificação, plano e tarefas",
-              "what": "Antes de começar, relacione os critérios de aceitação ao plano e às tarefas. Aponte conflitos e lacunas.",
-              "when": "Os três documentos estão prontos e a implementação vai começar.",
-              "prereq": "Uma especificação, um plano e uma lista de tarefas.",
-              "try": "Escolha três critérios prioritários e peça à IA os IDs das tarefas correspondentes e as lacunas.",
-              "check": "Confira uma relação e veja se a tarefa realmente satisfaz o critério.",
-              "prompt": "Compare os três documentos em modo somente leitura. Liste critérios, IDs, conflitos ou lacunas e os trechos relevantes.",
-              "skip": "Se houver só uma tarefa pequena que você pode verificar diretamente.",
-              "near": "Mantenha os critérios de aceitação visíveis antes da execução."
-            },
-            "ko": {
-              "title": "사양·계획·작업 목록 대조하기",
-              "what": "시작 전에 인수 기준을 계획과 작업에 연결하고 빠진 곳이나 충돌을 찾습니다.",
-              "when": "세 문서가 준비되어 구현을 시작하려 할 때.",
-              "prereq": "사양서, 계획서, 작업 목록.",
-              "try": "중요한 기준 세 개를 골라 AI에게 대응 작업 번호와 빈틈을 찾아 달라고 합니다.",
-              "check": "연결 하나를 골라 해당 작업을 끝내면 기준을 실제로 충족하는지 확인합니다.",
-              "prompt": "세 문서를 읽기 전용으로 대조해 주세요. 기준, 작업 번호, 충돌이나 빈틈, 해당 위치를 적어 주세요.",
-              "skip": "직접 확인할 수 있는 작은 작업 하나뿐일 때.",
-              "near": "일을 시작하기 전에 인수 기준을 점검합니다."
-            }
-          }
-        },
-        {
-          "id": "isolate-one-functional-failure",
-          "kind": "skill",
-          "dims": [
-            "A1.4",
-            "A2.2",
-            "H2.2"
-          ],
-          "source": {
-            "name": "obra/superpowers · systematic-debugging",
-            "url": "https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md",
-            "license": "MIT",
-            "version": "main · rolling",
-            "compatibility": "Agent Skills hosts or a coding agent with local test access"
-          },
-          "text": {
-            "zh": {
-              "title": "一次只查一个故障原因",
-              "what": "用可重复的普通功能故障，检验一个原因，再决定修哪儿。",
-              "when": "同一个界面或计算错误改了几次仍出现时。",
-              "prereq": "本地样例及一次失败的记录。",
-              "try": "固定输入，选一个变量比较，用结果支持或排除一个猜想。",
-              "check": "记录输入、变化和结果，确认同一步骤能再跑一遍。",
-              "prompt": "基于这个本地功能故障，只列一个可能原因和一个只改变一项的检查。给出两种结果各代表什么。",
-              "skip": "已经有直接证据定位小问题时。",
-              "near": "让 AI 碰壁时暂停改动，交出可核对的依据。",
-              "example": "比如：固定同一份输入，只改一个变量，结果一次复现、一次不出现，就能排掉一个猜想。"
-            },
-            "en": {
-              "title": "Test one cause of a functional failure",
-              "what": "Use a repeatable ordinary feature failure to check one cause before deciding what to change.",
-              "when": "The same UI or calculation problem survives several edits.",
-              "prereq": "A local example and one record of the failure.",
-              "try": "Keep the input fixed and vary one thing to support or rule out a hypothesis.",
-              "check": "Record input, change and result so you can repeat the same check.",
-              "prompt": "For this local feature failure, give one possible cause and one check that varies a single factor. Explain what each outcome would mean.",
-              "skip": "Skip if direct evidence already identifies a small problem.",
-              "near": "When progress stalls, get evidence you can check before more edits.",
-              "example": "For example: with the same input, changing one variable makes the bug appear once and disappear once."
-            },
-            "ja": {
-              "title": "機能不良の原因を一つずつ確かめる",
-              "what": "繰り返せる一般的な機能不良を使い、原因を一つ確かめてから修正先を決めます。",
-              "when": "画面や計算の同じ不具合が何度直しても出るとき。",
-              "prereq": "ローカルの例と失敗の記録一つ。",
-              "try": "入力を固定し、一項目だけ変えて仮説を確かめます。",
-              "check": "入力、変えた項目、結果を書き、同じ確認を繰り返せるようにします。",
-              "prompt": "このローカル機能不良について、考えられる原因を一つ、要素を一つだけ変える確認方法を一つ出し、各結果の意味を説明してください。",
-              "skip": "小さな問題の箇所が直接の証拠で分かっているとき。",
-              "near": "行き詰まったら変更を一度止め、確かめられる根拠を得ます。"
-            },
-            "es": {
-              "title": "Prueba una causa del fallo funcional",
-              "what": "Usa un fallo funcional ordinario y repetible para comprobar una causa antes de decidir qué cambiar.",
-              "when": "El mismo problema de interfaz o cálculo persiste tras varios cambios.",
-              "prereq": "Un ejemplo local y un registro del fallo.",
-              "try": "Mantén la entrada fija y cambia un solo factor para apoyar o descartar la hipótesis.",
-              "check": "Registra la entrada, el cambio y el resultado para poder repetir la prueba.",
-              "prompt": "Para este fallo local, dame una causa posible y una comprobación que cambie un solo factor. Explica qué significaría cada resultado.",
-              "skip": "Si ya tienes pruebas directas que localizan un problema menor.",
-              "near": "Cuando el avance se atasca, obtén pruebas verificables antes de seguir editando."
-            },
-            "fr": {
-              "title": "Tester une cause d’un défaut fonctionnel",
-              "what": "Partez d’un défaut fonctionnel ordinaire et répétable. Vérifiez une cause avant de décider quoi changer.",
-              "when": "Le même défaut d’interface ou de calcul subsiste après plusieurs modifications.",
-              "prereq": "Un exemple local et une trace de l’échec.",
-              "try": "Gardez l’entrée fixe et changez un seul facteur pour étayer ou écarter une hypothèse.",
-              "check": "Notez l’entrée, le changement et le résultat pour pouvoir répéter le contrôle.",
-              "prompt": "Propose une cause possible de ce défaut local et un contrôle qui fasse varier un seul facteur. Explique le sens de chaque résultat possible.",
-              "skip": "Si une preuve directe localise déjà un petit problème.",
-              "near": "En cas de blocage, reprenez les modifications après avoir obtenu des preuves vérifiables."
-            },
-            "de": {
-              "title": "Eine Ursache für einen Funktionsfehler prüfen",
-              "what": "Nutze einen gewöhnlichen, wiederholbaren Funktionsfehler, um vor der Änderung eine Ursache zu prüfen.",
-              "when": "Derselbe Oberflächen- oder Rechenfehler tritt nach mehreren Änderungen noch auf.",
-              "prereq": "Ein lokales Beispiel und ein Protokoll des Fehlers.",
-              "try": "Halte die Eingabe fest und variiere einen Faktor, um die Vermutung zu stützen oder auszuschließen.",
-              "check": "Notiere Eingabe, Änderung und Ergebnis, damit du die Prüfung wiederholen kannst.",
-              "prompt": "Nenne für diesen lokalen Funktionsfehler eine mögliche Ursache und eine Prüfung mit genau einer Änderung. Erkläre, was die möglichen Ergebnisse bedeuten.",
-              "skip": "Wenn ein direkter Beleg bereits zeigt, wo der kleine Fehler liegt.",
-              "near": "Bei Stillstand kommen prüfbare Belege vor weiteren Änderungen."
-            },
-            "ru": {
-              "title": "Проверьте одну причину сбоя функции",
-              "what": "На обычном повторяемом сбое функции проверьте одну причину, прежде чем решать, что менять.",
-              "when": "Одна и та же проблема интерфейса или расчёта остаётся после нескольких правок.",
-              "prereq": "Локальный пример и запись сбоя.",
-              "try": "Зафиксируйте входные данные и меняйте один фактор, чтобы подкрепить или отбросить гипотезу.",
-              "check": "Запишите вход, изменение и результат, чтобы проверку можно было повторить.",
-              "prompt": "Для этого локального сбоя предложи одну причину и проверку с изменением одного фактора. Объясни, что будет значить каждый исход.",
-              "skip": "Если прямые факты уже указывают на небольшую проблему.",
-              "near": "При пробуксовке получите проверяемые данные перед новыми правками."
-            },
-            "pt": {
-              "title": "Teste uma causa da falha funcional",
-              "what": "Use uma falha comum e repetível de funcionalidade para conferir uma causa antes de decidir o que alterar.",
-              "when": "O mesmo problema de interface ou cálculo persiste após várias mudanças.",
-              "prereq": "Um exemplo local e um registro da falha.",
-              "try": "Mantenha a entrada fixa e varie um fator para apoiar ou descartar uma hipótese.",
-              "check": "Registre a entrada, a alteração e o resultado para poder repetir a verificação.",
-              "prompt": "Para esta falha local, dê uma causa possível e uma verificação que varie só um fator. Explique o significado de cada resultado.",
-              "skip": "Se uma evidência direta já localiza o pequeno problema.",
-              "near": "Quando o trabalho emperra, obtenha evidências verificáveis antes de alterar mais coisas."
-            },
-            "ko": {
-              "title": "기능 오류의 원인을 하나씩 확인하기",
-              "what": "반복해서 나타나는 일반 기능 오류를 바탕으로 원인 하나를 확인한 뒤 수정할 곳을 정합니다.",
-              "when": "같은 화면 오류나 계산 오류가 여러 차례 수정 뒤에도 나타날 때.",
-              "prereq": "로컬 예시와 실패 기록 한 건.",
-              "try": "입력을 고정하고 한 요소만 바꿔 추측을 뒷받침하거나 배제합니다.",
-              "check": "입력, 바꾼 요소, 결과를 기록해 같은 확인을 되풀이할 수 있게 합니다.",
-              "prompt": "이 로컬 기능 오류의 가능한 원인 하나와 한 요소만 바꾸는 확인 방법을 주세요. 가능한 각 결과의 의미를 설명해 주세요.",
-              "skip": "작은 문제의 위치를 가리키는 직접 근거가 이미 있을 때.",
-              "near": "막혔을 때 수정을 잠시 멈추고 확인 가능한 근거를 얻습니다."
-            }
-          }
-        },
-        {
-          "id": "map-the-code-read-only",
-          "kind": "workflow",
-          "dims": [
-            "H1.5",
-            "A3.3",
-            "A2.2"
-          ],
-          "source": {
-            "name": "Continue Docs · Plan Mode",
-            "url": "https://docs.continue.dev/ide-extensions/agent/plan-mode",
-            "license": "官方文档；该页开放许可未独立核实",
-            "version": "IDE Extensions docs · rolling",
-            "compatibility": "Continue Plan mode; comparable read-only tools in other coding agents"
-          },
-          "text": {
-            "zh": {
-              "title": "先只读画出代码路径",
-              "what": "把第一次调查限制在本地只读工具，让 AI 找入口、处理点和一个验证位置。",
-              "when": "陌生仓库要先判断改动会碰到哪里时。",
-              "prereq": "可读的项目目录，可限制工具权限的宿主。",
-              "try": "启用只读计划模式，限定为本地查阅。请 AI 从一个界面动作追到对应处理逻辑。",
-              "check": "自己打开两处位置验证路径，再决定是否授权修改。",
-              "prompt": "请仅用本地只读工具，指出这个操作的入口、处理位置和一个相关测试。附文件位置，等我看完再继续。",
-              "skip": "你已清楚入口且可以直接核对时。",
-              "near": "把探索和修改的授权交给两次明确决定。",
-              "example": "比如：AI 从按钮点击追到请求处理和保存位置，你打开其中两处文件确认路径成立。"
-            },
-            "en": {
-              "title": "Trace the code in read-only mode",
-              "what": "Limit the first pass to local read-only tools. Ask AI for the entry point, handler and one place to verify.",
-              "when": "You need to see what a change might touch in an unfamiliar repo.",
-              "prereq": "A readable project and a host with configurable tool access.",
-              "try": "Enable read-only planning with local lookup only. Trace one UI action to its handler.",
-              "check": "Open two locations to confirm the path before deciding whether to allow edits.",
-              "prompt": "Use only local read-only tools. Find the entry point, handler and one related test for this action. Cite file locations and wait after reporting.",
-              "skip": "Skip if you know the entry point and can check directly.",
-              "near": "Make separate decisions about access for exploration and editing.",
-              "example": "For example: it traces a click to the request handler and save path; you open two files to verify the path."
-            },
-            "ja": {
-              "title": "読み取り専用でコードの流れをたどる",
-              "what": "最初はローカルの読み取り専用ツールに絞り、入口、処理箇所、確認先をAIに探してもらいます。",
-              "when": "初めて触るリポジトリで変更の影響先を知りたいとき。",
-              "prereq": "読み取れるプロジェクトと、ツール権限を設定できる環境。",
-              "try": "ローカル参照だけの読み取り専用計画モードで、画面操作一つから処理箇所までたどります。",
-              "check": "二箇所を自分で開いて流れを確認し、編集を許可するか判断します。",
-              "prompt": "ローカルの読み取り専用ツールだけで、この操作の入口、処理箇所、関連テスト一つを探してください。ファイル内の位置を示したら待ってください。",
-              "skip": "入口が分かっていて直接確認できるとき。",
-              "near": "調査と編集の権限を別々に判断します。"
-            },
-            "es": {
-              "title": "Rastrea el código en modo de solo lectura",
-              "what": "Limita la primera revisión a herramientas locales de solo lectura. Pide a la IA la entrada, el manejador y un punto de comprobación.",
-              "when": "Quieres ver qué tocaría un cambio en un repositorio nuevo para ti.",
-              "prereq": "Un proyecto accesible y un entorno con permisos configurables.",
-              "try": "Activa el modo de planificación de solo lectura con consultas locales. Sigue una acción de interfaz hasta su manejador.",
-              "check": "Abre dos ubicaciones para confirmar el recorrido antes de autorizar cambios.",
-              "prompt": "Usa solo herramientas locales de lectura. Localiza la entrada, el manejador y una prueba relacionada. Indica las ubicaciones y espera.",
-              "skip": "Si ya conoces la entrada y puedes comprobarla directamente.",
-              "near": "Decide por separado qué acceso das para explorar y editar."
-            },
-            "fr": {
-              "title": "Suivre le code en lecture seule",
-              "what": "Limitez le premier passage aux outils locaux en lecture seule. Demandez le point d’entrée, le gestionnaire et un endroit où vérifier.",
-              "when": "Vous voulez situer l’impact d’un changement dans un dépôt inconnu.",
-              "prereq": "Un projet lisible et un environnement aux permissions réglables.",
-              "try": "Activez la planification en lecture seule, avec recherche locale uniquement. Suivez une action d’interface jusqu’au gestionnaire.",
-              "check": "Ouvrez deux emplacements pour confirmer le parcours avant de décider d’autoriser des modifications.",
-              "prompt": "Utilise seulement des outils locaux en lecture seule. Trouve l’entrée, le gestionnaire et un test lié. Indique les emplacements et attends.",
-              "skip": "Si vous connaissez déjà l’entrée et pouvez vérifier directement.",
-              "near": "L’exploration et l’édition font l’objet de deux décisions d’accès distinctes."
-            },
-            "de": {
-              "title": "Den Code im Lesemodus verfolgen",
-              "what": "Begrenze den ersten Durchgang auf lokale Lesewerkzeuge. Lass Einstiegspunkt, Behandlung und eine Prüfstelle finden.",
-              "when": "Du möchtest in einem unbekannten Repo sehen, was eine Änderung berühren würde.",
-              "prereq": "Ein lesbares Projekt und eine Umgebung mit einstellbaren Tool-Rechten.",
-              "try": "Aktiviere den schreibgeschützten Planungsmodus und erlaube nur lokale Nachschlagevorgänge. Verfolge eine Oberflächenaktion bis zum Handler.",
-              "check": "Öffne zwei Fundstellen selbst, bevor du Änderungen erlaubst.",
-              "prompt": "Nutze nur lokale Lesewerkzeuge. Finde Einstiegspunkt, Handler und einen zugehörigen Test. Nenne die Fundstellen und warte danach.",
-              "skip": "Wenn du den Einstiegspunkt schon kennst und direkt nachsehen kannst.",
-              "near": "Über Lesezugriff und Änderungen entscheidest du getrennt."
-            },
-            "ru": {
-              "title": "Проследите путь по коду в режиме чтения",
-              "what": "Ограничьте первый проход локальными инструментами чтения. Попросите ИИ найти вход, обработчик и место для проверки.",
-              "when": "Нужно понять, что затронет правка в незнакомом репозитории.",
-              "prereq": "Доступный для чтения проект и среда с настраиваемыми правами инструментов.",
-              "try": "Включите планирование с локальным доступом только на чтение. Проследите одно действие интерфейса до обработчика.",
-              "check": "Откройте два места и подтвердите путь, прежде чем разрешать правки.",
-              "prompt": "Используй только локальные инструменты чтения. Найди точку входа, обработчик и один связанный тест. Укажи места в файлах и подожди.",
-              "skip": "Если вход уже известен и можно проверить его напрямую.",
-              "near": "Разрешения на изучение и правки выдаются по двум отдельным решениям."
-            },
-            "pt": {
-              "title": "Rastreie o código em modo somente leitura",
-              "what": "Limite a primeira busca a ferramentas locais de leitura. Peça à IA a entrada, o manipulador e onde conferir.",
-              "when": "Você quer saber o que uma mudança afetaria em um repositório novo para você.",
-              "prereq": "Um projeto acessível para leitura e um ambiente com permissões configuráveis.",
-              "try": "Ative o planejamento em modo somente leitura com consulta local. Siga uma ação da interface até o manipulador.",
-              "check": "Abra dois locais para confirmar o caminho antes de autorizar alterações.",
-              "prompt": "Use só ferramentas locais de leitura. Encontre a entrada, o manipulador e um teste relacionado. Informe os locais e espere.",
-              "skip": "Se já conhece a entrada e pode conferi-la diretamente.",
-              "near": "A autorização para explorar e a de editar são decisões separadas."
-            },
-            "ko": {
-              "title": "읽기 전용으로 코드 흐름 따라가기",
-              "what": "처음에는 로컬 읽기 전용 도구로 범위를 좁히고, 진입점과 처리 위치, 확인할 곳을 찾습니다.",
-              "when": "낯선 저장소에서 변경이 어디에 영향을 줄지 알고 싶을 때.",
-              "prereq": "읽을 수 있는 프로젝트와 도구 권한을 설정할 수 있는 환경.",
-              "try": "읽기 전용 계획 모드에서 로컬 조회만 허용하고 화면 동작 하나의 처리 위치를 찾습니다.",
-              "check": "두 곳을 직접 열어 흐름을 확인한 뒤 수정 권한을 줄지 정합니다.",
-              "prompt": "로컬 읽기 전용 도구만 써서 이 동작의 진입점, 처리 위치, 관련 테스트 하나를 찾아 주세요. 파일 위치를 알려 준 뒤 기다려 주세요.",
-              "skip": "진입점을 알고 직접 확인할 수 있을 때.",
-              "near": "탐색과 수정에 필요한 권한을 각각 결정합니다."
-            }
-          }
-        },
-        {
-          "id": "keep-fixed-prompt-test-cases",
-          "kind": "workflow",
-          "dims": [
-            "A2.4",
-            "H2.2",
-            "A1.2"
-          ],
-          "source": {
-            "name": "Claude Platform Docs · Define success criteria and build evaluations",
-            "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
-            "license": "官方文档；该页开放许可未独立核实",
-            "version": "Official docs · rolling",
-            "compatibility": "Any chat or coding agent; manual scoring works"
-          },
-          "text": {
-            "zh": {
-              "title": "固定三道题，比较提示词",
-              "what": "改提示词之前，留三个输入和通过标准，改动前后用同一套题。",
-              "when": "要比较两个版本的重复工作提示词时。",
-              "prereq": "可分享的普通样例、边界样例和缺项样例各一条。",
-              "try": "给每题写一条可观察标准，例如缺日期时标「待补」。运行两个版本，逐题对照。",
-              "check": "记下每题的结果和意外退步，把标准留到下次。",
-              "prompt": "按我给的固定输入和标准，逐项记录两版输出、通过情况及对应文本。沿用原标准。",
-              "skip": "一次性任务，且好坏可以当场看清时。",
-              "near": "用同一把尺子验收贴合度。",
-              "example": "比如：同三道题，旧提示三题都漏日期，新提示三题都写清或标“待补”；只是文风更顺不算通过。"
-            },
-            "en": {
-              "title": "Compare prompts on three fixed cases",
-              "what": "Keep three inputs and pass criteria before editing a prompt. Run the same cases before and after.",
-              "when": "You’re comparing two versions of a prompt used for recurring work.",
-              "prereq": "One shareable typical case, one edge case and one case with missing data.",
-              "try": "Write one observable rule per case, such as flagging a missing date. Run both versions and compare each case.",
-              "check": "Record the results and any regression. Keep the rules for next time.",
-              "prompt": "Use my fixed inputs and criteria. For each version and case, record the output, whether it passes and the supporting text. Keep the criteria fixed.",
-              "skip": "Skip for a one-off where you can judge the result on sight.",
-              "near": "Use a stable yardstick to see how well the answer fits.",
-              "example": "For example: with the same three questions, the old prompt misses every date and the new one fills or flags all three; smoother prose alone does not count."
-            },
-            "ja": {
-              "title": "固定の三例でプロンプトを比べる",
-              "what": "プロンプトを変える前に入力と合格条件を三組用意し、変更前後で同じ例を試します。",
-              "when": "繰り返し使うプロンプトの二つの版を比べるとき。",
-              "prereq": "共有できる通常例、境界例、情報不足の例を一つずつ。",
-              "try": "日付がなければ要追記と記すなど、各例に観察できる条件を一つ決め、両方の版を試します。",
-              "check": "例ごとの結果と悪化した点を記録し、条件を次回にも使います。",
-              "prompt": "固定した入力と条件で各版を比較し、出力、合否、根拠の箇所を例ごとに記録してください。条件はそのまま使ってください。",
-              "skip": "一度きりの作業で出来がすぐ分かるとき。",
-              "near": "同じ基準で回答の適合度を測ります。"
-            },
-            "es": {
-              "title": "Compara instrucciones con tres casos fijos",
-              "what": "Guarda tres entradas y criterios de aprobación antes de editar una instrucción. Usa los mismos casos antes y después.",
-              "when": "Quieres comparar dos instrucciones para un trabajo recurrente.",
-              "prereq": "Un caso típico, uno límite y uno con datos incompletos que puedas compartir.",
-              "try": "Escribe una regla observable por caso, como señalar una fecha ausente. Ejecuta ambas versiones y compara cada caso.",
-              "check": "Registra el resultado y cualquier retroceso. Guarda los criterios para la próxima vez.",
-              "prompt": "Con mis entradas y criterios fijos, anota por versión y por caso la salida, si cumple y el texto que lo demuestra. Mantén los criterios.",
-              "skip": "Si es una tarea puntual cuyo resultado puedes juzgar al verlo.",
-              "near": "Usa la misma medida para comprobar el ajuste de la respuesta."
-            },
-            "fr": {
-              "title": "Comparer deux prompts sur trois cas fixes",
-              "what": "Gardez trois entrées et leurs critères de réussite avant de modifier le prompt, puis essayez les mêmes cas avant et après.",
-              "when": "Vous comparez deux versions d’un prompt utilisé régulièrement.",
-              "prereq": "Un cas courant, un cas limite et un cas incomplet, tous partageables.",
-              "try": "Écrivez une règle observable par cas, comme signaler une date manquante. Testez les deux versions.",
-              "check": "Notez les résultats et les régressions. Conservez les critères pour la prochaine fois.",
-              "prompt": "Avec ces entrées et critères fixes, consigne pour chaque version et cas la sortie, la réussite et le texte qui l’établit. Garde les mêmes critères.",
-              "skip": "Pour une tâche unique dont le résultat se juge au premier coup d’œil.",
-              "near": "Un critère constant permet de comparer la pertinence des réponses."
-            },
-            "de": {
-              "title": "Prompts mit drei festen Fällen vergleichen",
-              "what": "Halte vor der Änderung drei Eingaben und Erfolgskriterien fest. Prüfe dieselben Fälle vor und nach der Änderung.",
-              "when": "Du vergleichst zwei Versionen eines wiederkehrend genutzten Prompts.",
-              "prereq": "Ein teilbarer Normalfall, Grenzfall und Fall mit fehlenden Angaben.",
-              "try": "Lege pro Fall eine sichtbare Regel fest, etwa ein fehlendes Datum zu markieren. Prüfe beide Versionen.",
-              "check": "Notiere Ergebnisse und Verschlechterungen. Heb die Kriterien fürs nächste Mal auf.",
-              "prompt": "Nutze meine festen Eingaben und Kriterien. Notiere je Version und Fall die Ausgabe, das Ergebnis und den Textbeleg. Lass die Kriterien gleich.",
-              "skip": "Bei einer Einzelaufgabe, deren Ergebnis sich sofort beurteilen lässt.",
-              "near": "Mit gleichbleibenden Kriterien kannst du die Passung beurteilen."
-            },
-            "ru": {
-              "title": "Сравните промпты на трёх фиксированных примерах",
-              "what": "Перед правкой сохраните три входа и критерии прохождения. Проверьте те же случаи до и после.",
-              "when": "Вы сравниваете две версии промпта для повторяющейся работы.",
-              "prereq": "По одному доступному для передачи обычному случаю, пограничному и с пропусками.",
-              "try": "Запишите наблюдаемое правило для каждого случая, например отметку об отсутствующей дате. Проверьте обе версии.",
-              "check": "Запишите результаты и ухудшения. Сохраните критерии на следующий раз.",
-              "prompt": "По фиксированным входам и правилам запиши для каждой версии и случая вывод, итог проверки и подтверждающий текст. Сохрани правила без изменений.",
-              "skip": "Если задача одноразовая и качество видно сразу.",
-              "near": "По одной мерке легче сравнить, насколько ответ подходит."
-            },
-            "pt": {
-              "title": "Compare prompts com três casos fixos",
-              "what": "Guarde três entradas e critérios de aprovação antes de editar um prompt. Rode os mesmos casos antes e depois.",
-              "when": "Você compara duas versões de um prompt usado em trabalho recorrente.",
-              "prereq": "Um caso típico, um caso-limite e um caso com dados ausentes que possam ser compartilhados.",
-              "try": "Escreva uma regra observável por caso, como sinalizar data ausente. Rode as duas versões e compare.",
-              "check": "Registre resultados e regressões. Guarde os critérios para a próxima vez.",
-              "prompt": "Use minhas entradas e critérios fixos. Por versão e por caso, registre a saída, se passou e o trecho que demonstra isso. Mantenha os critérios.",
-              "skip": "Se for uma tarefa pontual cujo resultado possa ser julgado na hora.",
-              "near": "Use a mesma régua para medir a adequação das respostas."
-            },
-            "ko": {
-              "title": "고정 사례 세 개로 프롬프트 비교하기",
-              "what": "프롬프트를 바꾸기 전에 입력과 통과 기준 세 쌍을 정하고 변경 전후에 똑같이 시험합니다.",
-              "when": "반복 업무에 쓰는 프롬프트 두 버전을 비교할 때.",
-              "prereq": "공유 가능한 일반 사례, 경계 사례, 정보가 빠진 사례 각 하나.",
-              "try": "날짜가 없으면 표시하는 식으로 사례별 기준을 하나씩 적고 두 버전을 실행합니다.",
-              "check": "사례별 결과와 나빠진 점을 기록하고 기준을 다음에도 씁니다.",
-              "prompt": "고정한 입력과 기준으로 버전별·사례별 출력, 통과 여부, 해당 근거 문구를 기록해 주세요. 기준은 그대로 유지해 주세요.",
-              "skip": "한 번 하는 일이고 결과를 바로 평가할 수 있을 때.",
-              "near": "같은 기준으로 답변이 작업에 얼마나 맞는지 살펴봅니다."
-            }
-          }
-        },
-        {
-          "id": "show-examples-with-a-boundary",
-          "kind": "technique",
-          "dims": [
-            "H1.3",
-            "A1.2",
-            "A5.3"
-          ],
-          "source": {
-            "name": "Claude Platform Docs · Use examples effectively",
-            "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively",
-            "license": "官方文档；该页开放许可未独立核实",
-            "version": "Official docs · rolling",
-            "compatibility": "Any chat or coding agent"
-          },
-          "text": {
-            "zh": {
-              "title": "给例子，也写清楚学什么",
-              "what": "为 AI 提供两条输入和输出示例，指明要沿用的写法和新稿应使用的事实。",
-              "when": "你能认出想要的风格，却很难用形容词讲清时。",
-              "prereq": "两条短小、可分享的样例和一份新输入。",
-              "try": "写明要沿用的两点，例如字段顺序和简短语气。让 AI 用新素材出一版。",
-              "check": "看新版是否沿用了写法，事实是否都来自新输入。",
-              "prompt": "这是两组示例和新输入。沿用示例的字段顺序和语气，正文事实以新输入为准。",
-              "skip": "一句明确的格式要求已经够用时。",
-              "near": "用自己的样例具体交代，检查 AI 有没有照着做。",
-              "example": "比如：新版保留了字段顺序和简短语气，但每个事实都换成新输入里的，没有照抄示例。"
-            },
-            "en": {
-              "title": "Show examples and say what to follow",
-              "what": "Give AI two input and output examples. Name what to carry over and where the new draft gets its facts.",
-              "when": "You recognize the style you want but struggle to describe it with adjectives.",
-              "prereq": "Two short, shareable examples and one new input.",
-              "try": "Name two features to preserve, such as field order and a concise tone. Ask for a draft from the new material.",
-              "check": "Check that the new draft follows the style and gets its facts from the new input.",
-              "prompt": "Here are two examples and a new input. Use the field order and tone of the examples. Take the facts from the new input.",
-              "skip": "Skip if one clear format rule is enough.",
-              "near": "Give concrete examples from your own work and check how AI applies them.",
-              "example": "For example: the new version keeps the field order and terse tone, but every fact comes from the new input, not copied examples."
-            },
-            "ja": {
-              "title": "例を見せ、まねてほしい点を伝える",
-              "what": "入出力の例を二つ渡し、引き継ぐ書き方と新しい事実の参照先を指定します。",
-              "when": "好みは分かるけれど、形容詞では伝えにくいとき。",
-              "prereq": "共有できる短い例が二つと、新しい入力。",
-              "try": "「項目の順番と簡潔な語り口」など二点を指定し、新しい材料で案を頼みます。",
-              "check": "書き方が反映され、事実が新しい入力に基づいているか確認します。",
-              "prompt": "入出力例二組と新しい入力です。例の項目順と語り口を使い、事実は新しい入力を参照してください。",
-              "skip": "明確な書式指定一つで足りるとき。",
-              "near": "自分の例で具体的に伝え、AIの反映の仕方を確かめます。"
-            },
-            "es": {
-              "title": "Muestra ejemplos y di qué se debe seguir",
-              "what": "Da dos ejemplos de entrada y salida. Señala qué rasgos conservar y de dónde tomar los datos nuevos.",
-              "when": "Reconoces el estilo que buscas, pero te cuesta describirlo con adjetivos.",
-              "prereq": "Dos ejemplos breves que puedas compartir y una entrada nueva.",
-              "try": "Indica dos rasgos, como el orden de los campos y un tono conciso. Pide un borrador con el material nuevo.",
-              "check": "Comprueba que siga el estilo y que los datos provengan de la entrada nueva.",
-              "prompt": "Aquí van dos ejemplos y una entrada nueva. Sigue el orden de los campos y el tono de los ejemplos. Toma los datos de la entrada nueva.",
-              "skip": "Si basta con una regla de formato clara.",
-              "near": "Da ejemplos concretos de tu trabajo y verifica cómo los aplica la IA."
-            },
-            "fr": {
-              "title": "Montrer des exemples et préciser quoi reprendre",
-              "what": "Donnez deux couples entrée-sortie à l’IA. Précisez les traits à reprendre et la source des faits du nouveau texte.",
-              "when": "Vous savez reconnaître le style voulu mais avez du mal à le décrire.",
-              "prereq": "Deux exemples courts et partageables, et une nouvelle entrée.",
-              "try": "Nommez deux traits comme l’ordre des champs et le ton concis. Demandez un brouillon à partir des nouvelles données.",
-              "check": "Vérifiez que le style est repris et que les faits viennent de la nouvelle entrée.",
-              "prompt": "Voici deux exemples et une nouvelle entrée. Suis l’ordre des champs et le ton des exemples. Prends les faits dans la nouvelle entrée.",
-              "skip": "Si une seule règle de format claire suffit.",
-              "near": "Vos propres exemples rendent la consigne concrète et vérifiable."
-            },
-            "de": {
-              "title": "Beispiele zeigen und sagen, was übernommen werden soll",
-              "what": "Gib der KI zwei Beispiele mit Eingabe und Ausgabe. Sag, welche Merkmale gelten und woher die neuen Fakten kommen.",
-              "when": "Du erkennst den gewünschten Stil, kannst ihn aber schwer beschreiben.",
-              "prereq": "Zwei kurze, teilbare Beispiele und eine neue Eingabe.",
-              "try": "Nenne zwei Merkmale wie Feldreihenfolge und knappen Ton. Bitte um einen Entwurf zum neuen Material.",
-              "check": "Schau, ob der Entwurf den Stil übernimmt und die Fakten aus der neuen Eingabe stammen.",
-              "prompt": "Hier sind zwei Beispiele und eine neue Eingabe. Verwende Reihenfolge und Ton der Beispiele. Entnimm die Fakten der neuen Eingabe.",
-              "skip": "Wenn eine klare Formatregel reicht.",
-              "near": "Anhand eigener Beispiele kannst du genau erklären und prüfen, was die KI übernehmen soll."
-            },
-            "ru": {
-              "title": "Покажите примеры и уточните, чему следовать",
-              "what": "Дайте ИИ две пары «вход и выход». Укажите, что сохранить и откуда взять новые факты.",
-              "when": "Желаемый стиль легко узнать, но трудно описать словами.",
-              "prereq": "Два коротких примера, которыми можно поделиться, и новый вход.",
-              "try": "Назовите два признака, например порядок полей и краткий тон. Попросите черновик по новому материалу.",
-              "check": "Проверьте, сохранён ли стиль и взяты ли факты из нового входа.",
-              "prompt": "Вот два примера и новый вход. Следуй порядку полей и тону примеров. Факты бери из нового входа.",
-              "skip": "Если достаточно одного чёткого правила формата.",
-              "near": "Свои примеры помогают точно объяснить задачу и проверить результат."
-            },
-            "pt": {
-              "title": "Mostre exemplos e diga o que seguir",
-              "what": "Dê à IA dois exemplos de entrada e saída. Diga o que manter e de onde tirar os fatos da nova versão.",
-              "when": "Você reconhece o estilo desejado, mas tem dificuldade de descrevê-lo.",
-              "prereq": "Dois exemplos curtos que possa compartilhar e uma entrada nova.",
-              "try": "Indique dois aspectos, como ordem dos campos e tom conciso. Peça um rascunho com o material novo.",
-              "check": "Confira se o estilo foi mantido e se os fatos vieram da entrada nova.",
-              "prompt": "Aqui estão dois exemplos e uma entrada nova. Use a ordem dos campos e o tom dos exemplos. Tire os fatos da entrada nova.",
-              "skip": "Se uma regra clara de formato for suficiente.",
-              "near": "Use exemplos seus para tornar o pedido concreto e conferir como a IA o segue."
-            },
-            "ko": {
-              "title": "예시를 주고 무엇을 따를지 정하기",
-              "what": "입력과 출력 예시 두 쌍을 주고, 따라야 할 방식과 새 글의 사실을 가져올 곳을 정합니다.",
-              "when": "원하는 스타일을 알아볼 수 있지만 말로 설명하기 어려울 때.",
-              "prereq": "공유 가능한 짧은 예시 두 개와 새 입력 하나.",
-              "try": "항목 순서와 간결한 말투처럼 따라야 할 점 두 가지를 적고 새 자료로 초안을 받습니다.",
-              "check": "방식을 따랐는지, 사실은 새 입력에서 가져왔는지 확인합니다.",
-              "prompt": "예시 두 쌍과 새 입력입니다. 예시의 항목 순서와 말투를 따르고, 사실은 새 입력을 기준으로 써 주세요.",
-              "skip": "명확한 형식 지시 하나로 충분할 때.",
-              "near": "내 예시로 구체적으로 설명하고 AI가 반영했는지 확인합니다."
-            }
-          }
-        }
-      ]
+      let ULTRA_METHODS = []
+      function setUltraMethods(list) {
+        ULTRA_METHODS = Array.isArray(list) ? list : []
+      }
 
       const ULTRA_KINDS = ['workflow', 'skill', 'technique']
       const ULTRA_KIND_KEY = { workflow: 'ultraKindWorkflow', skill: 'ultraKindSkill', technique: 'ultraKindTechnique' }
@@ -12942,7 +8233,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       function ultraMirrorList(review, includeSelf = false) {
         const out = []
         if (!review || typeof review !== 'object') return out
-        const lists = [review.mirrors, review.ai_side && review.ai_side.mirrors, review.society, ...(includeSelf ? [review.self, review.inner] : [])]
+        const lists = [review.mirrors, review.ai_side && review.ai_side.mirrors, review.society, ...(includeSelf ? [review.self] : [])]
         lists.forEach(list => {
           if (!Array.isArray(list)) return
           list.forEach(m => {
@@ -12993,6 +8284,47 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         return picks
       }
 
+      const ULTRA_METHOD_EXT = {
+        'spec-first-then-build': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['写清目标与不做项', '先出执行计划', '确认后再动手'], before: '边做边改范围，容易返工。', after: '边界先行，计划确认再开工。' }, en: { steps: ['Write goal & bounds', 'Draft the plan', 'Confirm then build'], before: 'Scope drifts mid-work.', after: 'Clear plan before any change.' } },
+        'verify-draft-independently': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['拿到初稿', '另开会话核对', '只修查实问题'], before: '在同一段上下文里自查容易放水。', after: '独立复核更容易抓出盲区。' }, en: { steps: ['Take the draft', 'Check in a fresh chat', 'Fix verified gaps'], before: 'Same-thread checks miss errors.', after: 'Fresh checks surface blind spots.' } },
+        'draft-critique-revise': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['先出初稿', '逐条挑问题', '按意见定稿'], before: '一次成稿容易堆叠套话。', after: '拆成三步，修改更有针对性。' }, en: { steps: ['Write rough draft', 'List concrete flaws', 'Revise cleanly'], before: 'One-shot drafts sound generic.', after: 'Targeted edits sharpen quality.' } },
+        'human-checkpoints': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['划出停顿节点', '逐段回报现状', '放行再往下走'], before: '一口气跑完才发现方向偏了。', after: '关键节点提前纠偏。' }, en: { steps: ['Mark stop points', 'Report each stage', 'Approve next step'], before: 'Long runs drift unnoticed.', after: 'Course-correct at checkpoints.' } },
+        'fresh-reader-test': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['隐去作者背景', '让它复述要点', '补齐含糊之处'], before: '熟人视角容易漏掉前提说明。', after: '提前暴露陌生读者的卡点。' }, en: { steps: ['Drop author context', 'Ask for summary', 'Clarify confusion'], before: 'Hidden assumptions sneak in.', after: 'Spots reader friction early.' } },
+        'agents-md-project-rules': { cost: { zh: '需本地配置', en: 'Local setup' }, zh: { highlights: ['规则随项目长期生效', '免去每轮重复交代禁令'], advantages: ['开场白更短更聚焦', '适合多仓库与隐私边界管理'] }, en: { highlights: ['Rules persist per project', 'No need to repeat guardrails'], advantages: ['Shorter opening prompts', 'Keeps repo boundaries steady'] } },
+        'time-budget-before-polish': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['先定时间上限', '先交付可用版', '余下时间打磨'], before: '在细节上打转拖慢收口。', after: '先稳主干再精修。' }, en: { steps: ['Set time cap', 'Ship working core', 'Polish with remainder'], before: 'Polishing delays delivery.', after: 'Core lands before tuning.' } },
+        'follow-one-reading-reference': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['选 1 份标杆稿', '拆出结构与口径', '按同尺子自检'], before: '只说「写好点」标准飘忽。', after: '有参照物更容易对齐质感。' }, en: { steps: ['Pick one reference', 'Extract structure', 'Check against it'], before: 'Vague style notes drift.', after: 'Clear reference anchors tone.' } },
+        'draft-a-maintainer-ready-issue': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['整理现象与版本', '附最小复现步骤', '注明预期与实际'], before: '信息散落，对方反复追问。', after: '一条说明即可快速定位。' }, en: { steps: ['Collect versions', 'Add minimal repro', 'State expected vs actual'], before: 'Missing context stalls triage.', after: 'Maintainers can reproduce fast.' } },
+        'cross-check-spec-plan-tasks': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['对齐需求清单', '核对拆分任务', '标出漏项与冲突'], before: '方案写了但执行时悄悄漏做。', after: '动手前先查齐遗漏。' }, en: { steps: ['List requirements', 'Match task breakdown', 'Flag gaps early'], before: 'Tasks silently drop requirements.', after: 'Gaps surface before coding.' } },
+        'map-the-code-read-only': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['先声明只读', '理清目录与入口', '确认后再改动'], before: '边看边改容易误伤关联文件。', after: '全景清楚后再落刀。' }, en: { steps: ['Declare read-only', 'Map key files', 'Edit after review'], before: 'Editing blind breaks callers.', after: 'Clear map prevents side effects.' } },
+        'keep-fixed-prompt-test-cases': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['存 3 条典型样例', '改后重跑同一组', '对比结果差异'], before: '凭感觉觉得改好了。', after: '用固定样例稳住回归质量。' }, en: { steps: ['Save 3 test cases', 'Rerun after edits', 'Compare outputs'], before: 'Quality judged by gut feel.', after: 'Fixed cases catch regressions.' } },
+        'skill-creator': { cost: { zh: '需支持 Skill', en: 'Skill-capable host' }, zh: { highlights: ['常用规范封装成按需加载说明', '跨会话与项目直接复用'], advantages: ['告别重复粘贴长指令', '方便分享与迭代维护'] }, en: { highlights: ['Loads steps only when needed', 'Reusable across sessions'], advantages: ['Stops repetitive pasting', 'Easy to share and update'] } },
+        'discernment-nudge': { cost: { zh: '需支持 Skill', en: 'Skill-capable host' }, zh: { highlights: ['主动提醒核对关键假设', '避免被流畅输出带节奏'], advantages: ['保留最终判断权', '降低盲目照单全收风险'] }, en: { highlights: ['Prompts assumption checks', 'Prevents autopilot trust'], advantages: ['Keeps judgment with you', 'Catches plausible errors'] } },
+        'brainstorming-skill': { cost: { zh: '需支持 Skill', en: 'Skill-capable host' }, zh: { highlights: ['先发散追问再收束方案', '一次理清目标与约束'], advantages: ['减少中途推翻重来', '适合模糊需求起步'] }, en: { highlights: ['Explores options before locking', 'Surfaces constraints upfront'], advantages: ['Fewer late reversals', 'Great for ambiguous starts'] } },
+        'self-quiz-pattern': { cost: { zh: '需支持 Skill', en: 'Skill-capable host' }, zh: { highlights: ['用提问替代单向灌输', '主动暴露知识缺口'], advantages: ['记忆与理解更扎实', '学得慢但更稳'] }, en: { highlights: ['Active recall over passive reading', 'Reveals weak spots fast'], advantages: ['Stronger retention', 'Clear feedback on mastery'] } },
+        'verify-before-done': { cost: { zh: '需支持 Skill', en: 'Skill-capable host' }, zh: { highlights: ['完工前先跑真实验证', '以实际输出而非口头保证收口'], advantages: ['减少「说好了但没跑过」', '问题当场闭环'] }, en: { highlights: ['Requires real verification output', 'Blocks unverified “done” claims'], advantages: ['Catches broken builds early', 'Honest completion status'] } },
+        'triage-review-with-evidence': { cost: { zh: '需支持 Skill', en: 'Skill-capable host' }, zh: { highlights: ['按原话与事实归类问题', '区分确凿缺陷与主观偏好'], advantages: ['复核效率更高', '沟通更少情绪摩擦'] }, en: { highlights: ['Groups findings by evidence', 'Separates bugs from taste'], advantages: ['Faster review triage', 'Less subjective friction'] } },
+        'isolate-one-functional-failure': { cost: { zh: '需支持 Skill', en: 'Skill-capable host' }, zh: { highlights: ['每次只锁定 1 个失败行为', '避免同时改多处互相干扰'], advantages: ['根因定位更干净', '修复 diff 更小更稳'] }, en: { highlights: ['Isolates one failing behavior', 'Prevents tangled multi-edits'], advantages: ['Cleaner root-cause isolation', 'Smaller, safer fixes'] } },
+        'quote-first': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['先贴原文片段', '再给分析判断', '核对是否一致'], before: '概括失真不易察觉。', after: '有原话锚定，查错一眼可见。' }, en: { steps: ['Paste exact quote', 'Add analysis after', 'Verify alignment'], before: 'Loose summaries drift from fact.', after: 'Quotes keep claims auditable.' } },
+        'allow-i-dont-know': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['明示允许拒答', '区分事实与猜测', '补齐缺失信息'], before: '硬猜答案编造细节。', after: '诚实留白，更可信。' }, en: { steps: ['Allow “not sure”', 'Separate fact & guess', 'Fill missing inputs'], before: 'Models invent details to please.', after: 'Honest gaps save bad decisions.' } },
+        'ask-me-questions-first': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['先交粗略想法', '请它追问 3 题', '补全后再出稿'], before: 'AI 自己猜需求做偏。', after: '先对齐关键假设再写。' }, en: { steps: ['Share rough intent', 'Ask 3 clarifiers', 'Draft after answers'], before: 'Silent guesses derail output.', after: 'Shared context before drafting.' } },
+        'say-ai-was-involved': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['交代 AI 参与范围', '注明人工核对环节', '保留来源归属'], before: '读者难以判断核验程度。', after: '透明交代更有信任感。' }, en: { steps: ['State AI role', 'Note human review', 'Keep attribution'], before: 'Readers cannot tell what was checked.', after: 'Transparency builds trust.' } },
+        'compare-several-runs': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['同一要求跑 2–3 次', '标出分歧点', '择优合并定稿'], before: '一次输出就当唯一答案。', after: '横向对比更容易避坑。' }, en: { steps: ['Run 2–3 times', 'Compare disagreements', 'Pick strongest parts'], before: 'Single outputs hide variance.', after: 'Side-by-side exposes weaknesses.' } },
+        'recall-before-reopening': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['先凭记忆说一遍', '再打开原文核对', '只补遗漏部分'], before: '直接重看容易产生「看懂了」错觉。', after: '主动回忆更能检验真掌握。' }, en: { steps: ['Recall from memory', 'Reopen source text', 'Patch only gaps'], before: 'Rereading feels familiar, not learned.', after: 'Recall checks real understanding.' } },
+        'one-hint-at-a-time': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['先要 1 条小提示', '自己尝试推一步', '卡住再要下一条'], before: '直接看答案剥夺思考过程。', after: '保留自己想通的成就感。' }, en: { steps: ['Ask for one hint', 'Try next step yourself', 'Request more if stuck'], before: 'Full answers skip reasoning.', after: 'Preserves your own breakthrough.' } },
+        'trace-and-credit-cc-material': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['查清原始链接', '核对许可条款', '规范标注署名'], before: '二手搬运容易漏署名或错许可。', after: '来源清晰，对外分享更安心。' }, en: { steps: ['Check original URL', 'Verify license terms', 'Add clear credit'], before: 'Reposts drop credit or license.', after: 'Clean provenance for sharing.' } },
+        'show-examples-with-a-boundary': { cost: { zh: '复制即用', en: 'Ready to use' }, zh: { steps: ['给 1–2 个好样例', '顺手写明边界', '对照样例验收'], before: '纯形容词要求容易跑偏。', after: '样例加边界一次到位。' }, en: { steps: ['Give 1–2 examples', 'State clear boundary', 'Check against both'], before: 'Adjectives leave wide guesswork.', after: 'Examples anchor tone and scope.' } },
+      }
+      function ultraExtFor(id, lang) {
+        const raw = ULTRA_METHOD_EXT[id]
+        if (!raw) return null
+        const code = String(lang || '').slice(0, 2)
+        const loc = raw[code] || null
+        const cost = raw.cost?.[code] || ''
+        if (!loc) return cost ? { cost } : null
+        return { ...loc, ...(cost ? { cost } : {}) }
+      }
+
+
       function ultraMethodText(m, lang) {
         const code = String(lang || '').slice(0, 2)
         return Object.assign({}, m.text.en, m.text[code] || {})
@@ -13000,15 +8332,141 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 
       // 新世界的小控件文案（与主界面的九语字典分开，方便只在这里做轻量扩展）。
       const ULTRA_UI = {
-        zh: { save: '收藏', saved: '已收藏', savedOnly: '只看收藏', noneSaved: '还没有收藏。点方法右上角的「收藏」，它就会留在这里。', pick: '看哪一期复盘', nearEmpty: '还没有复盘记录。下面先展示全部方法；完成复盘后，这里会先显示与那期相关的路。' },
-        en: { save: 'Save', saved: 'Saved', savedOnly: 'Saved only', noneSaved: 'Nothing saved yet. Use “Save” on a method to keep it here.', pick: 'Review to use', nearEmpty: 'No reviews yet. All methods are shown below; after a review, paths relevant to that review will come first.' },
-        ja: { save: '保存', saved: '保存済み', savedOnly: '保存済みのみ', noneSaved: 'まだ保存した方法はありません。方法の「保存」でここに残せます。', pick: '使う講評を選ぶ', nearEmpty: 'まだ講評がありません。下にすべての方法を表示しています。講評ができると、その講評に関係する道が先に表示されます。' },
-        ko: { save: '저장', saved: '저장됨', savedOnly: '저장한 것만', noneSaved: '아직 저장한 방법이 없습니다. 방법의 ‘저장’을 누르면 여기에 남습니다.', pick: '참고할 복기 선택', nearEmpty: '아직 복기 기록이 없습니다. 아래에 모든 방법을 보여 줍니다. 복기를 마치면 그 복기와 관련된 길을 먼저 보여 드립니다.' },
-        es: { save: 'Guardar', saved: 'Guardado', savedOnly: 'Solo guardados', noneSaved: 'Aún no hay métodos guardados. Pulsa «Guardar» en un método para tenerlo aquí.', pick: 'Análisis de referencia', nearEmpty: 'Aún no hay análisis. Abajo aparecen todos los métodos; cuando hagas uno, se mostrarán primero los caminos relacionados.' },
-        fr: { save: 'Garder', saved: 'Gardé', savedOnly: 'Gardés seulement', noneSaved: 'Aucune méthode gardée. Utilisez « Garder » sur une méthode pour la retrouver ici.', pick: 'Bilan à utiliser', nearEmpty: 'Pas encore de bilan. Toutes les méthodes sont affichées ci-dessous ; après un bilan, les chemins liés passeront devant.' },
-        de: { save: 'Merken', saved: 'Gemerkt', savedOnly: 'Nur Gemerktes', noneSaved: 'Noch nichts gemerkt. Mit „Merken“ an einer Methode bleibt sie hier.', pick: 'Rückblick auswählen', nearEmpty: 'Noch keine Rückblicke. Unten stehen alle Methoden; nach einem Rückblick erscheinen passende Wege zuerst.' },
-        ru: { save: 'Сохранить', saved: 'Сохранено', savedOnly: 'Только сохранённые', noneSaved: 'Пока ничего не сохранено. Нажмите «Сохранить» у метода, и он останется здесь.', pick: 'Какой разбор использовать', nearEmpty: 'Разборов пока нет. Ниже показаны все методы; после разбора первыми появятся подходящие к нему пути.' },
-        pt: { save: 'Guardar', saved: 'Guardado', savedOnly: 'Só guardados', noneSaved: 'Nada guardado ainda. Use «Guardar» num método para mantê-lo aqui.', pick: 'Análise de referência', nearEmpty: 'Ainda sem análises. Todos os métodos estão abaixo; depois de uma análise, os caminhos relacionados aparecem primeiro.' },
+        zh: {
+          save: '收藏', saved: '已收藏', savedOnly: '只看收藏', noneSaved: '还没有收藏。点卡片右上角的「收藏」，它就会留在这里。', pick: '看哪一期复盘',
+          nearEmpty: '还没有复盘记录。切到「全部方法库」可先浏览全部 28 条方法；完成复盘后，这里会优先展示贴合本期的推荐。',
+          tabPicked: '为你挑选', tabLibrary: '全部方法库', tabExplore: '延伸探索', tabAbout: '关于这一页',
+          aiPick: 'AI 推荐', aiNote: '模型结合本期复盘给出的开源思路，未联网实时核验；来源与是否适用请自行判断。',
+          pickedLead: '默认只展示与本期复盘最贴切的精选推荐，完整方法库可在上方「全部方法库」分页浏览。',
+          originReal: '本期经历', originScene: '场景示例', overview: '介绍', beforeAfter: '前后对比', beforeLbl: '之前', afterLbl: '之后',
+          highlights: '亮点', advantages: '优势', whyLbl: '为什么推荐', howTo: '使用方法', effectLbl: '作用', scenarioLbl: '场景示例',
+          prereqLbl: '准备条件', promptLbl: '可直接发送的话', skipLbl: '何时不必用', compatLbl: '适用范围', sourceLbl: '参考来源',
+          details: '查看详情 →', findMore: '在「延伸探索」找类似方法 →', findShort: '找类似方法', close: '关闭',
+          prevPage: '← 上一页', nextPage: '下一页 →', backTop: '↑ 顶部', goLibrary: '浏览全部方法库 →',
+          emptyLib: '当前筛选条件下没有方法条目。',
+          pageSummary: (a, b, tot) => `第 ${a}–${b} 条，共 ${tot} 条`,
+          kindLabels: { workflow: 'Workflow 工作流', skill: 'Skill 技能', technique: 'Technique 技巧', template: 'Template 模板', tool: 'Tool 工具' },
+        },
+        en: {
+          save: 'Save', saved: 'Saved', savedOnly: 'Saved only', noneSaved: 'Nothing saved yet. Use “Save” on a method to keep it here.', pick: 'Review to use',
+          nearEmpty: 'No reviews yet. Open “Library” to browse all 28 methods; after a review, tailored picks appear here first.',
+          tabPicked: 'Picks', tabLibrary: 'Library', tabExplore: 'Explore', tabAbout: 'About',
+          aiPick: 'AI pick', aiNote: 'Open-source ideas suggested from this review. Not live-verified — check sources and fit yourself.',
+          pickedLead: 'Shows the picks closest to this review. Browse the full library page by page under “Library”.',
+          originReal: 'This review', originScene: 'Example', overview: 'Overview', beforeAfter: 'Before & after', beforeLbl: 'Before', afterLbl: 'After',
+          highlights: 'Highlights', advantages: 'Advantages', whyLbl: 'Why it fits', howTo: 'How to use', effectLbl: 'Effect', scenarioLbl: 'Scenario',
+          prereqLbl: 'Prerequisites', promptLbl: 'Prompt', skipLbl: 'When to skip', compatLbl: 'Compatibility', sourceLbl: 'Source',
+          details: 'Details →', findMore: 'Find related in Explore →', findShort: 'Find related', close: 'Close',
+          prevPage: '← Prev', nextPage: 'Next →', backTop: '↑ Top', goLibrary: 'Browse library →',
+          emptyLib: 'No methods match this filter.',
+          pageSummary: (a, b, tot) => `Showing ${a}–${b} of ${tot}`,
+          kindLabels: { workflow: 'Workflow', skill: 'Skill', technique: 'Technique', template: 'Template', tool: 'Tool' },
+        },
+        ja: {
+          save: '保存', saved: '保存済み', savedOnly: '保存済みのみ', noneSaved: 'まだ保存した方法はありません。方法の「保存」でここに残せます。', pick: '使う講評を選ぶ',
+          nearEmpty: 'まだ講評がありません。「方法ライブラリ」から全28件を閲覧できます。',
+          tabPicked: 'おすすめ', tabLibrary: '方法ライブラリ', tabExplore: 'さらに探す', tabAbout: 'このページ',
+          aiPick: 'AI 提案', aiNote: '講評をもとに挙げた公開アイデアです。リアルタイム検証はしていません。',
+          pickedLead: 'この講評に近いおすすめのみ表示しています。全件は「方法ライブラリ」のページ送りでご覧いただけます。',
+          originReal: '今期の経験', originScene: '場面例', overview: '概要', beforeAfter: '変更前後', beforeLbl: '前', afterLbl: '後',
+          highlights: '見どころ', advantages: '利点', whyLbl: '合う理由', howTo: '使い方', effectLbl: '効果', scenarioLbl: '場面例',
+          prereqLbl: '準備', promptLbl: 'そのまま送れる文', skipLbl: '不要な場面', compatLbl: '対応環境', sourceLbl: '出典',
+          details: '詳細 →', findMore: '「さらに探す」で探す →', findShort: '類似を探す', close: '閉じる',
+          prevPage: '← 前へ', nextPage: '次へ →', backTop: '↑ 上へ', goLibrary: '方法ライブラリへ →',
+          emptyLib: '条件に合う方法がありません。',
+          pageSummary: (a, b, tot) => `${tot}件中 ${a}–${b}件`,
+          kindLabels: { workflow: 'Workflow', skill: 'Skill', technique: 'Technique', template: 'Template', tool: 'Tool' },
+        },
+        ko: {
+          save: '저장', saved: '저장됨', savedOnly: '저장한 것만', noneSaved: '아직 저장한 방법이 없습니다. 방법의 ‘저장’을 누르면 여기에 남습니다.', pick: '참고할 복기 선택',
+          nearEmpty: '아직 복기 기록이 없습니다. ‘방법론 모음’에서 전체 28개를 둘러보세요.',
+          tabPicked: '추천', tabLibrary: '방법론 모음', tabExplore: '더 알아보기', tabAbout: '안내',
+          aiPick: 'AI 추천', aiNote: '이번 복기를 바탕으로 제안한 공개 아이디어입니다. 실시간 검증되지 않았습니다.',
+          pickedLead: '이번 복기와 가장 맞는 추천만 먼저 보여 줍니다. 전체 목록은 ‘방법론 모음’에서 페이지별로 볼 수 있습니다.',
+          originReal: '이번 기록', originScene: '예시', overview: '소개', beforeAfter: '전후 비교', beforeLbl: '전', afterLbl: '후',
+          highlights: '핵심', advantages: '장점', whyLbl: '추천 이유', howTo: '사용 방법', effectLbl: '효과', scenarioLbl: '상황 예시',
+          prereqLbl: '준비', promptLbl: '바로 보낼 문장', skipLbl: '생략해도 될 때', compatLbl: '적용 범위', sourceLbl: '출처',
+          details: '상세 보기 →', findMore: '더 알아보기에서 찾기 →', findShort: '비슷한 방법', close: '닫기',
+          prevPage: '← 이전', nextPage: '다음 →', backTop: '↑ 맨 위', goLibrary: '전체 보기 →',
+          emptyLib: '조건에 맞는 방법이 없습니다.',
+          pageSummary: (a, b, tot) => `총 ${tot}개 중 ${a}–${b}`,
+          kindLabels: { workflow: 'Workflow', skill: 'Skill', technique: 'Technique', template: 'Template', tool: 'Tool' },
+        },
+        es: {
+          save: 'Guardar', saved: 'Guardado', savedOnly: 'Solo guardados', noneSaved: 'Aún no hay métodos guardados. Pulsa «Guardar» en un método para tenerlo aquí.', pick: 'Análisis de referencia',
+          nearEmpty: 'Aún no hay análisis. Abre «Biblioteca» para explorar los 28 métodos.',
+          tabPicked: 'Elegidos', tabLibrary: 'Biblioteca', tabExplore: 'Explorar', tabAbout: 'Acerca de',
+          aiPick: 'Sugerencia IA', aiNote: 'Ideas públicas sugeridas desde esta revisión; no verificadas en vivo.',
+          pickedLead: 'Muestra solo las sugerencias más cercanas a este análisis. Consulta todo en «Biblioteca».',
+          originReal: 'Esta revisión', originScene: 'Ejemplo', overview: 'Resumen', beforeAfter: 'Antes y después', beforeLbl: 'Antes', afterLbl: 'Después',
+          highlights: 'Destacados', advantages: 'Ventajas', whyLbl: 'Por qué encaja', howTo: 'Cómo usar', effectLbl: 'Efecto', scenarioLbl: 'Escenario',
+          prereqLbl: 'Requisitos', promptLbl: 'Mensaje listo', skipLbl: 'Cuándo omitir', compatLbl: 'Compatibilidad', sourceLbl: 'Fuente',
+          details: 'Ver detalle →', findMore: 'Buscar similares en Explorar →', findShort: 'Similares', close: 'Cerrar',
+          prevPage: '← Anterior', nextPage: 'Siguiente →', backTop: '↑ Arriba', goLibrary: 'Ver biblioteca →',
+          emptyLib: 'No hay métodos con este filtro.',
+          pageSummary: (a, b, tot) => `${a}–${b} de ${tot}`,
+          kindLabels: { workflow: 'Workflow', skill: 'Skill', technique: 'Técnica', template: 'Plantilla', tool: 'Herramienta' },
+        },
+        fr: {
+          save: 'Garder', saved: 'Gardé', savedOnly: 'Gardés seulement', noneSaved: 'Aucune méthode gardée. Utilisez « Garder » sur une méthode pour la retrouver ici.', pick: 'Bilan à utiliser',
+          nearEmpty: 'Pas encore de bilan. Ouvrez « Bibliothèque » pour parcourir les 28 méthodes.',
+          tabPicked: 'Sélection', tabLibrary: 'Bibliothèque', tabExplore: 'Explorer', tabAbout: 'À propos',
+          aiPick: 'Suggestion IA', aiNote: 'Idées publiques issues de ce bilan, non vérifiées en direct.',
+          pickedLead: 'Affiche uniquement la sélection liée à ce bilan. Tout est paginé dans « Bibliothèque ».',
+          originReal: 'Ce bilan', originScene: 'Exemple', overview: 'Aperçu', beforeAfter: 'Avant / après', beforeLbl: 'Avant', afterLbl: 'Après',
+          highlights: 'Points forts', advantages: 'Avantages', whyLbl: 'Pourquoi', howTo: 'Mode d’emploi', effectLbl: 'Effet', scenarioLbl: 'Scénario',
+          prereqLbl: 'Prérequis', promptLbl: 'Message prêt', skipLbl: 'Quand ignorer', compatLbl: 'Compatibilité', sourceLbl: 'Source',
+          details: 'Détails →', findMore: 'Chercher dans Explorer →', findShort: 'Similaires', close: 'Fermer',
+          prevPage: '← Préc.', nextPage: 'Suiv. →', backTop: '↑ Haut', goLibrary: 'Voir la bibliothèque →',
+          emptyLib: 'Aucune méthode ne correspond.',
+          pageSummary: (a, b, tot) => `${a}–${b} sur ${tot}`,
+          kindLabels: { workflow: 'Workflow', skill: 'Skill', technique: 'Technique', template: 'Modèle', tool: 'Outil' },
+        },
+        de: {
+          save: 'Merken', saved: 'Gemerkt', savedOnly: 'Nur Gemerktes', noneSaved: 'Noch nichts gemerkt. Mit „Merken“ an einer Methode bleibt sie hier.', pick: 'Rückblick auswählen',
+          nearEmpty: 'Noch keine Rückblicke. In „Bibliothek“ findest du alle 28 Methoden.',
+          tabPicked: 'Auswahl', tabLibrary: 'Bibliothek', tabExplore: 'Entdecken', tabAbout: 'Über',
+          aiPick: 'KI-Tipp', aiNote: 'Öffentliche Ideen zu diesem Rückblick, nicht live geprüft.',
+          pickedLead: 'Zeigt nur die passenden Empfehlungen. Die ganze Sammlung liegt seitenweise unter „Bibliothek“.',
+          originReal: 'Dieser Rückblick', originScene: 'Beispiel', overview: 'Überblick', beforeAfter: 'Vorher / Nachher', beforeLbl: 'Vorher', afterLbl: 'Nachher',
+          highlights: 'Highlights', advantages: 'Vorteile', whyLbl: 'Warum passend', howTo: 'Anwendung', effectLbl: 'Wirkung', scenarioLbl: 'Szenario',
+          prereqLbl: 'Voraussetzungen', promptLbl: 'Direkt senden', skipLbl: 'Wann unnötig', compatLbl: 'Kompatibilität', sourceLbl: 'Quelle',
+          details: 'Details →', findMore: 'Ähnliche in Entdecken →', findShort: 'Ähnliche', close: 'Schließen',
+          prevPage: '← Zurück', nextPage: 'Weiter →', backTop: '↑ Oben', goLibrary: 'Zur Bibliothek →',
+          emptyLib: 'Keine Methoden für diesen Filter.',
+          pageSummary: (a, b, tot) => `${a}–${b} von ${tot}`,
+          kindLabels: { workflow: 'Workflow', skill: 'Skill', technique: 'Technik', template: 'Vorlage', tool: 'Tool' },
+        },
+        ru: {
+          save: 'Сохранить', saved: 'Сохранено', savedOnly: 'Только сохранённые', noneSaved: 'Пока ничего не сохранено. Нажмите «Сохранить» у метода, и он останется здесь.', pick: 'Какой разбор использовать',
+          nearEmpty: 'Разборов пока нет. Все 28 методов доступны во вкладке «Библиотека».',
+          tabPicked: 'Подборка', tabLibrary: 'Библиотека', tabExplore: 'Поиск', tabAbout: 'О странице',
+          aiPick: 'Совет ИИ', aiNote: 'Открытые идеи по мотивам разбора, без онлайн-проверки.',
+          pickedLead: 'Показана только подборка под текущий разбор. Полный список с перелистыванием — в «Библиотеке».',
+          originReal: 'Этот разбор', originScene: 'Пример', overview: 'Описание', beforeAfter: 'До и после', beforeLbl: 'До', afterLbl: 'После',
+          highlights: 'Плюсы', advantages: 'Преимущества', whyLbl: 'Почему подходит', howTo: 'Как применять', effectLbl: 'Эффект', scenarioLbl: 'Сценарий',
+          prereqLbl: 'Что нужно', promptLbl: 'Готовая фраза', skipLbl: 'Когда пропустить', compatLbl: 'Совместимость', sourceLbl: 'Источник',
+          details: 'Подробнее →', findMore: 'Похожие в «Поиске» →', findShort: 'Похожие', close: 'Закрыть',
+          prevPage: '← Назад', nextPage: 'Далее →', backTop: '↑ Наверх', goLibrary: 'К библиотеке →',
+          emptyLib: 'По фильтру ничего не найдено.',
+          pageSummary: (a, b, tot) => `${a}–${b} из ${tot}`,
+          kindLabels: { workflow: 'Workflow', skill: 'Skill', technique: 'Приём', template: 'Шаблон', tool: 'Инструмент' },
+        },
+        pt: {
+          save: 'Guardar', saved: 'Guardado', savedOnly: 'Só guardados', noneSaved: 'Nada guardado ainda. Use «Guardar» num método para mantê-lo aqui.', pick: 'Análise de referência',
+          nearEmpty: 'Ainda sem análises. Abra «Biblioteca» para ver os 28 métodos.',
+          tabPicked: 'Escolhas', tabLibrary: 'Biblioteca', tabExplore: 'Explorar', tabAbout: 'Sobre',
+          aiPick: 'Sugestão IA', aiNote: 'Ideias públicas sugeridas para esta análise, sem verificação ao vivo.',
+          pickedLead: 'Mostra apenas as escolhas mais próximas desta análise. O catálogo paginado fica em «Biblioteca».',
+          originReal: 'Esta análise', originScene: 'Exemplo', overview: 'Resumo', beforeAfter: 'Antes e depois', beforeLbl: 'Antes', afterLbl: 'Depois',
+          highlights: 'Destaques', advantages: 'Vantagens', whyLbl: 'Por que cabe', howTo: 'Como usar', effectLbl: 'Efeito', scenarioLbl: 'Cenário',
+          prereqLbl: 'Pré-requisitos', promptLbl: 'Frase pronta', skipLbl: 'Quando pular', compatLbl: 'Compatibilidade', sourceLbl: 'Fonte',
+          details: 'Detalhes →', findMore: 'Buscar em Explorar →', findShort: 'Similares', close: 'Fechar',
+          prevPage: '← Anterior', nextPage: 'Próxima →', backTop: '↑ Topo', goLibrary: 'Ver biblioteca →',
+          emptyLib: 'Nenhum método para este filtro.',
+          pageSummary: (a, b, tot) => `${a}–${b} de ${tot}`,
+          kindLabels: { workflow: 'Workflow', skill: 'Skill', technique: 'Técnica', template: 'Modelo', tool: 'Ferramenta' },
+        },
       }
 
 
@@ -13033,7 +8491,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         selfConfirm: '「自我观察」可能包含情绪或健康相关自述，确认加入本次导出预览吗？',
         healthDisclaimer: 'AI 的判断并不准确，涉及健康与心理请以专业医生诊断为准。',
         cardsPicker: '本页展示卡片',
-        swapMethod: '换一批推荐',
+        prevGroup: '← 上一组',
+        nextGroup: '下一组 →',
         tallWarn: h => '本页较长（约 ' + h + 'px），可取消部分卡片或隐藏版块以防社媒压缩。',
         pulseTitle: '月度协作密度',
         anchorLabel: '时间锚点',
@@ -13070,7 +8529,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         selfConfirm: 'Self-observation may contain personal mood or health notes. Include it in export preview?',
         healthDisclaimer: 'AI observations are not medical advice. Please consult a qualified clinician for health concerns.',
         cardsPicker: 'Cards on this page',
-        swapMethod: 'Swap suggestions',
+        prevGroup: '← Prev',
+        nextGroup: 'Next →',
         tallWarn: h => 'This page is tall (~' + h + 'px). Uncheck a card or hide a block to avoid social compression.',
         pulseTitle: 'Monthly collaboration pulse',
         anchorLabel: 'Time anchor',
@@ -13107,7 +8567,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         selfConfirm: '자기 관찰에는 감정이나 건강에 관한 내용이 포함될 수 있습니다. 미리 보기에 포함할까요?',
         healthDisclaimer: 'AI의 추측은 의학적 진단이 아닙니다. 건강 문제는 반드시 의사의 진단을 따르세요.',
         cardsPicker: '이 페이지의 카드',
-        swapMethod: '다른 추천 보기',
+        prevGroup: '← 이전',
+        nextGroup: '다음 →',
         tallWarn: h => '세로 길이가 깁니다(약 ' + h + 'px). 화질 저하를 줄이려면 일부 카드를 숨겨 보세요.',
         pulseTitle: '월별 협업 밀도',
         anchorLabel: '시간의 매듭',
@@ -13144,7 +8605,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         selfConfirm: '自己観察には感情や健康に関する記述が含まれる場合があります。出力プレビューに追加しますか？',
         healthDisclaimer: 'AI の推測は診断ではありません。健康面は必ず医師の診断を優先してください。',
         cardsPicker: 'このページのカード',
-        swapMethod: '別のおすすめを見る',
+        prevGroup: '← 前へ',
+        nextGroup: '次へ →',
         tallWarn: h => '縦長（約 ' + h + 'px）です。画質劣化を防ぐには一部カードをオフにしてください。',
         pulseTitle: '月別の協働リズム',
         anchorLabel: '時間の節目',
@@ -13181,7 +8643,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         selfConfirm: 'Autoobservación puede incluir notas personales o de salud. ¿Incluir en la vista previa?',
         healthDisclaimer: 'Las notas de IA no son diagnóstico médico. Consulta siempre a un profesional.',
         cardsPicker: 'Tarjetas en esta página',
-        swapMethod: 'Cambiar sugerencias',
+        prevGroup: '← Anterior',
+        nextGroup: 'Siguiente →',
         tallWarn: h => 'Página alta (~' + h + 'px). Oculta alguna tarjeta para evitar compresión.',
         pulseTitle: 'Pulso mensual',
         anchorLabel: 'Momento clave',
@@ -13218,7 +8681,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         selfConfirm: 'Cette section peut contenir des notes personnelles ou de santé. L’inclure ?',
         healthDisclaimer: 'Les observations de l’IA ne remplacent pas un avis médical.',
         cardsPicker: 'Cartes de cette page',
-        swapMethod: 'Autres suggestions',
+        prevGroup: '← Préc.',
+        nextGroup: 'Suiv. →',
         tallWarn: h => 'Page longue (~' + h + 'px). Masquez une carte pour préserver la netteté.',
         pulseTitle: 'Rythme mensuel',
         anchorLabel: 'Repère temporel',
@@ -13255,7 +8719,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         selfConfirm: 'Kann persönliche Stimmungs- oder Gesundheitshinweise enthalten. Wirklich einblenden?',
         healthDisclaimer: 'KI-Hinweise ersetzen keine ärztliche Diagnose.',
         cardsPicker: 'Karten auf dieser Seite',
-        swapMethod: 'Vorschläge tauschen',
+        prevGroup: '← Zurück',
+        nextGroup: 'Weiter →',
         tallWarn: h => 'Sehr hoch (~' + h + 'px). Blende einzelne Karten aus, um Kompression zu vermeiden.',
         pulseTitle: 'Monatlicher Puls',
         anchorLabel: 'Zeitanker',
@@ -13292,7 +8757,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         selfConfirm: 'Раздел может содержать личные заметки о состоянии или здоровье. Добавить в экспорт?',
         healthDisclaimer: 'Наблюдения ИИ не являются диагнозом. Обратитесь к врачу.',
         cardsPicker: 'Карточки на странице',
-        swapMethod: 'Другие рекомендации',
+        prevGroup: '← Назад',
+        nextGroup: 'Далее →',
         tallWarn: h => 'Страница высокая (~' + h + 'px). Скройте часть карточек для лучшей чёткости.',
         pulseTitle: 'Активность по месяцам',
         anchorLabel: 'Точка во времени',
@@ -13329,7 +8795,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         selfConfirm: 'Pode conter notas pessoais ou de saúde. Incluir na pré-visualização?',
         healthDisclaimer: 'Observações da IA não substituem diagnóstico médico.',
         cardsPicker: 'Cartões nesta página',
-        swapMethod: 'Trocar sugestões',
+        prevGroup: '← Anterior',
+        nextGroup: 'Próxima →',
         tallWarn: h => 'Página longa (~' + h + 'px). Oculte alguns cartões para evitar compressão.',
         pulseTitle: 'Pulso mensal',
         anchorLabel: 'Marco no tempo',
@@ -13555,17 +9022,6 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
             h('span', null, footMeta),
             h('b', null, isZh ? '查看 →' : 'Open →')) : null))
     }
-    const LEGACY_NOTICE = {
-      zh: { title: '这是一份早期格式的复盘记录', body: '从 Mneme Pro 起不再兼容旧版排版。原始文件不会被自动删除；你可以重新生成一轮复盘，或删除这份旧记录。', del: '删除这份旧记录' },
-      en: { title: 'This review uses an earlier format', body: 'Starting with Mneme Pro, legacy layouts are no longer rendered. Your file was not deleted; you can generate a new review or remove this older entry.', del: 'Delete this older review' },
-      ja: { title: 'この振り返りは旧形式の記録です', body: 'Mneme Pro 以降、旧レイアウトとの互換表示を終了しました。元ファイルは自動削除されません。新しく生成するか、この記録を削除できます。', del: 'この記録を削除' },
-      ko: { title: '이 복기는 이전 형식의 기록입니다', body: 'Mneme Pro부터는 이전 레이아웃 호환 표시를 지원하지 않습니다. 원본 파일은 자동 삭제되지 않으며, 새로 생성하거나 이 기록을 삭제할 수 있습니다.', del: '이 기록 삭제' },
-      es: { title: 'Esta revisión usa un formato anterior', body: 'Desde Mneme Pro ya no se renderizan diseños antiguos. El archivo no se ha borrado; puedes generar una nueva revisión o eliminar esta entrada.', del: 'Eliminar este registro' },
-      fr: { title: 'Ce bilan utilise un ancien format', body: 'Depuis Mneme Pro, les anciennes mises en page ne sont plus affichées. Le fichier n’a pas été supprimé ; vous pouvez générer un nouveau bilan ou retirer cette entrée.', del: 'Supprimer cet ancien bilan' },
-      de: { title: 'Dieser Rückblick nutzt ein älteres Format', body: 'Ab Mneme Pro werden alte Layouts nicht mehr dargestellt. Die Datei wurde nicht gelöscht; du kannst einen neuen Rückblick erstellen oder diesen Eintrag entfernen.', del: 'Diesen Eintrag löschen' },
-      ru: { title: 'Этот разбор в устаревшем формате', body: 'Начиная с Mneme Pro старая вёрстка больше не поддерживается. Файл не удалён: можно создать новый разбор или удалить эту запись.', del: 'Удалить старую запись' },
-      pt: { title: 'Esta revisão usa um formato anterior', body: 'A partir do Mneme Pro, layouts antigos não são mais exibidos. O arquivo não foi apagado; você pode gerar uma nova revisão ou remover este registro.', del: 'Excluir este registro' },
-    }
     const MOMENT_TAGS = {
       zh: { H: '当时你是这么说的', A: '当时 AI 是这么做的', S: '当时你是这么对外的', I: '你当时这么写', def: '当时原话' },
       en: { H: 'What you said', A: 'What AI did', S: 'What went out', I: 'What you wrote', def: 'From the chat' },
@@ -13631,7 +9087,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       if (ym) return ym[1] + D.yearSuffix
       const yOnly = range.match(/^(\d{4})$/)
       if (yOnly) return yOnly[1] + D.yearSuffix
-      const days = Number(review?.meta?.days || review?.meta?.shareStats?.daysSpan || 0)
+      const days = Number(review?.meta?.days || review?.meta?.stats?.shareStats?.daysSpan || 0)
       if (days >= 350 && days <= 370) {
         const y = (range.match(/\d{4}/) || [String(new Date().getFullYear())])[0]
         return y + D.yearSuffix
@@ -13987,16 +9443,6 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         const nodes = (Array.isArray(raw.nodes) ? raw.nodes : []).map((n, ni) => n && typeof n === 'object' ? { id: 'n' + (ni + 1), label: cl(n.label || n.title || '').slice(0, 28), detail: cl(n.detail || n.text || '').slice(0, 180) } : null).filter(x => x && x.label).slice(0, 6)
         return center && nodes.length >= 2 ? { type: 'mindmap', ...base, center, nodes } : noteFb(raw.text || nodes.map(x => `${x.label}：${x.detail}`).join('；'))
       }
-      if (kind === 'modemeter' || kind === 'mode_meter' || kind === 'states') {
-        const states = (Array.isArray(raw.states) ? raw.states : []).map(st => {
-          if (!st || typeof st !== 'object') return null
-          const label = cl(st.label || st.name || '').slice(0, 28)
-          const note = cl(st.note || '').slice(0, 180)
-          const meters = (Array.isArray(st.meters) ? st.meters : []).map(mt => mt && typeof mt === 'object' && cl(mt.label || '') ? { label: cl(mt.label).slice(0, 32), valueLabel: cl(mt.valueLabel || mt.value || '').slice(0, 28), percent: Math.max(8, Math.min(100, Math.round(Number(mt.percent ?? mt.pct ?? 50) || 50))) } : null).filter(Boolean).slice(0, 4)
-          return label && meters.length ? { label, meters, ...(note ? { note } : {}) } : null
-        }).filter(Boolean).slice(0, 2)
-        return states.length === 2 ? { type: 'modeMeter', ...base, states } : noteFb(raw.text || '')
-      }
       if (kind === 'minimock' || kind === 'mini_mock' || kind === 'beforeafter') {
         const ns = s => s && typeof s === 'object' && cl(s.label || '') ? { label: cl(s.label).slice(0, 40), ...(cl(s.note || s.caption || '') ? { note: cl(s.note || s.caption).slice(0, 120) } : {}) } : null
         const before = ns(raw.before), after = ns(raw.after), note = cl(raw.note || raw.text || '').slice(0, 200)
@@ -14011,11 +9457,6 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         const marks = (Array.isArray(raw.marks) ? raw.marks : []).map((mk, mi) => mk && typeof mk === 'object' && cl(mk.label || '') ? { label: cl(mk.label).slice(0, 24), pos: Math.max(6, Math.min(94, Math.round(Number(mk.pos ?? mk.position ?? (mi + 1) * 20) || 50))), detail: cl(mk.detail || mk.text || '').slice(0, 180) } : null).filter(Boolean).slice(0, 5)
         return marks.length >= 2 ? { type: 'spectrum', ...base, leftLabel: cl(raw.leftLabel || raw.left || '').slice(0, 28), rightLabel: cl(raw.rightLabel || raw.right || '').slice(0, 28), marks } : noteFb(raw.text || '')
       }
-      if (kind === 'dotmatrix' || kind === 'dot_matrix') {
-        const total = Number.isInteger(Number(raw.total)) && Number(raw.total) >= 20 && Number(raw.total) <= 48 ? Number(raw.total) : 40
-        const active = (Array.isArray(raw.active) ? raw.active : []).map((a, ai) => a && typeof a === 'object' && (cl(a.label || '') || cl(a.detail || a.text || '')) ? { index: Math.max(0, Math.min(total - 1, Number.isInteger(Number(a.index)) ? Number(a.index) : ai * 9 + 2)), label: cl(a.label || '').slice(0, 32), detail: cl(a.detail || a.text || '').slice(0, 180) } : null).filter(Boolean).slice(0, 6)
-        return active.length ? { type: 'dotMatrix', ...base, total, active } : noteFb(raw.text || '')
-      }
       if (kind === 'splitbar' || kind === 'split_bar') {
         const np = p => {
           if (!p || typeof p !== 'object') return null
@@ -14024,10 +9465,6 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         }
         const left = np(raw.left), right = np(raw.right)
         return left && right ? { type: 'splitBar', ...base, left, right } : noteFb(raw.text || '')
-      }
-      if (kind === 'pills' || kind === 'checklist') {
-        const items = (Array.isArray(raw.items) ? raw.items : []).map(x => cl(typeof x === 'string' ? x : x?.text || '').slice(0, 140)).filter(Boolean).slice(0, 5)
-        return items.length ? { type: 'pills', ...base, items } : null
       }
       if (kind === 'timeline') {
         const items = (Array.isArray(raw.items) ? raw.items : []).map(it => it && typeof it === 'object' && (cl(it.text || '') || cl(it.label || '')) ? { when: cl(it.when || it.date || '').slice(0, 28), ...(cl(it.label || '') ? { label: cl(it.label).slice(0, 48) } : {}), text: cl(it.text || it.detail || '').slice(0, 200) } : null).filter(Boolean).slice(0, 5)
@@ -14187,81 +9624,9 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       return [c.kicker, c.title, c.text, c.note, c.center, c.caption, c.forecast, c.kept, c.allergen, c.userLine, c.aiLine, c.word, c.fromText, c.toText, c.front?.text, c.back?.text, ...(c.items || []).map(x => typeof x === 'string' ? x : [x.when, x.label, x.name, x.note, x.text, x.claim, x.fromText, x.toText].filter(Boolean).join(' ')), ...(c.options || []), ...(c.rows || []).map(r => typeof r === 'string' ? r : (r.role + ' ' + r.name)), ...(c.claims || []).map(x => x.text), ...(c.sources || []).map(s => s.quote), ...(c.spots || []).map(s => s.label + ' ' + (s.quote || '')), ...(c.layers || []).map(l => l.text), ...(c.notes || []).map(n => n.span + ' ' + n.text), ...(c.senses || []).map(s => s.context + ' ' + s.meaning), ...(c.stations || []).map(s => s.label + ' ' + s.note), ...(c.nodes || []).map(n => [n.label, n.sub, n.detail].filter(Boolean).join(' ')), ...(c.edges || []).map(e => e.label || ''), ...(c.marks || []).map(m => m.label + ' ' + m.detail), ...(c.active || []).map(a => a.label + ' ' + a.detail)].filter(Boolean).join(' ')
     }
     function kpCardCatClient(c) {
-      if (['mindmap', 'flow', 'modeMeter', 'miniMock', 'spectrum', 'dotMatrix', 'splitBar', 'timeline', 'customDiagram', 'weatherMap', 'domino', 'volvelle', 'ingredients', 'applause', 'circadianDial', 'decisionMatrix', 'promiseLedger'].includes(c?.type)) return 'visual'
+      if (['mindmap', 'flow', 'miniMock', 'spectrum', 'splitBar', 'timeline', 'customDiagram', 'weatherMap', 'domino', 'volvelle', 'ingredients', 'applause', 'circadianDial', 'decisionMatrix', 'promiseLedger'].includes(c?.type)) return 'visual'
       if (['stamp', 'flipCard', 'erasurePoem', 'credits', 'echo', 'palimpsest', 'marginNotes', 'evidenceIndex'].includes(c?.type)) return 'quote'
       return 'sharp'
-    }
-    function collectUnknownFreeText(obj, out = [], depth = 0) {
-      if (depth > 4 || obj == null) return out
-      if (typeof obj === 'string') { const s = cleanFreeStr(obj, 4000); if (s) out.push(s); return out }
-      if (typeof obj === 'number' || typeof obj === 'boolean') { out.push(String(obj)); return out }
-      if (Array.isArray(obj)) { obj.forEach(item => collectUnknownFreeText(item, out, depth + 1)); return out }
-      if (typeof obj === 'object') {
-        const skip = new Set(['type', 'kind', 'component', 'layout', 'style', 'script', 'code', 'html', 'svg', 'onclick', 'id', 'className', 'href', 'src', 'url', 'priority', 'importance'])
-        const prio = ['heading', 'title', 'label', 'subtitle', 'text', 'body', 'content', 'summary', 'left', 'right', 'paragraphs', 'items', 'rows']
-        const keys = [...prio.filter(k => Object.hasOwn(obj, k)), ...Object.keys(obj).filter(k => !prio.includes(k) && !skip.has(k))]
-        for (const k of keys) {
-          if (skip.has(k)) continue
-          const v = obj[k]
-          if (Array.isArray(v) && v.every(r => Array.isArray(r))) v.forEach(r => { const c = r.map(x => cleanFreeStr(String(x ?? ''), 400)).filter(Boolean); if (c.length) out.push(c.join(' · ')) })
-          else collectUnknownFreeText(v, out, depth + 1)
-        }
-      }
-      return out
-    }
-    function normalizeFreeBlockListClient(rawList, cl) {
-      const blocks = []
-      const pushRaw = item => {
-        if (typeof item === 'string') { const t = cl(item); if (t) blocks.push({ type: 'prose', text: t }); return }
-        if (!item || typeof item !== 'object' || Array.isArray(item)) return
-        const tp = typeof item.type === 'string' ? item.type.trim().toLowerCase() : ''
-        if (tp === 'profilecard' || tp === 'profile_card' || tp === 'profile-card' || tp === 'card') return
-        const pr = normFreePriority(item.priority ?? item.importance)
-        const wp = b => b && pr !== undefined && b.type !== 'divider' ? { ...b, priority: pr } : b
-        if (tp === 'divider' || tp === 'hr') { blocks.push({ type: 'divider' }); return }
-        if (tp === 'heading' || tp === 'title' || tp === 'section') { const t = cl(item.text || item.title || item.heading || '').slice(0, 200); if (t) blocks.push(wp({ type: 'heading', text: t })); return }
-        if (tp === 'prose' || tp === 'paragraph' || tp === 'text' || (!tp && (item.text || item.paragraphs || item.body))) {
-          const ps = Array.isArray(item.paragraphs) ? item.paragraphs.map(p => cl(String(p ?? ''))).filter(Boolean)
-            : cl(item.text || item.body || item.content || '').split(/\n[ \t]*\n/).map(s => s.trim()).filter(Boolean)
-          ps.forEach(text => blocks.push(wp({ type: 'prose', text }))); return
-        }
-        if (tp === 'quote' || tp === 'pullquote') { const text = cl(item.text || item.quote || item.body || '').slice(0, 800), cite = cl(item.cite || item.source || item.by || '').slice(0, 160); if (text) blocks.push(wp({ type: 'quote', text, ...(cite ? { cite } : {}) })); return }
-        if (tp === 'callout' || tp === 'note' || tp === 'aside') { const label = cl(item.label || item.title || '').slice(0, 120), text = cl(item.text || item.body || item.content || '').slice(0, 1400); if (text) blocks.push(wp({ type: 'callout', ...(label ? { label } : {}), text })); return }
-        if (tp === 'list' || tp === 'bullets') {
-          const t = cl(item.title || item.label || '').slice(0, 160)
-          const items = (Array.isArray(item.items) ? item.items : []).map(it => typeof it === 'string' ? cl(it).slice(0, 400) : cl([it?.label || it?.title, it?.text || it?.body].filter(Boolean).join('：')).slice(0, 400)).filter(Boolean).slice(0, 12)
-          if (items.length) blocks.push(wp({ type: 'list', ...(t ? { title: t } : {}), items })); return
-        }
-        if (tp === 'pair' || tp === 'contrast' || tp === 'compare') {
-          const ll = cl(item.leftLabel || item.leftTitle || item.fromLabel || '').slice(0, 100), rl = cl(item.rightLabel || item.rightTitle || item.toLabel || '').slice(0, 100)
-          const l = cl(item.left || item.from || '').slice(0, 800), r = cl(item.right || item.to || '').slice(0, 800)
-          if (l && r) blocks.push(wp({ type: 'pair', ...(ll ? { leftLabel: ll } : {}), left: l, ...(rl ? { rightLabel: rl } : {}), right: r }))
-          else if (l || r) blocks.push(wp({ type: 'prose', text: l || r }))
-          return
-        }
-        if (tp === 'timeline' || tp === 'moments') {
-          const t = cl(item.title || item.label || '').slice(0, 160)
-          const items = (Array.isArray(item.items) ? item.items : []).map(it => typeof it === 'string' ? { when: '', text: cl(it).slice(0, 400) } : { when: cl(it?.when || it?.date || it?.label || '').slice(0, 80), text: cl(it?.text || it?.body || it?.summary || '').slice(0, 400) }).filter(it => it.text).slice(0, 10)
-          if (items.length) blocks.push(wp({ type: 'timeline', ...(t ? { title: t } : {}), items })); return
-        }
-        const fallback = collectUnknownFreeText(item, []).map(cl).filter(Boolean)
-        if (fallback.length) {
-          let rem = fallback.join('\n')
-          const maxChunk = 3800
-          while (rem.length > maxChunk) {
-            let splitAt = rem.lastIndexOf('\n', maxChunk)
-            if (splitAt < maxChunk * 0.4) splitAt = rem.lastIndexOf('。', maxChunk) + 1
-            if (splitAt < maxChunk * 0.4) splitAt = rem.lastIndexOf(' ', maxChunk)
-            if (splitAt < maxChunk * 0.4) splitAt = maxChunk
-            const part = rem.slice(0, splitAt).trim()
-            if (part) blocks.push(wp({ type: 'prose', text: part }))
-            rem = rem.slice(splitAt).trim()
-          }
-          if (rem) blocks.push(wp({ type: 'prose', text: rem }))
-        }
-      }
-      if (Array.isArray(rawList)) rawList.forEach(pushRaw)
-      return blocks
     }
     function renderKpStaticCardReact(c, lang, key, { showVerifiedSources = true } = {}) {
       const FL = freeLabelsOf(lang)
@@ -14353,12 +9718,6 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
             h('circle', { cx: 260, cy: 78, r: 40, fill: 'var(--ac-soft)', stroke: 'var(--ac)', strokeWidth: 2 }),
             h('text', { x: 260, y: 83, textAnchor: 'middle', fill: 'var(--ink)', fontSize: 13 }, c.center.slice(0, 8))),
           h('div', { key: 'l', className: 'pc-kp-grid2' }, ...nodes.map((n, i) => h('div', { key: i, className: 'pc-kp-cell' }, h('b', null, n.label), h('span', null, n.detail)))))
-      } else if (c.type === 'modeMeter') {
-        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
-          h('div', { key: 'g', className: 'pc-kp-grid2' }, ...(c.states || []).map((st, i) => h('div', { key: i, className: 'pc-kp-cell' },
-            h('b', null, st.label),
-            ...(st.meters || []).map((m, j) => h('div', { key: j }, h('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: 10.8 } }, h('span', null, m.label), h('b', { style: { display: 'inline' } }, m.valueLabel)), h('div', { className: 'pc-kp-bar' }, h('i', { style: { width: m.percent + '%' } })))),
-            st.note ? h('p', null, st.note) : null))))
       } else if (c.type === 'miniMock') {
         kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
           h('div', { key: 'f', className: 'pc-kp-frames' },
@@ -14375,17 +9734,10 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           h('div', { key: 'se', style: { display: 'flex', justifyContent: 'space-between', fontSize: 10.5, opacity: 0.72 } }, h('span', null, c.leftLabel), h('span', null, c.rightLabel)),
           h('div', { key: 'sb', className: 'pc-kp-spec' }, ...(c.marks || []).map((mk, i) => h('span', { key: i, style: { left: mk.pos + '%' } }, h('em', null, mk.label)))),
           h('div', { key: 'sg', className: 'pc-kp-grid2' }, ...(c.marks || []).map((mk, i) => h('div', { key: i, className: 'pc-kp-cell' }, h('b', null, mk.label), h('span', null, mk.detail)))))
-      } else if (c.type === 'dotMatrix') {
-        const am = new Map((c.active || []).map(a => [a.index, a]))
-        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
-          h('div', { key: 'dm', className: 'pc-kp-dm' }, ...Array.from({ length: c.total || 40 }, (_, i) => h('i', { key: i, className: am.has(i) ? 'hot' : (i % 5 === 1 ? 'mid' : '') }))),
-          h('div', { key: 'sg', className: 'pc-kp-grid2' }, ...(c.active || []).map((a, i) => h('div', { key: i, className: 'pc-kp-cell' }, h('b', null, a.label), h('span', null, a.detail)))))
       } else if (c.type === 'splitBar') {
         kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null,
           h('div', { key: 'sp', className: 'pc-kp-split' }, h('span', { style: { width: c.left.percent + '%' } }, c.left.label), h('span', { style: { width: (100 - c.left.percent) + '%' } }, c.right.label)),
           h('div', { key: 'sg', className: 'pc-kp-grid2' }, h('div', { className: 'pc-kp-cell' }, h('b', null, c.left.label), h('span', null, c.left.items.join(' · '))), h('div', { className: 'pc-kp-cell' }, h('b', null, c.right.label), h('span', null, c.right.items.join(' · ')))))
-      } else if (c.type === 'pills') {
-        kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null, h('ul', { key: 'pl', className: 'pc-kp-pills' }, ...(c.items || []).map((x, i) => h('li', { key: i }, x))))
       } else if (c.type === 'timeline') {
         kids.push(c.title ? h('h4', { key: 't', className: 'pc-kp-h' }, c.title) : null, h('ol', { key: 'tl', className: 'pc-kp-tl' }, ...(c.items || []).map((it, i) => h('li', { key: i }, it.when ? h('b', null, it.when) : null, it.label ? h('strong', null, it.label + ' ') : null, it.text))))
       } else if (c.type === 'flow') {
@@ -14702,13 +10054,6 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
             h('g', { className: 'mel-kp-mm-hub' }, h('circle', { className: 'mel-kp-mm-bg', cx: 280, cy: 110, r: 46 }), h('circle', { cx: 280, cy: 110, r: 46 }), h('text', { x: 280, y: 115, textAnchor: 'middle' }, c.center.slice(0, 8)))),
           cur ? h('div', { className: 'mel-kp-detail' }, h('b', null, cur.label + '：'), cur.detail) : null)
       }
-      if (c.type === 'modeMeter') {
-        const st = c.states[stIdx] || c.states[0]
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'modeMeter', onPointerMove: kpCardGlow }, ...head,
-          h('div', { className: 'mel-kp-seg' }, ...c.states.map((s, i) => h('button', { key: i, type: 'button', className: i === stIdx ? 'on' : '', onClick: () => setStIdx(i) }, s.label))),
-          h('div', null, ...(st.meters || []).map((m, j) => h('div', { key: j }, h('div', { className: 'mel-kp-meter-t' }, h('span', null, m.label), h('b', null, m.valueLabel)), h('div', { className: 'mel-kp-meter-bar' }, h('i', { style: { width: m.percent + '%' } }))))),
-          st.note ? h('div', { className: 'mel-kp-detail' }, st.note) : null)
-      }
       if (c.type === 'miniMock') {
         return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'miniMock', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: 'mel-kp-seg' }, h('button', { type: 'button', className: !isAfter ? 'on' : '', onClick: () => setIsAfter(false) }, c.before.label), h('button', { type: 'button', className: isAfter ? 'on' : '', onClick: () => setIsAfter(true) }, c.after.label)),
@@ -14729,21 +10074,10 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           h('div', { className: 'mel-kp-spec-bar' }, ...c.marks.map((mk, i) => h('button', { key: i, type: 'button', className: `mel-kp-bead${i === specIdx ? ' on' : ''}`, style: { left: mk.pos + '%' }, onClick: () => setSpecIdx(i) }, h('span', null, mk.label)))),
           cur ? h('div', { className: 'mel-kp-detail' }, h('b', null, cur.label + '：'), cur.detail) : null)
       }
-      if (c.type === 'dotMatrix') {
-        const am = new Map((c.active || []).map(a => [a.index, a]))
-        const cur = am.get(dmIdx) || c.active[0]
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'dotMatrix', onPointerMove: kpCardGlow }, ...head,
-          h('div', { className: 'mel-kp-dm' }, ...Array.from({ length: c.total || 40 }, (_, i) => am.has(i) ? h('button', { key: i, type: 'button', className: `hot${i === cur?.index ? ' on' : ''}`, onClick: () => setDmIdx(i), 'aria-label': am.get(i).label }) : h('i', { key: i, className: i % 5 === 1 ? 'mid' : '' }))),
-          cur ? h('div', { className: 'mel-kp-detail' }, h('b', null, cur.label + '：'), cur.detail) : null)
-      }
       if (c.type === 'splitBar') {
         return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'splitBar', onPointerMove: kpCardGlow }, ...head,
           h('div', { className: 'mel-kp-split' }, h('button', { type: 'button', style: { width: c.left.percent + '%' }, onClick: () => setSide('left') }, c.left.label), h('button', { type: 'button', style: { width: (100 - c.left.percent) + '%' }, onClick: () => setSide('right') }, c.right.label)),
           h('div', { className: 'mel-kp-chips' }, ...c.left.items.map((x, i) => h('span', { key: 'l' + i, className: side === 'left' ? 'on' : '' }, x)), ...c.right.items.map((x, i) => h('span', { key: 'r' + i, className: side === 'right' ? 'on' : '' }, x))))
-      }
-      if (c.type === 'pills') {
-        return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'pills', onPointerMove: kpCardGlow }, ...head,
-          h('div', { className: 'mel-kp-pills' }, ...(c.items || []).map((x, i) => h('button', { key: i, type: 'button', className: `mel-kp-pill${doneSet.has(i) ? ' done' : ''}`, onClick: () => setDoneSet(prev => { const n = new Set(prev); if (n.has(i)) n.delete(i); else n.add(i); return n }) }, doneSet.has(i) ? '✓ ' : '× ', x))))
       }
       if (c.type === 'timeline') {
         return h('article', { className: cls, 'data-tone': c.tone, 'data-kind': 'timeline', onPointerMove: kpCardGlow }, ...head,
@@ -15077,7 +10411,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           return 'half'
         }
         if (['mindmap', 'flow', 'spectrum', 'customDiagram', 'weatherMap', 'domino', 'promiseLedger', 'decisionMatrix', 'evidenceIndex', 'circadianDial', 'palimpsest', 'marginNotes'].includes(c.type)) return 'wide'
-        if (['modeMeter', 'dotMatrix', 'credits'].includes(c.type)) return 'narrow'
+        if (c.type === 'credits') return 'narrow'
         if (['stamp', 'flipCard', 'note', 'erasurePoem'].includes(c.type)) return 'third'
         return 'half'
       }
@@ -15296,60 +10630,34 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       return out
     }
     function ExtraStatsReact({ items, lang }) {
-      const [tip, setTip] = useState(null)
-      useEffect(() => {
-        if (!tip || typeof document === 'undefined') return undefined
-        const onKey = e => { if (e.key === 'Escape') setTip(null) }
-        const onDown = e => { if (!e.target?.closest?.('.mel-kp-extra-q, .mel-kp-extra-tip')) setTip(null) }
-        const onScroll = () => setTip(null)
-        document.addEventListener('keydown', onKey)
-        document.addEventListener('pointerdown', onDown)
-        window.addEventListener('scroll', onScroll, true)
-        return () => {
-          document.removeEventListener('keydown', onKey)
-          document.removeEventListener('pointerdown', onDown)
-          window.removeEventListener('scroll', onScroll, true)
-        }
-      }, [tip])
+      const [openMap, setOpenMap] = useState({})
       if (!Array.isArray(items) || !items.length) return null
       const zh = String(lang || '').toLowerCase().startsWith('zh')
-      const showTip = (it, e) => {
-        if (!it.definition) return
-        const r = e.currentTarget?.getBoundingClientRect?.()
-        if (!r) return
-        const vw = typeof window !== 'undefined' ? window.innerWidth : 1024
-        const vh = typeof window !== 'undefined' ? window.innerHeight : 768
-        const left = Math.max(12, Math.min(vw - 312, r.left + r.width / 2 - 150))
-        const top = r.top > 110 ? Math.max(12, r.top - 10) : Math.min(vh - 96, r.bottom + 8)
-        setTip({ title: it.title, def: it.definition, left, top, above: r.top > 110 })
-      }
+      const toggleDef = key => setOpenMap(prev => ({ ...prev, [key]: !prev[key] }))
       return h('div', { className: 'mel-kp-extra' },
         h('div', { className: 'mel-kp-extra-head' },
-          h('b', null, zh ? '延伸统计' : 'Extended Stats'),
-          h('span', null, zh ? '悬停或点击标有 ? 的标题查看统计口径' : 'Hover or click ? for methodology')),
+          h('b', null, zh ? '延伸统计' : 'Extended Stats')),
         h('div', { className: 'mel-kp-extra-grid' },
-          ...items.map((it, idx) => h('div', { key: (it.id || 'st') + '-' + idx, className: 'mel-kp-extra-card' },
-            h('div', { className: 'mel-kp-extra-top' },
-              h('span', { className: 'mel-kp-extra-title' },
-                it.title,
-                it.definition ? h('button', {
-                  type: 'button',
-                  className: 'mel-kp-extra-q',
-                  'aria-label': it.definition,
-                  onMouseEnter: e => showTip(it, e),
-                  onMouseLeave: () => setTip(null),
-                  onFocus: e => showTip(it, e),
-                  onBlur: () => setTip(null),
-                  onClick: e => { e.stopPropagation(); if (tip?.title === it.title) setTip(null); else showTip(it, e) },
-                }, '?') : null),
-              h('span', { className: 'mel-kp-extra-src' + (it.source === 'ai-estimate' ? ' is-est' : '') }, it.source === 'local' ? (zh ? '本机统计' : 'Local') : (zh ? 'AI 估算' : 'AI Estimate'))),
-            it.metric ? h('div', { className: 'mel-kp-extra-metric' }, it.metric) : null,
-            it.summary ? h('p', { className: 'mel-kp-extra-sum' }, it.summary) : null))),
-        tip ? mountLayer(h('div', {
-          className: 'mel-kp-extra-tip',
-          role: 'tooltip',
-          style: { left: tip.left + 'px', top: tip.top + 'px', transform: tip.above ? 'translateY(-100%)' : 'none' },
-        }, h('b', null, tip.title), tip.def)) : null)
+          ...items.map((it, idx) => {
+            const key = (it.id || 'st') + '-' + idx
+            const def = String(it.definition || '').trim()
+            const isOpen = Boolean(def && openMap[key])
+            return h('div', { key, className: 'mel-kp-extra-card' },
+              h('div', { className: 'mel-kp-extra-top' },
+                h('span', { className: 'mel-kp-extra-title' },
+                  it.title,
+                  def ? h('button', {
+                    type: 'button',
+                    className: 'mel-kp-extra-q' + (isOpen ? ' is-on' : ''),
+                    'aria-expanded': isOpen,
+                    'aria-label': zh ? '查看统计口径' : 'Toggle methodology',
+                    onClick: e => { e.stopPropagation(); toggleDef(key) },
+                  }, '?') : null),
+                h('span', { className: 'mel-kp-extra-src' + (it.source === 'ai-estimate' ? ' is-est' : '') }, it.source === 'local' ? (zh ? '本机统计' : 'Local') : (zh ? 'AI 估算' : 'AI Estimate'))),
+              it.metric ? h('div', { className: 'mel-kp-extra-metric' }, it.metric) : null,
+              it.summary ? h('p', { className: 'mel-kp-extra-sum' }, it.summary) : null,
+              isOpen ? h('p', { className: 'mel-kp-extra-def' }, def) : null)
+          })))
     }
     function normalizeFreeReviewClient(raw, sanitize = x => x) {
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
@@ -15370,42 +10678,22 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const seed = typeof raw.seed === 'string' ? cl(raw.seed).slice(0, 80) : ''
       const directionPrompts = (Array.isArray(raw.directionPrompts) ? raw.directionPrompts : []).map(x => cl(typeof x === 'string' ? x : '').slice(0, 32)).filter(Boolean).slice(0, 2)
       const cards = Array.isArray(raw.cards) ? raw.cards.map((c, i) => normalizeKpCardClient(c, cl, i)).filter(Boolean).slice(0, 16) : []
-      const extraStats = normalizeExtraStatsClient(raw.extraStats || raw.funStats, cl)
-      let blocks = normalizeFreeBlockListClient(raw.blocks, cl)
-      if (!cards.length && !blocks.length && !selfPortrait && !memo && (raw.body || raw.prose || raw.text)) {
-        blocks = cl(raw.body || raw.prose || raw.text).split(/\n[ \t]*\n/).map(s => s.trim()).filter(Boolean).map(text => ({ type: 'prose', text }))
-      }
-      const substantive = blocks.filter(b => b.type !== 'divider' && b.type !== 'heading')
-      const charCount = substantive.reduce((s, b) => s + (b.text || b.left || (b.items || []).map(x => typeof x === 'string' ? x : x.text).join('')).length, 0)
+      const extraStats = normalizeExtraStatsClient(raw.extraStats, cl)
       const cardChars = cards.reduce((s, c) => s + kpCardTextClient(c).length, 0)
       const extraChars = (selfPortrait?.body?.length || 0) + (memo?.body?.length || 0)
-      if ((!substantive.length || charCount < 12) && (!cards.length || cardChars < 12) && extraChars < 12) return null
-      let shareBlocks = null
-      if (Array.isArray(raw.shareBlocks) && raw.shareBlocks.length) {
-        const sb = normalizeFreeBlockListClient(raw.shareBlocks, cl)
-        const ss = sb.filter(b => b.type !== 'divider' && b.type !== 'heading')
-        if (ss.length && ss.reduce((s, b) => s + (b.text || b.left || (b.items || []).map(x => typeof x === 'string' ? x : x.text).join('')).length, 0) >= 12) shareBlocks = sb
-      }
-      const rawCard = raw.profileCard || raw.card
-      let profileCard = null
-      if (rawCard && typeof rawCard === 'object' && !Array.isArray(rawCard)) {
-        const heading = cl(rawCard.heading || rawCard.title || '').slice(0, 120)
-        const items = (Array.isArray(rawCard.items) ? rawCard.items : []).map(it => typeof it === 'string' ? { label: '', text: cl(it).slice(0, 320) } : { label: cl(it?.label || it?.key || it?.title || '').slice(0, 60), text: cl(it?.text || it?.value || it?.body || '').slice(0, 320) }).filter(it => it.text).slice(0, 6)
-        if (items.length) profileCard = { ...(heading ? { heading } : {}), items }
-      }
-      const isKp = cards.length > 0 || Boolean(selfPortrait) || Boolean(memo)
+      if ((!cards.length || cardChars < 12) && extraChars < 12) return null
       return {
         ...(title ? { title } : {}),
         ...(subtitle ? { subtitle } : {}),
-        ...(isKp ? { mode: 'kaleidoscope', layout, cards } : {}),
+        mode: 'kaleidoscope',
+        layout,
+        cards,
         ...(seed ? { seed } : {}),
         ...(directionPrompts.length ? { directionPrompts } : {}),
         ...(tasteProfile ? { tasteProfile } : {}),
         ...(selfPortrait ? { selfPortrait } : {}),
-        ...(memo ? { memo } : {}), ...(extraStats.length ? { extraStats } : {}),
-        blocks,
-        ...(shareBlocks ? { shareBlocks } : {}),
-        ...(profileCard ? { profileCard } : {}),
+        ...(memo ? { memo } : {}),
+        ...(extraStats.length ? { extraStats } : {}),
       }
     }
     function paginateFreeReviewClient(fr, { maxPages = 4, pageBudget = 820 } = {}) {
@@ -15439,123 +10727,16 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
           const fitted = pack(assemble((fr.cards || []).filter((_, i) => picked.has(i))))
           pages = fitted.length <= maxPages ? fitted : pack(assemble([])).slice(0, maxPages)
         }
-        return pages.map((cards, index) => ({ index, total: pages.length, mode: 'kaleidoscope', layout: fr.layout || 'editorial', title: index === 0 ? (fr.title || '') : '', subtitle: index === 0 ? (fr.subtitle || '') : '', cards, blocks: [] }))
+        return pages.map((cards, index) => ({ index, total: pages.length, mode: 'kaleidoscope', layout: fr.layout || 'editorial', title: index === 0 ? (fr.title || '') : '', subtitle: index === 0 ? (fr.subtitle || '') : '', cards }))
       }
-      const wLen = s => { let w = 0; for (const ch of String(s || '')) w += ch === '\n' ? 26 : ch.charCodeAt(0) > 0x2e80 ? 1 : 0.56; return w }
-      const bW = b => !b ? 0 : b.type === 'divider' ? 42 : b.type === 'heading' ? 72 + wLen(b.text) * 1.4 : b.type === 'prose' ? 54 + wLen(b.text) : b.type === 'quote' ? 96 + wLen(b.text) * 1.15 + wLen(b.cite || '') : b.type === 'callout' ? 110 + wLen(b.label || '') + wLen(b.text) : b.type === 'list' ? 90 + wLen(b.title || '') + (b.items || []).reduce((s, x) => s + 34 + wLen(x), 0) : b.type === 'pair' ? 120 + Math.max(wLen(b.left), wLen(b.right)) * 1.65 : b.type === 'timeline' ? 95 + wLen(b.title || '') + (b.items || []).reduce((s, x) => s + 44 + wLen(x.when || '') + wLen(x.text || ''), 0) : b.type === 'profileCard' ? 120 + (b.items || []).reduce((s, x) => s + 48 + wLen(x.label || '') + wLen(x.text || ''), 0) : 60
-      const splitText = (text, maxW) => {
-        const s = String(text || '').trim(); if (!s) return []
-        const units = []
-        for (const sent of s.split(/(?<=[。！？!?\.])\s*/u).filter(Boolean)) {
-          if (wLen(sent) <= maxW) units.push(sent)
-          else {
-            for (const cl of sent.split(/(?<=[；;，,、—\n])\s*/u).filter(Boolean)) {
-              if (wLen(cl) <= maxW) units.push(cl)
-              else {
-                let wb = ''
-                for (const tok of cl.split(/(\s+)/).filter(Boolean)) {
-                  if (wb && wLen(wb + tok) > maxW) { units.push(wb.trim()); wb = tok.trimStart() } else wb += tok
-                }
-                if (wb.trim()) units.push(wb.trim())
-              }
-            }
-          }
-        }
-        const out = []; let buf = ''
-        for (const u of units) {
-          const next = buf ? buf + (/[A-Za-z0-9]$/.test(buf) && /^[A-Za-z0-9]/.test(u) ? ' ' : '') + u : u
-          if (buf && wLen(next) > maxW) { out.push(buf.trim()); buf = u } else buf = next
-        }
-        if (buf.trim()) out.push(buf.trim())
-        return out.length ? out : [s]
-      }
-      const splitProse = b => {
-        if (b.type !== 'prose' || bW(b) <= pageBudget - 40) return [b]
-        const chunks = splitText(b.text, Math.max(120, pageBudget - 94))
-        return chunks.length <= 1 ? [b] : chunks.map(text => b.priority !== undefined ? { type: 'prose', text, priority: b.priority } : { type: 'prose', text })
-      }
-      const cleanSeq = items => {
-        const isSubst = b => b && b.type !== 'divider' && b.type !== 'heading'
-        const keep = items.map((b, i) => {
-          if (b.type !== 'heading') return true
-          for (let j = i + 1; j < items.length; j++) {
-            if (items[j].type === 'heading' || items[j].type === 'divider') break
-            if (isSubst(items[j])) return true
-          }
-          return false
-        })
-        const out = []
-        for (let i = 0; i < items.length; i++) {
-          if (!keep[i]) continue
-          const b = items[i]
-          if (b.type === 'divider' && (!out.length || out[out.length - 1].type === 'divider')) continue
-          out.push(b)
-        }
-        while (out.length && out[out.length - 1].type === 'divider') out.pop()
-        return out
-      }
-      const firstBudget = Math.max(460, pageBudget - ((fr.title ? 90 : 0) + (fr.subtitle ? 60 : 0)))
-      const expand = (bs, card) => [...bs.flatMap(splitProse), ...(card?.items?.length ? [{ type: 'profileCard', heading: card.heading || '', items: card.items }] : [])]
-      const pack = items => {
-        const pages = []; let cur = [], weight = 0
-        for (const it of items) {
-          const lim = pages.length === 0 ? firstBudget : pageBudget, w = bW(it)
-          if (cur.length && weight + w > lim) {
-            if (cur.length > 1 && (cur[cur.length - 1].type === 'heading' || cur[cur.length - 1].type === 'divider')) {
-              const carry = cur.pop(); pages.push(cur); cur = carry.type === 'divider' ? [it] : [carry, it]; weight = cur.reduce((s, x) => s + bW(x), 0)
-            } else { pages.push(cur); cur = it.type === 'divider' ? [] : [it]; weight = cur.reduce((s, x) => s + bW(x), 0) }
-          } else { cur.push(it); weight += w }
-        }
-        if (cur.length) pages.push(cur)
-        return pages.filter(p => p.some(b => b.type !== 'divider'))
-      }
-      const card = fr.profileCard ? { ...fr.profileCard, items: fr.profileCard.items.map(i => ({ ...i })) } : null
-      let pages = pack(expand(fr.blocks, card))
-      if (pages.length > maxPages && fr.shareBlocks?.length) {
-        const swc = pack(expand(fr.shareBlocks, card))
-        if (swc.length <= maxPages) pages = swc
-        else { const so = pack(expand(fr.shareBlocks, null)); pages = so.length <= maxPages ? so : swc }
-      }
-      if (pages.length > maxPages) {
-        const src = fr.shareBlocks?.length ? fr.shareBlocks : fr.blocks
-        const cands = []
-        src.flatMap(splitProse).forEach(b => cands.push({ b, orig: cands.length, prio: b.priority ?? 2 }))
-        if (card?.items?.length) cands.push({ b: { type: 'profileCard', heading: card.heading || '', items: card.items }, orig: cands.length, prio: 3 })
-        const order = cands.filter(c => c.b.type !== 'divider' && c.b.type !== 'heading').sort((a, b) => (a.prio - b.prio) || (a.orig - b.orig))
-        const sel = new Set()
-        const build = s => cleanSeq(cands.filter(c => c.b.type === 'heading' || c.b.type === 'divider' || s.has(c.orig)).map(c => c.b))
-        for (const it of order) { const t = new Set(sel); t.add(it.orig); if (pack(build(t)).length <= maxPages) sel.add(it.orig) }
-        if (!sel.size && order.length) sel.add(order[0].orig)
-        pages = pack(build(sel))
-        if (pages.length > maxPages) pages = pages.slice(0, maxPages)
-      }
-      return pages.map((pageBlocks, index) => ({ index, total: pages.length, title: index === 0 ? (fr.title || '') : '', subtitle: index === 0 ? (fr.subtitle || '') : '', blocks: pageBlocks }))
-    }
-        function renderFreeBlockReact(b, lang, prefix, key) {
-      const FL = freeLabelsOf(lang)
-      if (!b || typeof b !== 'object') return null
-      if (b.type === 'divider') return h('hr', { key, className: `${prefix}-div` })
-      if (b.type === 'heading') return h('h3', { key, className: `${prefix}-h` }, b.text)
-      if (b.type === 'prose') return h('p', { key, className: `${prefix}-p` }, b.text)
-      if (b.type === 'quote') return h('blockquote', { key, className: `${prefix}-quote` }, h('p', null, b.text), b.cite ? h('cite', null, '— ' + b.cite) : null)
-      if (b.type === 'callout') return h('div', { key, className: `${prefix}-callout` }, b.label ? h('div', { className: `${prefix}-k` }, b.label) : null, h('p', null, b.text))
-      if (b.type === 'list') return h('div', { key, className: `${prefix}-list` }, b.title ? h('div', { className: `${prefix}-k` }, b.title) : null, h('ul', null, ...(b.items || []).map((it, i) => h('li', { key: i }, it))))
-      if (b.type === 'pair') return h('div', { key, className: `${prefix}-pair` },
-        h('div', { className: `${prefix}-pair-col` }, b.leftLabel ? h('div', { className: `${prefix}-k` }, b.leftLabel) : null, h('p', null, b.left)),
-        h('div', { className: `${prefix}-pair-col` }, b.rightLabel ? h('div', { className: `${prefix}-k` }, b.rightLabel) : null, h('p', null, b.right)))
-      if (b.type === 'timeline') return h('div', { key, className: `${prefix}-tl` }, b.title ? h('div', { className: `${prefix}-k` }, b.title) : null,
-        h('ol', null, ...(b.items || []).map((it, i) => h('li', { key: i }, it.when ? h('span', { className: `${prefix}-tl-w` }, it.when) : null, h('span', null, it.text)))))
-      if (b.type === 'profileCard') return h('aside', { key, className: `${prefix}-profile` },
-        h('div', { className: `${prefix}-k` }, b.heading || FL.cardHeading),
-        h('div', { className: `${prefix}-profile-grid` }, ...(b.items || []).map((it, i) => h('div', { key: i, className: `${prefix}-profile-item` }, it.label ? h('b', null, it.label) : null, h('span', null, it.text)))))
-      return null
+      return []
     }
 
     function buildShareData(review, lang, userEdits = {}, { hideProjects = false, includeSelf = false, concise = true, showVerifiedSources = false } = {}) {
       const isZh = (lang || '').startsWith('zh')
       const langPrefix = (lang || 'zh').slice(0, 2)
       const safeDefaultCover = SAFE_DEFAULT_HEADLINES[langPrefix] || SAFE_DEFAULT_HEADLINES.zh
-      const hasPrivate = [review?.self, review?.inner, review?.self_letter].some(group => Array.isArray(group) ? group.length : Boolean(group)) ||
+      const hasPrivate = (Array.isArray(review?.self) ? review.self.length > 0 : Boolean(review?.self)) ||
         [review?.mirrors, review?.ai_side?.mirrors, review?.society].some(group => Array.isArray(group) && group.some(card => {
           const markers = [card?.dimension, card?.domain, card?.code].map(value => String(value || '').trim())
           return markers.some(value => /^(?:I(?:[1-6]|$)|inner|self)/i.test(value)) ||
@@ -15605,7 +10786,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         Number.isSafeInteger(recentCount) && recentCount >= 0
         ? { year: recent.year, count: recentCount } : null
 
-      const rawStats = review?.meta?.shareStats || review?.meta?.stats || null
+      const rawStats = review?.meta?.stats ? { ...review.meta.stats, ...(review.meta.stats.shareStats || {}) } : null
       const hasStats = Boolean(rawStats && (rawStats.sessions || rawStats.withUserInput))
       const num = v => (v === undefined || v === null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v))
       const sessions = hasStats ? num(rawStats.sessions || rawStats.withUserInput) : null
@@ -15699,7 +10880,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const rawH = [...(review?.mirrors || []), ...(review?.tooling?.human ? [review.tooling.human] : [])].filter(m => !isInnerMirror(m) && domainOf(m) !== 'A' && domainOf(m) !== 'S')
       const rawA = [...(review?.ai_side?.mirrors || []), ...(review?.mirrors || []).filter(m => !isInnerMirror(m) && domainOf(m) === 'A'), ...(review?.tooling?.ai ? [review.tooling.ai] : [])].filter(m => !isInnerMirror(m))
       const rawS = [...(review?.society || []), ...(review?.mirrors || []).filter(m => !isInnerMirror(m) && domainOf(m) === 'S'), ...(review?.tooling?.society ? [review.tooling.society] : [])].filter(m => !isInnerMirror(m))
-      const rawI = [...(Array.isArray(review?.self) ? review.self : []), ...(Array.isArray(review?.inner) ? review.inner : [])]
+      const rawI = Array.isArray(review?.self) ? review.self : []
 
       const cardOverlapKeys = card => {
         const keys = new Set()
@@ -15846,35 +11027,52 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
       const poolFromLibrary = (hasMatched ? matchedEntries.map(x => ({ m: x.m, fromMirror: x.from?.title || '' })) : fallbackMethods.map(m => ({ m, fromMirror: '' })))
         .map(({ m, fromMirror }) => {
           const mt = ultraMethodText(m, lang)
-          const rawSteps = Array.isArray(m.steps) && m.steps.length >= 2 ? m.steps.map(x => stripMd(clean(x))).filter(Boolean).slice(0, 3) : []
+          const ext = typeof ultraExtFor === 'function' ? ultraExtFor(m.id, lang) : null
+          const rawSteps = Array.isArray(m.steps) && m.steps.length >= 2
+            ? m.steps.map(x => stripMd(clean(x))).filter(Boolean).slice(0, 3)
+            : (Array.isArray(ext?.steps) && ext.steps.length >= 2 ? ext.steps.slice(0, 3) : [])
+          const rawHighlights = Array.isArray(ext?.highlights) && ext.highlights.length
+            ? ext.highlights.slice(0, 2)
+            : (mt.when ? [stripMd(clean(mt.when))] : [])
+          const rawAdvantages = Array.isArray(ext?.advantages) ? ext.advantages.slice(0, 2) : []
           return {
             id: m.id,
             kind: m.kind,
             kindLabel: BILINGUAL_KIND[m.kind] || m.kind,
             origin: fromMirror ? 'real' : 'hypothetical',
+            cardMode: rawSteps.length >= 2 ? 'flow' : 'recommend',
             title: stripMd(clean(mt.title || '')),
             why: stripMd(clean(mt.near || mt.what || '')),
             steps: rawSteps,
-            highlights: mt.when ? [stripMd(clean(mt.when))] : [],
+            highlights: rawHighlights,
+            advantages: rawAdvantages,
             usage: stripMd(clean(mt.try || mt.prompt || '')),
             effect: stripMd(clean(mt.check || mt.example || '')),
             sourceName: m.source?.name || '',
           }
         })
       const aiIdeas = Array.isArray(review?.methodIdeas)
-        ? review.methodIdeas.filter(idea => idea?.name && idea?.why).slice(0, 3).map((idea, idx) => ({
-            id: 'ai-idea-' + idx,
-            kind: 'workflow',
-            kindLabel: BILINGUAL_KIND[idea.kind] || BILINGUAL_KIND.workflow,
-            origin: 'real',
-            title: stripMd(clean(idea.name)),
-            why: stripMd(clean(idea.why)),
-            steps: Array.isArray(idea.steps) ? idea.steps.map(x => stripMd(clean(x))).filter(Boolean).slice(0, 3) : [],
-            highlights: [],
-            usage: stripMd(clean(idea.try || '')),
-            effect: stripMd(clean(idea.effect || '')),
-            sourceName: '',
-          }))
+        ? review.methodIdeas.filter(idea => idea?.name && idea?.why).slice(0, 5).map((idea, idx) => {
+            const k = ['workflow', 'skill', 'technique', 'template', 'tool'].includes(String(idea.kind || '').toLowerCase()) ? String(idea.kind).toLowerCase() : 'workflow'
+            const steps = Array.isArray(idea.steps) ? idea.steps.map(x => stripMd(clean(x))).filter(Boolean).slice(0, 3) : []
+            const highlights = Array.isArray(idea.highlights) ? idea.highlights.map(x => stripMd(clean(x))).filter(Boolean).slice(0, 2) : []
+            const advantages = Array.isArray(idea.advantages) ? idea.advantages.map(x => stripMd(clean(x))).filter(Boolean).slice(0, 2) : []
+            return {
+              id: 'ai-idea-' + idx,
+              kind: k,
+              kindLabel: BILINGUAL_KIND[k] || BILINGUAL_KIND.workflow,
+              origin: 'real',
+              cardMode: steps.length >= 2 ? 'flow' : 'recommend',
+              title: stripMd(clean(idea.name)),
+              why: stripMd(clean(idea.why)),
+              steps,
+              highlights,
+              advantages,
+              usage: stripMd(clean(idea.try || '')),
+              effect: stripMd(clean(idea.effect || '')),
+              sourceName: '',
+            }
+          })
         : []
       const methodPool = [...aiIdeas, ...poolFromLibrary.filter(p => !aiIdeas.some(a => a.title === p.title))]
 
@@ -16354,13 +11552,9 @@ ${markup}
         ]
       }
 
-      const shownMethods = (() => {
-        const pool = data.methodPool || []
-        if (pool.length <= 3) return pool
-        const out = []
-        for (let i = 0; i < 3; i++) out.push(pool[(methodOffset + i) % pool.length])
-        return out
-      })()
+      const methodGroups = Math.max(1, Math.ceil((data.methodPool || []).length / 3))
+      const safeMethodGroup = Math.min(methodOffset, methodGroups - 1)
+      const shownMethods = (data.methodPool || []).slice(safeMethodGroup * 3, safeMethodGroup * 3 + 3)
 
       // Render letter text with gift amber highlight + circled ① ② badges
       const renderLetterRich = (text, giftMatches) => {
@@ -16636,7 +11830,6 @@ ${markup}
           sheetTone = 'is-soft'
           rightEyebrow = isZh ? '主题切片' : 'Free Review'
           const frCards = Array.isArray(frObj.cards) ? frObj.cards.slice(0, 15) : []
-          const frBlocks = Array.isArray(frObj.blocks) ? frObj.blocks : []
           const extraItems = Array.isArray(frObj.extraStats) ? frObj.extraStats.slice(0, 6) : []
           const formatMetricNums = val => String(val || '').replace(/\d{4,}/g, d => nf.format(Number(d)))
           const HEALTH_RE_SH = /睡眠|熬夜|疲劳|疲惫|倦怠|焦虑|抑郁|情绪低落|内耗|失眠|亚健康|身体状况|医生|诊断|健康|sleep|insomnia|fatigue|burnout|anxiety|depress|medical|doctor|health/i
@@ -16688,8 +11881,7 @@ ${markup}
                     h('ul', { className: 'pc-fr-claims' }, ...safeCard.rows.map((r, ri) => h('li', { key: ri }, h('b', null, r.role + '：'), r.name))))
                 }
                 return renderKpStaticCardReact(safeCard, lang, 'fr-c-' + ci, { showVerifiedSources: false })
-              })) : (frBlocks.length ? h('div', { key: 'fb', className: 'pc-kp-wrap' },
-                ...frBlocks.map((b, bi) => renderFreeBlockReact(b, lang, 'pc-free', 'fr-b-' + bi))) : null),
+              })) : null,
             extraItems.length ? h('div', { key: 'ex', className: 'pc-extra-grid' },
               ...extraItems.map((it, ei) => h('div', { key: it.id || ei, className: 'pc-extra-card' },
                 h('div', { className: 'pc-extra-top' },
@@ -16720,7 +11912,10 @@ ${markup}
                 m.why ? h('p', { className: 'pc-sh-why' }, m.why) : null,
                 Array.isArray(m.steps) && m.steps.length >= 2
                   ? h('div', { className: 'pc-sh-steps' }, ...m.steps.map((st, si) => h('span', { key: si }, h('i', null, String(si + 1)), st)))
-                  : (Array.isArray(m.highlights) && m.highlights.length ? h('ul', { className: 'pc-sh-list' }, ...m.highlights.map((x, xi) => h('li', { key: xi }, x))) : null),
+                  : (() => {
+                      const pts = [...(Array.isArray(m.highlights) ? m.highlights : []), ...(Array.isArray(m.advantages) ? m.advantages.slice(0, 1) : [])]
+                      return pts.length ? h('ul', { className: 'pc-sh-list' }, ...pts.map((x, xi) => h('li', { key: xi }, x))) : null
+                    })(),
                 m.usage ? h('div', { className: 'pc-sh-usage' }, h('b', null, isZh ? '使用方法' : 'How to use'), m.usage) : null,
                 m.effect ? h('div', { className: 'pc-sh-effect' }, h('b', null, isZh ? '作用' : 'Effect'), m.effect) : null))),
           ]
@@ -16826,10 +12021,16 @@ ${markup}
               ...currentDomainCards.map(c => h('label', { key: c.id },
                 h('input', { type: 'checkbox', checked: !excludedCards.has(c.id), onChange: () => toggleCard(c.id) }),
                 h('span', null, c.title)))) : null,
-            viewMode === 'single' && currentId === 'newworld' && data.methodPool.length > 3 ? h('button', {
-              type: 'button', className: 'mel-sh-btn-sec',
-              onClick: () => setMethodOffset(n => (n + 1) % data.methodPool.length),
-            }, '↻ ' + D.swapMethod) : null,
+            viewMode === 'single' && currentId === 'newworld' && methodGroups > 1 ? h('div', { className: 'mel-sh-pager' },
+              h('button', {
+                type: 'button', className: 'mel-sh-btn-sec', disabled: safeMethodGroup <= 0,
+                onClick: () => setMethodOffset(n => Math.max(0, Math.min(n, methodGroups - 1) - 1)),
+              }, D.prevGroup),
+              h('span', { className: 'mel-sh-pager-info' }, `${safeMethodGroup + 1} / ${methodGroups}`),
+              h('button', {
+                type: 'button', className: 'mel-sh-btn-sec', disabled: safeMethodGroup >= methodGroups - 1,
+                onClick: () => setMethodOffset(n => Math.min(methodGroups - 1, n + 1)),
+              }, D.nextGroup)) : null,
             h('details', { className: 'mel-share-adv' },
               h('summary', null, D.advanced),
               h('div', { className: 'mel-share-adv-body' },
@@ -17274,20 +12475,6 @@ ${markup}
       }
       const active = ctx.pageRef.current.find(item => item.id === modalKey) || null
       const dialog = active ? renderCollabDialog(active, ui, lang, ctx) : null
-      const aiCards = Array.isArray(groups.A) ? groups.A : []
-      const sigCounts = { positive: 0, mixed: 0, critical: 0 }
-      aiCards.forEach(c => { const p = c?.polarity; if (p in sigCounts) sigCounts[p] += 1 })
-      const sigBar = aiCards.length && (metric === 'all' || metric === 'A')
-        ? h('div', { className: 'mel-cv-sigbar', 'aria-label': ui.dom.A },
-            h('span', null, ui.dom.A),
-            h('span', { className: 'mel-cv-sigdots' },
-              ...aiCards.map((c, si) => {
-                const pol = ['positive', 'mixed', 'critical'].includes(c?.polarity) ? c.polarity : 'neutral'
-                return h('i', { key: si, className: 'mel-cv-sigdot is-' + pol, title: stripCodeTicks(c?.title || '') })
-              })),
-            ...['positive', 'mixed', 'critical'].filter(k => sigCounts[k] > 0 && ui.pol[k]).map(k =>
-              h('span', { key: k }, ui.pol[k] + ' ' + sigCounts[k])))
-        : null
       const trioRow = metric === 'all' && hasAnyProfile
         ? h('div', { className: 'mel-def-trio' }, ...['H', 'A', 'S'].map(dk => {
             if (!profiles[dk]) return null
@@ -17319,7 +12506,6 @@ ${markup}
             h('small', null, item.sub))
         })),
         h('div', { className: 'mel-cv-main' },
-          sigBar,
           trioRow,
           singleDefCard,
           ...sections.map(section => {
@@ -17732,8 +12918,6 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         badges: { aura: '原型签', taste: '口味签', tell: '习惯签', taboo: '忌口签', power: '绝活签', element: '节气签', compass: '软肋签', omen: '彩蛋签' },
         persp: { I1: '情绪调节', I2: '学习科学', I3: '动机与好奇', I4: '行为模式', I5: '价值与自我', I6: '节律线索' },
         caption: n => `旁观侧影 · ${n} 枚展签 · 趣味阅读，点开看依据`,
-        threshold: '↓ 往下 · 客观分析档案',
-        thresholdSub: '上方是带点趣味的博物馆展签；下方回到冷静、可核对的行为与心理分析，点开看完整资料、证据与另一种解释。',
         openDossier: '查看档案 →',
         basisTitle: '支撑观察的依据',
         altTitle: '另一种专业解释',
@@ -17750,8 +12934,6 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         badges: { aura: 'Archetype', taste: 'Taste', tell: 'Tell', taboo: 'Hard no', power: 'Craft', element: 'Rhythm', compass: 'Soft spot', omen: 'Easter egg' },
         persp: { I1: 'Emotion regulation', I2: 'Learning science', I3: 'Curiosity & drive', I4: 'Behavioral pattern', I5: 'Values & self-view', I6: 'Schedule clues' },
         caption: n => `Gallery placards · ${n} notes · Playful read, click for quote`,
-        threshold: '↓ Below · Analytical dossier',
-        thresholdSub: 'Playful museum placards above; calm, evidence-based behavioral & psychological notes below. Click any card for full evidence and an alternative reading.',
         openDossier: 'Open dossier →',
         basisTitle: 'Supporting observation',
         altTitle: 'Alternative interpretation',
@@ -17768,8 +12950,6 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         badges: { aura: '気配', taste: '好み', tell: 'くせ', taboo: '苦手', power: '得意技', element: 'リズム', compass: '本心', omen: 'おまけ' },
         persp: { I1: '感情調整', I2: '学習科学', I3: '好奇心と動機', I4: '行動パターン', I5: '価値観と自己', I6: '生活リズム' },
         caption: n => `展示キャプション · ${n} 件 · クリックで出典`,
-        threshold: '↓ 以下 · 客観分析アーカイブ',
-        thresholdSub: '上は少し遊び心のある展示札、下は落ち着いた行動・心理の分析です。開くと根拠と別の解釈を読めます。',
         openDossier: '詳細を見る →', basisTitle: '判断の根拠', altTitle: '別の専門的解釈', mPersp: '分析視点', mNature: '手がかり', natureSelf: '本人の記述', natureMulti: '複数の記述', altTag: '別の読み方', sourceTag: '出典',
         boundary: '境界：ご本人の記述に基づく行動・認知面の仮説であり、医療診断ではありません。医師の診断を優先してください。',
       },
@@ -17778,8 +12958,6 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         badges: { aura: '기질', taste: '취향', tell: '버릇', taboo: '사절', power: '장기', element: '리듬', compass: '본심', omen: '부록' },
         persp: { I1: '감정 조절', I2: '학습 전략', I3: '호기심·동기', I4: '행동 패턴', I5: '가치·자아', I6: '리듬 단서' },
         caption: n => `전시 명패 · ${n}개 · 눌러서 근거 보기`,
-        threshold: '↓ 아래 · 객관 분석 아카이브',
-        thresholdSub: '위는 가벼운 관찰 명패이고, 아래는 행동·심리 관점의 차분한 분석입니다. 카드를 누르면 근거와 다른 해석이 열립니다.',
         openDossier: '자료 보기 →', basisTitle: '근거 관찰', altTitle: '다른 전문 해석', mPersp: '분석 관점', mNature: '단서 성격', natureSelf: '본인 기록', natureMulti: '교차 기록', altTag: '다른 풀이', sourceTag: '원문 근거',
         boundary: '경계: 직접 쓴 기록에 근거한 가설일 뿐 의학적 진단이 아닙니다. 의사의 진단을 따르세요.',
       },
@@ -17788,8 +12966,6 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         badges: { aura: 'Figura', taste: 'Gusto', tell: 'Hábito', taboo: 'Límite', power: 'Oficio', element: 'Ritmo', compass: 'Ancla', omen: 'Guiño' },
         persp: { I1: 'Regulación emocional', I2: 'Aprendizaje', I3: 'Curiosidad', I4: 'Patrón conductual', I5: 'Valores y yo', I6: 'Ritmo' },
         caption: n => `Cartelas de sala · ${n} · Clic para ver la cita`,
-        threshold: '↓ Abajo · Dossier analítico',
-        thresholdSub: 'Arriba, cartelas lúdicas de museo; abajo, análisis conductual y psicológico objetivo. Abre una tarjeta para ver pruebas y otra lectura.',
         openDossier: 'Ver dossier →', basisTitle: 'Observación base', altTitle: 'Interpretación alternativa', mPersp: 'Perspectiva', mNature: 'Base', natureSelf: 'Texto propio', natureMulti: 'Citas cruzadas', altTag: 'Otra cara', sourceTag: 'Cita',
         boundary: 'Límite: hipótesis basadas solo en lo que escribiste; no constituyen diagnóstico médico.',
       },
@@ -17798,8 +12974,6 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         badges: { aura: 'Figure', taste: 'Goût', tell: 'Tic', taboo: 'Refus', power: 'Art', element: 'Rythme', compass: 'Ancre', omen: 'Bonus' },
         persp: { I1: 'Régulation émotionnelle', I2: 'Apprentissage', I3: 'Curiosité', I4: 'Comportement', I5: 'Valeurs et soi', I6: 'Rythme' },
         caption: n => `Cartels de galerie · ${n} · Cliquer pour la citation`,
-        threshold: '↓ Ci-dessous · Dossier analytique',
-        thresholdSub: 'En haut, des cartels ludiques ; en bas, une analyse comportementale et psychologique objective.',
         openDossier: 'Ouvrir le dossier →', basisTitle: 'Base d’observation', altTitle: 'Autre interprétation', mPersp: 'Angle', mNature: 'Nature', natureSelf: 'Écrit personnel', natureMulti: 'Sources croisées', altTag: 'Revers', sourceTag: 'Citation',
         boundary: 'Limite : hypothèses tirées de vos seuls écrits, sans valeur de diagnostic médical.',
       },
@@ -17808,8 +12982,6 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         badges: { aura: 'Bild', taste: 'Stil', tell: 'Tick', taboo: 'Grenze', power: 'Stärke', element: 'Takt', compass: 'Anker', omen: 'Bonus' },
         persp: { I1: 'Emotionsregulation', I2: 'Lernstrategie', I3: 'Neugier', I4: 'Verhaltensmuster', I5: 'Werte & Selbst', I6: 'Rhythmus' },
         caption: n => `Ausstellungstafeln · ${n} · Klick für Beleg`,
-        threshold: '↓ Unten · Analytisches Dossier',
-        thresholdSub: 'Oben spielerische Ausstellungstafeln; unten nüchterne verhaltens- und psychologieorientierte Einordnung.',
         openDossier: 'Dossier öffnen →', basisTitle: 'Grundlage', altTitle: 'Alternative Deutung', mPersp: 'Perspektive', mNature: 'Basis', natureSelf: 'Selbstzeugnis', natureMulti: 'Mehrere Belege', altTag: 'Kehrseite', sourceTag: 'Beleg',
         boundary: 'Grenze: Hypothesen aus deinen eigenen Texten, keine medizinische Diagnose.',
       },
@@ -17818,8 +12990,6 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         badges: { aura: 'Образ', taste: 'Вкус', tell: 'Привычка', taboo: 'Стоп', power: 'Приём', element: 'Ритм', compass: 'Якорь', omen: 'Бонус' },
         persp: { I1: 'Эмоции', I2: 'Обучение', I3: 'Любопытство', I4: 'Поведение', I5: 'Ценности', I6: 'Ритм' },
         caption: n => `Музейные таблички · ${n} · Нажмите для цитаты`,
-        threshold: '↓ Ниже · Аналитическое досье',
-        thresholdSub: 'Сверху — лёгкие таблички наблюдения; снизу — спокойный поведенческий и психологический разбор.',
         openDossier: 'Открыть досье →', basisTitle: 'Основание', altTitle: 'Другая трактовка', mPersp: 'Ракурс', mNature: 'Основа', natureSelf: 'Личная запись', natureMulti: 'Несколько мест', altTag: 'Оборот', sourceTag: 'Цитата',
         boundary: 'Граница: гипотезы по вашим текстам, не медицинский диагноз.',
       },
@@ -17828,8 +12998,6 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         badges: { aura: 'Figura', taste: 'Gosto', tell: 'Sinal', taboo: 'Limite', power: 'Ofício', element: 'Ritmo', compass: 'Âncora', omen: 'Bônus' },
         persp: { I1: 'Regulação emocional', I2: 'Aprendizagem', I3: 'Curiosidade', I4: 'Comportamento', I5: 'Valores e eu', I6: 'Ritmo' },
         caption: n => `Placas da sala · ${n} · Clique para a citação`,
-        threshold: '↓ Abaixo · Dossiê analítico',
-        thresholdSub: 'Acima, placas lúdicas de museu; abaixo, análise comportamental e psicológica objetiva.',
         openDossier: 'Abrir dossiê →', basisTitle: 'Base', altTitle: 'Interpretação alternativa', mPersp: 'Perspectiva', mNature: 'Base', natureSelf: 'Escrito próprio', natureMulti: 'Fontes cruzadas', altTag: 'Outro lado', sourceTag: 'Citação',
         boundary: 'Limite: hipóteses baseadas apenas no que você escreveu; não é diagnóstico médico.',
       },
@@ -17994,35 +13162,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
           evidence: Array.isArray(item.evidence) ? item.evidence : [],
         }))
       }
-      // Graceful fallback for older reports without portraitTraits: project domain I cards into museum placards without inventing facts.
-      const dimToSlot = dim => {
-        const d = String(dim || '').toUpperCase()
-        if (d.startsWith('I3')) return 'taste'
-        if (d.startsWith('I4.1') || d.startsWith('I4.2')) return 'power'
-        if (d.startsWith('I4.3')) return 'tell'
-        if (d.startsWith('I1.1') || d.startsWith('I1.2')) return 'element'
-        if (d.startsWith('I5.1')) return 'compass'
-        if (d.startsWith('I5.2')) return 'aura'
-        if (d.startsWith('I1.3') || d.startsWith('I6.1')) return 'taboo'
-        return 'omen'
-      }
-      const used = new Set()
-      return (iCards || []).slice(0, 8).map((m, idx) => {
-        let slot = dimToSlot(m.dimension)
-        if (used.has(slot)) slot = slotOrder.find(s => !used.has(s)) || slotOrder[idx % slotOrder.length]
-        used.add(slot)
-        const raw = stripCodeTicks(m.shareLine || m.judgment || collabAnalysis(m) || '')
-        const blurb = [...raw].slice(0, 56).join('') + ([...raw].length > 56 ? '…' : '')
-        return {
-          key: 'pfb-' + idx,
-          slot,
-          badge: '',
-          title: stripCodeTicks(m.title || ''),
-          blurb,
-          altRead: stripCodeTicks(m.counterHypothesis || '').slice(0, 64),
-          evidence: Array.isArray(m.evidence) ? m.evidence : [],
-        }
-      })
+      return []
     }
 
     function letterPlainForCopy(letter) {
@@ -18086,102 +13226,93 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
 
     const MEMORY_UI = {
       zh: {
-        kicker: '01 · 记忆空间', srcCurated: '本期年鉴快照', srcLocal: '整理自本期记录',
-        empty: '这期还没有可整理的记忆记录。', curateBtn: '✦ 策展本期记忆', recurateBtn: '重新策展', curating: '整理中…',
-        errText: '这次没整理好，请稍后重试。', rhythmTitle: '这一段的活跃密度', anchorPrefix: '最常出现',
-        threads: '主线', drawers: '档案盒 · 支线', scraps: '旁支小笺 · 碎片与状态', openEnds: '未完线头', hiddenBox: '已收起',
-        pin: '钉住', pinned: '已钉住', hide: '收起', restore: '恢复', noteBtn: '留注脚', notePh: '写一句只有你知道的注脚…', save: '存下', cancel: '取消',
+        kicker: '01 · 记忆空间',
+        empty: '这期还没有可整理的记忆记录。', rhythmTitle: '这一段的活跃密度', anchorPrefix: '最常出现',
+        threads: '主线', drawers: '档案盒 · 支线', scraps: '旁支小笺 · 碎片与状态', openEnds: '未完线头',
+        cancel: '取消',
         st: { done: '已收尾', active: '进行中', paused: '暂歇', pivoted: '转弯' },
         sk: { quest: '偶发小事', mood: '当时状态', spark: '灵感碎片', detour: '临时拐弯' },
-        settingLabel: '记忆空间', settingToggle: '生成记忆空间（每期年鉴快照）', settingHint: '默认开启。自动把当期主线、支线与状态碎片整理成抽屉档案，支持钉住、隐藏和留注脚。',
+        settingLabel: '记忆空间', settingToggle: '生成记忆空间（每期年鉴快照）', settingHint: '默认开启。在开始复盘时把当期主线、支线与状态碎片整理成抽屉档案。',
         tocTitle: '信笺目录', hlNav: '旁注快跳', deskTitle: '隔屏同桌', deskReset: '重置', deskHintGame: '点格子，跟它安静下一盘', deskHintPlane: '点空白处，折一架纸飞机飞过去', deskPlaneCount: '已放飞 {n} 次', deskWinAi: '我连成一线啦，重置再来？', deskWinMe: '你赢啦', deskDraw: '平局，挺默契', deskJump: '↑ 看那条旁注',
       },
       en: {
-        kicker: '01 · Memory Space', srcCurated: 'Curated almanac', srcLocal: 'Derived from this review',
-        empty: 'No records available for a memory snapshot yet.', curateBtn: '✦ Curate memory', recurateBtn: 'Re-curate', curating: 'Curating…',
-        errText: 'Could not curate right now. Try again shortly.', rhythmTitle: 'Activity rhythm', anchorPrefix: 'Most active',
-        threads: 'Main threads', drawers: 'Drawer boxes · Side tracks', scraps: 'Margin scraps · Moments & state', openEnds: 'Open ends', hiddenBox: 'Hidden items',
-        pin: 'Pin', pinned: 'Pinned', hide: 'Hide', restore: 'Restore', noteBtn: 'Add note', notePh: 'Add a one-line footnote…', save: 'Save', cancel: 'Cancel',
+        kicker: '01 · Memory Space',
+        empty: 'No records available for a memory snapshot yet.', rhythmTitle: 'Activity rhythm', anchorPrefix: 'Most active',
+        threads: 'Main threads', drawers: 'Drawer boxes · Side tracks', scraps: 'Margin scraps · Moments & state', openEnds: 'Open ends',
+        cancel: 'Cancel',
         st: { done: 'Done', active: 'Active', paused: 'Paused', pivoted: 'Pivoted' },
         sk: { quest: 'Side quest', mood: 'State / mood', spark: 'Spark', detour: 'Detour' },
-        settingLabel: 'Memory Space', settingToggle: 'Generate Memory Space (per-issue almanac)', settingHint: 'On by default. Organizes threads, side tracks, and scraps into drawers you can pin, hide, or annotate.',
+        settingLabel: 'Memory Space', settingToggle: 'Generate Memory Space (per-issue almanac)', settingHint: 'On by default. Organizes threads, side tracks, and scraps into drawers when a review runs.',
         tocTitle: 'Letter outline', hlNav: 'Margin notes', deskTitle: 'Across the glass', deskReset: 'Reset', deskHintGame: 'Tap a square to play a move', deskHintPlane: 'Click anywhere to glide a paper plane', deskPlaneCount: '{n} glides sent', deskWinAi: 'Three in a row — reset?', deskWinMe: 'You got me', deskDraw: 'A quiet draw', deskJump: '↑ Checking that note',
       },
       ja: {
-        kicker: '01 · 記憶空間', srcCurated: '今期の年鑑スナップ', srcLocal: '今期記録から整理',
-        empty: '整理できる記録がありません。', curateBtn: '✦ 記憶を編む', recurateBtn: '編み直す', curating: '整理中…',
-        errText: 'うまく整理できませんでした。', rhythmTitle: '活動の密度', anchorPrefix: 'よく動く時間',
-        threads: '本線', drawers: '引き出し · 支線', scraps: '小メモ · 断片と状態', openEnds: '未完の糸口', hiddenBox: '非表示',
-        pin: 'ピン留め', pinned: '留め済み', hide: '隠す', restore: '戻す', noteBtn: '注記', notePh: '一行メモを残す…', save: '保存', cancel: '取消',
+        kicker: '01 · 記憶空間',
+        empty: '整理できる記録がありません。', rhythmTitle: '活動の密度', anchorPrefix: 'よく動く時間',
+        threads: '本線', drawers: '引き出し · 支線', scraps: '小メモ · 断片と状態', openEnds: '未完の糸口',
+        cancel: '取消',
         st: { done: '完了', active: '進行中', paused: '小休止', pivoted: '方向転換' },
         sk: { quest: '寄り道', mood: 'その時の気分', spark: 'ひらめき', detour: '回り道' },
-        settingLabel: '記憶空間', settingToggle: '記憶空間を生成する', settingHint: '既定でオン。本線・支線・小メモを整理します。',
+        settingLabel: '記憶空間', settingToggle: '記憶空間を生成する', settingHint: '既定でオン。振り返り作成時に本線・支線・小メモを整理します。',
         tocTitle: '手紙の見出し', hlNav: '余白メモ', deskTitle: '画面越し', deskReset: 'リセット', deskHintGame: 'マスをタップして一手どうぞ', deskHintPlane: '好きな場所を押して紙飛行機を飛ばす', deskPlaneCount: '{n} 回飛ばしました', deskWinAi: '揃いました、もう一回？', deskWinMe: 'あなたの勝ち', deskDraw: '引き分け', deskJump: '↑ そのメモへ',
       },
       ko: {
-        kicker: '01 · 기억 공간', srcCurated: '이번 호 연감', srcLocal: '기록에서 자동 정리',
-        empty: '정리할 기록이 아직 없습니다.', curateBtn: '✦ 기억 정리', recurateBtn: '다시 정리', curating: '정리 중…',
-        errText: '정리에 실패했습니다. 잠시 후 다시 시도하세요.', rhythmTitle: '활동 밀도', anchorPrefix: '잦은 시간',
-        threads: '주선', drawers: '서랍 · 지선', scraps: '쪽지 · 순간과 상태', openEnds: '열린 실마리', hiddenBox: '숨김 항목',
-        pin: '고정', pinned: '고정됨', hide: '숨기기', restore: '복원', noteBtn: '주석', notePh: '한 줄 메모를 남기세요…', save: '저장', cancel: '취소',
+        kicker: '01 · 기억 공간',
+        empty: '정리할 기록이 아직 없습니다.', rhythmTitle: '활동 밀도', anchorPrefix: '잦은 시간',
+        threads: '주선', drawers: '서랍 · 지선', scraps: '쪽지 · 순간과 상태', openEnds: '열린 실마리',
+        cancel: '취소',
         st: { done: '마무리', active: '진행 중', paused: '잠시 멈춤', pivoted: '선회' },
         sk: { quest: '곁가지', mood: '당시 상태', spark: '영감 조각', detour: '우회' },
-        settingLabel: '기억 공간', settingToggle: '기억 공간 생성', settingHint: '기본 켜짐. 주선·지선·쪽지를 서랍으로 정리합니다.',
+        settingLabel: '기억 공간', settingToggle: '기억 공간 생성', settingHint: '기본 켜짐. 복기 시작 시 주선·지선·쪽지를 서랍으로 정리합니다.',
         tocTitle: '편지 목차', hlNav: '여백 메모', deskTitle: '화면 너머', deskReset: '초기화', deskHintGame: '칸을 눌러 한 수 두세요', deskHintPlane: '빈 곳을 눌러 종이비행기를 날려보세요', deskPlaneCount: '{n}번 날림', deskWinAi: '세 줄 완성!', deskWinMe: '당신 승리', deskDraw: '무승부', deskJump: '↑ 메모 확인',
       },
       es: {
-        kicker: '01 · Memoria', srcCurated: 'Almanaque de la edición', srcLocal: 'Extraído de esta revisión',
-        empty: 'Sin registros para crear la memoria.', curateBtn: '✦ Organizar memoria', recurateBtn: 'Reorganizar', curating: 'Organizando…',
-        errText: 'No se pudo organizar ahora.', rhythmTitle: 'Ritmo de actividad', anchorPrefix: 'Pico habitual',
-        threads: 'Líneas principales', drawers: 'Cajones · Ramas', scraps: 'Notas breves · Momentos', openEnds: 'Hilos abiertos', hiddenBox: 'Ocultos',
-        pin: 'Fijar', pinned: 'Fijado', hide: 'Ocultar', restore: 'Restaurar', noteBtn: 'Nota', notePh: 'Una nota breve…', save: 'Guardar', cancel: 'Cancelar',
+        kicker: '01 · Memoria',
+        empty: 'Sin registros para crear la memoria.', rhythmTitle: 'Ritmo de actividad', anchorPrefix: 'Pico habitual',
+        threads: 'Líneas principales', drawers: 'Cajones · Ramas', scraps: 'Notas breves · Momentos', openEnds: 'Hilos abiertos',
+        cancel: 'Cancelar',
         st: { done: 'Cerrado', active: 'Activo', paused: 'En pausa', pivoted: 'Giro' },
         sk: { quest: 'Desvío', mood: 'Estado', spark: 'Chispa', detour: 'Vuelta' },
-        settingLabel: 'Memoria', settingToggle: 'Generar Espacio de Memoria', settingHint: 'Activo por defecto. Organiza líneas y notas en cajones.',
+        settingLabel: 'Memoria', settingToggle: 'Generar Espacio de Memoria', settingHint: 'Activo por defecto. Organiza líneas y notas al iniciar la revisión.',
         tocTitle: 'Índice', hlNav: 'Notas', deskTitle: 'Al otro lado', deskReset: 'Reiniciar', deskHintGame: 'Pulsa una casilla', deskHintPlane: 'Pulsa para lanzar un avión de papel', deskPlaneCount: '{n} vuelos', deskWinAi: '¡Tres en línea!', deskWinMe: 'Ganaste', deskDraw: 'Empate', deskJump: '↑ Viendo la nota',
       },
       fr: {
-        kicker: '01 · Mémoire', srcCurated: 'Almanach du numéro', srcLocal: 'Issu de ce bilan',
-        empty: 'Aucun enregistrement pour la mémoire.', curateBtn: '✦ Organiser', recurateBtn: 'Réorganiser', curating: 'En cours…',
-        errText: 'Impossible d’organiser pour l’instant.', rhythmTitle: 'Rythme d’activité', anchorPrefix: 'Pic habituel',
-        threads: 'Fils principaux', drawers: 'Tiroirs · Branches', scraps: 'Papiers libres · États', openEnds: 'Fils ouverts', hiddenBox: 'Masqués',
-        pin: 'Épingler', pinned: 'Épinglé', hide: 'Masquer', restore: 'Restaurer', noteBtn: 'Annoter', notePh: 'Une courte note…', save: 'Enregistrer', cancel: 'Annuler',
+        kicker: '01 · Mémoire',
+        empty: 'Aucun enregistrement pour la mémoire.', rhythmTitle: 'Rythme d’activité', anchorPrefix: 'Pic habituel',
+        threads: 'Fils principaux', drawers: 'Tiroirs · Branches', scraps: 'Papiers libres · États', openEnds: 'Fils ouverts',
+        cancel: 'Annuler',
         st: { done: 'Clos', active: 'En cours', paused: 'En pause', pivoted: 'Virage' },
         sk: { quest: 'Détour', mood: 'État', spark: 'Étincelle', detour: 'Crochet' },
-        settingLabel: 'Mémoire', settingToggle: 'Générer l’Espace Mémoire', settingHint: 'Activé par défaut. Range fils et fragments en tiroirs.',
+        settingLabel: 'Mémoire', settingToggle: 'Générer l’Espace Mémoire', settingHint: 'Activé par défaut. Range fils et fragments en tiroirs lors de la revue.',
         tocTitle: 'Plan', hlNav: 'Notes', deskTitle: 'Outre-écran', deskReset: 'Réinitialiser', deskHintGame: 'Touchez une case', deskHintPlane: 'Cliquez pour lancer un avion en papier', deskPlaneCount: '{n} lancers', deskWinAi: 'Aligné !', deskWinMe: 'Bravo', deskDraw: 'Égalité', deskJump: '↑ Voir la note',
       },
       de: {
-        kicker: '01 · Erinnerung', srcCurated: 'Ausgaben-Almanach', srcLocal: 'Aus dieser Nachlese',
-        empty: 'Noch keine Einträge für eine Erinnerung.', curateBtn: '✦ Kuratieren', recurateBtn: 'Neu ordnen', curating: 'Ordnet…',
-        errText: 'Konnte gerade nicht kuratiert werden.', rhythmTitle: 'Aktivitätsrhythmus', anchorPrefix: 'Aktivste Zeit',
-        threads: 'Hauptlinien', drawers: 'Schubladen · Nebenlinien', scraps: 'Zettel · Momente & Gefühl', openEnds: 'Offene Enden', hiddenBox: 'Ausgeblendet',
-        pin: 'Anpinnen', pinned: 'Angepinnt', hide: 'Verbergen', restore: 'Zeigen', noteBtn: 'Notiz', notePh: 'Eine kurze Fußnote…', save: 'Speichern', cancel: 'Abbrechen',
+        kicker: '01 · Erinnerung',
+        empty: 'Noch keine Einträge für eine Erinnerung.', rhythmTitle: 'Aktivitätsrhythmus', anchorPrefix: 'Aktivste Zeit',
+        threads: 'Hauptlinien', drawers: 'Schubladen · Nebenlinien', scraps: 'Zettel · Momente & Gefühl', openEnds: 'Offene Enden',
+        cancel: 'Abbrechen',
         st: { done: 'Abgeschlossen', active: 'Aktiv', paused: 'Pausiert', pivoted: 'Schwenk' },
         sk: { quest: 'Nebenpfad', mood: 'Stimmung', spark: 'Funke', detour: 'Umweg' },
-        settingLabel: 'Erinnerung', settingToggle: 'Erinnerungsraum erstellen', settingHint: 'Standardmäßig aktiv. Ordnet Linien und Zettel.',
+        settingLabel: 'Erinnerung', settingToggle: 'Erinnerungsraum erstellen', settingHint: 'Standardmäßig aktiv. Ordnet Linien und Zettel beim Start des Rückblicks.',
         tocTitle: 'Gliederung', hlNav: 'Randnotizen', deskTitle: 'Hinter dem Glas', deskReset: 'Zurücksetzen', deskHintGame: 'Klicke ein Feld an', deskHintPlane: 'Klicke irgendwo für einen Papierflieger', deskPlaneCount: '{n} Flüge', deskWinAi: 'Drei in einer Reihe', deskWinMe: 'Gewonnen', deskDraw: 'Unentschieden', deskJump: '↑ Zur Notiz',
       },
       ru: {
-        kicker: '01 · Память', srcCurated: 'Альманах выпуска', srcLocal: 'Собрано из разбора',
-        empty: 'Пока нет записей для памяти.', curateBtn: '✦ Собрать память', recurateBtn: 'Пересобрать', curating: 'Сборка…',
-        errText: 'Сейчас не удалось собрать.', rhythmTitle: 'Ритм активности', anchorPrefix: 'Пиковое время',
-        threads: 'Главные линии', drawers: 'Ящики · Ответвления', scraps: 'Листки · Состояния', openEnds: 'Открытые нити', hiddenBox: 'Скрытое',
-        pin: 'Закрепить', pinned: 'Закреплено', hide: 'Скрыть', restore: 'Вернуть', noteBtn: 'Заметка', notePh: 'Короткая приписка…', save: 'Сохранить', cancel: 'Отмена',
+        kicker: '01 · Память',
+        empty: 'Пока нет записей для памяти.', rhythmTitle: 'Ритм активности', anchorPrefix: 'Пиковое время',
+        threads: 'Главные линии', drawers: 'Ящики · Ответвления', scraps: 'Листки · Состояния', openEnds: 'Открытые нити',
+        cancel: 'Отмена',
         st: { done: 'Завершено', active: 'В работе', paused: 'Пауза', pivoted: 'Поворот' },
         sk: { quest: 'Эпизод', mood: 'Состояние', spark: 'Искра', detour: 'Поворот' },
-        settingLabel: 'Память', settingToggle: 'Создавать Пространство памяти', settingHint: 'Включено по умолчанию. Раскладывает линии и заметки.',
+        settingLabel: 'Память', settingToggle: 'Создавать Пространство памяти', settingHint: 'Включено по умолчанию. Раскладывает линии и заметки при запуске разбора.',
         tocTitle: 'Оглавление', hlNav: 'Заметки', deskTitle: 'За стеклом', deskReset: 'Сброс', deskHintGame: 'Нажмите на клетку', deskHintPlane: 'Нажмите, чтобы запустить бумажный самолётик', deskPlaneCount: 'Запусков: {n}', deskWinAi: 'Три в ряд!', deskWinMe: 'Ваша победа', deskDraw: 'Ничья', deskJump: '↑ К заметке',
       },
       pt: {
-        kicker: '01 · Memória', srcCurated: 'Almanaque da edição', srcLocal: 'Derivado desta revisão',
-        empty: 'Sem registros para a memória.', curateBtn: '✦ Curar memória', recurateBtn: 'Reorganizar', curating: 'Organizando…',
-        errText: 'Não foi possível organizar agora.', rhythmTitle: 'Ritmo de atividade', anchorPrefix: 'Mais ativo',
-        threads: 'Linhas principais', drawers: 'Gavetas · Paralelas', scraps: 'Bilhetes · Estados', openEnds: 'Pontas abertas', hiddenBox: 'Ocultos',
-        pin: 'Fixar', pinned: 'Fixado', hide: 'Ocultar', restore: 'Restaurar', noteBtn: 'Nota', notePh: 'Uma nota curta…', save: 'Salvar', cancel: 'Cancelar',
+        kicker: '01 · Memória',
+        empty: 'Sem registros para a memória.', rhythmTitle: 'Ritmo de atividade', anchorPrefix: 'Mais ativo',
+        threads: 'Linhas principais', drawers: 'Gavetas · Paralelas', scraps: 'Bilhetes · Estados', openEnds: 'Pontas abertas',
+        cancel: 'Cancelar',
         st: { done: 'Fechado', active: 'Ativo', paused: 'Pausado', pivoted: 'Mudança' },
         sk: { quest: 'Desvio', mood: 'Estado', spark: 'Faísca', detour: 'Atalho' },
-        settingLabel: 'Memória', settingToggle: 'Gerar Espaço de Memória', settingHint: 'Ativo por padrão. Organiza linhas e bilhetes em gavetas.',
+        settingLabel: 'Memória', settingToggle: 'Gerar Espaço de Memória', settingHint: 'Ativo por padrão. Organiza linhas e bilhetes ao iniciar a revisão.',
         tocTitle: 'Sumário', hlNav: 'Notas', deskTitle: 'Do outro lado', deskReset: 'Reiniciar', deskHintGame: 'Toque numa casa', deskHintPlane: 'Clique para lançar um avião de papel', deskPlaneCount: '{n} voos', deskWinAi: 'Três seguidas!', deskWinMe: 'Você venceu', deskDraw: 'Empate', deskJump: '↑ Vendo a nota',
       },
     }
@@ -18195,7 +13326,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         activeDays: '活跃天数', streak: '最长连续', peakMonth: '最密月份', peakWindow: '高频时段', spanDays: '覆盖天数', chats: '段对话', msgs: '条发言',
         daysUnit: '天', itemsStarted: '件事起头', qRareDeep: '偶尔深潜', qMainDeep: '主力深水', qSpark: '偶发念头', qQuick: '顺手高频',
         firstLast: '首尾呼应', firstMsg: '第一句', lastMsg: '最后一句', view: '查看 →', beats: '推进节点', evidence: '可核对原话出处', spanLbl: '持续跨度', nodesLbl: '关键节点', relatedLbl: '相关线索',
-        dayNames: ['一','二','三','四','五','六','日'], nightHint: '主题色标示晚间 21:00–02:00', peakBadge: '时段锚点', volApprox: '约合',
+        dayNames: ['一','二','三','四','五','六','日'], nightHint: '主题色标示晚间 21:00–02:00', peakBadge: '时段锚点', volApprox: '约合', nodesCluster: n => `${n} 个节点`,
       },
       en: {
         rhythm: 'Rhythm', volume: 'Volume & hours', chronicle: 'Project & event chronicle', featured: 'Main arc', quadrant: 'Focus & open/close', stages: 'Stage trajectory', works: 'Works index', slices: 'Memory slices', openEnds: 'Still on the desk',
@@ -18204,7 +13335,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         activeDays: 'Active days', streak: 'Longest streak', peakMonth: 'Peak month', peakWindow: 'Peak hours', spanDays: 'Span', chats: 'sessions', msgs: 'messages',
         daysUnit: 'd', itemsStarted: 'threads started', qRareDeep: 'Deep rare', qMainDeep: 'Core deep', qSpark: 'Sparks', qQuick: 'Frequent quick',
         firstLast: 'First & last', firstMsg: 'Opening', lastMsg: 'Closing', view: 'View →', beats: 'Turning points', evidence: 'Source quotes', spanLbl: 'Span', nodesLbl: 'Key beats', relatedLbl: 'Linked items',
-        dayNames: ['M','T','W','T','F','S','S'], nightHint: 'Accent marks 21:00–02:00', peakBadge: 'Peak moment', volApprox: 'Approx.',
+        dayNames: ['M','T','W','T','F','S','S'], nightHint: 'Accent marks 21:00–02:00', peakBadge: 'Peak moment', volApprox: 'Approx.', nodesCluster: n => `${n} nodes`,
       },
       ja: {
         rhythm: '時間のリズム', volume: '量と時間帯', chronicle: 'プロジェクト年表', featured: '中心の線', quadrant: '投入分布と開閉', stages: '段階の軌跡', works: '成果目録', slices: '記憶の断片', openEnds: '机に残る用件',
@@ -18213,7 +13344,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         activeDays: '活動日数', streak: '最長連続', peakMonth: '最も濃い月', peakWindow: 'よく動く時間', spanDays: '期間', chats: '件', msgs: '通',
         daysUnit: '日', itemsStarted: '件開始', qRareDeep: '時に深く', qMainDeep: '主力・深水', qSpark: 'ふとした着想', qQuick: '日常・高頻度',
         firstLast: '最初と最後', firstMsg: '最初の一言', lastMsg: '最後の一言', view: '見る →', beats: '転機', evidence: '出典の引用', spanLbl: '期間', nodesLbl: '節目', relatedLbl: '関連',
-        dayNames: ['月','火','水','木','金','土','日'], nightHint: '強調色は 21:00–02:00', peakBadge: 'ピーク', volApprox: '約',
+        dayNames: ['月','火','水','木','金','土','日'], nightHint: '強調色は 21:00–02:00', peakBadge: 'ピーク', volApprox: '約', nodesCluster: n => `${n} 件の節目`,
       },
       ko: {
         rhythm: '시간 리듬', volume: '분량과 시간대', chronicle: '프로젝트 연표', featured: '중심 흐름', quadrant: '투입 분포와 개폐', stages: '단계 궤적', works: '결과물 목록', slices: '기억 조각', openEnds: '남은 실마리',
@@ -18222,7 +13353,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         activeDays: '활동일', streak: '최장 연속', peakMonth: '최다 활동월', peakWindow: '잦은 시간대', spanDays: '기간', chats: '개', msgs: '건',
         daysUnit: '일', itemsStarted: '건 시작', qRareDeep: '가끔 깊게', qMainDeep: '주력 심화', qSpark: '짧은 발상', qQuick: '자주 빠르게',
         firstLast: '처음과 끝', firstMsg: '첫 문장', lastMsg: '마지막 문장', view: '보기 →', beats: '전환점', evidence: '원문 출처', spanLbl: '기간', nodesLbl: '핵심 노드', relatedLbl: '연관',
-        dayNames: ['월','화','수','목','금','토','일'], nightHint: '강조색: 21:00–02:00', peakBadge: '피크', volApprox: '약',
+        dayNames: ['월','화','수','목','금','토','일'], nightHint: '강조색: 21:00–02:00', peakBadge: '피크', volApprox: '약', nodesCluster: n => `노드 ${n}개`,
       },
       es: {
         rhythm: 'Ritmo', volume: 'Volumen y horas', chronicle: 'Crónica de proyectos', featured: 'Hilo principal', quadrant: 'Enfoque y cierre', stages: 'Etapas', works: 'Índice de obras', slices: 'Fragmentos', openEnds: 'Pendientes en mesa',
@@ -18231,7 +13362,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         activeDays: 'Días activos', streak: 'Racha máx.', peakMonth: 'Mes pico', peakWindow: 'Horas pico', spanDays: 'Rango', chats: 'sesiones', msgs: 'mensajes',
         daysUnit: 'd', itemsStarted: 'iniciados', qRareDeep: 'Profundo puntual', qMainDeep: 'Foco profundo', qSpark: 'Chispas', qQuick: 'Frecuente ágil',
         firstLast: 'Inicio y cierre', firstMsg: 'Primero', lastMsg: 'Último', view: 'Ver →', beats: 'Hitos', evidence: 'Citas fuente', spanLbl: 'Duración', nodesLbl: 'Hitos', relatedLbl: 'Relacionado',
-        dayNames: ['L','M','X','J','V','S','D'], nightHint: 'Acento: 21:00–02:00', peakBadge: 'Pico', volApprox: 'Aprox.',
+        dayNames: ['L','M','X','J','V','S','D'], nightHint: 'Acento: 21:00–02:00', peakBadge: 'Pico', volApprox: 'Aprox.', nodesCluster: n => `${n} hitos`,
       },
       fr: {
         rhythm: 'Rythme', volume: 'Volume et heures', chronicle: 'Chronique des projets', featured: 'Fil majeur', quadrant: 'Focus et bilans', stages: 'Étapes', works: 'Catalogue', slices: 'Instants', openEnds: 'Sur la table',
@@ -18240,7 +13371,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         activeDays: 'Jours actifs', streak: 'Série max', peakMonth: 'Mois fort', peakWindow: 'Heures fortes', spanDays: 'Plage', chats: 'sessions', msgs: 'messages',
         daysUnit: 'j', itemsStarted: 'lancés', qRareDeep: 'Rare et profond', qMainDeep: 'Cœur profond', qSpark: 'Idées', qQuick: 'Rapide fréquent',
         firstLast: 'Premier et dernier', firstMsg: 'Début', lastMsg: 'Fin', view: 'Voir →', beats: 'Étapes', evidence: 'Citations', spanLbl: 'Durée', nodesLbl: 'Jalons', relatedLbl: 'Lié',
-        dayNames: ['L','M','M','J','V','S','D'], nightHint: 'Accent : 21:00–02:00', peakBadge: 'Pic', volApprox: 'Env.',
+        dayNames: ['L','M','M','J','V','S','D'], nightHint: 'Accent : 21:00–02:00', peakBadge: 'Pic', volApprox: 'Env.', nodesCluster: n => `${n} jalons`,
       },
       de: {
         rhythm: 'Rhythmus', volume: 'Umfang & Zeit', chronicle: 'Projektchronik', featured: 'Hauptlinie', quadrant: 'Fokus & Status', stages: 'Phasen', works: 'Werkverzeichnis', slices: 'Ausschnitte', openEnds: 'Noch offen',
@@ -18249,7 +13380,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         activeDays: 'Aktive Tage', streak: 'Längste Serie', peakMonth: 'Spitzenmonat', peakWindow: 'Kernzeit', spanDays: 'Zeitraum', chats: 'Chats', msgs: 'Nachrichten',
         daysUnit: 'T', itemsStarted: 'gestartet', qRareDeep: 'Selten tief', qMainDeep: 'Kern tief', qSpark: 'Funken', qQuick: 'Häufig kurz',
         firstLast: 'Anfang & Ende', firstMsg: 'Erster Satz', lastMsg: 'Letzter Satz', view: 'Öffnen →', beats: 'Wendepunkte', evidence: 'Originalzitate', spanLbl: 'Spanne', nodesLbl: 'Stationen', relatedLbl: 'Bezug',
-        dayNames: ['M','D','M','D','F','S','S'], nightHint: 'Akzent: 21:00–02:00', peakBadge: 'Spitze', volApprox: 'Ca.',
+        dayNames: ['M','D','M','D','F','S','S'], nightHint: 'Akzent: 21:00–02:00', peakBadge: 'Spitze', volApprox: 'Ca.', nodesCluster: n => `${n} Knoten`,
       },
       ru: {
         rhythm: 'Ритм', volume: 'Объём и часы', chronicle: 'Хроника проектов', featured: 'Главная линия', quadrant: 'Фокус и итог', stages: 'Этапы', works: 'Каталог работ', slices: 'Фрагменты', openEnds: 'Осталось на столе',
@@ -18258,7 +13389,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         activeDays: 'Активных дней', streak: 'Серия макс.', peakMonth: 'Пиковый месяц', peakWindow: 'Пик часов', spanDays: 'Диапазон', chats: 'чатов', msgs: 'сообщений',
         daysUnit: 'д', itemsStarted: 'начато', qRareDeep: 'Редко глубоко', qMainDeep: 'Ядро глубоко', qSpark: 'Искры', qQuick: 'Часто быстро',
         firstLast: 'Начало и финал', firstMsg: 'Первая фраза', lastMsg: 'Последняя фраза', view: 'Открыть →', beats: 'Повороты', evidence: 'Цитаты', spanLbl: 'Срок', nodesLbl: 'Вехи', relatedLbl: 'Связи',
-        dayNames: ['П','В','С','Ч','П','С','В'], nightHint: 'Акцент: 21:00–02:00', peakBadge: 'Пик', volApprox: 'Около',
+        dayNames: ['П','В','С','Ч','П','С','В'], nightHint: 'Акцент: 21:00–02:00', peakBadge: 'Пик', volApprox: 'Около', nodesCluster: n => `${n} узл.`,
       },
       pt: {
         rhythm: 'Ritmo', volume: 'Volume e horas', chronicle: 'Crônica de projetos', featured: 'Linha central', quadrant: 'Foco e status', stages: 'Etapas', works: 'Índice de obras', slices: 'Recortes', openEnds: 'Ainda na mesa',
@@ -18267,7 +13398,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         activeDays: 'Dias ativos', streak: 'Maior sequência', peakMonth: 'Mês pico', peakWindow: 'Horário pico', spanDays: 'Período', chats: 'conversas', msgs: 'mensagens',
         daysUnit: 'd', itemsStarted: 'iniciados', qRareDeep: 'Raro profundo', qMainDeep: 'Foco profundo', qSpark: 'Ideias', qQuick: 'Frequente ágil',
         firstLast: 'Início e fim', firstMsg: 'Primeira', lastMsg: 'Última', view: 'Ver →', beats: 'Marcos', evidence: 'Citações', spanLbl: 'Duração', nodesLbl: 'Marcos', relatedLbl: 'Ligações',
-        dayNames: ['S','T','Q','Q','S','S','D'], nightHint: 'Destaque: 21:00–02:00', peakBadge: 'Pico', volApprox: 'Cerca de',
+        dayNames: ['S','T','Q','Q','S','S','D'], nightHint: 'Destaque: 21:00–02:00', peakBadge: 'Pico', volApprox: 'Cerca de', nodesCluster: n => `${n} marcos`,
       },
     }
     function memoryBentoCopy(lang) { return MEMORY_BENTO_UI[lang2(lang)] || MEMORY_BENTO_UI.en }
@@ -18287,72 +13418,61 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
           openEnds: Array.isArray(m.openEnds) ? m.openEnds : [],
         }
       }
-      // Honest client fallback from existing cards when no curated snapshot exists yet.
-      const pub = [
-        ...(Array.isArray(review?.mirrors) ? review.mirrors : []),
-        ...(Array.isArray(review?.ai_side?.mirrors) ? review.ai_side.mirrors : []),
-        ...(Array.isArray(review?.society) ? review.society : []),
-      ].filter(x => x && typeof x === 'object')
-      const selfList = [
-        ...(Array.isArray(review?.self) ? review.self : []),
-        ...(Array.isArray(review?.inner) ? review.inner : []),
-      ].filter(x => x && typeof x === 'object')
-      if (!pub.length && !selfList.length) return null
-      const byProj = new Map()
-      for (const card of pub) {
-        const where = String(card.evidence?.[0]?.where || '')
-        const parts = where.split(/\s*·\s*/)
-        const proj = parts.length >= 3 && parts[1] ? parts[1].trim() : (String(card.dimension || 'H').slice(0, 1).toUpperCase() || 'H')
-        if (!byProj.has(proj)) byProj.set(proj, [])
-        byProj.get(proj).push(card)
-      }
-      const sorted = [...byProj.entries()].sort((a, b) => b[1].length - a[1].length)
-      const isZh = lang2(lang) === 'zh'
-      const domName = k => ({ H: isZh ? '协作与习惯' : 'Approach', A: isZh ? 'AI 核验' : 'AI behavior', S: isZh ? '对外产出' : 'Social work' }[k] || k)
-      const threads = sorted.slice(0, 2).map(([k, cards], idx) => ({
-        id: 'local-th-' + (idx + 1),
-        title: domName(k),
-        group: 'main',
-        cat: k === 'S' ? 'write' : 'build',
-        span: String(review?.meta?.range || ''),
-        status: 'active',
-        summary: stripCodeTicks(cards[0]?.eventTitle || cards[0]?.title || ''),
-        linkedDims: [...new Set(cards.map(c => String(c.dimension || '').toUpperCase()).filter(Boolean))].slice(0, 3),
-        beats: cards.slice(0, 4).map((c, bi) => ({
-          label: stripCodeTicks(c.title || domName(k)).slice(0, 24),
-          note: stripCodeTicks(c.eventTitle || collabAnalysis(c) || '').slice(0, 88),
-          date: extractCardDate(c, isZh),
-          kind: bi === 0 ? 'start' : (bi === Math.min(3, cards.length - 1) ? 'land' : 'turn'),
-          evidence: Array.isArray(c.evidence) ? c.evidence.slice(0, 1) : [],
-        })),
-      }))
-      const drawers = sorted.slice(2, 6).map(([k, cards], di) => ({
-        id: 'local-dr-' + (di + 1),
-        title: domName(k),
-        span: extractCardDate(cards[0], isZh),
-        status: 'active',
-        summary: stripCodeTicks(cards[0]?.eventTitle || cards[0]?.title || ''),
-        outcome: isZh ? `${cards.length} 处切片` : `${cards.length} notes`,
-        evidence: Array.isArray(cards[0]?.evidence) ? cards[0].evidence.slice(0, 1) : [],
-      }))
-      const scraps = selfList.slice(0, 3).map((c, si) => ({
-        id: 'local-sc-' + (si + 1),
-        title: stripCodeTicks(c.title || '').slice(0, 26) || (isZh ? '片刻' : 'Moment'),
-        note: stripCodeTicks(c.eventTitle || collabAnalysis(c) || '').slice(0, 96),
-        kind: /^I[16]/i.test(String(c.dimension || '')) ? 'mood' : 'spark',
-        date: extractCardDate(c, isZh),
-        evidence: Array.isArray(c.evidence) ? c.evidence.slice(0, 1) : [],
-      }))
-      return { source: 'local', headline: '', lead: '', threads, drawers, works: [], stages: [], scraps, openEnds: [] }
+      return null
     }
 
-    function MemorySpaceView({ review, lang, edits, onSaveEdits, onGenerate, genState, onJumpCollab }) {
+    function layoutQuadBubbles(items) {
+      const MIN_X = 42, MAX_X = 318, MIN_Y = 34, MAX_Y = 156, MIN_DIST = 28, HARD_MIN = 24
+      const nodes = items.map((it, qi) => ({
+        it, qi,
+        x: Math.max(MIN_X, Math.min(MAX_X, MIN_X + it.freq * (MAX_X - MIN_X))),
+        y: Math.max(MIN_Y, Math.min(MAX_Y, MAX_Y - it.depth * (MAX_Y - MIN_Y))),
+      }))
+      for (let step = 0; step < 48; step += 1) {
+        let moved = false
+        for (let i = 0; i < nodes.length; i += 1) {
+          for (let j = i + 1; j < nodes.length; j += 1) {
+            let dx = nodes[j].x - nodes[i].x
+            let dy = nodes[j].y - nodes[i].y
+            let d = Math.hypot(dx, dy)
+            if (d < MIN_DIST) {
+              if (d < 0.01) {
+                const ang = (((i * 137.5) + (j * 47)) % 360) * Math.PI / 180
+                dx = Math.cos(ang)
+                dy = Math.sin(ang)
+                d = 1
+              }
+              const push = (MIN_DIST - d) / 2 + 0.5
+              const ux = dx / d
+              const uy = dy / d
+              nodes[i].x = Math.max(MIN_X, Math.min(MAX_X, nodes[i].x - ux * push))
+              nodes[i].y = Math.max(MIN_Y, Math.min(MAX_Y, nodes[i].y - uy * push))
+              nodes[j].x = Math.max(MIN_X, Math.min(MAX_X, nodes[j].x + ux * push))
+              nodes[j].y = Math.max(MIN_Y, Math.min(MAX_Y, nodes[j].y + uy * push))
+              moved = true
+            }
+          }
+        }
+        if (!moved) break
+      }
+      let crowded = false
+      for (let i = 0; i < nodes.length && !crowded; i += 1) {
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          if (Math.hypot(nodes[j].x - nodes[i].x, nodes[j].y - nodes[i].y) < HARD_MIN) {
+            crowded = true
+            break
+          }
+        }
+      }
+      return { mode: crowded ? 'list' : 'svg', nodes }
+    }
+
+    function MemorySpaceView({ review, lang, onJumpCollab }) {
       const mui = memoryCopy(lang)
       const b = memoryBentoCopy(lang)
       const isZh = lang2(lang) === 'zh'
-      const [editingId, setEditingId] = useState('')
-      const [draftNote, setDraftNote] = useState('')
       const [laneMode, setLaneMode] = useState('grouped')
+      const [openCluster, setOpenCluster] = useState('')
       const [activeDetail, setActiveDetail] = useState(null)
       const lastTriggerRef = useRef(null)
       const openDetail = (kind, item, ev) => {
@@ -18374,34 +13494,6 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
       }, [activeDetail])
 
       const mem = deriveMemoryClient(review, lang)
-      const curEdits = {
-        pinned: Array.isArray(edits?.pinned) ? edits.pinned : [],
-        hidden: Array.isArray(edits?.hidden) ? edits.hidden : [],
-        notes: edits?.notes && typeof edits.notes === 'object' ? edits.notes : {},
-      }
-      const pinSet = new Set(curEdits.pinned)
-      const hideSet = new Set(curEdits.hidden)
-      const sortPinned = list => [...list].sort((a, z) => (pinSet.has(z.id) ? 1 : 0) - (pinSet.has(a.id) ? 1 : 0))
-      const togglePin = id => {
-        const next = new Set(pinSet)
-        if (next.has(id)) next.delete(id); else next.add(id)
-        onSaveEdits?.({ ...curEdits, pinned: [...next] })
-      }
-      const toggleHide = id => {
-        const next = new Set(hideSet)
-        if (next.has(id)) next.delete(id); else next.add(id)
-        onSaveEdits?.({ ...curEdits, hidden: [...next] })
-        if (activeDetail?.item?.id === id) closeDetail()
-      }
-      const saveNote = id => {
-        const val = draftNote.trim().slice(0, 120)
-        const nextNotes = { ...curEdits.notes }
-        if (val) nextNotes[id] = val; else delete nextNotes[id]
-        onSaveEdits?.({ ...curEdits, notes: nextNotes })
-        setEditingId('')
-        setDraftNote('')
-      }
-
       if (!mem) {
         return h('section', { className: 'mel-mem-hero' },
           h('div', { className: 'mel-mem-kicker' }, h('span', null, mui.kicker)),
@@ -18409,7 +13501,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
       }
 
       const rd = review?.meta?.rhythmDetail || {}
-      const ss = review?.meta?.shareStats || review?.meta?.stats?.shareStats || {}
+      const ss = review?.meta?.stats?.shareStats || {}
       const monthly = Array.isArray(rd.monthly_intensity) && rd.monthly_intensity.length === 12
         ? rd.monthly_intensity.map(n => Number(n) || 0) : null
       const hours24 = Array.isArray(rd.hours_24) && rd.hours_24.length === 24
@@ -18427,14 +13519,12 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         ? Math.max(1, Math.round((rangeEndMs - rangeStartMs) / 86400_000) + 1)
         : (daysSpan || (monthly ? 365 : 30))
 
-      const allItems = [...mem.threads, ...mem.drawers, ...(mem.works || []), ...mem.scraps, ...mem.openEnds]
-      const hiddenItems = allItems.filter(it => it && hideSet.has(it.id))
-      const threads = sortPinned(mem.threads.filter(it => !hideSet.has(it.id)))
-      const drawers = sortPinned(mem.drawers.filter(it => !hideSet.has(it.id)))
-      const works = sortPinned((mem.works || []).filter(it => !hideSet.has(it.id)))
+      const threads = mem.threads
+      const drawers = mem.drawers
+      const works = mem.works || []
       const stages = Array.isArray(mem.stages) ? mem.stages : []
-      const scraps = sortPinned(mem.scraps.filter(it => !hideSet.has(it.id)))
-      const openEnds = sortPinned(mem.openEnds.filter(it => !hideSet.has(it.id)))
+      const scraps = mem.scraps
+      const openEnds = mem.openEnds
 
       const CAT_COLOR = { build: '#ad5139', write: '#2d6f66', life: '#a6782a', setup: '#456384' }
       const catOf = th => th.cat && CAT_COLOR[th.cat] ? th.cat : (th.group === 'life' ? 'life' : 'build')
@@ -18652,24 +13742,81 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
       const mainLanes = laneItems.filter(x => x.group === 'main')
       const lifeLanes = laneItems.filter(x => x.group === 'life')
 
+      const clusterLaneBeats = (beats, start, end) => {
+        const shown = beats.slice(0, 6).map((bt, bi) => ({
+          bt,
+          bi,
+          pos: beats.length > 1 ? start + ((end - start) * bi) / (beats.length - 1) : (start + end) / 2,
+        }))
+        if (shown.length >= 2 && (end - start) < 0.14) {
+          return [{ key: 'c0', pos: shown.reduce((s, x) => s + x.pos, 0) / shown.length, items: shown }]
+        }
+        const clusters = []
+        for (const item of shown) {
+          const prev = clusters[clusters.length - 1]
+          if (prev && item.pos - prev.items[prev.items.length - 1].pos < 0.085) {
+            prev.items.push(item)
+            prev.pos = prev.items.reduce((s, x) => s + x.pos, 0) / prev.items.length
+          } else {
+            clusters.push({ key: 'c' + item.bi, pos: item.pos, items: [item] })
+          }
+        }
+        return clusters
+      }
+
       const renderLaneRow = item => {
         const { th, start, end, cat, beats } = item
         const col = CAT_COLOR[cat]
-        return h('button', { key: th.id, type: 'button', className: 'mel-mb-lane', onClick: e => openDetail('thread', th, e) },
-          h('div', { className: 'mel-mb-lane-info' },
-            h('div', { className: 'mel-mb-lane-t' },
-              h('i', { className: 'mel-mb-cdot', style: { background: col } }),
-              h('span', null, (pinSet.has(th.id) ? '★ ' : '') + th.title)),
-            h('div', { className: 'mel-mb-lane-m' }, [b.cats[cat] || cat, th.span].filter(Boolean).join(' · '))),
-          h('div', { className: 'mel-mb-track' },
-            h('div', { className: 'mel-mb-grids' }, ...axisTicks.map((_, gi) => h('i', { key: gi }))),
-            h('div', { className: 'mel-mb-bar', style: { left: (start * 100).toFixed(1) + '%', width: Math.max(5, (end - start) * 100).toFixed(1) + '%', background: col } }),
-            ...beats.slice(0, 6).map((bt, bi) => {
-              const bp = beats.length > 1 ? start + ((end - start) * bi) / (beats.length - 1) : (start + end) / 2
-              const cls = 'mel-mb-beat' + (bt?.kind === 'land' ? ' is-land' : bt?.kind === 'turn' ? ' is-turn' : '')
-              return h('span', { key: bi, className: cls, style: { left: (bp * 100).toFixed(1) + '%', color: col } })
-            })),
-          h('div', { className: 'mel-mb-st' }, h('em', { className: statusRank[th.status] ? 'is-' + th.status : '' }, mui.st[th.status] || th.status || '')))
+        const clusters = clusterLaneBeats(beats, start, end)
+        const expanded = clusters.find(cl => cl.items.length >= 2 && `${th.id}:${cl.key}` === openCluster) || null
+        return h(React.Fragment, { key: th.id },
+          h('div', {
+            role: 'button',
+            tabIndex: 0,
+            className: 'mel-mb-lane',
+            onClick: e => openDetail('thread', th, e),
+            onKeyDown: e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openDetail('thread', th, e) } },
+          },
+            h('div', { className: 'mel-mb-lane-info' },
+              h('div', { className: 'mel-mb-lane-t' },
+                h('i', { className: 'mel-mb-cdot', style: { background: col } }),
+                h('span', null, th.title)),
+              h('div', { className: 'mel-mb-lane-m' }, [b.cats[cat] || cat, th.span].filter(Boolean).join(' · '))),
+            h('div', { className: 'mel-mb-track' },
+              h('div', { className: 'mel-mb-grids' }, ...axisTicks.map((_, gi) => h('i', { key: gi }))),
+              h('div', { className: 'mel-mb-bar', style: { left: (start * 100).toFixed(1) + '%', width: Math.max(5, (end - start) * 100).toFixed(1) + '%', background: col } }),
+              ...clusters.map(cl => {
+                if (cl.items.length >= 2) {
+                  const cKey = `${th.id}:${cl.key}`
+                  const isOn = openCluster === cKey
+                  return h('button', {
+                    key: cl.key,
+                    type: 'button',
+                    className: 'mel-mb-cluster' + (isOn ? ' is-on' : ''),
+                    'aria-expanded': isOn,
+                    style: { left: Math.max(8, Math.min(92, cl.pos * 100)).toFixed(1) + '%', color: col, borderColor: col },
+                    onClick: e => { e.stopPropagation(); setOpenCluster(cur => cur === cKey ? '' : cKey) },
+                  }, b.nodesCluster(cl.items.length))
+                }
+                const single = cl.items[0]
+                const cls = 'mel-mb-beat' + (single.bt?.kind === 'land' ? ' is-land' : single.bt?.kind === 'turn' ? ' is-turn' : '')
+                return h('span', { key: cl.key, className: cls, style: { left: (single.pos * 100).toFixed(1) + '%', color: col } })
+              })),
+            h('div', { className: 'mel-mb-st' }, h('em', { className: statusRank[th.status] ? 'is-' + th.status : '' }, mui.st[th.status] || th.status || ''))),
+          expanded ? h('div', { className: 'mel-mb-cluster-list' },
+            ...expanded.items.map(({ bt, bi }) => {
+              const glyph = bt?.kind === 'land' ? '●' : bt?.kind === 'turn' ? '◆' : '○'
+              return h('button', {
+                key: bi,
+                type: 'button',
+                className: 'mel-mb-cluster-item',
+                onClick: e => openDetail('beat', { id: `${th.id}-b${bi}`, title: bt.label || th.title, span: bt.date, summary: bt.note || '', evidence: bt.evidence || [] }, e),
+              },
+                h('span', { style: { color: col, flex: 'none' }, 'aria-hidden': true }, glyph),
+                bt.date ? h('small', null, String(bt.date).replace(/^\d{4}-/, '')) : null,
+                bt.label ? h('b', null, bt.label) : null,
+                bt.note ? h('span', { style: { minWidth: 0, overflowWrap: 'anywhere' } }, bt.note) : null)
+            })) : null)
       }
 
       // First/Last user quote slice (zero token!)
@@ -18708,14 +13855,9 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
       return h('section', { className: 'mel-mem', id: 'mel-panel-M', role: 'tabpanel', 'aria-labelledby': 'mel-step-memory' },
         h('header', { className: 'mel-mem-hero' },
           h('div', { className: 'mel-mem-kicker' },
-            h('span', null, mui.kicker),
-            h('div', { style: { display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' } },
-              h('em', { className: 'mel-mem-tag', style: { fontStyle: 'normal' } }, mem.source === 'curated' ? mui.srcCurated : mui.srcLocal),
-              onGenerate ? h('button', { type: 'button', className: 'mel-lt-btn', disabled: genState?.busy, onClick: onGenerate },
-                genState?.busy ? mui.curating : (mem.source === 'curated' ? mui.recurateBtn : mui.curateBtn)) : null)),
+            h('span', null, mui.kicker)),
           showHeroHeading ? h('h2', null, mem.headline) : null,
-          mem.lead ? h('p', null, mem.lead) : null,
-          genState?.error ? h('p', { className: 'mel-lt-err', role: 'alert' }, mui.errText) : null),
+          mem.lead ? h('p', null, mem.lead) : null),
 
         h('div', { className: 'mel-mem-bento' },
           // Row 1A: Adaptive Rhythm Matrix
@@ -18794,43 +13936,52 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
               h('div', { className: 'mel-mb-fnum' }, h('strong', null, String(feat.beats.length)), h('small', null, b.nodesLbl)),
               h('div', { className: 'mel-mb-fnum' }, h('strong', null, String(allCounted.length)), h('small', null, b.relatedLbl)))) : null,
 
-          // Row 3B: Numbered Focus Quadrant + Open/Close Scale (zero overlap!)
-          showQuadrant ? h('section', { className: 'mel-mb-card ' + (showFeatured ? 'mel-mb-6' : 'mel-mb-12') },
-            h('div', { className: 'mel-mb-head' },
-              h('div', { className: 'mel-mb-kicker' }, h('span', { className: 'mel-mb-no' }, '04'), h('h3', { className: 'mel-mb-title' }, b.quadrant))),
-            h('svg', { className: 'mel-mb-quad', viewBox: '0 0 360 184' },
-              h('line', { x1: 24, y1: 92, x2: 336, y2: 92, stroke: 'var(--cv-line-strong)', strokeDasharray: '3 3' }),
-              h('line', { x1: 180, y1: 22, x2: 180, y2: 168, stroke: 'var(--cv-line-strong)', strokeDasharray: '3 3' }),
-              h('text', { x: 26, y: 16, fontSize: 9.5, fill: 'var(--cv-subtle)' }, b.qRareDeep),
-              h('text', { x: 334, y: 16, textAnchor: 'end', fontSize: 9.5, fill: 'var(--ac)', fontWeight: 600 }, b.qMainDeep),
-              h('text', { x: 26, y: 179, fontSize: 9.5, fill: 'var(--cv-subtle)' }, b.qSpark),
-              h('text', { x: 334, y: 179, textAnchor: 'end', fontSize: 9.5, fill: 'var(--cv-subtle)' }, b.qQuick),
-              ...laneItems.map((it, qi) => {
-                const col = CAT_COLOR[it.cat]
-                const x = 42 + it.freq * 276
-                const y = 156 - it.depth * 120
-                return h('g', { key: it.th.id, style: { cursor: 'pointer' }, onClick: e => openDetail('thread', it.th, e) },
-                  h('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 16, fill: col, opacity: 0.17 }),
-                  h('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 11, fill: col, opacity: 0.92 }),
-                  h('text', { x: x.toFixed(1), y: (y + 3.5).toFixed(1), textAnchor: 'middle', fontSize: 9.5, fontWeight: 600, fill: '#fff' }, String(qi + 1)))
-              })),
-            h('div', { className: 'mel-mb-qchips' },
-              ...laneItems.map((it, qi) => h('button', { key: it.th.id, type: 'button', className: 'mel-mb-qchip', onClick: e => openDetail('thread', it.th, e) },
-                h('b', { style: { background: CAT_COLOR[it.cat] } }, String(qi + 1)),
-                h('span', null, it.th.title.slice(0, 12))))),
-            h('div', { className: 'mel-mb-oc' },
-              h('div', { className: 'mel-mb-oc-top' },
-                h('div', null, h('strong', null, String(allCounted.length)), h('span', null, b.itemsStarted)),
-                h('div', { style: { display: 'flex', gap: 10, flexWrap: 'wrap' } },
-                  ocDone ? h('span', null, `${ocDone} ${mui.st.done}`) : null,
-                  ocActive ? h('span', null, `${ocActive} ${mui.st.active}`) : null,
-                  ocPaused ? h('span', null, `${ocPaused} ${mui.st.paused}`) : null,
-                  ocPivoted ? h('span', null, `${ocPivoted} ${mui.st.pivoted}`) : null)),
-              h('div', { className: 'mel-mb-oc-bar' },
-                ocDone ? h('span', { style: { width: (ocDone / ocTotal * 100) + '%', background: '#2d6f66' } }) : null,
-                ocActive ? h('span', { style: { width: (ocActive / ocTotal * 100) + '%', background: 'var(--ac)' } }) : null,
-                ocPivoted ? h('span', { style: { width: (ocPivoted / ocTotal * 100) + '%', background: '#a6782a' } }) : null,
-                ocPaused ? h('span', { style: { width: (ocPaused / ocTotal * 100) + '%', background: 'var(--cv-line-strong)' } }) : null))) : null,
+          // Row 3B: Numbered Focus Quadrant + Open/Close Scale (stagger overlaps or fall back to numbered list)
+          showQuadrant ? (() => {
+            const qLayout = layoutQuadBubbles(laneItems)
+            return h('section', { className: 'mel-mb-card ' + (showFeatured ? 'mel-mb-6' : 'mel-mb-12') },
+              h('div', { className: 'mel-mb-head' },
+                h('div', { className: 'mel-mb-kicker' }, h('span', { className: 'mel-mb-no' }, '04'), h('h3', { className: 'mel-mb-title' }, b.quadrant))),
+              qLayout.mode === 'list'
+                ? h('ol', { className: 'mel-mb-qlist' },
+                    ...qLayout.nodes.map(({ it, qi }) => h('li', { key: it.th.id },
+                      h('button', { type: 'button', className: 'mel-mb-qlist-item', onClick: e => openDetail('thread', it.th, e) },
+                        h('b', { style: { background: CAT_COLOR[it.cat] } }, String(qi + 1)),
+                        h('span', null, it.th.title),
+                        it.th.span ? h('small', null, it.th.span) : null))))
+                : h(React.Fragment, null,
+                    h('svg', { className: 'mel-mb-quad', viewBox: '0 0 360 184' },
+                      h('line', { x1: 24, y1: 92, x2: 336, y2: 92, stroke: 'var(--cv-line-strong)', strokeDasharray: '3 3' }),
+                      h('line', { x1: 180, y1: 22, x2: 180, y2: 168, stroke: 'var(--cv-line-strong)', strokeDasharray: '3 3' }),
+                      h('text', { x: 26, y: 16, fontSize: 9.5, fill: 'var(--cv-subtle)' }, b.qRareDeep),
+                      h('text', { x: 334, y: 16, textAnchor: 'end', fontSize: 9.5, fill: 'var(--ac)', fontWeight: 600 }, b.qMainDeep),
+                      h('text', { x: 26, y: 179, fontSize: 9.5, fill: 'var(--cv-subtle)' }, b.qSpark),
+                      h('text', { x: 334, y: 179, textAnchor: 'end', fontSize: 9.5, fill: 'var(--cv-subtle)' }, b.qQuick),
+                      ...qLayout.nodes.map(({ it, qi, x, y }) => {
+                        const col = CAT_COLOR[it.cat]
+                        return h('g', { key: it.th.id, style: { cursor: 'pointer' }, onClick: e => openDetail('thread', it.th, e) },
+                          h('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 16, fill: col, opacity: 0.17 }),
+                          h('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 11, fill: col, opacity: 0.92 }),
+                          h('text', { x: x.toFixed(1), y: (y + 3.5).toFixed(1), textAnchor: 'middle', fontSize: 9.5, fontWeight: 600, fill: '#fff' }, String(qi + 1)))
+                      })),
+                    h('div', { className: 'mel-mb-qchips' },
+                      ...qLayout.nodes.map(({ it, qi }) => h('button', { key: it.th.id, type: 'button', className: 'mel-mb-qchip', onClick: e => openDetail('thread', it.th, e) },
+                        h('b', { style: { background: CAT_COLOR[it.cat] } }, String(qi + 1)),
+                        h('span', null, it.th.title.slice(0, 12)))))),
+              h('div', { className: 'mel-mb-oc' },
+                h('div', { className: 'mel-mb-oc-top' },
+                  h('div', null, h('strong', null, String(allCounted.length)), h('span', null, b.itemsStarted)),
+                  h('div', { style: { display: 'flex', gap: 10, flexWrap: 'wrap' } },
+                    ocDone ? h('span', null, `${ocDone} ${mui.st.done}`) : null,
+                    ocActive ? h('span', null, `${ocActive} ${mui.st.active}`) : null,
+                    ocPaused ? h('span', null, `${ocPaused} ${mui.st.paused}`) : null,
+                    ocPivoted ? h('span', null, `${ocPivoted} ${mui.st.pivoted}`) : null)),
+                h('div', { className: 'mel-mb-oc-bar' },
+                  ocDone ? h('span', { style: { width: (ocDone / ocTotal * 100) + '%', background: '#2d6f66' } }) : null,
+                  ocActive ? h('span', { style: { width: (ocActive / ocTotal * 100) + '%', background: 'var(--ac)' } }) : null,
+                  ocPivoted ? h('span', { style: { width: (ocPivoted / ocTotal * 100) + '%', background: '#a6782a' } }) : null,
+                  ocPaused ? h('span', { style: { width: (ocPaused / ocTotal * 100) + '%', background: 'var(--cv-line-strong)' } }) : null)))
+          })() : null,
 
           // Row 4A: Stage Trajectory Spine (zero stroke behind text!)
           showStages ? h('section', { className: 'mel-mb-card ' + (showWorks ? 'mel-mb-5' : 'mel-mb-12') },
@@ -18863,7 +14014,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
             h('div', { className: 'mel-mem-drawers' },
               ...drawers.map(dr => h('button', { key: dr.id, type: 'button', className: 'mel-mem-drawer mel-mem-drawer-btn', onClick: e => openDetail('drawer', dr, e) },
                 h('div', { className: 'mel-mem-drawer-top' },
-                  h('b', null, (pinSet.has(dr.id) ? '★ ' : '') + dr.title),
+                  h('b', null, dr.title),
                   h('span', { className: 'mel-mem-drawer-hint' },
                     (dr.span || mui.st[dr.status]) ? h('span', { className: 'mel-mem-pill' }, dr.span || mui.st[dr.status] || '') : null,
                     h('span', { className: 'mel-mem-chev', 'aria-hidden': true }, '›'))),
@@ -18892,8 +14043,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
               },
                 h('div', { className: 'mel-mem-scrap-head' },
                   h('div', { className: 'mel-mem-meta' },
-                    pinSet.has(sc.id) ? h('span', { className: 'mel-mem-pill is-pin' }, '★') : null,
-                    h('span', { className: 'mel-mem-pill' }, mui.sk[sc.kind] || sc.kind),
+                                        h('span', { className: 'mel-mem-pill' }, mui.sk[sc.kind] || sc.kind),
                     sc.date ? h('span', null, sc.date) : null),
                   h('span', { className: 'mel-mem-chev', 'aria-hidden': true }, '›')),
                 h('h4', null, sc.title),
@@ -18912,7 +14062,6 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
           const { kind, item } = activeDetail
           const evList = Array.isArray(item.evidence) ? item.evidence.filter(e => e?.quote) : []
           const beats = kind === 'thread' && Array.isArray(item.beats) ? item.beats : []
-          const isEditable = ['thread', 'drawer', 'work', 'scrap', 'openEnd'].includes(kind) && onSaveEdits
           const tagLbl = kind === 'thread' ? (mui.st[item.status] || mui.threads)
             : kind === 'work' ? (item.tag || b.works)
             : kind === 'drawer' ? (mui.st[item.status] || mui.drawers)
@@ -18923,7 +14072,6 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
             h('div', { className: 'mel-mem-modal-head' },
               h('div', null,
                 h('div', { className: 'mel-mem-meta' },
-                  pinSet.has(item.id) ? h('span', { className: 'mel-mem-pill is-pin' }, '★ ' + mui.pinned) : null,
                   h('span', { className: 'mel-mem-pill' }, tagLbl),
                   (item.span || item.date) ? h('span', null, item.span || item.date) : null),
                 h('h3', null, item.title)),
@@ -18943,25 +14091,10 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
               ...evList.map((ev, ei) => h('div', { key: ei, className: 'mel-mem-modal-ev' },
                 h('p', null, '「' + stripCodeTicks(ev.quote) + '」'),
                 ev.where ? h('small', null, ev.where) : null))) : null,
-            curEdits.notes[item.id] ? h('div', { className: 'mel-mem-note' }, curEdits.notes[item.id]) : null,
-            isEditable ? h('div', { className: 'mel-mem-tools' },
-              h('button', { type: 'button', className: pinSet.has(item.id) ? 'is-on' : '', onClick: () => togglePin(item.id) }, pinSet.has(item.id) ? '★ ' + mui.pinned : '☆ ' + mui.pin),
-              h('button', { type: 'button', onClick: () => { setEditingId(item.id); setDraftNote(curEdits.notes[item.id] || '') } }, mui.noteBtn),
-              h('button', { type: 'button', onClick: () => toggleHide(item.id) }, mui.hide)) : null,
-            editingId === item.id ? h('div', { className: 'mel-mem-note-form' },
-              h('input', {
-                type: 'text', value: draftNote, maxLength: 120, placeholder: mui.notePh,
-                onInput: e => setDraftNote(e.target.value),
-                onKeyDown: e => { if (e.key === 'Enter') saveNote(item.id); else if (e.key === 'Escape') setEditingId('') },
-              }),
-              h('button', { type: 'button', onClick: () => saveNote(item.id) }, mui.save),
-              h('button', { type: 'button', onClick: () => setEditingId('') }, mui.cancel)) : null)
+            null)
         })())) : null,
 
-        hiddenItems.length && onSaveEdits ? h('details', { className: 'mel-mem-drawer' },
-          h('summary', null, h('b', { style: { fontSize: 12.5, color: 'var(--cv-muted)' } }, `${mui.hiddenBox} (${hiddenItems.length})`)),
-          h('div', { className: 'mel-mem-drawer-body', style: { display: 'flex', flexWrap: 'wrap', gap: 6 } },
-            ...hiddenItems.map(it => h('button', { key: it.id, type: 'button', className: 'mel-lt-btn', onClick: () => toggleHide(it.id) }, it.title + ' · ' + mui.restore)))) : null)
+        null)
     }
 
     function avalancheHashClient(seed) {
@@ -19758,11 +14891,10 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       })
     }
 
-    function ReviewCards({ review, t, style, lang, platform = '', onDelete, shareOpen, onCloseShare, shareDefaults = {}, onOpenWorld, onStatue, onAiLetter, onMemory, onMemoryEdits, onCredits }) {
+    function ReviewCards({ review, t, style, lang, platform = '', onDelete, shareOpen, onCloseShare, shareDefaults = {}, onOpenWorld, onStatue, onAiLetter, onCredits }) {
       if (!review) return null
       const meta = review.meta || {}
       const copy = reviewCopy(lang)
-      const modern = meta.generation?.stages === 2
       const region = regionCulture()
       const seed = meta.id || review.title || ""
       const ai = review.ai_side || { mirrors: [], note_to_ai: "" }
@@ -19775,8 +14907,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       ;(ai.mirrors || []).forEach(m => groups.A.push(m))
       ;(review.society || []).forEach(m => groups.S.push(m))
       ;(Array.isArray(review.self) ? review.self : []).forEach(m => groups.I.push(m))
-      ;(Array.isArray(review.inner) ? review.inner : []).forEach(m => groups.I.push(m))
-      const freeReviewData = normalizeFreeReviewClient(review.freeReview)
+            const freeReviewData = normalizeFreeReviewClient(review.freeReview)
       const activeDomains = freeReviewData ? [...DOMAINS, 'F'] : DOMAINS
       const freeLabels = freeLabelsOf(lang)
       const tooling = review.tooling || {}
@@ -19813,9 +14944,6 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       const [activeHl, setActiveHl] = useState(-1)
       const [letterState, setLetterState] = useState({ busy: false, error: false, detail: '' })
       const [letterScope, setLetterScope] = useState('full')
-      const [memGenState, setMemGenState] = useState({ busy: false, error: false })
-      const [memEdits, setMemEdits] = useState(() => review?.memoryEdits || { pinned: [], hidden: [], notes: {} })
-      useEffect(() => { setMemEdits(review?.memoryEdits || { pinned: [], hidden: [], notes: {} }) }, [meta.id, review?.memoryEdits])
       const [showAll, setShowAll] = useState(false)
       const [dirFilter, setDirFilter] = useState(null)
       const archLabels = archiveLabelsFor(lang)
@@ -19880,27 +15008,6 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           setLetterState({ busy: false, error: false, detail: '' })
         } catch (err) {
           setLetterState({ busy: false, error: true, detail: String(err?.code || err?.message || '').slice(0, 60) })
-        }
-      }
-      const saveMemoryEditsNow = async nextEdits => {
-        setMemEdits(nextEdits)
-        onMemoryEdits?.(nextEdits)
-        if (!meta.id || typeof api !== 'function') return
-        try {
-          const res = await api('/review/memory', { id: meta.id, edits: nextEdits })
-          if (res?.memoryEdits) { setMemEdits(res.memoryEdits); onMemoryEdits?.(res.memoryEdits) }
-        } catch {}
-      }
-      const curateMemoryNow = async () => {
-        if (memGenState.busy || !meta.id) return
-        setMemGenState({ busy: true, error: false })
-        try {
-          const res = await api('/review/memory/generate', { id: meta.id, lang })
-          if (!res?.memory) throw new Error('bad-output')
-          onMemory?.(res.memory)
-          setMemGenState({ busy: false, error: false })
-        } catch {
-          setMemGenState({ busy: false, error: true })
         }
       }
       useEffect(() => {
@@ -20131,8 +15238,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         })
       } else if (step === 'memory') {
         panel = h(MemorySpaceView, {
-          review, lang, edits: memEdits, onSaveEdits: saveMemoryEditsNow,
-          onGenerate: onMemory ? curateMemoryNow : null, genState: memGenState,
+          review, lang,
           onJumpCollab: dim => {
             const d = String(dim || '').slice(0, 1).toUpperCase()
             chooseStep('collab')
@@ -20144,19 +15250,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         panel = collabView.layout
         collabDialog = collabView.dialog
       } else if (step === 'free' && freeReviewData) {
-        panel = freeReviewData.mode === 'kaleidoscope' && (freeReviewData.cards?.length || freeReviewData.selfPortrait || freeReviewData.memo)
-          ? h(KaleidoscopeFreeReview, { data: freeReviewData, lang })
-          : h('article', {
-              id: 'mel-panel-F',
-              role: 'tabpanel',
-              'aria-labelledby': 'mel-tab-F',
-              className: 'mel-card mel-free-page',
-            },
-              freeReviewData.title ? h('h2', { className: 'mel-free-title' }, freeReviewData.title) : null,
-              freeReviewData.subtitle ? h('p', { className: 'mel-free-sub' }, freeReviewData.subtitle) : null,
-              h('div', { className: 'mel-free-blocks' }, ...freeReviewData.blocks.map((b, bi) => renderFreeBlockReact(b, lang, 'mel-free', 'mfb-' + bi))),
-              freeReviewData.profileCard ? renderFreeBlockReact({ type: 'profileCard', ...freeReviewData.profileCard }, lang, 'mel-free', 'mfb-card') : null,
-              h('p', { className: 'mel-free-attr' }, freeLabels.attr))
+        panel = h(KaleidoscopeFreeReview, { data: freeReviewData, lang })
       } else {
         panel = h('section', { className: 'mel-cv-preview' }, h('p', { className: 'mel-cv-body' }, ui.emptyFree))
       }
@@ -20166,8 +15260,6 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       const isFreeTab = step === 'free'
       const directionNames = isFreeTab ? [] : (REVIEW_DIRECTIONS[lang] || REVIEW_DIRECTIONS.en)[DOMAINS.indexOf(tab)].split('|')
       const methodBank = DIRECTION_METHODS[lang === 'zh' ? 'zh' : 'en']
-      const portraitThreshold = step === 'portrait' && groups.I.length ? h('div', { className: 'mel-pf-threshold' },
-        h('span', { className: 'mel-pf-kicker' }, pui.threshold)) : null
       const directions = step === 'portrait' && groups.I.length ? h('div', { className: 'mel-direction-index', style: { '--directions': directionNames.length, '--dc': dc(tab) } },
         ...directionNames.map((label, i) => {
           const code = tab + (i + 1)
@@ -20189,7 +15281,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           : null) : null
       const advice = step === 'portrait' && Array.isArray(review.advice?.I) ? review.advice.I : []
       const note = tab === 'A' && ai.note_to_ai
-      if (step === 'portrait' && groups.I.length && (modern || advice.length || note)) {
+      if (step === 'portrait' && groups.I.length) {
         const oddAdvice = advice.length % 2 === 1
         extras.push(h('section', { className: 'mel-card mel-domain-advice', key: 'advice' },
           h('div', { className: 'mel-advice-head' },
@@ -20284,15 +15376,6 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       const coverRange = meta.rangeKind === 'year' ? (String(meta.range || '').match(/\d{4}/)?.[0] || '') : String(meta.range || '').slice(0, 4)
       const sample = meta.stats?.sampledSessions ?? meta.stats?.used
       const total = meta.stats?.withUserInput
-      if (!modern) {
-        const ln = LEGACY_NOTICE[lang2(lang)] || LEGACY_NOTICE.en
-        return h(React.Fragment, null,
-          h('section', { className: 'mel-card mel-empty mel-legacy-notice' },
-            h('h2', null, ln.title),
-            h('p', { className: 'mel-sub' }, ln.body),
-            onDelete ? h('div', { style: { marginTop: '14px' } },
-              h('button', { type: 'button', className: 'mel-btn', onClick: () => onDelete() }, ln.del)) : null))
-      }
       const tipStyle = tipPop?.rect ? (() => {
         const width = Math.min(290, (typeof window !== 'undefined' ? window.innerWidth : 800) - 24)
         const left = Math.max(12, Math.min(tipPop.rect.left, (typeof window !== 'undefined' ? window.innerWidth : 800) - width - 12))
@@ -20304,7 +15387,6 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         h('div', { className: 'mel-stage', lang },
         steps,
         portraitConstellation,
-        portraitThreshold,
         step !== 'portrait' && step !== 'letter' ? h('section', {
           className: 'mel-card mel-cover mel-cover-v2' + (preludeText ? ' has-prelude' : ''),
           onClick: preludeText ? (e) => {
@@ -20329,7 +15411,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           Number.isInteger(sample) && Number.isInteger(total) ? h('p', null, t('reviewSamples', { sample, total })) : null,
           review.scope ? h('p', null, review.scope) : null,
           review.who ? h('p', null, review.who) : null,
-          modern ? h('p', null, copy.method) : null,
+          h('p', null, copy.method),
           ...foot.filter(Boolean).map((line, i) => h('p', { key: i }, line))),
         Array.isArray(meta.requestedSources) ? h('footer', { className: 'mel-card mel-sub' },
           h('p', null, (lang === 'zh' ? '所选来源 · ' : 'Selected sources · ') + meta.requestedSources.map(sourceLabel).join(' / ')),
@@ -20643,30 +15725,6 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           note: 'Yan Canny 的朋友于 2026 年 11 月 8 日的回答。卡面为原文摘录。',
         },
       ]
-      // 你的新世界：新疆森林与林海照片数据（随包内置）
-      const ULTRA_SLIDES = [
-        {
-          id: 'fir-forest',
-          file: 'xinjiang-01-fir-forest.jpg',
-          url: 'https://commons.wikimedia.org/wiki/File:Xinjiang_Fir_forest_(5211135412).jpg',
-        },
-        {
-          id: 'moon-bay',
-          file: 'xinjiang-02-moon-bay.jpg',
-          url: 'https://commons.wikimedia.org/wiki/File:MoonBay_IMG_0921.jpg',
-        },
-        {
-          id: 'foggy-lake',
-          file: 'xinjiang-03-foggy-lake.jpg',
-          url: 'https://commons.wikimedia.org/wiki/File:Kanas_Lake,_Altay,_China_(Unsplash).jpg',
-        },
-        {
-          id: 'autumn-lake',
-          file: 'xinjiang-04-autumn-lake.jpg',
-          url: 'https://commons.wikimedia.org/wiki/File:%E5%96%80%E7%BA%B3%E6%96%AF%E6%B9%96.jpg',
-        },
-      ]
-
       // source.license 里有中文值，数据保持原样，显示时翻译
       function ultraLicenseLabel(t, lic) {
         if (lic === '论文') return t('ultraLicPaper')
@@ -20676,8 +15734,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         return lic
       }
 
-      function UltraMethodCard({ t, lang, method, scope, fromTitle, onExplore, saved = false, onToggleSaved }) {
-        const [open, setOpen] = useState(false)
+      function UltraMethodCard({ t, lang, method, scope, fromTitle, onExplore, saved = false, onToggleSaved, isAiIdea = false }) {
         const [copied, setCopied] = useState(false)
         const [drawerOpen, setDrawerOpen] = useState(false)
         const timer = useRef(0)
@@ -20698,11 +15755,44 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           document.body.style.overflow = 'hidden'
           return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
         }, [drawerOpen])
-        const tx = ultraMethodText(method, lang)
         const U = ULTRA_UI[String(lang || '').slice(0, 2)] || ULTRA_UI.en
-        const pid = `mel-ultra-prompt-${scope}-${method.id}`
+        const tx = isAiIdea ? {
+          title: method.name,
+          what: method.why,
+          when: '',
+          prereq: '',
+          try: method.try || '',
+          check: method.effect || '',
+          example: '',
+          prompt: '',
+          skip: '',
+          near: '',
+        } : ultraMethodText(method, lang)
+        const ext = isAiIdea ? null : ultraExtFor(method.id, lang)
+        const kindKey = ['workflow', 'skill', 'technique', 'template', 'tool'].includes(String(method.kind || '').toLowerCase()) ? String(method.kind).toLowerCase() : 'workflow'
+        const kindLabel = (U.kindLabels && U.kindLabels[kindKey]) || t(ULTRA_KIND_KEY[kindKey] || 'ultraKindWorkflow')
+        const steps = Array.isArray(method.steps) && method.steps.length >= 2
+          ? method.steps.slice(0, 3)
+          : (Array.isArray(ext?.steps) && ext.steps.length >= 2 ? ext.steps.slice(0, 3) : [])
+        const highlights = Array.isArray(method.highlights) && method.highlights.length
+          ? method.highlights.slice(0, 2)
+          : (Array.isArray(ext?.highlights) ? ext.highlights.slice(0, 2) : [])
+        const advantages = Array.isArray(method.advantages) && method.advantages.length
+          ? method.advantages.slice(0, 2)
+          : (Array.isArray(ext?.advantages) ? ext.advantages.slice(0, 2) : [])
+        const before = method.before || ext?.before || ''
+        const after = method.after || ext?.after || ''
+        const cost = method.cost || ext?.cost || ''
+        const copyText = tx.prompt || tx.try || ''
+        const effectText = tx.check || ''
+        const originReal = isAiIdea || Boolean(fromTitle)
+        const closeDrawer = () => {
+          setDrawerOpen(false)
+          setTimeout(() => { try { drawerTriggerRef.current?.focus?.() } catch {} }, 0)
+        }
         const doCopy = async () => {
-          const ok = await ultraCopyText(tx.prompt)
+          if (!copyText) return
+          const ok = await ultraCopyText(copyText)
           if (copyBtn.current) copyBtn.current.focus()
           if (!ok) return
           setCopied(true)
@@ -20712,89 +15802,79 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         return h('article', { className: 'mel-ultra-method' },
           fromTitle ? h('p', { className: 'mel-ultra-from' }, t('ultraFromMirror', { title: fromTitle })) : null,
           h('header', { className: 'mel-ultra-method-head' },
-            h('span', { className: `mel-ultra-kind is-${method.kind}` }, t(ULTRA_KIND_KEY[method.kind])),
-            h('span', { className: 'mel-ultra-origin' + (fromTitle ? '' : ' is-scene') }, lang.startsWith('zh') ? (fromTitle ? '本期经历' : '场景示例') : (fromTitle ? 'This review' : 'Example')),
-            h('h3', { className: 'mel-ultra-method-title' }, tx.title),
-            onToggleSaved ? h('button', {
-              type: 'button', className: 'mel-ultra-save' + (saved ? ' is-saved' : ''),
-              'aria-pressed': saved, title: saved ? U.saved : U.save,
-              onClick: event => { event.stopPropagation(); onToggleSaved(method.id) },
-            }, saved ? '★' : '☆', ' ', h('span', null, saved ? U.saved : U.save)) : null),
-          h('p', { className: 'mel-ultra-method-what' }, tx.what),
-          (() => {
-            const rawSteps = Array.isArray(method.steps) && method.steps.length >= 2 ? method.steps.slice(0, 3) : null
-            if (!rawSteps) return null
-            return h('div', { className: 'mel-ultra-stepper' },
-              ...rawSteps.map((st, si) => h('div', { key: si, className: 'mel-ultra-step' },
-                h('i', null, String(si + 1)),
-                h('span', null, String(st || '')))))
-          })(),
-          tx.when ? h('div', { className: 'mel-ultra-try' },
-            h('span', { className: 'mel-ultra-label' }, lang === 'zh' ? '场景示例' : 'Scenario'),
-            h('p', { className: 'mel-ultra-try-text' }, tx.when)) : null,
-          tx.prereq ? h('div', { className: 'mel-ultra-try' },
-            h('span', { className: 'mel-ultra-label' }, lang === 'zh' ? '准备条件' : 'Prerequisites'),
-            h('p', { className: 'mel-ultra-try-text' }, tx.prereq)) : null,
-          h('div', { className: 'mel-ultra-try mel-ultra-howto' },
-            h('span', { className: 'mel-ultra-label' }, lang === 'zh' ? '使用方法' : 'How to use'),
-            h('p', { className: 'mel-ultra-try-text' }, tx.try)),
-          tx.check ? h('div', { className: 'mel-ultra-try mel-ultra-result' },
-            h('span', { className: 'mel-ultra-label' }, lang === 'zh' ? '作用' : 'Effect'),
-            h('p', { className: 'mel-ultra-try-text' }, tx.check),
-            tx.example ? h('p', { className: 'mel-ultra-example' }, tx.example) : null) : null,
-          tx.prompt ? h('div', { className: 'mel-ultra-prompt' },
-            h('button', {
-              type: 'button',
-              className: `mel-ultra-prompt-toggle${open ? ' is-open' : ''}`,
-              'aria-expanded': open,
-              'aria-controls': pid,
-              onClick: () => setOpen(!open),
-            }, h('span', { className: 'mel-ultra-caret', 'aria-hidden': true }, '▸'), t('ultraPromptShow')),
-            open ? h('div', { id: pid, className: 'mel-ultra-quote' },
-              h('button', {
+            h('div', { className: 'mel-ultra-meta-row' },
+              h('div', { className: 'mel-ultra-meta-tags' },
+                h('span', { className: `mel-ultra-kind is-${kindKey}` }, isAiIdea ? U.aiPick + ' · ' + kindLabel : kindLabel),
+                h('span', { className: 'mel-ultra-origin' + (originReal ? '' : ' is-scene') }, originReal ? U.originReal : U.originScene),
+                cost ? h('span', { className: 'mel-ultra-cost' }, cost) : null),
+              onToggleSaved && !isAiIdea ? h('button', {
+                type: 'button', className: 'mel-ultra-save' + (saved ? ' is-saved' : ''),
+                'aria-pressed': saved, title: saved ? U.saved : U.save,
+                onClick: event => { event.stopPropagation(); onToggleSaved(method.id) },
+              }, saved ? '★' : '☆', ' ', h('span', null, saved ? U.saved : U.save)) : null),
+            h('h3', { className: 'mel-ultra-method-title' }, tx.title)),
+          tx.what ? h('p', { className: 'mel-ultra-method-what' }, tx.what) : null,
+          steps.length >= 2
+            ? h('div', { className: 'mel-ultra-stepper' },
+                ...steps.map((st, si) => h('div', { key: si, className: 'mel-ultra-step' },
+                  h('i', null, String(si + 1)),
+                  h('span', null, String(st || '')))))
+            : (highlights.length || advantages.length)
+              ? h('div', { className: 'mel-ultra-rec-cols' },
+                  highlights.length ? h('div', null, h('b', null, U.highlights), h('ul', null, ...highlights.map((x, xi) => h('li', { key: xi }, x)))) : null,
+                  advantages.length ? h('div', null, h('b', null, U.advantages), h('ul', null, ...advantages.map((x, xi) => h('li', { key: xi }, x)))) : null)
+              : null,
+          (tx.try || tx.prompt) ? h('div', { className: 'mel-ultra-howto' },
+            h('div', { className: 'mel-ultra-howto-hd' },
+              h('span', { className: 'mel-ultra-label' }, U.howTo),
+              copyText ? h('button', {
                 type: 'button',
                 ref: copyBtn,
                 className: `mel-ultra-copy${copied ? ' is-done' : ''}`,
                 onClick: doCopy,
-              }, copied ? t('ultraCopied') : t('ultraCopy')),
-              h('div', { className: 'mel-ultra-quote-text' }, tx.prompt),
-              h('span', { className: 'mel-ultra-sr', role: 'status', 'aria-live': 'polite' }, copied ? t('ultraCopied') : '')) : null) : null,
-          h('p', { className: 'mel-ultra-skip' },
-            h('span', { className: 'mel-ultra-label' }, t('ultraSkip')),
-            tx.skip),
-          h('div', { className: 'mel-ultra-method-foot' },
-            h('p', { className: 'mel-ultra-near' }, tx.near),
-            h('p', { className: 'mel-ultra-source' },
-              h('span', { className: 'mel-ultra-source-name' }, method.source.name),
-              method.source.version ? h('span', { className: 'mel-ultra-source-lic' }, method.source.version) : null,
-              h('span', { className: 'mel-ultra-source-lic' }, ultraLicenseLabel(t, method.source.license)),
-              method.source.compatibility ? h('span', { className: 'mel-ultra-source-lic' }, method.source.compatibility) : null,
-              h('a', {
-                className: 'mel-ultra-link',
-                href: method.source.url,
-                target: '_blank',
-                rel: 'noopener noreferrer',
-              }, t('ultraVisitLink'))),
-            h('div', { style: { display: 'flex', alignItems: 'center', gap: 10 } },
-              h('button', { type: 'button', className: 'mel-ultra-filter', onClick: () => onExplore(tx.title) },
-                lang.startsWith('zh') ? '找类似方法' : 'Find related methods'),
-              h('button', { type: 'button', className: 'mel-ultra-detail-btn', ref: drawerTriggerRef, onClick: () => setDrawerOpen(true) },
-                lang.startsWith('zh') ? '查看详情 →' : 'Details →'))),
-          drawerOpen ? mountLayer(h('div', { className: 'mel-ultra-drawer-mask', onClick: e => { if (e.target === e.currentTarget) { setDrawerOpen(false); setTimeout(() => { try { drawerTriggerRef.current?.focus?.() } catch {} }, 0) } } },
+              }, copied ? t('ultraCopied') : t('ultraCopy')) : null),
+            tx.try ? h('p', { className: 'mel-ultra-try-text' }, tx.try) : null,
+            tx.prompt && tx.prompt !== tx.try ? h('p', { className: 'mel-ultra-example' }, tx.prompt) : null,
+            h('span', { className: 'mel-ultra-sr', role: 'status', 'aria-live': 'polite' }, copied ? t('ultraCopied') : '')) : null,
+          h('div', { className: 'mel-ultra-foot' },
+            effectText ? h('span', { className: 'mel-ultra-effect' }, h('b', null, U.effectLbl), effectText) : h('span', { className: 'mel-ultra-effect' }),
+            h('button', { type: 'button', className: 'mel-ultra-detail-btn', ref: drawerTriggerRef, onClick: () => setDrawerOpen(true) }, U.details)),
+          drawerOpen ? mountLayer(h('div', { className: 'mel-ultra-drawer-mask', onClick: e => { if (e.target === e.currentTarget) closeDrawer() } },
             h('div', { className: 'mel-ultra-drawer', role: 'dialog', 'aria-modal': true, onClick: e => e.stopPropagation() },
               h('div', { className: 'mel-ultra-drawer-head' },
                 h('div', null,
-                  h('span', { className: `mel-ultra-kind is-${method.kind}` }, t(ULTRA_KIND_KEY[method.kind])),
+                  h('div', { className: 'mel-ultra-meta-tags' },
+                    h('span', { className: `mel-ultra-kind is-${kindKey}` }, kindLabel),
+                    h('span', { className: 'mel-ultra-origin' + (originReal ? '' : ' is-scene') }, originReal ? U.originReal : U.originScene),
+                    cost ? h('span', { className: 'mel-ultra-cost' }, cost) : null),
                   h('h3', null, tx.title)),
-                h('button', { type: 'button', className: 'mel-ultra-drawer-close', 'aria-label': lang.startsWith('zh') ? '关闭' : 'Close', onClick: () => { setDrawerOpen(false); setTimeout(() => { try { drawerTriggerRef.current?.focus?.() } catch {} }, 0) } }, '×')),
+                h('button', { type: 'button', className: 'mel-ultra-drawer-close', 'aria-label': U.close, onClick: closeDrawer }, '×')),
               h('div', { className: 'mel-ultra-drawer-body' },
-                h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '介绍' : 'Overview'), h('div', null, tx.what)),
-                tx.when ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '场景示例' : 'Scenario'), h('div', null, tx.when)) : null,
-                tx.try ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '使用方法' : 'How to use'), h('div', null, tx.try)) : null,
-                tx.prompt ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '可直接发送的话' : 'Prompt'), h('div', { className: 'mel-ultra-drawer-quote' }, tx.prompt)) : null,
-                tx.check ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '作用' : 'Effect'), h('div', null, tx.check)) : null,
-                method.source?.compatibility ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '适用范围' : 'Compatibility'), h('div', null, method.source.compatibility)) : null,
-                h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, lang.startsWith('zh') ? '参考来源' : 'Source'), h('div', null, method.source.name)))))) : null)
+                tx.what ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, U.overview), h('div', null, tx.what)) : null,
+                (before || after) ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, U.beforeAfter),
+                  h('div', { className: 'mel-ultra-ba' },
+                    before ? h('div', null, h('small', null, U.beforeLbl), before) : null,
+                    after ? h('div', null, h('small', null, U.afterLbl), after) : null)) : null,
+                (highlights.length || advantages.length) && steps.length >= 2 ? null : ((highlights.length || advantages.length) ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, U.highlights + ' / ' + U.advantages),
+                  h('ul', { style: { margin: 0, paddingLeft: 16 } }, ...[...highlights, ...advantages].map((x, xi) => h('li', { key: xi }, x)))) : null),
+                tx.when ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, U.scenarioLbl), h('div', null, tx.when)) : null,
+                tx.prereq ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, U.prereqLbl), h('div', null, tx.prereq)) : null,
+                tx.try ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, U.howTo), h('div', null, tx.try)) : null,
+                tx.prompt ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, U.promptLbl), h('div', { className: 'mel-ultra-drawer-quote' }, tx.prompt)) : null,
+                tx.check ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, U.effectLbl), h('div', null, tx.check, tx.example ? h('div', { className: 'mel-ultra-example' }, tx.example) : null)) : null,
+                tx.skip ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, U.skipLbl), h('div', null, tx.skip)) : null,
+                tx.near ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, U.whyLbl), h('div', null, tx.near)) : null,
+                !isAiIdea && method.source?.compatibility ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, U.compatLbl), h('div', null, method.source.compatibility)) : null,
+                (!isAiIdea && method.source?.name) ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, U.sourceLbl),
+                  h('div', null,
+                    method.source.name,
+                    method.source.license ? ' · ' + ultraLicenseLabel(t, method.source.license) : '',
+                    method.source.url ? h('span', { style: { marginLeft: 8 } }, h('a', { className: 'mel-ultra-link', href: method.source.url, target: '_blank', rel: 'noopener noreferrer' }, t('ultraVisitLink'))) : null))
+                  : (method.url ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, U.sourceLbl),
+                      h('a', { className: 'mel-ultra-link', href: method.url, target: '_blank', rel: 'noopener noreferrer' }, t('ultraVisitLink'))) : null)),
+              h('div', { className: 'mel-ultra-drawer-foot' },
+                onExplore ? h('button', { type: 'button', className: 'mel-ultra-pg-btn', onClick: () => { closeDrawer(); onExplore(tx.title) } }, U.findMore) : null,
+                h('button', { type: 'button', className: 'mel-ultra-pg-btn', onClick: closeDrawer }, U.close))))) : null)
       }
 
       function UltraView({ t, lang, lastReview, reviews = [], latestReviewId = '', focusReviewId = '', savedMethods = [], onToggleSaved }) {
@@ -20816,155 +15896,152 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
       }
 
       function UltraPreview({ t, lang, near, hasReview, pickedReview, reviews = [], reviewId = '', onReviewChange, savedMethods = [], onToggleSaved }) {
-        const [current, setCurrent] = useState(0)
-        const [paused, setPaused] = useState(false)
+        const [secTab, setSecTab] = useState('picked')
         const [filterKind, setFilterKind] = useState('all')
         const [savedOnly, setSavedOnly] = useState(false)
+        const [page, setPage] = useState(1)
         const [topic, setTopic] = useState('')
+        const [showTop, setShowTop] = useState(false)
+        const rootRef = useRef(null)
+        const tabBarRef = useRef(null)
         const discovery = useRef(null)
+        const PAGE_SIZE = 6
         const U = ULTRA_UI[String(lang || '').slice(0, 2)] || ULTRA_UI.en
         const savedSet = new Set(savedMethods)
-        const isZh = String(lang || '').startsWith('zh')
         const aiIdeas = Array.isArray(pickedReview?.methodIdeas) ? pickedReview.methodIdeas.filter(idea => idea?.name && idea?.why) : []
-        const explore = title => {
-          setTopic(title)
-          discovery.current?.scrollIntoView({ block: 'start' })
-          discovery.current?.querySelector('input')?.focus()
-        }
+        const pickedCount = aiIdeas.length + near.length
 
         useEffect(() => {
-          if (paused) return undefined
-          const prefersReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          if (prefersReduce) return undefined
-          const timer = setInterval(() => {
-            setCurrent(c => (c + 1) % ULTRA_SLIDES.length)
-          }, 12000)
-          return () => clearInterval(timer)
-        }, [paused])
+          if (typeof window === 'undefined') return undefined
+          const panel = typeof document !== 'undefined' ? document.getElementById('melete-agy-panel') : null
+          const onScroll = () => {
+            const top = Math.max(window.scrollY || 0, panel?.scrollTop || 0)
+            setShowTop(top > 260)
+          }
+          window.addEventListener('scroll', onScroll, { passive: true })
+          panel?.addEventListener?.('scroll', onScroll, { passive: true })
+          onScroll()
+          return () => {
+            window.removeEventListener('scroll', onScroll)
+            panel?.removeEventListener?.('scroll', onScroll)
+          }
+        }, [])
 
-        const shownMethods = ULTRA_METHODS
+        const scrollToTop = () => {
+          const panel = typeof document !== 'undefined' ? document.getElementById('melete-agy-panel') : null
+          if (panel && panel.scrollTop > 0) panel.scrollTo({ top: 0, behavior: 'smooth' })
+          if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
+        const scrollToTabs = () => {
+          try { tabBarRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }) } catch {}
+        }
+        const explore = title => {
+          setTopic(title)
+          setSecTab('explore')
+          setTimeout(() => {
+            discovery.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+            discovery.current?.querySelector?.('input')?.focus?.()
+          }, 40)
+        }
+
+        const filteredMethods = ULTRA_METHODS
           .filter(m => filterKind === 'all' || m.kind === filterKind)
           .filter(m => !savedOnly || savedSet.has(m.id))
+        const totalPages = Math.max(1, Math.ceil(filteredMethods.length / PAGE_SIZE))
+        const safePage = Math.min(page, totalPages)
+        const startIdx = (safePage - 1) * PAGE_SIZE
+        const pagedMethods = filteredMethods.slice(startIdx, startIdx + PAGE_SIZE)
         const filterItems = [['all', 'ultraKindAll', ULTRA_METHODS.length]].concat(
-          ULTRA_KINDS.map(k => [k, ULTRA_KIND_KEY[k], ULTRA_METHODS.filter(m => m.kind === k).length]))
+          ULTRA_KINDS.map(k => [k, ULTRA_KIND_KEY[k], ULTRA_METHODS.filter(m => m.kind === k).length]).filter(([, , n]) => n > 0))
 
-        const slide = ULTRA_SLIDES[current]
-        const slideTitle = t(`ultraSlide_${slide.id}_title`)
+        const switchTab = id => { setSecTab(id); setPage(1); scrollToTabs() }
 
-        const controls = h('div', { className: 'mel-ultra-ctrl' },
-              h('div', { className: 'mel-ultra-dots' },
-                ...ULTRA_SLIDES.map((_, i) => h('button', {
-                  key: i,
-                  type: 'button',
-                  className: `mel-ultra-dot${i === current ? ' is-active' : ''}`,
-                  onClick: () => setCurrent(i),
-                  'aria-label': t('ultraDotAria', { n: i + 1 }),
-                }))),
-              h('button', {
-                type: 'button',
-                className: 'mel-ultra-toggle',
-                onClick: () => setPaused(!paused),
-              }, paused ? t('ultraResume') : t('ultraPause')),
-              h('span', { style: { marginLeft: 'auto' } }, t('ultraCurrent', { title: slideTitle })))
-
-        return h('div', { className: 'mel-ultra-container', 'data-melete-ultra': 'fixed-dark' },
-          h('div', { className: 'mel-ultra-stage', 'aria-hidden': true },
-            ...ULTRA_SLIDES.map((s, idx) => h('div', {
-              key: s.id,
-              className: `mel-ultra-slide${idx === current ? ' is-active' : ''}`,
-            }, h('img', { src: `/melete/asset/${s.file}`, alt: t(`ultraSlide_${s.id}_title`) }))),
-            h('div', { className: 'mel-ultra-veil' })),
-          h('div', { className: 'mel-ultra-page' },
-            h('header', { className: 'mel-ultra-hero' },
+        return h('div', { className: 'mel-ultra-root', ref: rootRef },
+          h('header', { className: 'mel-ultra-hero' },
+            h('div', { className: 'mel-ultra-hero-top' },
               h('p', { className: 'mel-ultra-kicker' }, t('ultraKicker')),
-              h('h1', { className: 'mel-ultra-title' }, t('ultraTitle')),
-              h('p', { className: 'mel-ultra-note' }, t('ultraSub'))),
-            reviews.length > 1 ? h('div', { className: 'mel-ultra-review-bar' },
-              h('label', null, U.pick,
-                h('select', { value: reviewId, onChange: event => onReviewChange(event.target.value) },
-                  ...reviews.map(entry => h('option', { key: entry.id, value: entry.id }, entry.title || entry.range || entry.id))))) : null,
+              reviews.length > 1 ? h('div', { className: 'mel-ultra-review-bar' },
+                h('label', null, U.pick,
+                  h('select', { value: reviewId, onChange: event => { setPage(1); onReviewChange(event.target.value) } },
+                    ...reviews.map(entry => h('option', { key: entry.id, value: entry.id }, [entry.title, entry.range].filter(Boolean).join(' · ') || entry.id))))) : null),
+            h('h1', { className: 'mel-ultra-title' }, t('ultraTitle')),
+            h('p', { className: 'mel-ultra-note' }, t('ultraSub'))),
 
-            aiIdeas.length ? h('section', { className: 'mel-ultra-block' },
-              h('p', { className: 'mel-ultra-eyebrow' }, isZh ? 'AI · 这期复盘' : 'AI · this review'),
-              h('h2', { className: 'mel-ultra-h2' }, isZh ? 'AI 为这期复盘想到的路' : 'Paths AI thought of for this review'),
-              h('p', { className: 'mel-ultra-empty' }, isZh
-                ? '模型结合这次复盘给出的开源 Skill / 工作流，未联网实时核验；来源和是否适合，都请你自己再判断。'
-                : 'Open-source skills or workflows suggested from this review. They were not live-verified — check the source and fit yourself.'),
-              h('div', { className: 'mel-ultra-grid' },
-                ...aiIdeas.map((idea, index) => h('article', { key: 'ai-' + index, className: 'mel-ultra-method' },
-                  h('header', { className: 'mel-ultra-method-head' },
-                    h('span', { className: 'mel-ultra-kind' }, isZh ? 'AI 推荐' : 'AI pick'),
-                    h('h3', { className: 'mel-ultra-method-title' }, idea.name)),
-                  h('p', { className: 'mel-ultra-method-what' }, idea.why),
-                  idea.try ? h('div', { className: 'mel-ultra-try mel-ultra-howto' },
-                    h('span', { className: 'mel-ultra-label' }, isZh ? '先做一步' : 'First step'),
-                    h('p', { className: 'mel-ultra-try-text' }, idea.try)) : null,
-                  idea.url ? h('p', { className: 'mel-ultra-source' },
-                    h('a', { className: 'mel-ultra-link', href: idea.url, target: '_blank', rel: 'noopener noreferrer' }, isZh ? '查看来源 ↗' : 'Open source ↗')) : null)))) : null,
+          h('nav', { className: 'mel-ultra-sec-tabs', ref: tabBarRef, role: 'tablist', 'aria-label': t('ultraTitle') },
+            ...[
+              ['picked', U.tabPicked, pickedCount || ''],
+              ['library', U.tabLibrary, ULTRA_METHODS.length],
+              ['explore', U.tabExplore, ''],
+              ['about', U.tabAbout, ''],
+            ].map(([id, label, count]) => h('button', {
+              key: id, type: 'button', role: 'tab',
+              className: `mel-ultra-sec-tab${secTab === id ? ' is-active' : ''}`,
+              'aria-selected': secTab === id,
+              onClick: () => switchTab(id),
+            }, label, count !== '' ? h('span', { className: 'mel-ultra-sec-count' }, String(count)) : null))),
 
-            h('section', { className: 'mel-ultra-block' },
-              h('p', { className: 'mel-ultra-eyebrow' }, t('ultraNearKicker')),
-              h('h2', { className: 'mel-ultra-h2' }, t('ultraNearTitle')),
-              near.length
+          secTab === 'library' ? h('div', { className: 'mel-ultra-filters' },
+            ...filterItems.map(([k, labelKey, n]) => h('button', {
+              key: k, type: 'button',
+              className: `mel-ultra-filter${!savedOnly && filterKind === k ? ' is-active' : ''}`,
+              'aria-pressed': !savedOnly && filterKind === k,
+              onClick: () => { setFilterKind(k); setSavedOnly(false); setPage(1); scrollToTabs() },
+            }, t(labelKey), h('span', { className: 'mel-ultra-count' }, String(n)))),
+            h('button', {
+              type: 'button',
+              className: `mel-ultra-filter${savedOnly ? ' is-active' : ''}`,
+              'aria-pressed': savedOnly,
+              onClick: () => { setSavedOnly(v => !v); setPage(1); scrollToTabs() },
+            }, '★ ' + U.savedOnly, h('span', { className: 'mel-ultra-count' }, String(savedSet.size)))) : null,
+
+          h('div', { className: 'mel-ultra-body' },
+            secTab === 'picked' ? h('div', { className: 'mel-ultra-block' },
+              h('p', { className: 'mel-ultra-empty' }, pickedCount ? U.pickedLead : (hasReview ? t('ultraNearNone') : U.nearEmpty)),
+              aiIdeas.length ? h('section', { className: 'mel-ultra-block', style: { paddingTop: 0, borderTop: 0 } },
+                h('p', { className: 'mel-ultra-eyebrow' }, U.aiPick),
+                h('p', { className: 'mel-ultra-empty' }, U.aiNote),
+                h('div', { className: 'mel-ultra-grid' },
+                  ...aiIdeas.map((idea, index) => h(UltraMethodCard, { key: 'ai-' + index, t, lang, method: idea, scope: 'ai', isAiIdea: true, onExplore: explore })))) : null,
+              near.length ? h('section', { className: 'mel-ultra-block', style: aiIdeas.length ? undefined : { paddingTop: 0, borderTop: 0 } },
+                h('p', { className: 'mel-ultra-eyebrow' }, t('ultraNearKicker')),
+                h('h2', { className: 'mel-ultra-h2' }, t('ultraNearTitle')),
+                h('div', { className: 'mel-ultra-grid' },
+                  ...near.map(x => h(UltraMethodCard, { key: x.m.id, t, lang, method: x.m, scope: 'near', fromTitle: x.mirror.title || x.mirror.code, onExplore: explore, saved: savedSet.has(x.m.id), onToggleSaved })))) : null,
+              !pickedCount ? h('div', { className: 'mel-ultra-empty-box' },
+                h('button', { type: 'button', className: 'mel-ultra-pg-btn', onClick: () => switchTab('library') }, U.goLibrary)) : null) : null,
+
+            secTab === 'library' ? h('div', { className: 'mel-ultra-block' },
+              pagedMethods.length
                 ? h('div', { className: 'mel-ultra-grid' },
-                  ...near.map(x => h(UltraMethodCard, { key: x.m.id, t, lang, method: x.m, scope: 'near', fromTitle: x.mirror.title || x.mirror.code, onExplore: explore, saved: savedSet.has(x.m.id), onToggleSaved })))
-                : h('p', { className: 'mel-ultra-empty' }, hasReview ? t('ultraNearNone') : U.nearEmpty)),
+                    ...pagedMethods.map(m => h(UltraMethodCard, { key: m.id, t, lang, method: m, scope: 'all', onExplore: explore, saved: savedSet.has(m.id), onToggleSaved })))
+                : h('div', { className: 'mel-ultra-empty-box' }, savedOnly ? U.noneSaved : U.emptyLib),
+              filteredMethods.length > PAGE_SIZE ? h('div', { className: 'mel-ultra-pager' },
+                h('span', { className: 'mel-ultra-pager-info' }, U.pageSummary(startIdx + 1, startIdx + pagedMethods.length, filteredMethods.length)),
+                h('div', { className: 'mel-ultra-pager-btns' },
+                  h('button', { type: 'button', className: 'mel-ultra-pg-btn', disabled: safePage <= 1, onClick: () => { setPage(p => Math.max(1, p - 1)); scrollToTabs() } }, U.prevPage),
+                  ...Array.from({ length: totalPages }, (_, i) => i + 1).map(p => h('button', {
+                    key: p, type: 'button',
+                    className: `mel-ultra-pg-btn${p === safePage ? ' is-active' : ''}`,
+                    'aria-current': p === safePage ? 'page' : undefined,
+                    onClick: () => { setPage(p); scrollToTabs() },
+                  }, String(p))),
+                  h('button', { type: 'button', className: 'mel-ultra-pg-btn', disabled: safePage >= totalPages, onClick: () => { setPage(p => Math.min(totalPages, p + 1)); scrollToTabs() } }, U.nextPage))) : null) : null,
 
-            h('section', { className: 'mel-ultra-block' },
-              h('p', { className: 'mel-ultra-eyebrow' }, t('ultraAllKicker')),
-              h('h2', { className: 'mel-ultra-h2' }, t('ultraAllTitle')),
-              h('div', { className: 'mel-ultra-filters' },
-                ...filterItems.map(([k, labelKey, n]) => h('button', {
-                  key: k,
-                  type: 'button',
-                  className: `mel-ultra-filter${filterKind === k ? ' is-active' : ''}`,
-                  'aria-pressed': filterKind === k,
-                  onClick: () => { setFilterKind(k); setSavedOnly(false) },
-                }, t(labelKey), h('span', { className: 'mel-ultra-count' }, String(n)))),
-                h('button', {
-                  type: 'button',
-                  className: `mel-ultra-filter${savedOnly ? ' is-active' : ''}`,
-                  'aria-pressed': savedOnly,
-                  onClick: () => setSavedOnly(v => !v),
-                }, '★ ' + U.savedOnly, h('span', { className: 'mel-ultra-count' }, String(savedSet.size)))),
-              h('div', { className: 'mel-ultra-grid' },
-                ...shownMethods.map(m => h(UltraMethodCard, { key: m.id, t, lang, method: m, scope: 'all', onExplore: explore, saved: savedSet.has(m.id), onToggleSaved }))),
-              !shownMethods.length && savedOnly ? h('p', { className: 'mel-ultra-empty' }, U.noneSaved) : null),
+            secTab === 'explore' ? h(UltraDiscovery, { lang, topic, onChange: setTopic, sectionRef: discovery }) : null,
 
-            h(UltraDiscovery, { lang, topic, onChange: setTopic, sectionRef: discovery }),
+            secTab === 'about' ? h(React.Fragment, null,
+              h('section', { className: 'mel-ultra-block' },
+                h('p', { className: 'mel-ultra-eyebrow' }, t('ultraAboutKicker')),
+                h('h2', { className: 'mel-ultra-h2' }, t('ultraAboutTitle')),
+                h('div', { className: 'mel-ultra-prose' },
+                  h('div', { className: 'mel-ultra-prose-item' },
+                    h('span', { className: 'mel-ultra-marker' }, t('ultraPara1Label')),
+                    h('p', { className: 'mel-ultra-prose-p' }, t('ultraPara1'))),
+                  h('div', { className: 'mel-ultra-prose-item' },
+                    h('span', { className: 'mel-ultra-marker' }, t('ultraPara2Label')),
+                    h('p', { className: 'mel-ultra-prose-p' }, t('ultraPara2')))))) : null),
 
-            h('section', { className: 'mel-ultra-block' },
-              h('p', { className: 'mel-ultra-eyebrow' }, t('ultraAboutKicker')),
-              h('h2', { className: 'mel-ultra-h2' }, t('ultraAboutTitle')),
-              h('div', { className: 'mel-ultra-prose' },
-                h('div', { className: 'mel-ultra-prose-item' },
-                  h('span', { className: 'mel-ultra-marker' }, t('ultraPara1Label')),
-                  h('p', { className: 'mel-ultra-prose-p' }, t('ultraPara1'))),
-                h('div', { className: 'mel-ultra-prose-item' },
-                  h('span', { className: 'mel-ultra-marker' }, t('ultraPara2Label')),
-                  h('p', { className: 'mel-ultra-prose-p' }, t('ultraPara2'))),
-                h('div', { className: 'mel-ultra-prose-item' },
-                  h('span', { className: 'mel-ultra-marker' }, t('ultraPara3Label')),
-                  h('p', { className: 'mel-ultra-prose-p' }, t('ultraPara3'))))),
-
-            h('section', { className: 'mel-ultra-block' },
-              h('p', { className: 'mel-ultra-eyebrow' }, t('ultraCreditsKicker')),
-              h('h2', { className: 'mel-ultra-h2' }, t('ultraCreditsTitle')),
-              h('ul', { className: 'mel-ultra-credits' },
-                ...ULTRA_SLIDES.map(s => {
-                  const sTitle = t(`ultraSlide_${s.id}_title`)
-                  const sCredit = t(`ultraSlide_${s.id}_credit`)
-                  return h('li', { key: s.id, className: 'mel-ultra-credit' },
-                    h('img', { src: `/melete/asset/${s.file}`, alt: sTitle }),
-                    h('div', null,
-                      h('div', { className: 'mel-ultra-credit-name' }, sTitle),
-                      h('div', { className: 'mel-ultra-credit-meta' },
-                        sCredit,
-                        ' · ',
-                        h('a', { className: 'mel-ultra-link', href: s.url, target: '_blank', rel: 'noopener noreferrer' }, t('ultraCommonsLink')))))
-                }))),
-
-            controls))
+          showTop ? h('button', { type: 'button', className: 'mel-ultra-backtop', onClick: scrollToTop }, U.backTop) : null)
       }
 
       function civilizationDialSvg(style) {
@@ -21229,17 +16306,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           const [intro, historyLink] = changelogLabels[langKey] || changelogLabels.en
           const localized = parseChangelogMarkdown(changelogs?.[langKey])
           const parsed = localized.length ? localized : parseChangelogMarkdown(changelogs?.en || changelog)
-          const groups = parsed.length ? parsed : (() => {
-            const out = []
-            for (const x of t('changelogItems').split('|').filter(Boolean)) {
-              if (x.startsWith('## ')) out.push({ title: x.slice(3), items: [] })
-              else {
-                if (!out.length) out.push({ title: '', items: [] })
-                out[out.length - 1].items.push(x)
-              }
-            }
-            return out
-          })()
+          const groups = parsed
           return h('div', { className: 'mel-card mel-doc-card' }, back,
             h('h2', { style: { marginTop: 16 } }, t('changelogTitle')),
             h('p', { className: 'mel-sub' }, intro),
@@ -21397,6 +16464,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
 
         const refresh = async () => {
           const s = await api('/state')
+          setUltraMethods(s?.methods)
           setState(s)
           return s
         }
@@ -21444,6 +16512,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                 clearInterval(timer)
                 setCancelling(false)
                 if (sequence === reviewRequest.current) {
+                  setUltraMethods(state?.methods)
                   setState(state)
                   setReview(next)
                   setView('cards')
@@ -21651,19 +16720,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
             job: state?.job, style, lang, model, edition: state?.edition, rangeSummary, nums, t, error, errorDetail, errorText, handleRetry, resolvePartial, interrupt, cancelling,
           })
         } else if (view === 'cards') {
-          body = review ? review.format === 'markdown'
-            ? h('article', { className: 'mel-card' },
-                h('h2', null, review.title), ...(() => {
-                  const markdown = String(review.markdown || '')
-                  const privateStart = markdown.search(/^#{1,3} +(自我观察|写给你自己的信|健康与心理提示|Self[- ]observation|Health and wellbeing)/im)
-                  const pre = value => h('pre', { className: 'mel-legacy-markdown' }, value)
-                  return privateStart < 0 ? [pre(markdown)] : [
-                    pre(markdown.slice(0, privateStart)),
-                    h('details', { key: review.meta?.id }, h('summary', null, t('letterTitle')), pre(markdown.slice(privateStart))),
-                  ]
-                })(),
-                h('button', { type: 'button', className: 'mel-btn', onClick: () => { if (window.confirm(t('deleteThisPrompt'))) removeCurrent() } }, t('deleteThis')))
-            : h(ReviewCards, { review, t, style, lang, platform: state?.platform || '', onDelete: removeCurrent, shareOpen: shareReview === review, onCloseShare: () => setShareReview(null), shareDefaults: settings, onOpenWorld: id => { setUltraReviewId(id); setView('ultra') }, onStatue: statueId => setReview(prev => prev ? { ...prev, statueId } : prev), onAiLetter: aiLetter => setReview(prev => prev ? { ...prev, aiLetter } : prev), onMemory: memory => setReview(prev => prev ? { ...prev, memory } : prev), onMemoryEdits: memoryEdits => setReview(prev => prev ? { ...prev, memoryEdits } : prev), onCredits: () => { setDoc('credits'); setView('doc') }, key: review.meta?.id })
+          body = review ? h(ReviewCards, { review, t, style, lang, platform: state?.platform || '', onDelete: removeCurrent, shareOpen: shareReview === review, onCloseShare: () => setShareReview(null), shareDefaults: settings, onOpenWorld: id => { setUltraReviewId(id); setView('ultra') }, onStatue: statueId => setReview(prev => prev ? { ...prev, statueId } : prev), onAiLetter: aiLetter => setReview(prev => prev ? { ...prev, aiLetter } : prev), onCredits: () => { setDoc('credits'); setView('doc') }, key: review.meta?.id })
           : h('div', { className: 'mel-card mel-empty' },
               h('p', { className: 'mel-sub', style: { margin: '8px 0 16px' } }, t('emptyReviewsHint')),
               h('button', { type: 'button', className: 'mel-btn', onClick: () => setView('home') }, t('navNew')))
