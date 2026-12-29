@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.24 — 2026.12.30
+
+- Fixed broken styling on the three mini domain profile cards in `02 Collaboration Review`: restored 28 `.mel-def-*` CSS rules accidentally removed during the `0.9.23` static dead-CSS sweep (they were referenced via a dynamic `pref + '-card'` prefix), placing the geometric pattern back behind the content with proper left-aligned serif titles, trait pills, and aligned footers.
+- Fixed vertical clipping and timestamp truncation on the top-bar review switcher (`mel-history-select`): raised selector specificity to `.mel .mel-history-select` (and `.mel .mel-year-select`) so `.mel select` `padding: 10px 12px` no longer squashes the 34px control, widened `max-width` to `260px`, and added light/dark `color-scheme`.
+
 ## 0.9.23 — 2026.12.30
 
 - Synced DSH 0.9.23 panel simplifications, the four-tab theme-adaptive “Your New World” redesign, and removal of Xinjiang background photos/credits while preserving Magpie’s stage/source views and 9-language copy.

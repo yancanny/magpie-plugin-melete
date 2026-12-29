@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.9.24 — 2026.12.30
+
+- Corrigido o visual quebrado dos três mini cartões de perfil em `02 Revisão de colaboração`: restauradas 28 regras CSS `.mel-def-*` removidas por engano na limpeza estática de `0.9.23`, recolocando o padrão geométrico ao fundo com títulos serif, etiquetas e rodapé alinhados.
+- Corrigido o corte vertical e da hora no seletor superior (`mel-history-select`): especificidade elevada para `.mel .mel-history-select` (e `.mel .mel-year-select`) para impedir o `padding: 10px 12px` de `.mel select`, `max-width` ampliado para `260px` e `color-scheme` claro/escuro adicionado.
+
 ## 0.9.23 — 2026.12.30
 
 - Carta da IA paralelizada com o Plano C: por padrão, o primeiro lote começa com trechos anonimizados filtrados por faixas de tempo e adiciona pistas de autoobservação sem bloquear na segunda etapa; o denominador de progresso agora é fixo desde o início.

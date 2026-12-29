@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## 0.9.24 — 2026.12.30
+
+- Darstellungsfehler der drei Mini-Profilkarten in `02 Zusammenarbeit` behoben: 28 versehentlich beim statischen Aufräumen in `0.9.23` entfernte `.mel-def-*`-CSS-Regeln wiederhergestellt, sodass das geometrische Muster wieder im Hintergrund liegt und Titel, Tags sowie Fußzeilen sauber ausgerichtet sind.
+- Vertikales Abschneiden und Zeitstempel-Kürzung im oberen Auswahlmenü (`mel-history-select`) behoben: Spezifität auf `.mel .mel-history-select` (sowie `.mel .mel-year-select`) erhöht, damit `padding: 10px 12px` von `.mel select` nicht mehr greift, `max-width` auf `260px` erweitert und `color-scheme` ergänzt.
+
 ## 0.9.23 — 2026.12.30
 
 - Brief der KI mit Plan C parallelisiert: Standardläufe starten Stufe 1 in Batch 1 auf Basis zeitlich gebündelter, entrauschter und maskierter Auszüge und ergänzen Stimmungshinweise in Stufe 2 nicht-blockierend; der Fortschrittsnenner steht von Beginn an fest.

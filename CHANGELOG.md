@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.24 — 2026.12.30
+
+### 中文
+
+- 修复 `02 协作复盘` 三张迷你定义卡片样式丢失问题：恢复 `0.9.23` 瘦身时被静态扫描误删的 28 条 `.mel-def-*` CSS 规则（因组件使用动态前缀 `pref + '-card'` 拼接），几何底纹重新置于卡片底层，恢复左对齐衬线标题、特性胶囊与底栏对齐。
+- 修复顶栏期数下拉框（`mel-history-select`）文字上下被裁切与时间戳截断的问题：提升选择器权重至 `.mel .mel-history-select`（及 `.mel .mel-year-select`）以覆盖 `.mel select` 的 `padding: 10px 12px`，放宽最大宽度至 `260px` 并补齐明暗 `color-scheme`。
+
+### English
+
+- Fixed broken styling on the three mini domain profile cards in `02 Collaboration Review`: restored 28 `.mel-def-*` CSS rules accidentally removed during the `0.9.23` static dead-CSS sweep (they were referenced via a dynamic `pref + '-card'` prefix), placing the geometric pattern back behind the content with proper left-aligned serif titles, trait pills, and aligned footers.
+- Fixed vertical clipping and timestamp truncation on the top-bar review switcher (`mel-history-select`): raised selector specificity to `.mel .mel-history-select` (and `.mel .mel-year-select`) so `.mel select` `padding: 10px 12px` no longer squashes the 34px control, widened `max-width` to `260px`, and added light/dark `color-scheme`.
+
 ## 0.9.23 — 2026.12.30
 
 ### 中文

@@ -1,5 +1,10 @@
 # Notes de version
 
+## 0.9.24 — 2026.12.30
+
+- Correction du rendu cassé des trois mini-cartes de profil dans `02 Bilan collaboratif` : restauration des 28 règles CSS `.mel-def-*` supprimées par erreur lors du nettoyage statique `0.9.23`, replaçant le motif géométrique en arrière-plan avec titres serif alignés, pastilles et pied de carte alignés.
+- Correction de la troncature verticale et horaire du sélecteur supérieur (`mel-history-select`) : spécificité portée à `.mel .mel-history-select` (et `.mel .mel-year-select`) afin d’éviter le `padding: 10px 12px` de `.mel select`, `max-width` porté à `260px` et ajout de `color-scheme` clair/sombre.
+
 ## 0.9.23 — 2026.12.30
 
 - Parallélisation de la Lettre de l’IA (plan C) : par défaut le premier lot démarre à partir d’extraits anonymisés échantillonnés par période et filtrés du bruit, puis ajoute les nuances d’auto-observation sans bloquer en phase 2 ; le dénominateur de progression est fixé dès le départ.

@@ -4458,7 +4458,7 @@ button.mel-adv-head {
   font-weight: 500;
 }
 
-.mel-year-select {
+.mel .mel-year-select {
   width: 100%;
   background: color-mix(in srgb, var(--paper) 95%, transparent);
   border: 1px solid var(--border-subtle);
@@ -5105,7 +5105,35 @@ body[data-ds-dark-theme] .mel-ultra-drawer-mask { background: rgba(5, 7, 12, .74
 .mel-cv-moment span { font-family: var(--font-display, Georgia, "Songti SC", serif); color: color-mix(in srgb, var(--cv-ink) 84%, var(--cv-muted)); overflow-wrap: anywhere; }
 /* Definition card inside 02 Collab (full + mini trio) */
 .mel-def-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; align-items: stretch; margin-bottom: 18px; }
+.mel-def-card { position: relative; overflow: hidden; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--def-c, var(--ac)) 26%, var(--cv-line)); background: color-mix(in srgb, var(--cv-surface) 92%, var(--def-c, var(--ac))); padding: 22px 23px 20px; color: var(--cv-ink); isolation: isolate; display: flex; flex-direction: column; margin-bottom: 14px; transition: border-color .16s ease, transform .16s ease; }
+.mel-def-card.is-mini { border-radius: 15px; padding: 16px 16px 15px; margin-bottom: 0; cursor: pointer; text-align: left; flex: 1; width: 100%; }
+.mel-def-card.is-mini:hover { border-color: color-mix(in srgb, var(--def-c, var(--ac)) 56%, transparent); transform: translateY(-2px); }
+.mel-def-pat { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; color: var(--def-c, var(--ac)); opacity: .16; -webkit-mask-image: radial-gradient(ellipse 84% 100% at 88% 26%, #000 0%, rgba(0,0,0,.68) 44%, rgba(0,0,0,.10) 100%); mask-image: radial-gradient(ellipse 84% 100% at 88% 26%, #000 0%, rgba(0,0,0,.68) 44%, rgba(0,0,0,.10) 100%); }
 body[data-ds-dark-theme] .mel-def-pat { opacity: .27; }
+.mel-def-inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.mel-def-card.is-mini .mel-def-inner { gap: 8px; }
+.mel-def-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 10.6px; font-weight: 600; letter-spacing: .07em; color: var(--def-c, var(--ac)); }
+.mel-def-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.mel-def-head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.mel-def-card.is-mini .mel-def-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+.mel-def-title { margin: 0; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: 28px; font-weight: 700; line-height: 1.24; letter-spacing: .015em; color: var(--cv-ink); overflow-wrap: anywhere; }
+.mel-def-title.is-long { font-size: 22px; line-height: 1.32; }
+.mel-def-card.is-mini .mel-def-title { font-size: 19px; line-height: 1.3; }
+.mel-def-card.is-mini .mel-def-title.is-long { font-size: 16.5px; line-height: 1.36; }
+.mel-def-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.4px; font-weight: 600; letter-spacing: .05em; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--def-c, var(--ac)) 14%, transparent); color: var(--def-c, var(--ac)); white-space: nowrap; }
+.mel-def-card.is-mini .mel-def-code { font-size: 9.6px; padding: 2px 6.5px; }
+.mel-def-tagline { margin: 0; font-size: 13.2px; line-height: 1.66; color: var(--cv-ink2); max-width: 54ch; overflow-wrap: anywhere; }
+.mel-def-card.is-mini .mel-def-tagline { font-size: 11.6px; line-height: 1.56; }
+.mel-def-traits { display: flex; flex-wrap: wrap; gap: 6px; }
+.mel-def-trait { font-size: 10.6px; font-weight: 500; padding: 2.5px 9px; border-radius: 999px; background: color-mix(in srgb, var(--cv-2) 72%, transparent); border: 1px solid color-mix(in srgb, var(--def-c, var(--ac)) 22%, var(--cv-line)); color: var(--cv-ink2); }
+.mel-def-card.is-mini .mel-def-trait { font-size: 9.8px; padding: 2px 7.5px; }
+.mel-def-axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 3px; padding-top: 13px; border-top: 1px dashed color-mix(in srgb, var(--def-c, var(--ac)) 22%, var(--cv-line)); }
+.mel-def-axis { display: flex; flex-direction: column; gap: 5px; }
+.mel-def-track { position: relative; height: 4px; border-radius: 99px; background: color-mix(in srgb, var(--cv-ink) 12%, transparent); }
+.mel-def-track i { position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--def-c, var(--ac)); border: 2px solid var(--cv-surface); transform: translate(-50%, -50%); }
+.mel-def-lbl { display: flex; justify-content: space-between; font-size: 10px; color: var(--cv-muted); gap: 6px; }
+.mel-def-mini-foot { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; color: var(--cv-muted); margin-top: auto; padding-top: 6px; }
+.mel-def-mini-foot b { color: var(--def-c, var(--ac)); font-weight: 500; }
 .mel-cv-metric-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
 .mel-cv-metric-badge { font-size: 9.6px; font-weight: 600; padding: 1.5px 6.5px; border-radius: 999px; background: color-mix(in srgb, var(--cv-accent) 14%, transparent); color: var(--cv-accent); white-space: nowrap; max-width: 104px; overflow: hidden; text-overflow: ellipsis; flex: none; }
 .mel-cv-metric[data-dom="H"] .mel-cv-metric-badge { background: var(--cv-h-soft); color: var(--cv-h); }
@@ -5525,7 +5553,8 @@ body[data-ds-dark-theme] .mel-cv-tip { background: #171d28; color: #edf2f7; bord
 .mel-proj-toggle input { accent-color: var(--ac); cursor: pointer; margin: 0; }
 .mel-share-defaults { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 2px 0; min-width: 0; }
 .mel-share-side .mel-proj-toggle { align-self: flex-start; padding: 2px 0; font-size: .8rem; }
-.mel-history-select { box-sizing: border-box; height: 34px; font: inherit; font-size: 12.5px; line-height: 1; color: var(--t1); background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 0 10px; max-width: 196px; }
+.mel .mel-history-select { color-scheme: light; box-sizing: border-box; width: auto; min-width: 156px; max-width: 260px; height: 34px; font: inherit; font-size: 12.5px; line-height: 1.3; color: var(--t1); background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 0 10px; vertical-align: middle; }
+body[data-ds-dark-theme] .mel .mel-history-select { color-scheme: dark; }
 .mel .mel-share-quiet { box-sizing: border-box; height: 34px; padding: 0 14px; border-radius: 9px; font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1; letter-spacing: .015em; display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: #fff; background: var(--ac); border: 1px solid color-mix(in srgb, var(--ac) 84%, #000); box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 3px 10px color-mix(in srgb, var(--ac) 24%, transparent); transition: transform .14s ease, box-shadow .16s ease, filter .16s ease, background .16s ease; }
 .mel .mel-share-quiet:hover { filter: brightness(1.06); box-shadow: inset 0 1px 0 rgba(255,255,255,.30), 0 5px 14px color-mix(in srgb, var(--ac) 32%, transparent); transform: translateY(-0.5px); }
 .mel .mel-share-quiet:active { transform: translateY(0.5px); }
