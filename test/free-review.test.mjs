@@ -248,3 +248,20 @@ test('audit regression: Magpie real dist/client.js respects includeSelf, priorit
   const prioText = paginateFreeReviewClient(prioFr, { maxPages: 4, pageBudget: 420 }).flatMap(p => p.cards).map(c => `${c.title || ''} ${c.text || ''}`).join('\n');
   assert.ok(prioText.includes('HIGH_HEAD_KEEP') && prioText.includes('HIGH_TAIL_KEEP'));
 });
+
+test('buildShareData reads meta.stats.shareStats.projects without throwing when meta.shareStats is absent', () => {
+  const { buildShareData } = loadClientExports();
+  const review = {
+    meta: {
+      id: 'share-stats-proj-test',
+      generation: { stages: 2 },
+      stats: { sessions: 3, shareStats: { projects: ['AlphaProj', 'BetaProj'] } },
+    },
+    title: 'AlphaProj review',
+    mirrors: [{ dimension: 'H1.1', title: 'Worked on AlphaProj', body: 'Reviewed BetaProj carefully.', evidence: [{ quote: 'q', where: 'c #1' }] }],
+  };
+  const data = buildShareData(review, 'en', {}, { hideProjects: true });
+  assert.equal(data.projectCount, 2);
+  assert.doesNotMatch(data.hCards[0].title, /AlphaProj/);
+  assert.doesNotMatch(data.hCards[0].body, /BetaProj/);
+});

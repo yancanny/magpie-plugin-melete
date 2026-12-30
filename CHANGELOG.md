@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.28 — 2026.12.31
+
+### 中文
+
+- 修复打开「分享」后整个面板变空的问题：修正 `collectProjects()` 读取 `meta.stats.shareStats.projects` 时漏写 `.stats` 导致的 `TypeError` 崩溃，确保含项目统计的新复盘可正常预览与导出分享长图。
+
+### English
+
+- Fixed the panel going blank after opening Share: corrected a missing `.stats` segment in `collectProjects()` when reading `meta.stats.shareStats.projects`, preventing a `TypeError` crash on newer reviews so share cards preview and export properly.
+
 ## 0.9.27 — 2026.12.31
 
 ### 中文

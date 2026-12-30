@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## 0.9.28 — 2026.12.31
+
+- Behoben: Nach dem Öffnen von „Teilen“ blieb das gesamte Panel leer. In `collectProjects()` fehlte beim Lesen von `meta.stats.shareStats.projects` das Segment `.stats`, was bei neueren Rückblicken zu einem `TypeError` führte.
+
 ## 0.9.27 — 2026.12.31
 
 - Die 8 fehlenden lokalisierten Änderungsprotokolle für `0.9.26` wurden nachgetragen, sodass die `export-qa`-Prüfung wieder besteht.

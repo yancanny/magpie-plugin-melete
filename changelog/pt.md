@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 0.9.28 — 2026.12.31
+
+- Corrigido o problema em que o painel ficava em branco ao abrir Compartilhar: faltava `.stats` em `collectProjects()` ao ler `meta.stats.shareStats.projects`, causando um `TypeError` em análises recentes.
+
 ## 0.9.27 — 2026.12.31
 
 - Adicionadas as 8 entradas localizadas que faltavam em `0.9.26`, corrigindo a falha no teste `export-qa`.

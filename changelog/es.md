@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 0.9.28 — 2026.12.31
+
+- Se corrigió el fallo por el que el panel quedaba en blanco al abrir Compartir: faltaba `.stats` al leer `meta.stats.shareStats.projects` en `collectProjects()`, lo que provocaba un `TypeError` en análisis recientes e impedía previsualizar y exportar las tarjetas.
+
 ## 0.9.27 — 2026.12.31
 
 - Se completaron las 8 notas de versión localizadas que faltaban en `0.9.26`, corrigiendo el fallo de la prueba `export-qa`.

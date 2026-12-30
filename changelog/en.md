@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.28 — 2026.12.31
+
+- Fixed the panel going blank after opening Share: corrected a missing `.stats` segment in `collectProjects()` when reading `meta.stats.shareStats.projects`, preventing a `TypeError` crash on newer reviews so share cards preview and export properly.
+
 ## 0.9.27 — 2026.12.31
 
 - Backfilled the 8 localized in-app changelog files (`zh, ja, ko, es, fr, de, ru, pt`) for `0.9.26` after localized H1 headings skipped insertion, fixing the `export-qa` release check.

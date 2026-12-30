@@ -1,5 +1,9 @@
 # Notes de version
 
+## 0.9.28 — 2026.12.31
+
+- Correction du panneau qui devenait vide à l’ouverture du partage : un segment `.stats` manquait dans `collectProjects()` lors de la lecture de `meta.stats.shareStats.projects`, provoquant un `TypeError` sur les bilans récents.
+
 ## 0.9.27 — 2026.12.31
 
 - Ajout des 8 journaux localisés manquants pour `0.9.26`, corrigeant l’échec du test `export-qa`.

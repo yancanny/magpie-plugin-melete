@@ -7925,7 +7925,7 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         review.meta.projects.forEach(p => p && projs.add(String(p).trim()))
       }
       if (Array.isArray(review.meta?.stats?.shareStats?.projects)) {
-        review.meta.shareStats.projects.forEach(p => p && projs.add(String(p).trim()))
+        review.meta.stats.shareStats.projects.forEach(p => p && projs.add(String(p).trim()))
       }
       const allMirrors = [
         ...(review.mirrors || []),
