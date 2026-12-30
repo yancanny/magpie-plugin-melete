@@ -1,5 +1,10 @@
 # Notes de version
 
+## 0.9.25 — 2026.12.30
+
+- La bannière de couverture est désormais réservée à `01 Espace mémoire` et fusionnée avec son en-tête en une seule carte séparée par un filet (haut : année, titre, résumé dépliable, question, intention et emblème ; bas : `01 · Espace mémoire` et chapeau ; sans filet si aucune donnée mémoire).
+- Masquage de la couverture sur `02 Bilan collaboratif`, `03 Lettre de l’IA`, `04 Autoportrait` et `05 Réflexion libre` pour entrer directement dans le contenu.
+
 ## 0.9.24 — 2026.12.30
 
 - Correction du rendu cassé des trois mini-cartes de profil dans `02 Bilan collaboratif` : restauration des 28 règles CSS `.mel-def-*` supprimées par erreur lors du nettoyage statique `0.9.23`, replaçant le motif géométrique en arrière-plan avec titres serif alignés, pastilles et pied de carte alignés.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.25 — 2026.12.30
+
+### 中文
+
+- 将复盘封面收拢至 `01 记忆空间` 并合并为一张开篇大卡：上半区展示年份、标题、可折叠总评（默认收起，仅点击上半区展开）、收束问题、意图与徽标，以细分割线隔开下半区的 `01 · 记忆空间` 标题与导语（缺少记忆数据时不渲染多余分割线）。
+- 在 `02 协作复盘`、`03 AI 的信`、`04 自画像` 与 `05 自由复盘` 统一隐藏顶部封面卡片，首屏直接展示各页主体内容。
+
+### English
+
+- Scoped the review cover banner to `01 Memory Space` and merged it with the Memory Space intro into a single opening card separated by a hairline divider (top: year, title, click-to-expand summary collapsed by default, closing question, intention, and emblem; bottom: `01 · Memory Space` heading and lead; omits the divider when memory data is absent).
+- Hid the top cover banner on `02 Collaboration Review`, `03 Letter from AI`, `04 Self-portrait`, and `05 Free Review` so every other tab opens directly into its main content.
+
 ## 0.9.24 — 2026.12.30
 
 ### 中文

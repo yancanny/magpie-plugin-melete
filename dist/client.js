@@ -5087,6 +5087,17 @@ body[data-ds-dark-theme] .mel-ultra-drawer-mask { background: rgba(5, 7, 12, .74
 .mel-mem-kicker span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--lt-accent); font-weight: 700; }
 .mel-mem-hero h2 { margin: 0 0 6px; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: clamp(20px, 2.6vw, 26px); color: var(--cv-ink); }
 .mel-mem-hero p { margin: 0; font-size: 14px; line-height: 1.72; color: var(--cv-ink2); max-width: 72ch; }
+.mel-mem-hero.is-merged { padding: 0; overflow: hidden; border-radius: 20px; }
+.mel-mem-cover-part { position: relative; text-align: start; padding: 24px clamp(18px, 3cqw, 30px) 18px; overflow: hidden; }
+.mel-mem-cover-part.has-prelude { cursor: pointer; }
+.mel-mem-cover-part .mel-emblem { display: grid; place-items: center; float: right; width: 48px; height: 48px; margin: 0 0 10px 14px; border: 0 !important; background: transparent; box-shadow: none; color: var(--cv-ink); }
+body[data-ds-dark-theme] .mel-mem-cover-part .mel-emblem { color: var(--cv-ink2); }
+.mel-mem-cover-part .mel-cover-title { margin: 8px 0 8px; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: clamp(1.45rem, 3.2cqw, 2.3rem); font-weight: 700; line-height: 1.24; letter-spacing: .01em; color: var(--cv-ink); text-wrap: balance; text-align: start; }
+.mel-mem-cover-part .mel-prelude { margin: 8px 0 0; font-size: 14px; line-height: 1.78; color: var(--cv-ink2); max-width: 72ch; text-align: start; white-space: pre-line; }
+.mel-mem-cover-part .mel-prelude-open { margin-top: 10px; }
+.mel-mem-cover-part .mel-intent { margin-top: 10px; }
+.mel-mem-sub-part.has-divider { padding: 16px clamp(18px, 3cqw, 30px) 20px; border-top: 1px solid var(--cv-line); }
+.mel[data-w=xs] .mel-mem-cover-part .mel-emblem { width: 40px; height: 40px; margin: 0 0 8px 10px; }
 .mel-mem-ridge { display: block; width: 100%; height: 48px; overflow: visible; }
 .mel-mem-ridge-months { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 9.5px; color: var(--cv-subtle); text-align: center; margin-top: -2px; }
 .mel-mem-beat::before { display: none; }
@@ -13496,7 +13507,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
       return { mode: crowded ? 'list' : 'svg', nodes }
     }
 
-    function MemorySpaceView({ review, lang, onJumpCollab }) {
+    function MemorySpaceView({ review, lang, onJumpCollab, coverHeader = null }) {
       const mui = memoryCopy(lang)
       const b = memoryBentoCopy(lang)
       const isZh = lang2(lang) === 'zh'
@@ -13524,6 +13535,9 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
 
       const mem = deriveMemoryClient(review, lang)
       if (!mem) {
+        if (coverHeader) {
+          return h('section', { className: 'mel-mem-hero is-merged' }, coverHeader)
+        }
         return h('section', { className: 'mel-mem-hero' },
           h('div', { className: 'mel-mem-kicker' }, h('span', null, mui.kicker)),
           h('p', null, mui.empty))
@@ -13882,11 +13896,13 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
       const showHeroHeading = Boolean(mem.headline && mem.headline.trim() !== String(review?.title || '').trim())
 
       return h('section', { className: 'mel-mem', id: 'mel-panel-M', role: 'tabpanel', 'aria-labelledby': 'mel-step-memory' },
-        h('header', { className: 'mel-mem-hero' },
-          h('div', { className: 'mel-mem-kicker' },
-            h('span', null, mui.kicker)),
-          showHeroHeading ? h('h2', null, mem.headline) : null,
-          mem.lead ? h('p', null, mem.lead) : null),
+        h('header', { className: 'mel-mem-hero' + (coverHeader ? ' is-merged' : '') },
+          coverHeader,
+          h('div', { className: 'mel-mem-sub-part' + (coverHeader ? ' has-divider' : '') },
+            h('div', { className: 'mel-mem-kicker' },
+              h('span', null, mui.kicker)),
+            showHeroHeading ? h('h2', null, mem.headline) : null,
+            mem.lead ? h('p', null, mem.lead) : null)),
 
         h('div', { className: 'mel-mem-bento' },
           // Row 1A: Adaptive Rhythm Matrix
@@ -15266,8 +15282,24 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           letterState, letterScope, onLetterScope: setLetterScope, onWriteLetter: writeAiLetterNow, activeHl, onPickHl: setActiveHl,
         })
       } else if (step === 'memory') {
+        const memPrelude = typeof review.prelude === "string" ? review.prelude.trim() : ""
+        const memCoverRange = meta.rangeKind === 'year' ? (String(meta.range || '').match(/\d{4}/)?.[0] || '') : String(meta.range || '').slice(0, 4)
+        const coverHeader = h('div', {
+          className: 'mel-mem-cover-part' + (memPrelude ? ' has-prelude' : ''),
+          onClick: memPrelude ? (e) => {
+            if (e.target?.closest?.('a,button,summary,details,input,textarea')) return
+            if (window.getSelection?.()?.toString()) return
+            setPreludeOpen(v => !v)
+          } : undefined,
+        },
+          h(Emblem, { style, term: t('__term') }),
+          memCoverRange ? h('div', { className: 'mel-kicker' }, memCoverRange) : null,
+          h('h2', { className: 'mel-cover-title' }, review.title),
+          memPrelude && preludeOpen ? h('p', { className: 'mel-prelude mel-prelude-open' }, memPrelude) : null,
+          review.question ? h('p', { className: 'mel-prelude' }, t('question') + ' · ' + review.question) : null,
+          meta.intention ? h('div', { className: 'mel-intent' }, t('intentionShown') + '：' + meta.intention) : null)
         panel = h(MemorySpaceView, {
-          review, lang,
+          review, lang, coverHeader,
           onJumpCollab: dim => {
             const d = String(dim || '').slice(0, 1).toUpperCase()
             chooseStep('collab')
@@ -15376,7 +15408,6 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                 : "Note: Year-to-date coverage and stats are tracked separately and excluded from the main annual review."))
         : null
 
-      const preludeText = typeof review.prelude === "string" ? review.prelude.trim() : ""
       const foot = []
       foot.push(t("lensFoot", { v: String(meta.lens || "").replace("melete-official@", ""), by: meta.by || "" }))
       foot.push(costLine)
@@ -15402,7 +15433,6 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           }, t("deleteThis"))
       ) : null
 
-      const coverRange = meta.rangeKind === 'year' ? (String(meta.range || '').match(/\d{4}/)?.[0] || '') : String(meta.range || '').slice(0, 4)
       const sample = meta.stats?.sampledSessions ?? meta.stats?.used
       const total = meta.stats?.withUserInput
       const tipStyle = tipPop?.rect ? (() => {
@@ -15416,20 +15446,6 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         h('div', { className: 'mel-stage', lang },
         steps,
         portraitConstellation,
-        step !== 'portrait' && step !== 'letter' ? h('section', {
-          className: 'mel-card mel-cover mel-cover-v2' + (preludeText ? ' has-prelude' : ''),
-          onClick: preludeText ? (e) => {
-            if (e.target?.closest?.('a,button,summary,details,input,textarea')) return
-            if (window.getSelection?.()?.toString()) return
-            setPreludeOpen(v => !v)
-          } : undefined,
-        },
-          h(Emblem, { style, term: t('__term') }),
-          h('div', { className: 'mel-kicker' }, coverRange),
-          h('h2', { className: 'mel-cover-title' }, review.title),
-          preludeText && preludeOpen ? h('p', { className: 'mel-prelude mel-prelude-open' }, preludeText) : null,
-          review.question ? h('p', { className: 'mel-prelude' }, t('question') + ' · ' + review.question) : null,
-          meta.intention ? h('div', { className: 'mel-intent' }, t('intentionShown') + '：' + meta.intention) : null) : null,
         directions,
         h('div', { key: `p${step}${fx.n}`, className: 'mel-panel', 'data-dir': fx.dir, style: { '--dc': dc(tab) } }, panel, ...extras),
         intentExperiment, domainQuestion, step === 'collab' ? recentUpdate : null, codaBlock,

@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.9.25 — 2026.12.30
+
+- La portada de la revisión se limita ahora a `01 Espacio de memoria` y se fusiona con su cabecera en una sola tarjeta separada por una línea fina (arriba: año, título, resumen desplegable, pregunta, intención y emblema; abajo: `01 · Espacio de memoria` y subtítulo; sin línea si faltan datos de memoria).
+- Se ocultó la portada superior en `02 Revisión de colaboración`, `03 Carta de la IA`, `04 Autorretrato` y `05 Revisión libre` para mostrar el contenido principal desde el primer instante.
+
 ## 0.9.24 — 2026.12.30
 
 - Se corrigió el estilo roto de las tres tarjetas mini de perfil en `02 Revisión de colaboración`: se restauraron 28 reglas CSS `.mel-def-*` eliminadas por error en el barrido estático de `0.9.23`, devolviendo el patrón geométrico al fondo junto con títulos serif alineados, etiquetas y pie alineado.

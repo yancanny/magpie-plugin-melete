@@ -49,3 +49,11 @@ test('domain definition card CSS rules and high-specificity history select overr
   assert.match(source, /\.mel \.mel-history-select\s*\{[^}]*padding:\s*0 10px;/)
   assert.match(source, /\.mel \.mel-year-select\s*\{/)
 })
+
+test('cover merges into Memory Space opening card with divider and hides on other tabs', () => {
+  assert.doesNotMatch(source, /step !== 'portrait' && step !== 'letter'/)
+  assert.match(source, /function MemorySpaceView\(\{ review, lang, onJumpCollab, coverHeader = null \}\)/)
+  assert.match(source, /\.mel-mem-hero\.is-merged\s*\{/)
+  assert.match(source, /\.mel-mem-sub-part\.has-divider\s*\{[^}]*border-top:\s*1px solid var\(--cv-line\)/)
+  assert.match(source, /if \(!mem\)\s*\{\s*if \(coverHeader\)\s*\{\s*return h\('section', \{ className: 'mel-mem-hero is-merged' \}, coverHeader\)/)
+})

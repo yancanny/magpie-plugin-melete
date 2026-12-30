@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.9.25 — 2026.12.30
+
+- A capa da revisão agora aparece apenas em `01 Espaço de memória` e foi mesclada ao cabeçalho em um único cartão com linha divisória fina (topo: ano, título, resumo expansível, pergunta, intenção e emblema; base: `01 · Espaço de memória` e introdução; sem divisória se não houver dados de memória).
+- A capa superior foi ocultada em `02 Revisão de colaboração`, `03 Carta da IA`, `04 Autorretrato` e `05 Revisão livre` para abrir diretamente no conteúdo principal.
+
 ## 0.9.24 — 2026.12.30
 
 - Corrigido o visual quebrado dos três mini cartões de perfil em `02 Revisão de colaboração`: restauradas 28 regras CSS `.mel-def-*` removidas por engano na limpeza estática de `0.9.23`, recolocando o padrão geométrico ao fundo com títulos serif, etiquetas e rodapé alinhados.

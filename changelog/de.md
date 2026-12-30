@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## 0.9.25 — 2026.12.30
+
+- Die Titelkarte wird nur noch in `01 Erinnerungsraum` angezeigt und per feiner Trennlinie mit der Einleitung in einer gemeinsamen Kopfkarte vereint (oben: Jahr, Titel, klappbare Zusammenfassung, Frage, Absicht und Emblem; unten: `01 · Erinnerungsraum` und Einleitung; ohne Trennlinie bei fehlenden Erinnerungsdaten).
+- Die Titelkarte entfällt in `02 Zusammenarbeit`, `03 Brief der KI`, `04 Selbstbild` und `05 Freier Rückblick`, sodass jeder Tab direkt beim Inhalt beginnt.
+
 ## 0.9.24 — 2026.12.30
 
 - Darstellungsfehler der drei Mini-Profilkarten in `02 Zusammenarbeit` behoben: 28 versehentlich beim statischen Aufräumen in `0.9.23` entfernte `.mel-def-*`-CSS-Regeln wiederhergestellt, sodass das geometrische Muster wieder im Hintergrund liegt und Titel, Tags sowie Fußzeilen sauber ausgerichtet sind.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.25 — 2026.12.30
+
+- Scoped the review cover banner to `01 Memory Space` and merged it with the Memory Space intro into a single opening card separated by a hairline divider (top: year, title, click-to-expand summary collapsed by default, closing question, intention, and emblem; bottom: `01 · Memory Space` heading and lead; omits the divider when memory data is absent).
+- Hid the top cover banner on `02 Collaboration Review`, `03 Letter from AI`, `04 Self-portrait`, and `05 Free Review` so every other tab opens directly into its main content.
+
 ## 0.9.24 — 2026.12.30
 
 - Fixed broken styling on the three mini domain profile cards in `02 Collaboration Review`: restored 28 `.mel-def-*` CSS rules accidentally removed during the `0.9.23` static dead-CSS sweep (they were referenced via a dynamic `pref + '-card'` prefix), placing the geometric pattern back behind the content with proper left-aligned serif titles, trait pills, and aligned footers.
