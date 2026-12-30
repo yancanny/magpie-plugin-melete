@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.26 — 2026.12.31
+
+- Refined five UI sections without crescent borders: removed the three summary clue bars in `04 Self-portrait`; restyled margin notes in `03 Letter from AI` as clean bordered cards with single-line truncated coordinates and a compact `11.5px` close button; turned follow-up advice in `02 Collaboration Review` into a two-column numbered card grid plus rounded question bar with pure CSS modal enter and card hover motion.
+- Simplified `Your New World`: kept only the `Picks` and `Library` tabs, removed `About`, `Explore`, and the `From this mirror` card header, and switched wording to `Built-in catalog / Matched to this review`.
+- Plain-language overhaul across prompts and labels: updated card/title guidance to conclusion-first 6–18 character plain judgments (removing `title-behavior-sentence`); refreshed 9-language self-portrait placard slots, Free Review headings (`Overall impression`, `Writer AI note`, `Notes for later`), and `Multiple meanings`; folded `Recorded participants` behind `<details>` in the AI colophon.
+
 ## 0.9.25 — 2026.12.30
 
 - Scoped the review cover banner to `01 Memory Space` and merged it with the Memory Space intro into a single opening card separated by a hairline divider (top: year, title, click-to-expand summary collapsed by default, closing question, intention, and emblem; bottom: `01 · Memory Space` heading and lead; omits the divider when memory data is absent).

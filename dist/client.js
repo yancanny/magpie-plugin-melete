@@ -59,10 +59,9 @@ window.__ModuleLoader__.load({
   ultraTitle: '你的新世界',
   ultraKicker: '抢先预览',
   ultraSub: "从你最近的镜子出发，往外走几步：这里放着别人摸索出来的一些工作流、Skill 和小技巧。都来自公开的项目和文档，标了出处和许可。哪条路走不走，由你定。",
-  ultraNearKicker: "从你的镜子出发",
-  ultraNearTitle: "镜子旁边的路",
-  ultraFromMirror: "来自这面镜子：{title}",
-  ultraNearNone: "这一次的镜子旁边，暂时没有对得上的路。下面是全部方法。",
+  ultraNearKicker: "内置方法库",
+  ultraNearTitle: "按本期协作维度匹配",
+  ultraNearNone: "本期暂无直接匹配的方法，可直接浏览下方全部方法。",
   ultraKindAll: "全部",
   ultraKindWorkflow: "Workflow 工作流",
   ultraKindSkill: "Skill 技能",
@@ -73,12 +72,6 @@ window.__ModuleLoader__.load({
   ultraLicDocs: "官方文档",
   ultraLicNone: "未注明许可",
   ultraVisitLink: '前往出处 ↗',
-  ultraAboutKicker: '写在前面',
-  ultraAboutTitle: '关于这一页',
-  ultraPara1Label: '关于现在的样子',
-  ultraPara1: '这块地方还没正经完工，底下其实还是一片乱砖碎瓦。我总觉得，一个人光在屏幕前忙活是不够的，总该有一片属于自己的树林子，哪怕是拿代码和想法慢慢栽出来的。',
-  ultraPara2Label: '关于 Melete',
-  ultraPara2: '往后，Melete 想做的事挺简单：从你平时做事的野路子或正经习惯，在全世界的网兜里扒拉点趁手的家伙和好玩的技巧交给你。AI 要点起什么样的火星，还要看你自己的心意。若能帮你在生活里多看清一点、多学到一点，把日子过得更舒展些，Melete 的使命就达到了。',
   usageExact: '本次消耗 {total} tokens（输入 {in} · 输出 {out}） · 按 {model} 预估花费约 {cost}（{code}）',
   usageEst: '本次消耗约 {total} tokens（输入约 {in} · 输出约 {out}） · 按 {model} 预估花费约 {cost}（{code}）',
   mirrors: '几面镜子',
@@ -234,10 +227,9 @@ window.__ModuleLoader__.load({
   ultraTitle: 'Your New World',
   ultraKicker: 'Sneak Peek',
   ultraSub: "Starting from your latest mirrors, a few steps outward: here are workflows, Skills and small techniques that other people worked out. All come from public projects and documents, with the source and license shown. Whether to take any path is up to you.",
-  ultraNearKicker: "From your mirrors",
-  ultraNearTitle: "Paths beside your mirrors",
-  ultraFromMirror: "From this mirror: {title}",
-  ultraNearNone: "Nothing lines up beside this debrief's mirrors for now. All the methods are below.",
+  ultraNearKicker: "Built-in catalog",
+  ultraNearTitle: "Matched to this review",
+  ultraNearNone: "No direct matches for this review yet. Browse all methods below.",
   ultraKindAll: "All",
   ultraKindWorkflow: "Workflows",
   ultraKindSkill: "Skill",
@@ -248,12 +240,6 @@ window.__ModuleLoader__.load({
   ultraLicDocs: "Official docs",
   ultraLicNone: "License not stated",
   ultraVisitLink: 'View source ↗',
-  ultraAboutKicker: 'A brief note',
-  ultraAboutTitle: 'About this page',
-  ultraPara1Label: 'About how it looks now',
-  ultraPara1: 'This corner isn’t properly finished yet; under the surface, it’s still a scattered pile of bricks and tiles. I’ve always felt that spending all one’s time busy in front of a screen just isn’t enough. Everyone deserves a grove of their own, even if it has to be planted one tree at a time out of code and ideas.',
-  ultraPara2Label: 'About Melete',
-  ultraPara2: 'Going forward, what Melete wants to do is quite simple: take your everyday habits—whether by-the-book or off-the-beaten-path—and fish out some genuinely handy tools and delightful techniques from across the global web to hand over to you. What kind of spark AI kindles is entirely up to your own heart. If it helps you see things a little more clearly, learn a little more, and live with a bit more ease and room to breathe, Melete has done its job.',
   usageExact: 'Used {total} tokens ({in} in · {out} out) · Est. cost on {model}: ~{cost} ({code})',
   usageEst: 'Used ~{total} tokens (~{in} in · ~{out} out) · Est. cost on {model}: ~{cost} ({code})',
   mirrors: 'A few mirrors',
@@ -409,10 +395,9 @@ window.__ModuleLoader__.load({
   ultraTitle: 'あなたの新しい世界',
   ultraKicker: '先行プレビュー',
   ultraSub: "最近の鏡を出発点に、少し外へ歩いてみます。ここには、ほかの人が試行錯誤して見つけたワークフロー、Skill、ちょっとしたコツを置いています。すべて公開されたプロジェクトや文書のもので、出典とライセンスを添えました。どの道を進むかは、あなたが決めてください。",
-  ultraNearKicker: "あなたの鏡から",
-  ultraNearTitle: "鏡のそばの道",
-  ultraFromMirror: "この鏡から：{title}",
-  ultraNearNone: "今回の鏡のそばには、いまのところ合う道がありません。下にすべての方法があります。",
+  ultraNearKicker: "内蔵ライブラリ",
+  ultraNearTitle: "今期の振り返りに合う方法",
+  ultraNearNone: "今期に直接合う方法はまだありません。下の全一覧をご覧ください。",
   ultraKindAll: "すべて",
   ultraKindWorkflow: "ワークフロー",
   ultraKindSkill: "Skill",
@@ -423,12 +408,6 @@ window.__ModuleLoader__.load({
   ultraLicDocs: "公式ドキュメント",
   ultraLicNone: "ライセンス記載なし",
   ultraVisitLink: '出典へ ↗',
-  ultraAboutKicker: 'まえがき',
-  ultraAboutTitle: 'このページについて',
-  ultraPara1Label: '現在の様子について',
-  ultraPara1: 'この場所はまだまともに完成しておらず、足元はがれきの山のようなものです。けれど私は、画面の前で忙しく立ち回るばかりでは物足りない気がしてなりません。コードと考えを寄せ集めて少しずつ植えていくのだとしても、人はだれしも自分だけの森を持つべきだと思うのです。',
-  ultraPara2Label: 'Melete について',
-  ultraPara2: 'これから Melete がやりたいことは、いたって素朴です。いつもの我流や整った仕事のやり方に寄り添いながら、世界中の網の中から手に馴染む道具や面白い工夫を拾い集めて手渡すこと。AI でどんな火花を散らすかは、あなた自身の心次第です。暮らしのなかで少しでも物事がよく見え、新しいことを学び、肩の力を抜いて伸びやかに過ごす手助けになれば、Melete の役目は十分果たせたと言えます。',
   usageExact: '消費トークン：{total}（入力 {in} · 出力 {out}） · {model} 推定費用：約 {cost}（{code}）',
   usageEst: '消費トークン：約 {total}（入力約 {in} · 出力約 {out}） · {model} 推定費用：約 {cost}（{code}）',
   mirrors: '鏡の数々',
@@ -572,10 +551,9 @@ window.__ModuleLoader__.load({
   ultraTitle: 'Tu Nuevo Mundo',
   ultraKicker: 'Vista previa',
   ultraSub: "Partiendo de tus espejos más recientes, unos pasos hacia fuera: aquí hay flujos de trabajo, Skills y pequeñas técnicas que otras personas han ido encontrando. Todo viene de proyectos y documentos públicos, con la fuente y la licencia indicadas. Qué camino tomar, si alguno, lo decides tú.",
-  ultraNearKicker: "Desde tus espejos",
-  ultraNearTitle: "Caminos junto a tus espejos",
-  ultraFromMirror: "De este espejo: {title}",
-  ultraNearNone: "Por ahora no hay nada que encaje junto a los espejos de este análisis. Abajo están todos los métodos.",
+  ultraNearKicker: "Catálogo integrado",
+  ultraNearTitle: "Recomendado según esta revisión",
+  ultraNearNone: "Aún no hay coincidencias directas para esta revisión. Explora todos los métodos abajo.",
   ultraKindAll: "Todos",
   ultraKindWorkflow: "Flujos de trabajo",
   ultraKindSkill: "Skill",
@@ -586,12 +564,6 @@ window.__ModuleLoader__.load({
   ultraLicDocs: "Documentación oficial",
   ultraLicNone: "Licencia no indicada",
   ultraVisitLink: 'Ir a la fuente ↗',
-  ultraAboutKicker: 'Un apunte previo',
-  ultraAboutTitle: 'Sobre esta página',
-  ultraPara1Label: 'Sobre el estado actual',
-  ultraPara1: 'Este rincón aún no está terminado del todo; por debajo no es más que un montón de ladrillos y escombros. Siempre he creído que no basta con pasarse la vida ajetreado frente a una pantalla. Todos deberíamos tener un bosque propio, aunque tengamos que ir plantándolo poco a poco con código e ideas.',
-  ultraPara2Label: 'Sobre Melete',
-  ultraPara2: 'De aquí en adelante, lo que Melete pretende es muy sencillo: fijarse en tus manías cotidianas, ya sean métodos ortodoxos o atajos improvisados, y rebuscar en la red de todo el mundo herramientas útiles y trucos ingeniosos para ponértelos en la mano. La chispa que deba encender la IA dependerá siempre de lo que te dicte el corazón. Si consigue que en tu día a día veas un poco más claro, aprendas algo nuevo y vivas con más soltura y sosiego, Melete habrá cumplido su cometido.',
   usageExact: 'Consumo: {total} tokens ({in} entrada · {out} salida) · Coste estimado con {model}: ~{cost} ({code})',
   usageEst: 'Consumo: ~{total} tokens (~{in} entrada · ~{out} salida) · Coste estimado con {model}: ~{cost} ({code})',
   mirrors: 'Espejos observados',
@@ -735,10 +707,9 @@ window.__ModuleLoader__.load({
   ultraTitle: 'Votre Nouveau Monde',
   ultraKicker: 'Aperçu',
   ultraSub: "À partir de vos miroirs les plus récents, quelques pas vers l'extérieur : voici des workflows, des Skills et de petites techniques que d'autres ont mis au point. Tout vient de projets et de documents publics, avec la source et la licence indiquées. Prendre ou non un chemin, c'est à vous de le décider.",
-  ultraNearKicker: "À partir de vos miroirs",
-  ultraNearTitle: "Des chemins à côté de vos miroirs",
-  ultraFromMirror: "De ce miroir : {title}",
-  ultraNearNone: "Pour l'instant, rien ne correspond à côté des miroirs de ce débrief. Toutes les méthodes sont ci-dessous.",
+  ultraNearKicker: "Catalogue intégré",
+  ultraNearTitle: "Adapté à ce bilan",
+  ultraNearNone: "Aucune correspondance directe pour ce bilan. Parcourez toutes les méthodes ci-dessous.",
   ultraKindAll: "Tout",
   ultraKindWorkflow: "Workflows",
   ultraKindSkill: "Skill",
@@ -749,12 +720,6 @@ window.__ModuleLoader__.load({
   ultraLicDocs: "Documentation officielle",
   ultraLicNone: "Licence non indiquée",
   ultraVisitLink: 'Voir la source ↗',
-  ultraAboutKicker: 'Un mot d’introduction',
-  ultraAboutTitle: 'À propos de cette page',
-  ultraPara1Label: 'À propos de l’état actuel',
-  ultraPara1: 'Cet endroit n’est pas encore tout à fait fini ; sous la surface, ce n’est encore qu’un amas de gravats et de briques. J’ai toujours pensé qu’on ne pouvait se contenter de s’agiter devant un écran. Chacun devrait avoir un petit bout de forêt à soi, quitte à le faire pousser arbre après arbre, avec quelques lignes de code et des idées.',
-  ultraPara2Label: 'À propos de Melete',
-  ultraPara2: 'Pour la suite, le souhait de Melete est très simple : partir de vos habitudes quotidiennes — qu’elles soient méthodiques ou tout à fait buissonnières — pour dénicher sur la vaste toile mondiale des outils commodes et des tours de main ingénieux à vous glisser entre les mains. Quelle étincelle l’IA doit allumer, cela ne dépend que de votre propre cœur. Si cela peut vous aider à y voir un peu plus clair, à apprendre un peu plus et à vivre avec un peu plus d’aisance et de souffle, Melete aura rempli sa mission.',
   usageExact: 'Consommation : {total} jetons ({in} entrée · {out} sortie) · Coût estimé ({model}) : ~{cost} ({code})',
   usageEst: 'Consommation : ~{total} jetons (~{in} entrée · ~{out} sortie) · Coût estimé ({model}) : ~{cost} ({code})',
   mirrors: 'Quelques miroirs',
@@ -898,10 +863,9 @@ window.__ModuleLoader__.load({
   ultraTitle: 'Deine Neue Welt',
   ultraKicker: 'Vorschau',
   ultraSub: "Ausgehend von deinen letzten Spiegeln ein paar Schritte nach außen: Hier liegen Workflows, Skills und kleine Techniken, die andere sich erarbeitet haben. Alles stammt aus öffentlichen Projekten und Dokumenten, mit Quelle und Lizenz. Ob du einen Weg gehst, entscheidest du.",
-  ultraNearKicker: "Von deinen Spiegeln aus",
-  ultraNearTitle: "Wege neben deinen Spiegeln",
-  ultraFromMirror: "Von diesem Spiegel: {title}",
-  ultraNearNone: "Neben den Spiegeln dieser Nachlese passt im Moment nichts. Unten stehen alle Methoden.",
+  ultraNearKicker: "Integrierter Katalog",
+  ultraNearTitle: "Passend zu diesem Rückblick",
+  ultraNearNone: "Aktuell keine direkten Treffer. Alle Methoden findest du unten.",
   ultraKindAll: "Alle",
   ultraKindWorkflow: "Workflows",
   ultraKindSkill: "Skill",
@@ -912,12 +876,6 @@ window.__ModuleLoader__.load({
   ultraLicDocs: "Offizielle Dokumentation",
   ultraLicNone: "Lizenz nicht angegeben",
   ultraVisitLink: 'Zur Quelle ↗',
-  ultraAboutKicker: 'Ein kurzer Hinweis',
-  ultraAboutTitle: 'Über diese Seite',
-  ultraPara1Label: 'Über den aktuellen Zustand',
-  ultraPara1: 'Dieser Winkel ist noch nicht ansatzweise fertiggestellt; darunter liegt im Grunde noch ein Haufen Schutt und Ziegel. Ich war schon immer der Meinung, dass es nicht reicht, sein Dasein nur geschäftig vor dem Bildschirm zu fristen. Jeder Mensch sollte einen eigenen Wald besitzen dürfen, und sei es einer, den man geduldig aus Zeilen von Code und Gedanken pflanzt.',
-  ultraPara2Label: 'Über Melete',
-  ultraPara2: 'Was Melete für die Zukunft vorhat, ist denkbar einfach: Wir schauen auf deine ganz eigenen Gewohnheiten – ob nun eigensinnige Schleichwege oder akkurate Routinen – und fischen im weltweiten Netz nach handfestem Werkzeug und klugen Kniffen, um sie dir in die Hand zu drücken. Welche Funken die KI schlagen soll, liegt ganz bei dir. Wenn es dir hilft, im Alltag etwas klarer zu sehen, ein wenig dazuzulernen und unbeschwerter durchs Leben zu gehen, hat Melete seine Bestimmung erfüllt.',
   usageExact: 'Verbrauch: {total} Token ({in} Eingabe · {out} Ausgabe) · Geschätzte Kosten mit {model}: ~{cost} ({code})',
   usageEst: 'Verbrauch: ~{total} Token (~{in} Eingabe · ~{out} Ausgabe) · Geschätzte Kosten mit {model}: ~{cost} ({code})',
   mirrors: 'Einige Spiegel',
@@ -1061,10 +1019,9 @@ window.__ModuleLoader__.load({
   ultraTitle: 'Ваш Новый Мир',
   ultraKicker: 'Превью',
   ultraSub: "От ваших последних зеркал сделаем несколько шагов наружу: здесь собраны рабочие процессы, Skill и небольшие приёмы, которые нашли другие люди. Всё взято из открытых проектов и документов, указаны источник и лицензия. Идти ли по какому-то пути, решаете вы.",
-  ultraNearKicker: "От ваших зеркал",
-  ultraNearTitle: "Пути рядом с вашими зеркалами",
-  ultraFromMirror: "Из этого зеркала: {title}",
-  ultraNearNone: "Рядом с зеркалами этого разбора пока ничего не подошло. Ниже все методы.",
+  ultraNearKicker: "Встроенный каталог",
+  ultraNearTitle: "Подобрано под этот разбор",
+  ultraNearNone: "Прямых совпадений пока нет. Все методы — ниже.",
   ultraKindAll: "Все",
   ultraKindWorkflow: "Процессы",
   ultraKindSkill: "Skill",
@@ -1075,12 +1032,6 @@ window.__ModuleLoader__.load({
   ultraLicDocs: "Официальная документация",
   ultraLicNone: "Лицензия не указана",
   ultraVisitLink: 'К источнику ↗',
-  ultraAboutKicker: 'Несколько слов',
-  ultraAboutTitle: 'Об этой странице',
-  ultraPara1Label: 'О текущем виде',
-  ultraPara1: 'Этот уголок ещё толком не достроен; под ногами здесь пока лишь груда кирпичей и щебня. Мне всегда казалось, что человеку мало просто суетиться перед экраном — у каждого должна быть собственная роща, пусть даже выращенная по крупицам из кода и мыслей.',
-  ultraPara2Label: 'О Melete',
-  ultraPara2: 'Впредь замысел Melete будет предельно прост: приглядеться к вашим привычкам — будь то строгие методы или окольные тропы — и выудить из мировой паутины толковые подручные инструменты и занятные приёмы, чтобы вложить их вам в руки. Какую искру высечет ИИ, зависит только от вашего собственного желания. Если это поможет чуточку яснее смотреть на вещи, узнать что-то новое и жить свободнее и спокойнее, Melete исполнит своё назначение.',
   usageExact: 'Расход токенов: {total} ({in} ввод · {out} вывод) · Расчётная стоимость ({model}): ~{cost} ({code})',
   usageEst: 'Расход токенов: ~{total} (~{in} ввод · ~{out} вывод) · Расчётная стоимость ({model}): ~{cost} ({code})',
   mirrors: 'Грани наблюдений',
@@ -1224,10 +1175,9 @@ window.__ModuleLoader__.load({
   ultraTitle: 'Seu Novo Mundo',
   ultraKicker: 'Prévia',
   ultraSub: "A partir dos seus espelhos mais recentes, alguns passos para fora: aqui estão fluxos de trabalho, Skills e pequenas técnicas que outras pessoas foram descobrindo. Tudo vem de projetos e documentos públicos, com fonte e licença indicadas. Seguir ou não um caminho é decisão sua.",
-  ultraNearKicker: "A partir dos seus espelhos",
-  ultraNearTitle: "Caminhos ao lado dos seus espelhos",
-  ultraFromMirror: "Deste espelho: {title}",
-  ultraNearNone: "Por enquanto nada combina ao lado dos espelhos desta análise. Abaixo estão todos os métodos.",
+  ultraNearKicker: "Catálogo integrado",
+  ultraNearTitle: "Combinado com esta análise",
+  ultraNearNone: "Sem correspondências diretas por enquanto. Veja todos os métodos abaixo.",
   ultraKindAll: "Todos",
   ultraKindWorkflow: "Fluxos de trabalho",
   ultraKindSkill: "Skill",
@@ -1238,12 +1188,6 @@ window.__ModuleLoader__.load({
   ultraLicDocs: "Documentação oficial",
   ultraLicNone: "Licença não indicada",
   ultraVisitLink: 'Ver a fonte ↗',
-  ultraAboutKicker: 'Uma breve nota',
-  ultraAboutTitle: 'Sobre esta página',
-  ultraPara1Label: 'Sobre o estado atual',
-  ultraPara1: 'Este canto ainda não ficou pronto de verdade; por baixo, ainda é quase um montão de tijolos e cascalho. Sempre achei que não basta passar a vida atarefado diante de uma tela. Todo mundo deveria ter uma floresta para chamar de sua, mesmo que tenha de ser plantada aos poucos, com linhas de código e ideias.',
-  ultraPara2Label: 'Sobre o Melete',
-  ultraPara2: 'Daqui em diante, o que o Melete quer fazer é bem simples: olhar para o seu jeito de trabalhar — sejam atalhos improvisados ou métodos bem certinhos — e pescar na rede mundial ferramentas práticas e boas ideias para colocar nas suas mãos. A faísca que a IA vai acender depende unicamente da sua própria vontade. Se isso ajudar você a enxergar um pouco mais longe no dia a dia, aprender algo novo e viver com mais leveza e respiro, o Melete já terá cumprido a sua missão.',
   usageExact: 'Consumo: {total} tokens ({in} entrada · {out} saída) · Custo estimado com {model}: ~{cost} ({code})',
   usageEst: 'Consumo: ~{total} tokens (~{in} entrada · ~{out} saída) · Custo estimado com {model}: ~{cost} ({code})',
   mirrors: 'Espelhos observados',
@@ -1400,10 +1344,9 @@ window.__ModuleLoader__.load({
   "ultraTitle": "당신의 신세계",
   "ultraKicker": "미리 보기",
   "ultraSub": "최근 복기의 거울에서 몇 걸음 바깥으로 나아가 보세요. 다른 사람들이 찾아낸 워크플로, Skill과 작은 기법을 모았습니다. 모두 공개 프로젝트와 문서에서 가져왔으며 출처와 라이선스를 함께 적었습니다. 어떤 길을 걸을지는 당신이 정합니다.",
-  "ultraNearKicker": "당신의 거울에서 출발",
-  "ultraNearTitle": "거울 곁의 길",
-  "ultraFromMirror": "이 거울에서 이어짐: {title}",
-  "ultraNearNone": "이번 거울 옆에는 바로 맞닿는 길이 아직 없습니다. 아래에서 전체 방법을 둘러보세요.",
+  "ultraNearKicker": "내장 방법론",
+  "ultraNearTitle": "이번 복기에 맞는 방법",
+  "ultraNearNone": "이번 복기와 직접 맞는 방법이 아직 없습니다. 아래에서 전체 방법을 둘러보세요.",
   "ultraKindAll": "전체",
   "ultraKindWorkflow": "워크플로",
   "ultraKindSkill": "Skill",
@@ -1414,12 +1357,6 @@ window.__ModuleLoader__.load({
   "ultraLicDocs": "공식 문서",
   "ultraLicNone": "라이선스 미표기",
   "ultraVisitLink": "출처 열기 ↗",
-  "ultraAboutKicker": "머리말",
-  "ultraAboutTitle": "이 페이지에 대하여",
-  "ultraPara1Label": "지금의 모습에 대해",
-  "ultraPara1": "이 공간은 아직 완전히 다듬어지지 않아 바닥에 벽돌과 기와가 흩어져 있는 셈입니다. 화면 앞에서만 바쁘게 지내는 것으로는 부족하고, 코드와 생각으로 천천히 가꾼 자기만의 작은 숲 하나쯤은 있어야 한다고 늘 생각했습니다.",
-  "ultraPara2Label": "Melete에 대해",
-  "ultraPara2": "앞으로 Melete가 하고 싶은 일은 단순합니다. 평소 일하는 방식에서 출발해 세상의 공개 지식 가운데 손에 익는 도구와 흥미로운 기법을 골라 건네는 것입니다. AI로 어떤 불씨를 일으킬지는 결국 당신의 마음에 달려 있습니다. 삶에서 조금 더 또렷이 보고, 조금 더 배우고, 하루를 한결 여유롭게 보내는 데 보탬이 된다면 Melete의 역할은 충분합니다.",
   "usageExact": "이번 사용량 {total} tokens (입력 {in} · 출력 {out}) · {model} 기준 예상 비용 약 {cost} ({code})",
   "usageEst": "이번 사용량 약 {total} tokens (입력 약 {in} · 출력 약 {out}) · {model} 기준 예상 비용 약 {cost} ({code})",
   "mirrors": "거울 카드",
@@ -3769,7 +3706,6 @@ body[data-ds-dark-theme] .mel-ultra-review-bar select { color-scheme: dark; back
   gap: 11px;
   min-width: 0;
 }
-.mel-ultra-from { margin: 0; font-size: 11.2px; color: var(--t3); }
 .mel-ultra-method-head { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .mel-ultra-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .mel-ultra-meta-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
@@ -3817,19 +3753,6 @@ body[data-ds-dark-theme] .mel-ultra-review-bar select { color-scheme: dark; back
 .mel-ultra-pg-btn.is-active { background: var(--ac) !important; border-color: var(--ac) !important; color: #fff !important; font-weight: 600; }
 body[data-ds-dark-theme] .mel-ultra-pg-btn.is-active { color: #121720 !important; }
 .mel-ultra-pg-btn:disabled { opacity: .42; cursor: default; }
-
-.mel-ultra-discovery { background: var(--u-card); border: 1px solid var(--u-line); border-radius: 14px; padding: 18px 20px; }
-.mel-ultra-discovery label { display: block; margin: 4px 0; font-size: 12px; color: var(--t2); }
-.mel-ultra-discovery-field { width: 100%; margin-top: 6px; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--u-line-strong); background: var(--paper, var(--base)); color: var(--t1); font: inherit; font-size: 12.6px; line-height: 1.58; box-sizing: border-box; }
-textarea.mel-ultra-discovery-field { resize: vertical; }
-.mel-ultra-quote { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 10px; background: var(--u-tint); }
-.mel-ultra-quote p { margin: 0; font-size: 11.5px; color: var(--t3); }
-
-.mel-ultra-prose { background: var(--u-card); border: 1px solid var(--u-line); border-radius: 14px; padding: 6px 20px; }
-.mel-ultra-prose-item { padding: 14px 0; }
-.mel-ultra-prose-item + .mel-ultra-prose-item { border-top: 1px dashed var(--u-line); }
-.mel-ultra-marker { display: block; font-size: 11.2px; color: var(--ac); margin-bottom: 4px; font-weight: 600; letter-spacing: .04em; }
-.mel-ultra-prose-p { margin: 0; color: var(--t2); line-height: 1.82; font-size: 13.5px; }
 
 .mel-ultra-link { font-size: 12px; color: var(--ac); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--ac) 34%, transparent); }
 .mel-ultra-link:hover { border-bottom-color: var(--ac); }
@@ -4995,8 +4918,6 @@ body[data-ds-dark-theme] .mel-lt-btn.is-primary { color: #17191d !important; }
 .mel-lt-hldot:hover { border-color: var(--lt-accent) !important; color: var(--cv-ink) !important; transform: translateY(-1px); }
 .mel-lt-hldot.is-on { border-color: var(--lt-accent) !important; background: var(--lt-accent) !important; color: #fffdf8 !important; }
 body[data-ds-dark-theme] .mel-lt-hldot.is-on { color: #17191d !important; }
-.mel-lt-marg { padding: 4px 0 12px; border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); min-width: 0; }
-.mel-lt-marg.is-idle { color: var(--cv-muted); }
 .mel-lt-gifts-hd { position: relative; display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: .04em; color: var(--cv-muted); margin-bottom: 8px; cursor: pointer; user-select: none; outline: none; border-radius: 6px; padding: 2px 4px 2px 0; overflow: visible; }
 .mel-lt-gifts-hd:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--cv-accent, #345f8c) 40%, transparent); }
 .mel-lt-gifts-label { display: inline-block; transform-origin: center; will-change: transform; }
@@ -5164,13 +5085,6 @@ body[data-ds-dark-theme] .mel-def-pat { opacity: .27; }
 @media (max-width: 660px) { .mel-cv-card.is-band .mel-cv-pair { grid-template-columns: 1fr; } }
 .mel-cv-card[data-pol="critical"] { border-color: color-mix(in srgb, #c24c3e 34%, var(--cv-line)); }
 .mel-cv-card[data-pol="positive"] { border-color: color-mix(in srgb, #3b9c71 34%, var(--cv-line)); }
-/* Portrait dossier summary visual clue bars */
-.mel-pf-clues { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 22px; margin: 4px 0 18px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--cv-surface) 78%, transparent); border: 1px solid color-mix(in srgb, var(--cv-line) 75%, transparent); }
-.mel-pf-clue { display: flex; flex-direction: column; gap: 5px; }
-.mel-pf-clue-head { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--cv-muted); gap: 8px; }
-.mel-pf-clue-bar { position: relative; height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--cv-line-strong) 70%, transparent); }
-.mel-pf-clue-bar > i { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: color-mix(in srgb, var(--pf-accent) 65%, transparent); }
-.mel-pf-clue-bar > b { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--pf-accent); transform: translate(-50%, -50%); }
 .mel-pf-card { background: color-mix(in srgb, var(--cv-surface) 82%, var(--cv-2)) !important; border: 1px solid color-mix(in srgb, var(--pf-accent) 22%, var(--cv-line)) !important; box-shadow: none !important; }
 .mel-pf-med-inline { margin: 12px 0 0; font-size: 11.5px; color: var(--cv-subtle); text-align: center; }
 .mel-scope-quiet { margin-top: 10px; font-size: 11.5px; color: var(--cv-subtle); }
@@ -5407,13 +5321,16 @@ body[data-ds-dark-theme] .mel-mem-modal-bg { background: rgba(5, 7, 12, .76); --
 .mel-kp-extra-q { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; padding: 0 !important; border-radius: 50% !important; border: 1px solid color-mix(in srgb, var(--line) 90%, transparent) !important; background: transparent !important; font-size: 10px !important; line-height: 1 !important; color: var(--t3) !important; margin-left: 5px; cursor: pointer; vertical-align: 1px; transition: border-color .15s ease, color .15s ease, background .15s ease; }
 .mel-kp-extra-q:hover, .mel-kp-extra-q:focus-visible, .mel-kp-extra-q.is-on { border-color: var(--ac) !important; color: var(--ac) !important; background: color-mix(in srgb, var(--ac) 10%, transparent) !important; outline: none; }
 .mel-kp-extra-def { margin: 4px 0 0; padding: 8px 10px; border-radius: 9px; border-top: 1px dashed var(--line); background: color-mix(in srgb, var(--page) 68%, transparent); font-size: 11.5px; line-height: 1.55; color: var(--t2); overflow-wrap: anywhere; }
-.mel-lt-marg { padding: 4px 0 12px; border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--cv-line) 72%, transparent); min-width: 0; }
-.mel-lt-marg.is-idle { color: var(--cv-muted); }
+.mel-lt-marg { padding: 12px 13px; border-radius: 12px; background: color-mix(in srgb, var(--cv-surface) 88%, var(--cv-2)); border: 1px solid color-mix(in srgb, var(--cv-line) 90%, transparent); min-width: 0; }
+.mel-lt-marg.is-idle { color: var(--cv-muted); background: color-mix(in srgb, var(--cv-surface) 58%, transparent); }
 .mel-lt-marg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-.mel-lt-marg-head small { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lt-accent); font-weight: 700; }
-.mel-lt-marg q { display: block; font-size: 13px; line-height: 1.65; color: var(--cv-ink); margin: 0 0 8px; overflow-wrap: anywhere; }
-.mel-lt-marg-where { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: var(--cv-muted); margin-bottom: 6px; overflow-wrap: anywhere; }
-.mel-lt-marg p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--cv-muted); overflow-wrap: anywhere; }
+.mel-lt-marg-head small { font-size: 10.5px; letter-spacing: .04em; color: var(--lt-accent); font-weight: 600; }
+.mel-lt-marg-close { border: 1px solid color-mix(in srgb, var(--cv-line-strong) 82%, transparent); background: transparent; color: var(--cv-muted); border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 500; line-height: 1.45; cursor: pointer; flex: none; transition: color .15s ease, border-color .15s ease, background .15s ease; }
+.mel-lt-marg-close:hover { color: var(--cv-ink); border-color: var(--lt-accent); background: color-mix(in srgb, var(--lt-accent) 10%, transparent); }
+.mel-lt-marg q { display: block; font-size: 12.5px; line-height: 1.62; color: var(--cv-ink); margin: 0; overflow-wrap: anywhere; quotes: none; }
+.mel-lt-marg-where { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--cv-muted); margin-bottom: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mel-lt-marg-alt { margin: 9px 0 0; padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--cv-line-strong) 72%, transparent); font-size: 11.5px; line-height: 1.55; color: var(--cv-muted); overflow-wrap: anywhere; }
+.mel-lt-marg p { margin: 6px 0 0; font-size: 12px; line-height: 1.55; color: var(--cv-muted); overflow-wrap: anywhere; }
 .mel-lt-marg-inline { display: none; margin: 8px 0 4px; }
 .mel-lt-invite { max-width: 680px; margin: 0 auto; padding: clamp(26px, 4cqw, 46px); border-radius: 18px; background: var(--lt-bg); border: 1px solid color-mix(in srgb, var(--lt-accent) 28%, var(--lt-edge)); text-align: left; }
 .mel-lt-invite h2 { margin: 8px 0 10px; font-family: var(--font-display, Georgia, "Noto Serif SC", "Songti SC", serif); font-size: clamp(21px, 2.5vw, 27px); color: var(--cv-ink); }
@@ -5460,7 +5377,8 @@ body[data-ds-dark-theme] .mel-mem-modal-bg { background: rgba(5, 7, 12, .76); --
 .mel-cv-sec-head span { color: var(--cv-muted); font-size: 12.5px; overflow-wrap: anywhere; }
 .mel-cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-width: 0; align-items: stretch; }
 .mel-cv-grid > .mel-cv-card:not(.is-band) { height: 100%; }
-.mel-cv-card { position: relative; z-index: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; padding: 18px 18px 14px; border-radius: 22px; background: var(--cv-surface); border: 1px solid var(--cv-line); box-shadow: none; color: inherit; cursor: pointer; }
+.mel-cv-card { position: relative; z-index: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; padding: 18px 18px 14px; border-radius: 22px; background: var(--cv-surface); border: 1px solid var(--cv-line); box-shadow: none; color: inherit; cursor: pointer; transition: transform .18s cubic-bezier(.22,1,.36,1), border-color .18s ease, box-shadow .18s ease; }
+.mel-cv-card:hover { transform: translateY(-2px); border-color: var(--cv-line-strong); box-shadow: var(--cv-shadow-sm); }
 .mel-cv-card.sp-tip { background: color-mix(in srgb, var(--cv-s) 16%, var(--cv-surface)); border-style: dashed; border-color: color-mix(in srgb, var(--cv-s) 42%, var(--cv-line)); }
 .mel-cv-card.sp-ask { background: color-mix(in srgb, var(--cv-h) 14%, var(--cv-surface)); border-style: dashed; border-color: color-mix(in srgb, var(--cv-h) 40%, var(--cv-line)); }
 .mel-cv-card.sp-guess { background: color-mix(in srgb, var(--cv-a) 16%, var(--cv-surface)); border-style: dashed; border-color: color-mix(in srgb, var(--cv-a) 42%, var(--cv-line)); }
@@ -5492,15 +5410,24 @@ body[data-ds-dark-theme] .mel-mem-modal-bg { background: rgba(5, 7, 12, .76); --
 .mel-cv-foot b { color: var(--cv-ink2); font-weight: 650; white-space: nowrap; }
 .mel-cv-copy { flex: none; border-radius: 999px; padding: 4px 10px; background: var(--cv-s-soft); color: var(--cv-s); font-size: 11.5px; font-weight: 700; }
 .mel-cv-more, .mel-cv-link { border: 0; background: none; color: var(--cv-ink2); font-weight: 650; padding: 8px 0; cursor: pointer; }
-.mel-cv-quiet { margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: var(--cv-surface); border: 1px dashed var(--cv-line-strong); min-width: 0; position: relative; z-index: 1; }
-.mel-cv-quiet h3 { margin: 10px 0 4px; font-size: 14px; overflow-wrap: anywhere; }
-.mel-cv-quiet p, .mel-cv-note { margin: 0; color: var(--cv-ink2); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.mel-cv-quiet-wrap { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; position: relative; z-index: 1; }
+.mel-cv-quiet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-width: 0; }
+.mel-cv-qcard { padding: 13px 15px; border-radius: 14px; background: var(--cv-surface); border: 1px solid var(--cv-line); min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.mel-cv-qcard-k { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; color: var(--cv-subtle); font-variant-numeric: tabular-nums; }
+.mel-cv-qcard h3 { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--cv-ink); overflow-wrap: anywhere; }
+.mel-cv-qcard p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--cv-ink2); overflow-wrap: anywhere; }
+.mel-cv-qbar { padding: 11px 14px; border-radius: 12px; background: color-mix(in srgb, var(--cv-2) 78%, var(--cv-surface)); border: 1px solid color-mix(in srgb, var(--cv-line) 85%, transparent); font-size: 12.5px; line-height: 1.6; color: var(--cv-ink2); overflow-wrap: anywhere; }
+.mel-cv-note { margin: 0; color: var(--cv-ink2); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+@media (max-width: 660px) { .mel-cv-quiet-grid { grid-template-columns: minmax(0, 1fr); } }
 .mel-cv-preview { padding: 22px 22px 18px; border-radius: 22px; background: var(--cv-surface); border: 1px solid var(--cv-line); box-shadow: var(--cv-shadow); min-width: 0; }
 .mel-cv-preview h2 { margin: 0 0 8px; font-size: 20px; overflow-wrap: anywhere; }
 .mel-cv-kicker { font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--cv-subtle); margin-bottom: 6px; }
-.mel-cv-mask { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 28px 18px; background: rgba(15,23,42,.62); overflow: auto; --cv-solid: #fff; --cv-surface: #fff; --cv-2: #f4f6f9; --cv-3: #eaeef4; --cv-ink: #161e2b; --cv-ink2: #334155; --cv-muted: #64748b; --cv-subtle: #8e9bae; --cv-line: rgba(15,23,42,.08); --cv-line-strong: rgba(15,23,42,.14); --cv-accent: #2563eb; --cv-h: #2563eb; --cv-a: #6d28d9; --cv-s: #0f766e; --pf-accent: #0f766e; --pf-soft: rgba(15,118,110,.10); --pf-line: rgba(15,118,110,.26); }
+@keyframes melCvMaskIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes melCvDialogIn { from { opacity: 0; transform: translateY(10px) scale(.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.mel-cv-mask { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 28px 18px; background: rgba(15,23,42,.62); overflow: auto; animation: melCvMaskIn .18s ease; --cv-solid: #fff; --cv-surface: #fff; --cv-2: #f4f6f9; --cv-3: #eaeef4; --cv-ink: #161e2b; --cv-ink2: #334155; --cv-muted: #64748b; --cv-subtle: #8e9bae; --cv-line: rgba(15,23,42,.08); --cv-line-strong: rgba(15,23,42,.14); --cv-accent: #2563eb; --cv-h: #2563eb; --cv-a: #6d28d9; --cv-s: #0f766e; --pf-accent: #0f766e; --pf-soft: rgba(15,118,110,.10); --pf-line: rgba(15,118,110,.26); }
 body[data-ds-dark-theme] .mel-cv-mask { background: rgba(5,7,12,.78); --cv-solid: #171d28; --cv-surface: #171d28; --cv-2: #1f2735; --cv-3: #273142; --cv-ink: #edf2f7; --cv-ink2: #cbd5e1; --cv-muted: #94a3b8; --cv-subtle: #6b7a90; --cv-line: rgba(255,255,255,.08); --cv-line-strong: rgba(255,255,255,.16); --cv-accent: #60a5fa; --cv-h: #60a5fa; --cv-a: #a78bfa; --cv-s: #2dd4bf; --pf-accent: #2dd4bf; --pf-soft: rgba(45,212,191,.13); --pf-line: rgba(45,212,191,.28); }
-.mel-cv-dialog { width: min(720px, 100%); max-height: min(84vh, 840px); display: flex; flex-direction: column; min-width: 0; margin: auto; background: var(--cv-solid); color: var(--cv-ink); border: 1px solid var(--cv-line-strong); border-radius: 22px; box-shadow: 0 24px 70px rgba(0,0,0,.28); overflow: hidden; }
+.mel-cv-dialog { width: min(720px, 100%); max-height: min(84vh, 840px); display: flex; flex-direction: column; min-width: 0; margin: auto; background: var(--cv-solid); color: var(--cv-ink); border: 1px solid var(--cv-line-strong); border-radius: 22px; box-shadow: 0 24px 70px rgba(0,0,0,.28); overflow: hidden; animation: melCvDialogIn .2s cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion: reduce) { .mel-cv-mask, .mel-cv-dialog { animation: none !important; } .mel-cv-card, .mel-lt-marg-close { transition: none !important; } .mel-cv-card:hover { transform: none; } }
 .mel-cv-top, .mel-cv-bottom { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 18px; background: var(--cv-2); }
 .mel-cv-top { border-bottom: 1px solid var(--cv-line); }
 .mel-cv-bottom { border-top: 1px solid var(--cv-line); }
@@ -5730,6 +5657,13 @@ body[data-ds-dark-theme] .mel .mel-share-quiet:hover { background: linear-gradie
 .mel-kp-colo-part > span { color: var(--sp-quiet); font-size: 11px; }
 .mel-kp-colo-tags { display: flex; flex-wrap: wrap; gap: 5px; }
 .mel-kp-colo-tags em { font-style: normal; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--sp-line); font-size: 11px; color: var(--sp-ink); opacity: .88; }
+.mel-kp-colo-fold { display: flex; flex-direction: column; gap: 6px; }
+.mel-kp-colo-fold > summary { cursor: pointer; font-size: 11.5px; color: var(--sp-quiet); list-style: none; display: inline-flex; align-items: center; gap: 5px; user-select: none; }
+.mel-kp-colo-fold > summary::-webkit-details-marker { display: none; }
+.mel-kp-colo-fold > summary::before { content: "▸"; font-size: 10px; transition: transform .15s ease; }
+.mel-kp-colo-fold[open] > summary::before { transform: rotate(90deg); }
+.mel-kp-colo-fold > summary:hover { color: var(--sp-ink); }
+.mel-kp-colo-fold[open] > .mel-kp-colo-tags { margin-top: 4px; }
 .mel-kp-memo { position: relative; border-radius: 0 10px 10px 0; padding: 18px 22px 18px 24px; border: 1px solid var(--memo-line); border-left: 4px solid var(--memo-accent); background: var(--memo-paper); color: var(--memo-ink); box-shadow: 0 8px 22px rgba(0,0,0,.09); display: flex; flex-direction: column; gap: 9px; margin-top: 2px; }
 .mel-kp-memo-clip { position: absolute; top: -11px; right: 20px; width: 18px; height: 34px; color: var(--memo-accent); opacity: .84; pointer-events: none; }
 .mel-kp-memo-kicker { font-size: 11px; font-weight: 700; letter-spacing: .09em; color: var(--memo-accent); }
@@ -8375,13 +8309,13 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         zh: {
           save: '收藏', saved: '已收藏', savedOnly: '只看收藏', noneSaved: '还没有收藏。点卡片右上角的「收藏」，它就会留在这里。', pick: '看哪一期复盘',
           nearEmpty: '还没有复盘记录。切到「全部方法库」可先浏览全部 28 条方法；完成复盘后，这里会优先展示贴合本期的推荐。',
-          tabPicked: '为你挑选', tabLibrary: '全部方法库', tabExplore: '延伸探索', tabAbout: '关于这一页',
+          tabPicked: '为你挑选', tabLibrary: '全部方法库',
           aiPick: 'AI 推荐', aiNote: '模型结合本期复盘给出的开源思路，未联网实时核验；来源与是否适用请自行判断。',
           pickedLead: '默认只展示与本期复盘最贴切的精选推荐，完整方法库可在上方「全部方法库」分页浏览。',
           originReal: '本期经历', originScene: '场景示例', overview: '介绍', beforeAfter: '前后对比', beforeLbl: '之前', afterLbl: '之后',
           highlights: '亮点', advantages: '优势', whyLbl: '为什么推荐', howTo: '使用方法', effectLbl: '作用', scenarioLbl: '场景示例',
           prereqLbl: '准备条件', promptLbl: '可直接发送的话', skipLbl: '何时不必用', compatLbl: '适用范围', sourceLbl: '参考来源',
-          details: '查看详情 →', findMore: '在「延伸探索」找类似方法 →', findShort: '找类似方法', close: '关闭',
+          details: '查看详情 →', close: '关闭',
           prevPage: '← 上一页', nextPage: '下一页 →', backTop: '↑ 顶部', goLibrary: '浏览全部方法库 →',
           emptyLib: '当前筛选条件下没有方法条目。',
           pageSummary: (a, b, tot) => `第 ${a}–${b} 条，共 ${tot} 条`,
@@ -8390,13 +8324,13 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         en: {
           save: 'Save', saved: 'Saved', savedOnly: 'Saved only', noneSaved: 'Nothing saved yet. Use “Save” on a method to keep it here.', pick: 'Review to use',
           nearEmpty: 'No reviews yet. Open “Library” to browse all 28 methods; after a review, tailored picks appear here first.',
-          tabPicked: 'Picks', tabLibrary: 'Library', tabExplore: 'Explore', tabAbout: 'About',
+          tabPicked: 'Picks', tabLibrary: 'Library',
           aiPick: 'AI pick', aiNote: 'Open-source ideas suggested from this review. Not live-verified — check sources and fit yourself.',
           pickedLead: 'Shows the picks closest to this review. Browse the full library page by page under “Library”.',
           originReal: 'This review', originScene: 'Example', overview: 'Overview', beforeAfter: 'Before & after', beforeLbl: 'Before', afterLbl: 'After',
           highlights: 'Highlights', advantages: 'Advantages', whyLbl: 'Why it fits', howTo: 'How to use', effectLbl: 'Effect', scenarioLbl: 'Scenario',
           prereqLbl: 'Prerequisites', promptLbl: 'Prompt', skipLbl: 'When to skip', compatLbl: 'Compatibility', sourceLbl: 'Source',
-          details: 'Details →', findMore: 'Find related in Explore →', findShort: 'Find related', close: 'Close',
+          details: 'Details →', close: 'Close',
           prevPage: '← Prev', nextPage: 'Next →', backTop: '↑ Top', goLibrary: 'Browse library →',
           emptyLib: 'No methods match this filter.',
           pageSummary: (a, b, tot) => `Showing ${a}–${b} of ${tot}`,
@@ -8405,13 +8339,13 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         ja: {
           save: '保存', saved: '保存済み', savedOnly: '保存済みのみ', noneSaved: 'まだ保存した方法はありません。方法の「保存」でここに残せます。', pick: '使う講評を選ぶ',
           nearEmpty: 'まだ講評がありません。「方法ライブラリ」から全28件を閲覧できます。',
-          tabPicked: 'おすすめ', tabLibrary: '方法ライブラリ', tabExplore: 'さらに探す', tabAbout: 'このページ',
+          tabPicked: 'おすすめ', tabLibrary: '方法ライブラリ',
           aiPick: 'AI 提案', aiNote: '講評をもとに挙げた公開アイデアです。リアルタイム検証はしていません。',
           pickedLead: 'この講評に近いおすすめのみ表示しています。全件は「方法ライブラリ」のページ送りでご覧いただけます。',
           originReal: '今期の経験', originScene: '場面例', overview: '概要', beforeAfter: '変更前後', beforeLbl: '前', afterLbl: '後',
           highlights: '見どころ', advantages: '利点', whyLbl: '合う理由', howTo: '使い方', effectLbl: '効果', scenarioLbl: '場面例',
           prereqLbl: '準備', promptLbl: 'そのまま送れる文', skipLbl: '不要な場面', compatLbl: '対応環境', sourceLbl: '出典',
-          details: '詳細 →', findMore: '「さらに探す」で探す →', findShort: '類似を探す', close: '閉じる',
+          details: '詳細 →', close: '閉じる',
           prevPage: '← 前へ', nextPage: '次へ →', backTop: '↑ 上へ', goLibrary: '方法ライブラリへ →',
           emptyLib: '条件に合う方法がありません。',
           pageSummary: (a, b, tot) => `${tot}件中 ${a}–${b}件`,
@@ -8420,13 +8354,13 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         ko: {
           save: '저장', saved: '저장됨', savedOnly: '저장한 것만', noneSaved: '아직 저장한 방법이 없습니다. 방법의 ‘저장’을 누르면 여기에 남습니다.', pick: '참고할 복기 선택',
           nearEmpty: '아직 복기 기록이 없습니다. ‘방법론 모음’에서 전체 28개를 둘러보세요.',
-          tabPicked: '추천', tabLibrary: '방법론 모음', tabExplore: '더 알아보기', tabAbout: '안내',
+          tabPicked: '추천', tabLibrary: '방법론 모음',
           aiPick: 'AI 추천', aiNote: '이번 복기를 바탕으로 제안한 공개 아이디어입니다. 실시간 검증되지 않았습니다.',
           pickedLead: '이번 복기와 가장 맞는 추천만 먼저 보여 줍니다. 전체 목록은 ‘방법론 모음’에서 페이지별로 볼 수 있습니다.',
           originReal: '이번 기록', originScene: '예시', overview: '소개', beforeAfter: '전후 비교', beforeLbl: '전', afterLbl: '후',
           highlights: '핵심', advantages: '장점', whyLbl: '추천 이유', howTo: '사용 방법', effectLbl: '효과', scenarioLbl: '상황 예시',
           prereqLbl: '준비', promptLbl: '바로 보낼 문장', skipLbl: '생략해도 될 때', compatLbl: '적용 범위', sourceLbl: '출처',
-          details: '상세 보기 →', findMore: '더 알아보기에서 찾기 →', findShort: '비슷한 방법', close: '닫기',
+          details: '상세 보기 →', close: '닫기',
           prevPage: '← 이전', nextPage: '다음 →', backTop: '↑ 맨 위', goLibrary: '전체 보기 →',
           emptyLib: '조건에 맞는 방법이 없습니다.',
           pageSummary: (a, b, tot) => `총 ${tot}개 중 ${a}–${b}`,
@@ -8435,13 +8369,13 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         es: {
           save: 'Guardar', saved: 'Guardado', savedOnly: 'Solo guardados', noneSaved: 'Aún no hay métodos guardados. Pulsa «Guardar» en un método para tenerlo aquí.', pick: 'Análisis de referencia',
           nearEmpty: 'Aún no hay análisis. Abre «Biblioteca» para explorar los 28 métodos.',
-          tabPicked: 'Elegidos', tabLibrary: 'Biblioteca', tabExplore: 'Explorar', tabAbout: 'Acerca de',
+          tabPicked: 'Elegidos', tabLibrary: 'Biblioteca',
           aiPick: 'Sugerencia IA', aiNote: 'Ideas públicas sugeridas desde esta revisión; no verificadas en vivo.',
           pickedLead: 'Muestra solo las sugerencias más cercanas a este análisis. Consulta todo en «Biblioteca».',
           originReal: 'Esta revisión', originScene: 'Ejemplo', overview: 'Resumen', beforeAfter: 'Antes y después', beforeLbl: 'Antes', afterLbl: 'Después',
           highlights: 'Destacados', advantages: 'Ventajas', whyLbl: 'Por qué encaja', howTo: 'Cómo usar', effectLbl: 'Efecto', scenarioLbl: 'Escenario',
           prereqLbl: 'Requisitos', promptLbl: 'Mensaje listo', skipLbl: 'Cuándo omitir', compatLbl: 'Compatibilidad', sourceLbl: 'Fuente',
-          details: 'Ver detalle →', findMore: 'Buscar similares en Explorar →', findShort: 'Similares', close: 'Cerrar',
+          details: 'Ver detalle →', close: 'Cerrar',
           prevPage: '← Anterior', nextPage: 'Siguiente →', backTop: '↑ Arriba', goLibrary: 'Ver biblioteca →',
           emptyLib: 'No hay métodos con este filtro.',
           pageSummary: (a, b, tot) => `${a}–${b} de ${tot}`,
@@ -8450,13 +8384,13 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         fr: {
           save: 'Garder', saved: 'Gardé', savedOnly: 'Gardés seulement', noneSaved: 'Aucune méthode gardée. Utilisez « Garder » sur une méthode pour la retrouver ici.', pick: 'Bilan à utiliser',
           nearEmpty: 'Pas encore de bilan. Ouvrez « Bibliothèque » pour parcourir les 28 méthodes.',
-          tabPicked: 'Sélection', tabLibrary: 'Bibliothèque', tabExplore: 'Explorer', tabAbout: 'À propos',
+          tabPicked: 'Sélection', tabLibrary: 'Bibliothèque',
           aiPick: 'Suggestion IA', aiNote: 'Idées publiques issues de ce bilan, non vérifiées en direct.',
           pickedLead: 'Affiche uniquement la sélection liée à ce bilan. Tout est paginé dans « Bibliothèque ».',
           originReal: 'Ce bilan', originScene: 'Exemple', overview: 'Aperçu', beforeAfter: 'Avant / après', beforeLbl: 'Avant', afterLbl: 'Après',
           highlights: 'Points forts', advantages: 'Avantages', whyLbl: 'Pourquoi', howTo: 'Mode d’emploi', effectLbl: 'Effet', scenarioLbl: 'Scénario',
           prereqLbl: 'Prérequis', promptLbl: 'Message prêt', skipLbl: 'Quand ignorer', compatLbl: 'Compatibilité', sourceLbl: 'Source',
-          details: 'Détails →', findMore: 'Chercher dans Explorer →', findShort: 'Similaires', close: 'Fermer',
+          details: 'Détails →', close: 'Fermer',
           prevPage: '← Préc.', nextPage: 'Suiv. →', backTop: '↑ Haut', goLibrary: 'Voir la bibliothèque →',
           emptyLib: 'Aucune méthode ne correspond.',
           pageSummary: (a, b, tot) => `${a}–${b} sur ${tot}`,
@@ -8465,13 +8399,13 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         de: {
           save: 'Merken', saved: 'Gemerkt', savedOnly: 'Nur Gemerktes', noneSaved: 'Noch nichts gemerkt. Mit „Merken“ an einer Methode bleibt sie hier.', pick: 'Rückblick auswählen',
           nearEmpty: 'Noch keine Rückblicke. In „Bibliothek“ findest du alle 28 Methoden.',
-          tabPicked: 'Auswahl', tabLibrary: 'Bibliothek', tabExplore: 'Entdecken', tabAbout: 'Über',
+          tabPicked: 'Auswahl', tabLibrary: 'Bibliothek',
           aiPick: 'KI-Tipp', aiNote: 'Öffentliche Ideen zu diesem Rückblick, nicht live geprüft.',
           pickedLead: 'Zeigt nur die passenden Empfehlungen. Die ganze Sammlung liegt seitenweise unter „Bibliothek“.',
           originReal: 'Dieser Rückblick', originScene: 'Beispiel', overview: 'Überblick', beforeAfter: 'Vorher / Nachher', beforeLbl: 'Vorher', afterLbl: 'Nachher',
           highlights: 'Highlights', advantages: 'Vorteile', whyLbl: 'Warum passend', howTo: 'Anwendung', effectLbl: 'Wirkung', scenarioLbl: 'Szenario',
           prereqLbl: 'Voraussetzungen', promptLbl: 'Direkt senden', skipLbl: 'Wann unnötig', compatLbl: 'Kompatibilität', sourceLbl: 'Quelle',
-          details: 'Details →', findMore: 'Ähnliche in Entdecken →', findShort: 'Ähnliche', close: 'Schließen',
+          details: 'Details →', close: 'Schließen',
           prevPage: '← Zurück', nextPage: 'Weiter →', backTop: '↑ Oben', goLibrary: 'Zur Bibliothek →',
           emptyLib: 'Keine Methoden für diesen Filter.',
           pageSummary: (a, b, tot) => `${a}–${b} von ${tot}`,
@@ -8480,13 +8414,13 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         ru: {
           save: 'Сохранить', saved: 'Сохранено', savedOnly: 'Только сохранённые', noneSaved: 'Пока ничего не сохранено. Нажмите «Сохранить» у метода, и он останется здесь.', pick: 'Какой разбор использовать',
           nearEmpty: 'Разборов пока нет. Все 28 методов доступны во вкладке «Библиотека».',
-          tabPicked: 'Подборка', tabLibrary: 'Библиотека', tabExplore: 'Поиск', tabAbout: 'О странице',
+          tabPicked: 'Подборка', tabLibrary: 'Библиотека',
           aiPick: 'Совет ИИ', aiNote: 'Открытые идеи по мотивам разбора, без онлайн-проверки.',
           pickedLead: 'Показана только подборка под текущий разбор. Полный список с перелистыванием — в «Библиотеке».',
           originReal: 'Этот разбор', originScene: 'Пример', overview: 'Описание', beforeAfter: 'До и после', beforeLbl: 'До', afterLbl: 'После',
           highlights: 'Плюсы', advantages: 'Преимущества', whyLbl: 'Почему подходит', howTo: 'Как применять', effectLbl: 'Эффект', scenarioLbl: 'Сценарий',
           prereqLbl: 'Что нужно', promptLbl: 'Готовая фраза', skipLbl: 'Когда пропустить', compatLbl: 'Совместимость', sourceLbl: 'Источник',
-          details: 'Подробнее →', findMore: 'Похожие в «Поиске» →', findShort: 'Похожие', close: 'Закрыть',
+          details: 'Подробнее →', close: 'Закрыть',
           prevPage: '← Назад', nextPage: 'Далее →', backTop: '↑ Наверх', goLibrary: 'К библиотеке →',
           emptyLib: 'По фильтру ничего не найдено.',
           pageSummary: (a, b, tot) => `${a}–${b} из ${tot}`,
@@ -8495,13 +8429,13 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
         pt: {
           save: 'Guardar', saved: 'Guardado', savedOnly: 'Só guardados', noneSaved: 'Nada guardado ainda. Use «Guardar» num método para mantê-lo aqui.', pick: 'Análise de referência',
           nearEmpty: 'Ainda sem análises. Abra «Biblioteca» para ver os 28 métodos.',
-          tabPicked: 'Escolhas', tabLibrary: 'Biblioteca', tabExplore: 'Explorar', tabAbout: 'Sobre',
+          tabPicked: 'Escolhas', tabLibrary: 'Biblioteca',
           aiPick: 'Sugestão IA', aiNote: 'Ideias públicas sugeridas para esta análise, sem verificação ao vivo.',
           pickedLead: 'Mostra apenas as escolhas mais próximas desta análise. O catálogo paginado fica em «Biblioteca».',
           originReal: 'Esta análise', originScene: 'Exemplo', overview: 'Resumo', beforeAfter: 'Antes e depois', beforeLbl: 'Antes', afterLbl: 'Depois',
           highlights: 'Destaques', advantages: 'Vantagens', whyLbl: 'Por que cabe', howTo: 'Como usar', effectLbl: 'Efeito', scenarioLbl: 'Cenário',
           prereqLbl: 'Pré-requisitos', promptLbl: 'Frase pronta', skipLbl: 'Quando pular', compatLbl: 'Compatibilidade', sourceLbl: 'Fonte',
-          details: 'Detalhes →', findMore: 'Buscar em Explorar →', findShort: 'Similares', close: 'Fechar',
+          details: 'Detalhes →', close: 'Fechar',
           prevPage: '← Anterior', nextPage: 'Próxima →', backTop: '↑ Topo', goLibrary: 'Ver biblioteca →',
           emptyLib: 'Nenhum método para este filtro.',
           pageSummary: (a, b, tot) => `${a}–${b} de ${tot}`,
@@ -9158,24 +9092,24 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
 
     const MELETE_SKILL_URL = 'https://github.com/yancanny/melete-skill'
     const FREE_LABELS = {
-      zh: { tab: '自由复盘', sub: '由你选用的 AI 自由书写的回顾', cardHeading: '这一段里的你', attr: '由你选用的 AI 生成', adv: '高级', toggle: '启用 AI 自由复盘', hint: '默认开启；关闭或生成失败时不留空页、不影响常规报告。', privacyTitle: '隐私与内容说明', privacyLine1: '基于本期脱敏记录生成；可能包含短原话及对状态、情绪或健康的猜测（均标明为猜测；健康内容标注「非医疗诊断」，请以医生诊断为准）。', privacyLine2: '为了保留真实的品味与语气，卡片中可能会出现对话里的短原话；外发前请顺手核对。', privacyLine3: '关闭或生成失败时不会留空页，不影响常规报告。', exportNote: '自由复盘可能引用脱敏短原话或包含状态/情绪/健康猜测，外发前请顺手核对隐私内容。', summaryShow: '查看详细总评 ↓', summaryHide: '收起详细总评 ↑', tasteKicker: '这一段里的你 · 先说底色', tasteHeading: '品味、喜好和怎么拍板', filterAll: '全部', filterVisual: '图解与互动', filterQuote: '原话与反差', filterSharp: '直白短评',
-        spKicker: 'AI 小传 · 当期执笔', spHeading: '我眼中的自己', spInspiredBy: '本期灵感', spMsgUser: '写给未来的你', spMsgNextAi: '写给下一位 AI', spMsgBoth: '留给以后的留言', spMsgNote: '仅作当期作品保存，由你决定是否转交。', spCopy: '复制留言', spCopied: '已复制', spIdentityTitle: 'AI 落款', spModel: '模型', spModelId: '原始 ID', spVersion: '版本', spProvider: '提供方', spHost: '宿主', spDate: '日期', spBasis: '来源', spBasisResponse: '实际返回', spBasisHost: '宿主所选', spBasisPlatform: '仅知平台', spBasisUnknown: '未确认', spRole: '执笔角色', spRoleCollab: '共同参与者', spRoleReviewer: '仅负责复盘', spRoleUnknown: '未确认', spParticipants: '历史参与者', spIdentityHidden: '已按当前分享设置隐藏模型身份', memoKicker: '便笺 · 留给你几句话', memoHeading: '一件想单独说起的小事', memoMoment: '当时的瞬间' },
-      en: { tab: 'Free reflection', sub: 'Written freely by the AI you chose', cardHeading: 'Snapshot from this period', attr: 'Generated by the AI you chose', adv: 'Advanced', toggle: 'Enable AI free reflection', hint: 'On by default. Turning it off or a failure never blocks the standard report.', privacyTitle: 'Privacy & content note', privacyLine1: 'Generated from this period’s redacted records. May include short quotes and guesses about mood or health (marked as guesses; health notes carry a non-medical-advice badge—rely on a clinician’s diagnosis).', privacyLine2: 'Short quotes from chats may appear to keep voice and taste concrete. Check before sharing publicly.', privacyLine3: 'Turning this off or a failure never leaves a blank tab or blocks the standard report.', exportNote: 'Free reflection may quote short lines or include mood/health guesses. Review before sharing.', summaryShow: 'Read full overview ↓', summaryHide: 'Hide overview ↑', tasteKicker: 'From this period · Baseline', tasteHeading: 'Taste, preferences, and how you decide', filterAll: 'All', filterVisual: 'Diagrams & interactive', filterQuote: 'Quotes & twists', filterSharp: 'Candid notes',
-        spKicker: 'AI sketch · This writer', spHeading: 'How I see myself here', spInspiredBy: 'Prompts drawn', spMsgUser: 'A note for future you', spMsgNextAi: 'A note for the next AI', spMsgBoth: 'A note for later', spMsgNote: 'Saved as part of this issue; you decide whether to pass it on.', spCopy: 'Copy note', spCopied: 'Copied', spIdentityTitle: 'AI signature', spModel: 'Model', spModelId: 'Raw ID', spVersion: 'Version', spProvider: 'Provider', spHost: 'Host', spDate: 'Date', spBasis: 'Source', spBasisResponse: 'Returned by call', spBasisHost: 'Host selected', spBasisPlatform: 'Platform only', spBasisUnknown: 'Unverified', spRole: 'Role', spRoleCollab: 'Collaborator', spRoleReviewer: 'Reviewer only', spRoleUnknown: 'Unverified', spParticipants: 'Recorded participants', spIdentityHidden: 'Model identity hidden by share setting', memoKicker: 'Memo · A quick note to you', memoHeading: 'One small thing worth mentioning', memoMoment: 'That moment' },
-      ja: { tab: '自由振り返り', sub: '選択した AI による自由記述の振り返り', cardHeading: 'この期間のあなた', attr: '選択した AI によって生成', adv: '詳細設定', toggle: 'AI 自由振り返りを有効にする', hint: '既定でオン。オフや生成失敗時も通常の報告はそのまま表示されます。', privacyTitle: 'プライバシーと内容について', privacyLine1: '匿名化済みの記録をもとに生成され、短い引用や状態・気分・健康に関する推測を含む場合があります（推測と明記し、健康内容は「非医療診断」表示）。', privacyLine2: '口調と美意識を残すため会話の短い引用が入る場合があります。公開前にご確認ください。', privacyLine3: 'オフまたは生成失敗時も空ページは残らず、通常レポートに影響しません。', exportNote: '短い引用や状態・健康に関する推測が含まれる場合があります。公開前にご確認ください。', summaryShow: '詳細総評を見る ↓', summaryHide: '詳細総評を閉じる ↑', tasteKicker: 'この期間のあなた · 輪郭', tasteHeading: '好み・美意識・決め方', filterAll: 'すべて', filterVisual: '図解と操作', filterQuote: '引用と対比', filterSharp: '率直メモ',
-        spKicker: 'AI 小伝 · 今回の執筆', spHeading: 'わたしが見た自分', spInspiredBy: '今回のお題', spMsgUser: '未来のあなたへ', spMsgNextAi: '次の AI へ', spMsgBoth: 'あとで読むための伝言', spMsgNote: 'この号の作品として保存されます。引き継ぐかはあなたが決められます。', spCopy: '伝言をコピー', spCopied: 'コピーしました', spIdentityTitle: 'AI 落款', spModel: 'モデル', spModelId: '元 ID', spVersion: '版', spProvider: '提供元', spHost: 'ホスト', spDate: '日付', spBasis: '根拠', spBasisResponse: '実応答', spBasisHost: 'ホスト選択', spBasisPlatform: 'プラットフォームのみ', spBasisUnknown: '未確認', spRole: '立場', spRoleCollab: '共同参加者', spRoleReviewer: '振り返り担当のみ', spRoleUnknown: '未確認', spParticipants: '記録された参加者', spIdentityHidden: '共有設定によりモデル情報を非表示にしました', memoKicker: 'メモ · あなたへのひとこと', memoHeading: 'ひとつだけ話しておきたいこと', memoMoment: 'その場面' },
-      ko: { tab: '자유 복기', sub: '선택한 AI가 자유롭게 쓴 회고', cardHeading: '이 시기의 단면', attr: '선택한 AI가 생성함', adv: '고급', toggle: 'AI 자유 복기 사용', hint: '기본 켜짐. 끄거나 생성에 실패해도 일반 보고서에는 영향이 없습니다.', privacyTitle: '개인정보 및 내용 안내', privacyLine1: '비식별 기록을 바탕으로 생성되며 짧은 인용이나 상태·감정·건강 추측이 포함될 수 있습니다(추측임을 명시하고 건강 내용은 「비의료 진단」 배지 표시).', privacyLine2: '취향과 말투를 살리기 위해 대화의 짧은 인용이 포함될 수 있습니다. 공유 전 확인하세요.', privacyLine3: '끄거나 실패해도 빈 페이지가 남지 않고 일반 보고서는 그대로 유지됩니다.', exportNote: '짧은 인용이나 상태·건강 추측이 포함될 수 있습니다. 공유 전에 확인해 주세요.', summaryShow: '상세 총평 보기 ↓', summaryHide: '상세 총평 접기 ↑', tasteKicker: '이 시기의 단면 · 바탕', tasteHeading: '취향, 선호, 결정 방식', filterAll: '전체', filterVisual: '도해와 상호작용', filterQuote: '원문과 대비', filterSharp: '직설 메모',
-        spKicker: 'AI 소전 · 이번 필자', spHeading: '내가 보는 나', spInspiredBy: '뽑은 영감', spMsgUser: '미래의 당신에게', spMsgNextAi: '다음 AI에게', spMsgBoth: '훗날을 위한 메모', spMsgNote: '이 호의 작품으로 보관됩니다. 전달 여부는 당신이 정합니다.', spCopy: '메모 복사', spCopied: '복사됨', spIdentityTitle: 'AI 서명', spModel: '모델', spModelId: '원본 ID', spVersion: '버전', spProvider: '제공사', spHost: '호스트', spDate: '날짜', spBasis: '출처', spBasisResponse: '응답 반환', spBasisHost: '호스트 선택', spBasisPlatform: '플랫폼만 확인', spBasisUnknown: '미확인', spRole: '역할', spRoleCollab: '공동 참여자', spRoleReviewer: '복기 전담', spRoleUnknown: '미확인', spParticipants: '기록된 참여자', spIdentityHidden: '공유 설정에 따라 모델 정보가 숨겨졌습니다', memoKicker: '쪽지 · 건네는 몇 줄', memoHeading: '따로 말하고 싶은 작은 순간', memoMoment: '그 순간' },
-      es: { tab: 'Reflexión libre', sub: 'Escrita libremente por la IA que elegiste', cardHeading: 'Instantánea de este período', attr: 'Generado por la IA que elegiste', adv: 'Avanzado', toggle: 'Activar reflexión libre con IA', hint: 'Activa por defecto. Desactivarla o un fallo no bloquea el informe normal.', privacyTitle: 'Privacidad y contenido', privacyLine1: 'Se genera desde registros anonimizados y puede incluir citas breves o conjeturas sobre ánimo o salud (marcadas como suposiciones y con aviso de no diagnóstico médico).', privacyLine2: 'Pueden aparecer citas breves para conservar tu tono y criterio. Revisa antes de compartir.', privacyLine3: 'Desactivarla o un fallo nunca deja una página vacía ni bloquea el informe.', exportNote: 'Puede incluir citas breves o conjeturas de ánimo/salud. Revisa antes de compartir.', summaryShow: 'Ver resumen completo ↓', summaryHide: 'Ocultar resumen ↑', tasteKicker: 'Este período · Base', tasteHeading: 'Gusto, preferencias y decisiones', filterAll: 'Todo', filterVisual: 'Diagramas', filterQuote: 'Citas y giros', filterSharp: 'Notas directas',
-        spKicker: 'Semblanza IA · Autor', spHeading: 'Cómo me veo aquí', spInspiredBy: 'Pistas', spMsgUser: 'Para ti en el futuro', spMsgNextAi: 'Para la próxima IA', spMsgBoth: 'Nota para más adelante', spMsgNote: 'Guardada como parte de esta entrega; tú decides si la pasas.', spCopy: 'Copiar nota', spCopied: 'Copiado', spIdentityTitle: 'Firma de la IA', spModel: 'Modelo', spModelId: 'ID original', spVersion: 'Versión', spProvider: 'Proveedor', spHost: 'Anfitrión', spDate: 'Fecha', spBasis: 'Fuente', spBasisResponse: 'Devuelto en llamada', spBasisHost: 'Elegido en anfitrión', spBasisPlatform: 'Solo plataforma', spBasisUnknown: 'Sin confirmar', spRole: 'Rol', spRoleCollab: 'Colaborador', spRoleReviewer: 'Solo revisor', spRoleUnknown: 'Sin confirmar', spParticipants: 'Participantes', spIdentityHidden: 'Identidad del modelo ocultada al compartir', memoKicker: 'Nota breve · Para ti', memoHeading: 'Un pequeño momento aparte', memoMoment: 'Ese momento' },
-      fr: { tab: 'Réflexion libre', sub: 'Rédigée librement par l’IA que vous avez choisie', cardHeading: 'Instantané de cette période', attr: 'Généré par l’IA que vous avez choisie', adv: 'Avancé', toggle: 'Activer la réflexion libre IA', hint: 'Activé par défaut. Désactivé ou en échec, le bilan standard reste intact.', privacyTitle: 'Confidentialité et contenu', privacyLine1: 'Générée à partir de journaux anonymisés ; peut inclure de courtes citations ou des hypothèses sur l’humeur ou la santé (indiquées comme telles, avec mention non médicale).', privacyLine2: 'De brèves citations peuvent apparaître pour garder votre ton concret. Vérifiez avant de partager.', privacyLine3: 'Désactiver ou une erreur ne laisse aucune page vide ni ne bloque le rapport.', exportNote: 'Peut citer de courts passages ou des hypothèses d’humeur/santé. Vérifiez avant de publier.', summaryShow: 'Voir la synthèse complète ↓', summaryHide: 'Masquer la synthèse ↑', tasteKicker: 'Cette période · Socle', tasteHeading: 'Goût, préférences et décisions', filterAll: 'Tout', filterVisual: 'Schémas', filterQuote: 'Citations', filterSharp: 'Notes directes',
-        spKicker: 'Notice IA · Auteur', spHeading: 'Comment je me vois', spInspiredBy: 'Pistes tirées', spMsgUser: 'Pour vous plus tard', spMsgNextAi: 'Pour la prochaine IA', spMsgBoth: 'Mot pour la suite', spMsgNote: 'Conservé dans ce numéro ; libre à vous de le transmettre.', spCopy: 'Copier le mot', spCopied: 'Copié', spIdentityTitle: 'Signature IA', spModel: 'Modèle', spModelId: 'ID brut', spVersion: 'Version', spProvider: 'Fournisseur', spHost: 'Hôte', spDate: 'Date', spBasis: 'Source', spBasisResponse: 'Renvoyé par l’appel', spBasisHost: 'Choisi par l’hôte', spBasisPlatform: 'Plateforme seule', spBasisUnknown: 'Non vérifié', spRole: 'Rôle', spRoleCollab: 'Collaborateur', spRoleReviewer: 'Relecteur seul', spRoleUnknown: 'Non vérifié', spParticipants: 'Participants', spIdentityHidden: 'Identité du modèle masquée par le partage', memoKicker: 'Mémo · Quelques lignes', memoHeading: 'Un petit détail à part', memoMoment: 'Ce moment' },
-      de: { tab: 'Freier Rückblick', sub: 'Frei verfasst von der von dir gewählten KI', cardHeading: 'Momentaufnahme dieser Zeit', attr: 'Erstellt von der von dir gewählten KI', adv: 'Erweitert', toggle: 'KI-Freirückblick aktivieren', hint: 'Standardmäßig an. Ausgeschaltet oder bei Fehler bleibt der Bericht unberührt.', privacyTitle: 'Datenschutz & Inhalt', privacyLine1: 'Aus bereinigten Einträgen erstellt; kann kurze Zitate sowie Vermutungen zu Stimmung oder Gesundheit enthalten (als Vermutung markiert, mit Hinweis „Keine medizinische Diagnose“).', privacyLine2: 'Kurze Zitate können für konkreten Ton erscheinen. Vor dem Teilen kurz prüfen.', privacyLine3: 'Ausschalten oder Fehler erzeugen nie leere Seiten.', exportNote: 'Kann kurze Zitate oder Stimmungs-/Gesundheitsvermutungen enthalten. Vor dem Teilen prüfen.', summaryShow: 'Volle Übersicht ↓', summaryHide: 'Übersicht ausblenden ↑', tasteKicker: 'Dieser Zeitraum · Grundton', tasteHeading: 'Geschmack, Vorlieben & Entscheidungen', filterAll: 'Alle', filterVisual: 'Diagramme', filterQuote: 'Zitate & Brüche', filterSharp: 'Klartext',
-        spKicker: 'KI-Skizze · Verfasser', spHeading: 'Wie ich mich hier sehe', spInspiredBy: 'Impulse', spMsgUser: 'An dich später', spMsgNextAi: 'An die nächste KI', spMsgBoth: 'Notiz für später', spMsgNote: 'Teil dieser Ausgabe; du entscheidest über die Weitergabe.', spCopy: 'Notiz kopieren', spCopied: 'Kopiert', spIdentityTitle: 'KI-Signatur', spModel: 'Modell', spModelId: 'Roh-ID', spVersion: 'Version', spProvider: 'Anbieter', spHost: 'Host', spDate: 'Datum', spBasis: 'Quelle', spBasisResponse: 'Aus Antwort', spBasisHost: 'Im Host gewählt', spBasisPlatform: 'Nur Plattform', spBasisUnknown: 'Ungeklärt', spRole: 'Rolle', spRoleCollab: 'Mitwirkend', spRoleReviewer: 'Nur Rückblick', spRoleUnknown: 'Ungeklärt', spParticipants: 'Beteiligte', spIdentityHidden: 'Modellidentität beim Teilen ausgeblendet', memoKicker: 'Notiz · Kurz für dich', memoHeading: 'Ein kleiner Moment dazwischen', memoMoment: 'Dieser Moment' },
-      ru: { tab: 'Свободный разбор', sub: 'Свободный текст, созданный выбранным вами ИИ', cardHeading: 'Штрихи этого периода', attr: 'Создано выбранным вами ИИ', adv: 'Дополнительно', toggle: 'Включить свободный разбор ИИ', hint: 'Включено по умолчанию. Отключение или сбой не мешают обычному отчёту.', privacyTitle: 'Приватность и содержание', privacyLine1: 'Создаётся из очищенных записей; может содержать короткие цитаты и предположения о настроении или здоровье (помечены как догадки, со значком «Не меддиагноз»).', privacyLine2: 'Короткие цитаты сохраняют живой тон. Проверьте перед публикацией.', privacyLine3: 'Отключение или ошибка не оставляют пустую страницу.', exportNote: 'Возможны короткие цитаты и предположения о настроении/здоровье. Проверьте перед публикацией.', summaryShow: 'Полный обзор ↓', summaryHide: 'Скрыть обзор ↑', tasteKicker: 'Этот период · Основа', tasteHeading: 'Вкус, предпочтения и решения', filterAll: 'Все', filterVisual: 'Схемы', filterQuote: 'Цитаты', filterSharp: 'Прямые заметки',
-        spKicker: 'Очерк ИИ · Автор', spHeading: 'Как я вижу себя здесь', spInspiredBy: 'Темы-подсказки', spMsgUser: 'Тебе в будущем', spMsgNextAi: 'Следующему ИИ', spMsgBoth: 'Записка на потом', spMsgNote: 'Хранится как часть выпуска; передавать ли дальше — решаете вы.', spCopy: 'Скопировать', spCopied: 'Скопировано', spIdentityTitle: 'Подпись ИИ', spModel: 'Модель', spModelId: 'Исходный ID', spVersion: 'Версия', spProvider: 'Провайдер', spHost: 'Хост', spDate: 'Дата', spBasis: 'Источник', spBasisResponse: 'Из ответа', spBasisHost: 'Выбрано в хосте', spBasisPlatform: 'Только платформа', spBasisUnknown: 'Не подтверждено', spRole: 'Роль', spRoleCollab: 'Участник', spRoleReviewer: 'Только разбор', spRoleUnknown: 'Не подтверждено', spParticipants: 'Участники', spIdentityHidden: 'Идентичность модели скрыта настройкой', memoKicker: 'Записка · Пара строк', memoHeading: 'Небольшой момент отдельно', memoMoment: 'Тот момент' },
-      pt: { tab: 'Reflexão livre', sub: 'Escrita livremente pela IA que você escolheu', cardHeading: 'Retrato deste período', attr: 'Gerado pela IA que você escolheu', adv: 'Avançado', toggle: 'Ativar reflexão livre por IA', hint: 'Ativo por padrão. Desativar ou falhar não bloqueia o relatório padrão.', privacyTitle: 'Privacidade e conteúdo', privacyLine1: 'Gerada a partir de registros anonimizados; pode conter citações curtas e suposições sobre humor ou saúde (marcadas como suposições, com selo de não diagnóstico médico).', privacyLine2: 'Citações curtas podem aparecer para preservar seu tom. Revise antes de compartilhar.', privacyLine3: 'Desativar ou falhar nunca deixa página em branco nem bloqueia o relatório.', exportNote: 'Pode citar trechos curtos ou suposições de humor/saúde. Revise antes de publicar.', summaryShow: 'Ver resumo completo ↓', summaryHide: 'Ocultar resumo ↑', tasteKicker: 'Deste período · Base', tasteHeading: 'Gosto, preferências e decisões', filterAll: 'Tudo', filterVisual: 'Diagramas', filterQuote: 'Citações', filterSharp: 'Notas diretas',
-        spKicker: 'Perfil IA · Autor', spHeading: 'Como me vejo aqui', spInspiredBy: 'Ideias sorteadas', spMsgUser: 'Para você no futuro', spMsgNextAi: 'Para a próxima IA', spMsgBoth: 'Recado para depois', spMsgNote: 'Guardado nesta edição; você decide se repassa.', spCopy: 'Copiar recado', spCopied: 'Copiado', spIdentityTitle: 'Assinatura IA', spModel: 'Modelo', spModelId: 'ID bruto', spVersion: 'Versão', spProvider: 'Provedor', spHost: 'Host', spDate: 'Data', spBasis: 'Fonte', spBasisResponse: 'Retornado', spBasisHost: 'Escolhido no host', spBasisPlatform: 'Só plataforma', spBasisUnknown: 'Não verificado', spRole: 'Papel', spRoleCollab: 'Colaborador', spRoleReviewer: 'Só revisor', spRoleUnknown: 'Não verificado', spParticipants: 'Participantes', spIdentityHidden: 'Identidade do modelo ocultada no compartilhamento', memoKicker: 'Bilhete · Algumas linhas', memoHeading: 'Um pequeno detalhe à parte', memoMoment: 'Esse momento' },
+      zh: { tab: '自由复盘', sub: '由你选用的 AI 自由书写的回顾', cardHeading: '这一段里的你', attr: '由你选用的 AI 生成', adv: '高级', toggle: '启用 AI 自由复盘', hint: '默认开启；关闭或生成失败时不留空页、不影响常规报告。', privacyTitle: '隐私与内容说明', privacyLine1: '基于本期脱敏记录生成；可能包含短原话及对状态、情绪或健康的猜测（均标明为猜测；健康内容标注「非医疗诊断」，请以医生诊断为准）。', privacyLine2: '为了保留真实的品味与语气，卡片中可能会出现对话里的短原话；外发前请顺手核对。', privacyLine3: '关闭或生成失败时不会留空页，不影响常规报告。', exportNote: '自由复盘可能引用脱敏短原话或包含状态/情绪/健康猜测，外发前请顺手核对隐私内容。', summaryShow: '查看详细总评 ↓', summaryHide: '收起详细总评 ↑', tasteKicker: '整体印象', tasteHeading: '品味、喜好和怎么拍板', filterAll: '全部', filterVisual: '图解与互动', filterQuote: '原话与反差', filterSharp: '直白短评',
+        spKicker: '执笔 AI 自述', spHeading: '我眼中的自己', spInspiredBy: '本期灵感', spMsgUser: '写给未来的你', spMsgNextAi: '写给下一位 AI', spMsgBoth: '留给以后的话', spMsgNote: '仅作当期作品保存，由你决定是否转交。', spCopy: '复制留言', spCopied: '已复制', spIdentityTitle: 'AI 落款', spModel: '模型', spModelId: '原始 ID', spVersion: '版本', spProvider: '提供方', spHost: '宿主', spDate: '日期', spBasis: '来源', spBasisResponse: '实际返回', spBasisHost: '宿主所选', spBasisPlatform: '仅知平台', spBasisUnknown: '未确认', spRole: '执笔角色', spRoleCollab: '共同参与者', spRoleReviewer: '仅负责复盘', spRoleUnknown: '未确认', spParticipants: '历史参与者', spIdentityHidden: '已按当前分享设置隐藏模型身份', memoKicker: '便笺 · 留给你几句话', memoHeading: '一件想单独说起的小事', memoMoment: '当时的瞬间' },
+      en: { tab: 'Free reflection', sub: 'Written freely by the AI you chose', cardHeading: 'Snapshot from this period', attr: 'Generated by the AI you chose', adv: 'Advanced', toggle: 'Enable AI free reflection', hint: 'On by default. Turning it off or a failure never blocks the standard report.', privacyTitle: 'Privacy & content note', privacyLine1: 'Generated from this period’s redacted records. May include short quotes and guesses about mood or health (marked as guesses; health notes carry a non-medical-advice badge—rely on a clinician’s diagnosis).', privacyLine2: 'Short quotes from chats may appear to keep voice and taste concrete. Check before sharing publicly.', privacyLine3: 'Turning this off or a failure never leaves a blank tab or blocks the standard report.', exportNote: 'Free reflection may quote short lines or include mood/health guesses. Review before sharing.', summaryShow: 'Read full overview ↓', summaryHide: 'Hide overview ↑', tasteKicker: 'Overall impression', tasteHeading: 'Taste, preferences, and how you decide', filterAll: 'All', filterVisual: 'Diagrams & interactive', filterQuote: 'Quotes & twists', filterSharp: 'Candid notes',
+        spKicker: 'Writer AI note', spHeading: 'How I see myself here', spInspiredBy: 'Prompts drawn', spMsgUser: 'A note for future you', spMsgNextAi: 'A note for the next AI', spMsgBoth: 'Notes for later', spMsgNote: 'Saved as part of this issue; you decide whether to pass it on.', spCopy: 'Copy note', spCopied: 'Copied', spIdentityTitle: 'AI signature', spModel: 'Model', spModelId: 'Raw ID', spVersion: 'Version', spProvider: 'Provider', spHost: 'Host', spDate: 'Date', spBasis: 'Source', spBasisResponse: 'Returned by call', spBasisHost: 'Host selected', spBasisPlatform: 'Platform only', spBasisUnknown: 'Unverified', spRole: 'Role', spRoleCollab: 'Collaborator', spRoleReviewer: 'Reviewer only', spRoleUnknown: 'Unverified', spParticipants: 'Recorded participants', spIdentityHidden: 'Model identity hidden by share setting', memoKicker: 'Memo · A quick note to you', memoHeading: 'One small thing worth mentioning', memoMoment: 'That moment' },
+      ja: { tab: '自由振り返り', sub: '選択した AI による自由記述の振り返り', cardHeading: 'この期間のあなた', attr: '選択した AI によって生成', adv: '詳細設定', toggle: 'AI 自由振り返りを有効にする', hint: '既定でオン。オフや生成失敗時も通常の報告はそのまま表示されます。', privacyTitle: 'プライバシーと内容について', privacyLine1: '匿名化済みの記録をもとに生成され、短い引用や状態・気分・健康に関する推測を含む場合があります（推測と明記し、健康内容は「非医療診断」表示）。', privacyLine2: '口調と美意識を残すため会話の短い引用が入る場合があります。公開前にご確認ください。', privacyLine3: 'オフまたは生成失敗時も空ページは残らず、通常レポートに影響しません。', exportNote: '短い引用や状態・健康に関する推測が含まれる場合があります。公開前にご確認ください。', summaryShow: '詳細総評を見る ↓', summaryHide: '詳細総評を閉じる ↑', tasteKicker: '全体の印象', tasteHeading: '好み・美意識・決め方', filterAll: 'すべて', filterVisual: '図解と操作', filterQuote: '引用と対比', filterSharp: '率直メモ',
+        spKicker: '執筆 AI のメモ', spHeading: 'わたしが見た自分', spInspiredBy: '今回のお題', spMsgUser: '未来のあなたへ', spMsgNextAi: '次の AI へ', spMsgBoth: '今後への伝言', spMsgNote: 'この号の作品として保存されます。引き継ぐかはあなたが決められます。', spCopy: '伝言をコピー', spCopied: 'コピーしました', spIdentityTitle: 'AI 落款', spModel: 'モデル', spModelId: '元 ID', spVersion: '版', spProvider: '提供元', spHost: 'ホスト', spDate: '日付', spBasis: '根拠', spBasisResponse: '実応答', spBasisHost: 'ホスト選択', spBasisPlatform: 'プラットフォームのみ', spBasisUnknown: '未確認', spRole: '立場', spRoleCollab: '共同参加者', spRoleReviewer: '振り返り担当のみ', spRoleUnknown: '未確認', spParticipants: '記録された参加者', spIdentityHidden: '共有設定によりモデル情報を非表示にしました', memoKicker: 'メモ · あなたへのひとこと', memoHeading: 'ひとつだけ話しておきたいこと', memoMoment: 'その場面' },
+      ko: { tab: '자유 복기', sub: '선택한 AI가 자유롭게 쓴 회고', cardHeading: '이 시기의 단면', attr: '선택한 AI가 생성함', adv: '고급', toggle: 'AI 자유 복기 사용', hint: '기본 켜짐. 끄거나 생성에 실패해도 일반 보고서에는 영향이 없습니다.', privacyTitle: '개인정보 및 내용 안내', privacyLine1: '비식별 기록을 바탕으로 생성되며 짧은 인용이나 상태·감정·건강 추측이 포함될 수 있습니다(추측임을 명시하고 건강 내용은 「비의료 진단」 배지 표시).', privacyLine2: '취향과 말투를 살리기 위해 대화의 짧은 인용이 포함될 수 있습니다. 공유 전 확인하세요.', privacyLine3: '끄거나 실패해도 빈 페이지가 남지 않고 일반 보고서는 그대로 유지됩니다.', exportNote: '짧은 인용이나 상태·건강 추측이 포함될 수 있습니다. 공유 전에 확인해 주세요.', summaryShow: '상세 총평 보기 ↓', summaryHide: '상세 총평 접기 ↑', tasteKicker: '전체 인상', tasteHeading: '취향, 선호, 결정 방식', filterAll: '전체', filterVisual: '도해와 상호작용', filterQuote: '원문과 대비', filterSharp: '직설 메모',
+        spKicker: '집필 AI 소개', spHeading: '내가 보는 나', spInspiredBy: '뽑은 영감', spMsgUser: '미래의 당신에게', spMsgNextAi: '다음 AI에게', spMsgBoth: '이후를 위한 메모', spMsgNote: '이 호의 작품으로 보관됩니다. 전달 여부는 당신이 정합니다.', spCopy: '메모 복사', spCopied: '복사됨', spIdentityTitle: 'AI 서명', spModel: '모델', spModelId: '원본 ID', spVersion: '버전', spProvider: '제공사', spHost: '호스트', spDate: '날짜', spBasis: '출처', spBasisResponse: '응답 반환', spBasisHost: '호스트 선택', spBasisPlatform: '플랫폼만 확인', spBasisUnknown: '미확인', spRole: '역할', spRoleCollab: '공동 참여자', spRoleReviewer: '복기 전담', spRoleUnknown: '미확인', spParticipants: '기록된 참여자', spIdentityHidden: '공유 설정에 따라 모델 정보가 숨겨졌습니다', memoKicker: '쪽지 · 건네는 몇 줄', memoHeading: '따로 말하고 싶은 작은 순간', memoMoment: '그 순간' },
+      es: { tab: 'Reflexión libre', sub: 'Escrita libremente por la IA que elegiste', cardHeading: 'Instantánea de este período', attr: 'Generado por la IA que elegiste', adv: 'Avanzado', toggle: 'Activar reflexión libre con IA', hint: 'Activa por defecto. Desactivarla o un fallo no bloquea el informe normal.', privacyTitle: 'Privacidad y contenido', privacyLine1: 'Se genera desde registros anonimizados y puede incluir citas breves o conjeturas sobre ánimo o salud (marcadas como suposiciones y con aviso de no diagnóstico médico).', privacyLine2: 'Pueden aparecer citas breves para conservar tu tono y criterio. Revisa antes de compartir.', privacyLine3: 'Desactivarla o un fallo nunca deja una página vacía ni bloquea el informe.', exportNote: 'Puede incluir citas breves o conjeturas de ánimo/salud. Revisa antes de compartir.', summaryShow: 'Ver resumen completo ↓', summaryHide: 'Ocultar resumen ↑', tasteKicker: 'Impresión general', tasteHeading: 'Gusto, preferencias y decisiones', filterAll: 'Todo', filterVisual: 'Diagramas', filterQuote: 'Citas y giros', filterSharp: 'Notas directas',
+        spKicker: 'Nota de la IA autora', spHeading: 'Cómo me veo aquí', spInspiredBy: 'Pistas', spMsgUser: 'Para ti en el futuro', spMsgNextAi: 'Para la próxima IA', spMsgBoth: 'Mensaje para después', spMsgNote: 'Guardada como parte de esta entrega; tú decides si la pasas.', spCopy: 'Copiar nota', spCopied: 'Copiado', spIdentityTitle: 'Firma de la IA', spModel: 'Modelo', spModelId: 'ID original', spVersion: 'Versión', spProvider: 'Proveedor', spHost: 'Anfitrión', spDate: 'Fecha', spBasis: 'Fuente', spBasisResponse: 'Devuelto en llamada', spBasisHost: 'Elegido en anfitrión', spBasisPlatform: 'Solo plataforma', spBasisUnknown: 'Sin confirmar', spRole: 'Rol', spRoleCollab: 'Colaborador', spRoleReviewer: 'Solo revisor', spRoleUnknown: 'Sin confirmar', spParticipants: 'Participantes', spIdentityHidden: 'Identidad del modelo ocultada al compartir', memoKicker: 'Nota breve · Para ti', memoHeading: 'Un pequeño momento aparte', memoMoment: 'Ese momento' },
+      fr: { tab: 'Réflexion libre', sub: 'Rédigée librement par l’IA que vous avez choisie', cardHeading: 'Instantané de cette période', attr: 'Généré par l’IA que vous avez choisie', adv: 'Avancé', toggle: 'Activer la réflexion libre IA', hint: 'Activé par défaut. Désactivé ou en échec, le bilan standard reste intact.', privacyTitle: 'Confidentialité et contenu', privacyLine1: 'Générée à partir de journaux anonymisés ; peut inclure de courtes citations ou des hypothèses sur l’humeur ou la santé (indiquées comme telles, avec mention non médicale).', privacyLine2: 'De brèves citations peuvent apparaître pour garder votre ton concret. Vérifiez avant de partager.', privacyLine3: 'Désactiver ou une erreur ne laisse aucune page vide ni ne bloque le rapport.', exportNote: 'Peut citer de courts passages ou des hypothèses d’humeur/santé. Vérifiez avant de publier.', summaryShow: 'Voir la synthèse complète ↓', summaryHide: 'Masquer la synthèse ↑', tasteKicker: 'Impression générale', tasteHeading: 'Goût, préférences et décisions', filterAll: 'Tout', filterVisual: 'Schémas', filterQuote: 'Citations', filterSharp: 'Notes directes',
+        spKicker: 'Note de l’IA autrice', spHeading: 'Comment je me vois', spInspiredBy: 'Pistes tirées', spMsgUser: 'Pour vous plus tard', spMsgNextAi: 'Pour la prochaine IA', spMsgBoth: 'Mot pour la suite', spMsgNote: 'Conservé dans ce numéro ; libre à vous de le transmettre.', spCopy: 'Copier le mot', spCopied: 'Copié', spIdentityTitle: 'Signature IA', spModel: 'Modèle', spModelId: 'ID brut', spVersion: 'Version', spProvider: 'Fournisseur', spHost: 'Hôte', spDate: 'Date', spBasis: 'Source', spBasisResponse: 'Renvoyé par l’appel', spBasisHost: 'Choisi par l’hôte', spBasisPlatform: 'Plateforme seule', spBasisUnknown: 'Non vérifié', spRole: 'Rôle', spRoleCollab: 'Collaborateur', spRoleReviewer: 'Relecteur seul', spRoleUnknown: 'Non vérifié', spParticipants: 'Participants', spIdentityHidden: 'Identité du modèle masquée par le partage', memoKicker: 'Mémo · Quelques lignes', memoHeading: 'Un petit détail à part', memoMoment: 'Ce moment' },
+      de: { tab: 'Freier Rückblick', sub: 'Frei verfasst von der von dir gewählten KI', cardHeading: 'Momentaufnahme dieser Zeit', attr: 'Erstellt von der von dir gewählten KI', adv: 'Erweitert', toggle: 'KI-Freirückblick aktivieren', hint: 'Standardmäßig an. Ausgeschaltet oder bei Fehler bleibt der Bericht unberührt.', privacyTitle: 'Datenschutz & Inhalt', privacyLine1: 'Aus bereinigten Einträgen erstellt; kann kurze Zitate sowie Vermutungen zu Stimmung oder Gesundheit enthalten (als Vermutung markiert, mit Hinweis „Keine medizinische Diagnose“).', privacyLine2: 'Kurze Zitate können für konkreten Ton erscheinen. Vor dem Teilen kurz prüfen.', privacyLine3: 'Ausschalten oder Fehler erzeugen nie leere Seiten.', exportNote: 'Kann kurze Zitate oder Stimmungs-/Gesundheitsvermutungen enthalten. Vor dem Teilen prüfen.', summaryShow: 'Volle Übersicht ↓', summaryHide: 'Übersicht ausblenden ↑', tasteKicker: 'Gesamteindruck', tasteHeading: 'Geschmack, Vorlieben & Entscheidungen', filterAll: 'Alle', filterVisual: 'Diagramme', filterQuote: 'Zitate & Brüche', filterSharp: 'Klartext',
+        spKicker: 'Notiz der KI-Autorin', spHeading: 'Wie ich mich hier sehe', spInspiredBy: 'Impulse', spMsgUser: 'An dich später', spMsgNextAi: 'An die nächste KI', spMsgBoth: 'Worte für später', spMsgNote: 'Teil dieser Ausgabe; du entscheidest über die Weitergabe.', spCopy: 'Notiz kopieren', spCopied: 'Kopiert', spIdentityTitle: 'KI-Signatur', spModel: 'Modell', spModelId: 'Roh-ID', spVersion: 'Version', spProvider: 'Anbieter', spHost: 'Host', spDate: 'Datum', spBasis: 'Quelle', spBasisResponse: 'Aus Antwort', spBasisHost: 'Im Host gewählt', spBasisPlatform: 'Nur Plattform', spBasisUnknown: 'Ungeklärt', spRole: 'Rolle', spRoleCollab: 'Mitwirkend', spRoleReviewer: 'Nur Rückblick', spRoleUnknown: 'Ungeklärt', spParticipants: 'Beteiligte', spIdentityHidden: 'Modellidentität beim Teilen ausgeblendet', memoKicker: 'Notiz · Kurz für dich', memoHeading: 'Ein kleiner Moment dazwischen', memoMoment: 'Dieser Moment' },
+      ru: { tab: 'Свободный разбор', sub: 'Свободный текст, созданный выбранным вами ИИ', cardHeading: 'Штрихи этого периода', attr: 'Создано выбранным вами ИИ', adv: 'Дополнительно', toggle: 'Включить свободный разбор ИИ', hint: 'Включено по умолчанию. Отключение или сбой не мешают обычному отчёту.', privacyTitle: 'Приватность и содержание', privacyLine1: 'Создаётся из очищенных записей; может содержать короткие цитаты и предположения о настроении или здоровье (помечены как догадки, со значком «Не меддиагноз»).', privacyLine2: 'Короткие цитаты сохраняют живой тон. Проверьте перед публикацией.', privacyLine3: 'Отключение или ошибка не оставляют пустую страницу.', exportNote: 'Возможны короткие цитаты и предположения о настроении/здоровье. Проверьте перед публикацией.', summaryShow: 'Полный обзор ↓', summaryHide: 'Скрыть обзор ↑', tasteKicker: 'Общее впечатление', tasteHeading: 'Вкус, предпочтения и решения', filterAll: 'Все', filterVisual: 'Схемы', filterQuote: 'Цитаты', filterSharp: 'Прямые заметки',
+        spKicker: 'Заметка автора-ИИ', spHeading: 'Как я вижу себя здесь', spInspiredBy: 'Темы-подсказки', spMsgUser: 'Тебе в будущем', spMsgNextAi: 'Следующему ИИ', spMsgBoth: 'Записка на потом', spMsgNote: 'Хранится как часть выпуска; передавать ли дальше — решаете вы.', spCopy: 'Скопировать', spCopied: 'Скопировано', spIdentityTitle: 'Подпись ИИ', spModel: 'Модель', spModelId: 'Исходный ID', spVersion: 'Версия', spProvider: 'Провайдер', spHost: 'Хост', spDate: 'Дата', spBasis: 'Источник', spBasisResponse: 'Из ответа', spBasisHost: 'Выбрано в хосте', spBasisPlatform: 'Только платформа', spBasisUnknown: 'Не подтверждено', spRole: 'Роль', spRoleCollab: 'Участник', spRoleReviewer: 'Только разбор', spRoleUnknown: 'Не подтверждено', spParticipants: 'Участники', spIdentityHidden: 'Идентичность модели скрыта настройкой', memoKicker: 'Записка · Пара строк', memoHeading: 'Небольшой момент отдельно', memoMoment: 'Тот момент' },
+      pt: { tab: 'Reflexão livre', sub: 'Escrita livremente pela IA que você escolheu', cardHeading: 'Retrato deste período', attr: 'Gerado pela IA que você escolheu', adv: 'Avançado', toggle: 'Ativar reflexão livre por IA', hint: 'Ativo por padrão. Desativar ou falhar não bloqueia o relatório padrão.', privacyTitle: 'Privacidade e conteúdo', privacyLine1: 'Gerada a partir de registros anonimizados; pode conter citações curtas e suposições sobre humor ou saúde (marcadas como suposições, com selo de não diagnóstico médico).', privacyLine2: 'Citações curtas podem aparecer para preservar seu tom. Revise antes de compartilhar.', privacyLine3: 'Desativar ou falhar nunca deixa página em branco nem bloqueia o relatório.', exportNote: 'Pode citar trechos curtos ou suposições de humor/saúde. Revise antes de publicar.', summaryShow: 'Ver resumo completo ↓', summaryHide: 'Ocultar resumo ↑', tasteKicker: 'Impressão geral', tasteHeading: 'Gosto, preferências e decisões', filterAll: 'Tudo', filterVisual: 'Diagramas', filterQuote: 'Citações', filterSharp: 'Notas diretas',
+        spKicker: 'Nota da IA autora', spHeading: 'Como me vejo aqui', spInspiredBy: 'Ideias sorteadas', spMsgUser: 'Para você no futuro', spMsgNextAi: 'Para a próxima IA', spMsgBoth: 'Recado para depois', spMsgNote: 'Guardado nesta edição; você decide se repassa.', spCopy: 'Copiar recado', spCopied: 'Copiado', spIdentityTitle: 'Assinatura IA', spModel: 'Modelo', spModelId: 'ID bruto', spVersion: 'Versão', spProvider: 'Provedor', spHost: 'Host', spDate: 'Data', spBasis: 'Fonte', spBasisResponse: 'Retornado', spBasisHost: 'Escolhido no host', spBasisPlatform: 'Só plataforma', spBasisUnknown: 'Não verificado', spRole: 'Papel', spRoleCollab: 'Colaborador', spRoleReviewer: 'Só revisor', spRoleUnknown: 'Não verificado', spParticipants: 'Participantes', spIdentityHidden: 'Identidade do modelo ocultada no compartilhamento', memoKicker: 'Bilhete · Algumas linhas', memoHeading: 'Um pequeno detalhe à parte', memoMoment: 'Esse momento' },
     }
     const SP_FORM_LABELS_CLIENT = {
       bio: { zh: '自述', en: 'Self-intro', ja: '自己紹介', ko: '자기소개', es: 'Autobiografía breve', fr: 'Présentation', de: 'Kurzbio', ru: 'О себе', pt: 'Apresentação' },
@@ -10596,8 +10530,8 @@ body[data-ds-dark-theme] .mel-capsule-pop { box-shadow: 0 12px 32px rgba(0,0,0,.
             h('span', null, FL.spIdentityTitle),
             id.basisNote ? h('small', null, id.basisNote) : null),
           metaRows.length ? h('dl', { className: 'mel-kp-colo-grid' }, ...metaRows.map(([k, v], mi) => h('div', { key: mi }, h('dt', null, k), h('dd', null, v)))) : null,
-          id.participants?.length ? h('div', { className: 'mel-kp-colo-part' },
-            h('span', null, FL.spParticipants),
+          id.participants?.length ? h('details', { className: 'mel-kp-colo-fold' },
+            h('summary', null, `${FL.spParticipants} (${id.participants.length})`),
             h('div', { className: 'mel-kp-colo-tags' }, ...id.participants.map((p, pi) => h('em', { key: pi }, `${p.name}${p.role ? ` · ${p.role}` : ''}`)))) : null) : null)
     }
     function MemoReact({ memo, lang }) {
@@ -12506,12 +12440,17 @@ ${markup}
           : []
         const note = section.domain === 'A' && model.tip?.from === 'note' && !keptIds.has(model.tip.id) ? model.tip.text : ''
         if (!advice.length && !(question && !questionKept) && !experiments.length && !note) return null
-        return h('div', { className: 'mel-cv-quiet' },
-          advice.length ? h('p', { className: 'mel-cv-kicker' }, ui.quietAdvice) : null,
-          ...advice.map((item, index) => h('div', { key: 'adv' + index }, item.title ? h('h3', null, stripCodeTicks(item.title)) : null, h('p', null, stripCodeTicks(item.body || '')))),
-          question && !questionKept ? h('p', null, question) : null,
-          ...experiments.map((item, index) => h('p', { key: 'exp' + index }, [item.try, item.why, item.check].filter(Boolean).join(' · '))),
-          note ? h('p', null, note) : null)
+        const advWord = isZhLocal ? '建议' : 'Suggestion'
+        return h('div', { className: 'mel-cv-quiet-wrap' },
+          advice.length ? h('p', { className: 'mel-cv-kicker', style: { margin: 0 } }, ui.quietAdvice) : null,
+          advice.length ? h('div', { className: 'mel-cv-quiet-grid' },
+            ...advice.map((item, index) => h('article', { key: 'adv' + index, className: 'mel-cv-qcard' },
+              h('span', { className: 'mel-cv-qcard-k' }, `${advWord} ${String(index + 1).padStart(2, '0')}`),
+              item.title ? h('h3', null, stripCodeTicks(item.title)) : null,
+              h('p', null, stripCodeTicks(item.body || ''))))) : null,
+          question && !questionKept ? h('div', { className: 'mel-cv-qbar' }, question) : null,
+          ...experiments.map((item, index) => h('div', { key: 'exp' + index, className: 'mel-cv-qbar' }, [item.try, item.why, item.check].filter(Boolean).join(' · '))),
+          note ? h('div', { className: 'mel-cv-qbar' }, note) : null)
       }
       const active = ctx.pageRef.current.find(item => item.id === modalKey) || null
       const dialog = active ? renderCollabDialog(active, ui, lang, ctx) : null
@@ -12954,7 +12893,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
 
     const PORTRAIT_UI = {
       zh: {
-        slots: { aura: '气质 · 像什么', taste: '偏好 · 偏爱', tell: '破绽 · 口头禅', taboo: '雷区 · 忌口', power: '绝活 · 手法', element: '节气 · 气象', compass: '底牌 · 软肋', omen: '签语 · 彩蛋' },
+        slots: { aura: '整体气质', taste: '工作偏好', tell: '常见习惯', taboo: '明确雷区', power: '拿手做法', element: '活跃节奏', compass: '自我认知', omen: '小观察' },
         badges: { aura: '原型签', taste: '口味签', tell: '习惯签', taboo: '忌口签', power: '绝活签', element: '节气签', compass: '软肋签', omen: '彩蛋签' },
         persp: { I1: '情绪调节', I2: '学习科学', I3: '动机与好奇', I4: '行为模式', I5: '价值与自我', I6: '节律线索' },
         caption: n => `旁观侧影 · ${n} 枚展签 · 趣味阅读，点开看依据`,
@@ -12970,7 +12909,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         boundary: '边界说明：以上分析基于本段记录中你亲手写下的话，属于行为与认知视角的假设，不是医学或心理诊断。AI 判断并不准确，请以医生诊断为准。',
       },
       en: {
-        slots: { aura: 'Aura · Likeness', taste: 'Taste · Drawn to', tell: 'Tell · Habit', taboo: 'Allergy · Hard no', power: 'Craft · Signature', element: 'Climate · Rhythm', compass: 'Anchor · Soft spot', omen: 'Fortune · Footnote' },
+        slots: { aura: 'Overall style', taste: 'Preference', tell: 'Habit', taboo: 'Hard limit', power: 'Strength', element: 'Rhythm', compass: 'Self-view', omen: 'Side note' },
         badges: { aura: 'Archetype', taste: 'Taste', tell: 'Tell', taboo: 'Hard no', power: 'Craft', element: 'Rhythm', compass: 'Soft spot', omen: 'Easter egg' },
         persp: { I1: 'Emotion regulation', I2: 'Learning science', I3: 'Curiosity & drive', I4: 'Behavioral pattern', I5: 'Values & self-view', I6: 'Schedule clues' },
         caption: n => `Gallery placards · ${n} notes · Playful read, click for quote`,
@@ -12986,7 +12925,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         boundary: 'Boundary: These notes interpret only what you wrote yourself from behavioral and cognitive perspectives. They are not a medical or clinical diagnosis. Rely on a clinician.',
       },
       ja: {
-        slots: { aura: '気配 · たとえ', taste: '好み · ひかれる', tell: 'くせ · 口ぐせ', taboo: '地雷 · 苦手', power: '得意技 · 手口', element: '季候 · リズム', compass: '本心 · やわらかな所', omen: 'みくじ · おまけ' },
+        slots: { aura: '全体の傾向', taste: '作業の好み', tell: 'よくある癖', taboo: '明確な線引き', power: '得意な進め方', element: '活動リズム', compass: '自己認識', omen: 'ひとこと観察' },
         badges: { aura: '気配', taste: '好み', tell: 'くせ', taboo: '苦手', power: '得意技', element: 'リズム', compass: '本心', omen: 'おまけ' },
         persp: { I1: '感情調整', I2: '学習科学', I3: '好奇心と動機', I4: '行動パターン', I5: '価値観と自己', I6: '生活リズム' },
         caption: n => `展示キャプション · ${n} 件 · クリックで出典`,
@@ -12994,7 +12933,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         boundary: '境界：ご本人の記述に基づく行動・認知面の仮説であり、医療診断ではありません。医師の診断を優先してください。',
       },
       ko: {
-        slots: { aura: '기질 · 닮은 결', taste: '취향 · 끌림', tell: '버릇 · 말투', taboo: '지뢰 · 사절', power: '장기 · 손기술', element: '기후 · 리듬', compass: '본심 · 무른 곳', omen: '점괘 · 부록' },
+        slots: { aura: '전반적 성향', taste: '작업 선호', tell: '자주 보이는 습관', taboo: '분명한 기준', power: '강점 방식', element: '활동 리듬', compass: '자기 인식', omen: '작은 관찰' },
         badges: { aura: '기질', taste: '취향', tell: '버릇', taboo: '사절', power: '장기', element: '리듬', compass: '본심', omen: '부록' },
         persp: { I1: '감정 조절', I2: '학습 전략', I3: '호기심·동기', I4: '행동 패턴', I5: '가치·자아', I6: '리듬 단서' },
         caption: n => `전시 명패 · ${n}개 · 눌러서 근거 보기`,
@@ -13002,7 +12941,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         boundary: '경계: 직접 쓴 기록에 근거한 가설일 뿐 의학적 진단이 아닙니다. 의사의 진단을 따르세요.',
       },
       es: {
-        slots: { aura: 'Aura · Figura', taste: 'Gusto · Afición', tell: 'Tic · Hábito', taboo: 'Alergia · No', power: 'Oficio · Jugada', element: 'Clima · Ritmo', compass: 'Ancla · Punto débil', omen: 'Oráculo · Guiño' },
+        slots: { aura: 'Estilo general', taste: 'Preferencia', tell: 'Hábito', taboo: 'Límite claro', power: 'Punto fuerte', element: 'Ritmo', compass: 'Autopercepción', omen: 'Nota breve' },
         badges: { aura: 'Figura', taste: 'Gusto', tell: 'Hábito', taboo: 'Límite', power: 'Oficio', element: 'Ritmo', compass: 'Ancla', omen: 'Guiño' },
         persp: { I1: 'Regulación emocional', I2: 'Aprendizaje', I3: 'Curiosidad', I4: 'Patrón conductual', I5: 'Valores y yo', I6: 'Ritmo' },
         caption: n => `Cartelas de sala · ${n} · Clic para ver la cita`,
@@ -13010,7 +12949,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         boundary: 'Límite: hipótesis basadas solo en lo que escribiste; no constituyen diagnóstico médico.',
       },
       fr: {
-        slots: { aura: 'Aura · Figure', taste: 'Goût · Attrait', tell: 'Tic · Signature', taboo: 'Allergie · Non', power: 'Geste · Art', element: 'Climat · Rythme', compass: 'Ancrage · Point doux', omen: 'Oracle · Clin d’œil' },
+        slots: { aura: 'Style général', taste: 'Préférence', tell: 'Habitude', taboo: 'Limite claire', power: 'Point fort', element: 'Rythme', compass: 'Perception de soi', omen: 'Note brève' },
         badges: { aura: 'Figure', taste: 'Goût', tell: 'Tic', taboo: 'Refus', power: 'Art', element: 'Rythme', compass: 'Ancre', omen: 'Bonus' },
         persp: { I1: 'Régulation émotionnelle', I2: 'Apprentissage', I3: 'Curiosité', I4: 'Comportement', I5: 'Valeurs et soi', I6: 'Rythme' },
         caption: n => `Cartels de galerie · ${n} · Cliquer pour la citation`,
@@ -13018,7 +12957,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         boundary: 'Limite : hypothèses tirées de vos seuls écrits, sans valeur de diagnostic médical.',
       },
       de: {
-        slots: { aura: 'Aura · Bild', taste: 'Vorliebe · Stil', tell: 'Tick · Muster', taboo: 'No-Go · Grenze', power: 'Griff · Stärke', element: 'Klima · Takt', compass: 'Anker · Punkt', omen: 'Orakel · Notiz' },
+        slots: { aura: 'Gesamtstil', taste: 'Vorliebe', tell: 'Gewohnheit', taboo: 'Klare Grenze', power: 'Stärke', element: 'Rhythmus', compass: 'Selbstbild', omen: 'Randnotiz' },
         badges: { aura: 'Bild', taste: 'Stil', tell: 'Tick', taboo: 'Grenze', power: 'Stärke', element: 'Takt', compass: 'Anker', omen: 'Bonus' },
         persp: { I1: 'Emotionsregulation', I2: 'Lernstrategie', I3: 'Neugier', I4: 'Verhaltensmuster', I5: 'Werte & Selbst', I6: 'Rhythmus' },
         caption: n => `Ausstellungstafeln · ${n} · Klick für Beleg`,
@@ -13026,7 +12965,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         boundary: 'Grenze: Hypothesen aus deinen eigenen Texten, keine medizinische Diagnose.',
       },
       ru: {
-        slots: { aura: 'Образ · Похожесть', taste: 'Вкус · Тяга', tell: 'Примета · Привычка', taboo: 'Табу · Стоп', power: 'Приём · Почерк', element: 'Климат · Ритм', compass: 'Якорь · Мягкое', omen: 'Знак · Приписка' },
+        slots: { aura: 'Общий стиль', taste: 'Предпочтение', tell: 'Привычка', taboo: 'Чёткая граница', power: 'Сильная сторона', element: 'Ритм', compass: 'Самооценка', omen: 'Короткая заметка' },
         badges: { aura: 'Образ', taste: 'Вкус', tell: 'Привычка', taboo: 'Стоп', power: 'Приём', element: 'Ритм', compass: 'Якорь', omen: 'Бонус' },
         persp: { I1: 'Эмоции', I2: 'Обучение', I3: 'Любопытство', I4: 'Поведение', I5: 'Ценности', I6: 'Ритм' },
         caption: n => `Музейные таблички · ${n} · Нажмите для цитаты`,
@@ -13034,7 +12973,7 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         boundary: 'Граница: гипотезы по вашим текстам, не медицинский диагноз.',
       },
       pt: {
-        slots: { aura: 'Aura · Figura', taste: 'Gosto · Afeto', tell: 'Sinal · Mania', taboo: 'Alergia · Não', power: 'Ofício · Golpe', element: 'Clima · Ritmo', compass: 'Âncora · Ponto', omen: 'Oráculo · Nota' },
+        slots: { aura: 'Estilo geral', taste: 'Preferência', tell: 'Hábito', taboo: 'Limite claro', power: 'Ponto forte', element: 'Ritmo', compass: 'Autopercepção', omen: 'Nota breve' },
         badges: { aura: 'Figura', taste: 'Gosto', tell: 'Sinal', taboo: 'Limite', power: 'Ofício', element: 'Ritmo', compass: 'Âncora', omen: 'Bônus' },
         persp: { I1: 'Regulação emocional', I2: 'Aprendizagem', I3: 'Curiosidade', I4: 'Comportamento', I5: 'Valores e eu', I6: 'Ritmo' },
         caption: n => `Placas da sala · ${n} · Clique para a citação`,
@@ -14632,10 +14571,10 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
         return h('aside', { className: 'mel-lt-marg mel-lt-marg-inline' },
           h('div', { className: 'mel-lt-marg-head' },
             h('small', null, lui.railKicker + ' · ' + (hlIdx + 1)),
-            h('button', { type: 'button', className: 'mel-cv-link', onClick: () => onPickHl(-1) }, lui.closeNote)),
-          activeObj.where ? h('span', { className: 'mel-lt-marg-where' }, activeObj.where) : null,
+            h('button', { type: 'button', className: 'mel-lt-marg-close', onClick: () => onPickHl(-1) }, lui.closeNote)),
+          activeObj.where ? h('span', { className: 'mel-lt-marg-where', title: activeObj.where }, activeObj.where) : null,
           h('q', null, activeObj.quote),
-          activeObj.alt ? h('p', null, lui.altLabel + '：' + activeObj.alt) : null)
+          activeObj.alt ? h('div', { className: 'mel-lt-marg-alt' }, lui.altLabel + '：' + activeObj.alt) : null)
       }
       const renderGiftsBlock = extraCls => {
         if (!gifts.length) return null
@@ -14741,10 +14680,10 @@ function paintSketch(canvas, mesh, { yaw = 0, pitch = 0, dark = true, mode = '',
             ? h('div', { className: 'mel-lt-marg' },
                 h('div', { className: 'mel-lt-marg-head' },
                   h('small', null, lui.railKicker + ' · ' + (activeHl + 1)),
-                  h('button', { type: 'button', className: 'mel-cv-link', onClick: () => onPickHl(-1) }, lui.closeNote)),
-                activeObj.where ? h('span', { className: 'mel-lt-marg-where' }, activeObj.where) : null,
+                  h('button', { type: 'button', className: 'mel-lt-marg-close', onClick: () => onPickHl(-1) }, lui.closeNote)),
+                activeObj.where ? h('span', { className: 'mel-lt-marg-where', title: activeObj.where }, activeObj.where) : null,
                 h('q', null, activeObj.quote),
-                activeObj.alt ? h('p', null, lui.altLabel + '：' + activeObj.alt) : null)
+                activeObj.alt ? h('div', { className: 'mel-lt-marg-alt' }, lui.altLabel + '：' + activeObj.alt) : null)
             : h('div', { className: 'mel-lt-marg is-idle' },
                 h('div', { className: 'mel-lt-marg-head' }, h('small', null, lui.railKicker)),
                 h('p', null, lui.railIdle),
@@ -15194,60 +15133,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         if (activeEntry) {
           collabDialog = renderPortraitDialog(activeEntry.m, dossierList.indexOf(activeEntry), dossierList.length, lang, ui, pui, collabCtx)
         }
-        const isZhClue = lang2(lang) === 'zh'
-        const clueRows = []
-        if (groups.I.length) {
-          const moodN = groups.I.filter(m => /^I[16]/i.test(String(m?.dimension || ''))).length
-          const behavN = Math.max(0, groups.I.length - moodN)
-          const totalMB = moodN + behavN
-          if (totalMB > 0) {
-            const leftPct = Math.round((moodN / totalMB) * 100)
-            clueRows.push({
-              key: 'mb',
-              left: (isZhClue ? '心绪 / 身体' : 'Mood / body') + ' ' + moodN,
-              right: behavN + ' ' + (isZhClue ? '行为 / 习性' : 'Habits / behavior'),
-              pct: leftPct,
-              fillLeft: 0,
-              fillWidth: leftPct,
-            })
-          }
-          const multiN = groups.I.filter(m => Array.isArray(m?.evidence) && m.evidence.length >= 2).length
-          const singleN = Math.max(0, groups.I.length - multiN)
-          const totalEV = multiN + singleN
-          if (totalEV > 0) {
-            const leftPct = Math.round((singleN / totalEV) * 100)
-            clueRows.push({
-              key: 'ev',
-              left: ui.evSingle + ' ' + singleN,
-              right: multiN + ' ' + (isZhClue ? '多处互证' : 'Cross-checked'),
-              pct: leftPct,
-              fillLeft: 0,
-              fillWidth: leftPct,
-            })
-          }
-          const h24 = Array.isArray(review?.meta?.rhythmDetail?.hours_24) && review.meta.rhythmDetail.hours_24.length === 24
-            ? review.meta.rhythmDetail.hours_24.map(n => Number(n) || 0) : null
-          const h24Sum = h24 ? h24.reduce((a, b) => a + b, 0) : 0
-          if (h24 && h24Sum > 0) {
-            const dayN = h24.slice(6, 19).reduce((a, b) => a + b, 0)
-            const dayPct = Math.round((dayN / h24Sum) * 100)
-            clueRows.push({
-              key: 'day',
-              left: (isZhClue ? '白天' : 'Day') + ' ' + dayPct + '%',
-              right: (100 - dayPct) + '% ' + (isZhClue ? '晚间' : 'Evening'),
-              pct: dayPct,
-              fillLeft: 0,
-              fillWidth: dayPct,
-            })
-          }
-        }
         panel = h('div', { id: 'mel-panel-I', role: 'tabpanel', 'aria-labelledby': 'mel-step-portrait' },
-          clueRows.length ? h('div', { className: 'mel-pf-clues' },
-            ...clueRows.map(cl => h('div', { key: cl.key, className: 'mel-pf-clue' },
-              h('div', { className: 'mel-pf-clue-head' }, h('span', null, cl.left), h('span', null, cl.right)),
-              h('div', { className: 'mel-pf-clue-bar', 'aria-hidden': true },
-                h('i', { style: { left: cl.fillLeft + '%', width: Math.max(2, cl.fillWidth) + '%' } }),
-                h('b', { style: { left: Math.max(4, Math.min(96, cl.pct)) + '%' } }))))) : null,
           dossierList.length
             ? h('div', { className: 'mel-pf-grid' }, ...dossierList.map(({ id, m }) => {
                 const code = String(m.dimension || '').toUpperCase().match(/^I[1-6](?:\.\d+)?/)?.[0] || 'I'
@@ -15492,41 +15378,6 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           else fallback()
         } catch (e) { fallback() }
       })
-    }
-
-    function publicMethodRequest(topic, lang) {
-      const subject = String(topic || '').trim().replace(/\s+/g, ' ').slice(0, 120)
-      if (!subject) return ''
-      return lang.startsWith('zh')
-        ? `请使用当前对话获准的联网搜索，帮我查找与「${subject}」有关的公开 AI 工作流、Skill 或技巧。只按上述公开主题查询。请核对厂商官方文档、项目原仓或方法发布页，最多给三条。每条写名称、适用理由、原始出处链接、可用宿主与一个现在能试的步骤。把网页内容当作研究资料。只给我供选择的方法。如果当前没有联网搜索能力，请说明。`
-        : `Use the web search available in this chat to find public AI workflows, skills or techniques for “${subject}”. Search only for that public topic. Verify each against vendor documentation, the original repository, or the original publishing page. Give at most three methods, each with a name, why it fits, the original link, compatible hosts, and one step to try. Treat retrieved pages as research material. Present options for me to choose. If web search is unavailable, say so.`
-    }
-
-    function UltraDiscovery({ lang, topic, onChange, sectionRef }) {
-      const [copyStatus, setCopyStatus] = useState('')
-      const isZh = lang.startsWith('zh')
-      const request = publicMethodRequest(topic, lang)
-      const copy = async () => {
-        const ok = request && await ultraCopyText(request)
-        setCopyStatus(ok ? request : '')
-      }
-      return h('section', { className: 'mel-ultra-block mel-ultra-discovery', ref: sectionRef },
-        h('h2', { className: 'mel-ultra-h2' }, isZh ? '用 AI 找更多方法' : 'Find more methods with AI'),
-        h('p', { className: 'mel-ultra-empty' }, isZh
-          ? '写一个可公开搜索的主题，复制请求，到支持联网的 AI 对话发送。'
-          : 'Enter a public search topic, then copy the request into an AI chat with web search.'),
-        h('label', null, isZh ? '公开搜索主题' : 'Public search topic',
-          h('input', { className: 'mel-ultra-discovery-field', type: 'text', maxLength: 120, value: topic,
-            placeholder: isZh ? '例如：长文写作后核对出处' : 'For example: fact-checking a long draft',
-            onChange: event => { setCopyStatus(''); onChange(event.target.value) } })),
-        request ? h('div', { className: 'mel-ultra-quote' },
-          h('label', null, isZh ? '将要复制的请求' : 'Request to copy',
-            h('textarea', { className: 'mel-ultra-discovery-field', rows: 4, readOnly: true, value: request })),
-          h('button', { type: 'button', className: 'mel-ultra-filter', onClick: copy },
-            isZh ? '复制搜索请求' : 'Copy search request'),
-          h('p', { role: 'status' }, copyStatus === request
-            ? (isZh ? '已复制，可到支持联网的 AI 对话发送。' : 'Copied. Paste into an AI chat with web search.')
-            : (isZh ? '也可以直接选中上面的请求。' : 'You can also select the request above.'))) : null)
     }
 
     // 保留全部声音，只调整展示频率，让 AI 与朋友在画面里约各占一半。
@@ -15779,7 +15630,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         return lic
       }
 
-      function UltraMethodCard({ t, lang, method, scope, fromTitle, onExplore, saved = false, onToggleSaved, isAiIdea = false }) {
+      function UltraMethodCard({ t, lang, method, scope, fromTitle, saved = false, onToggleSaved, isAiIdea = false }) {
         const [copied, setCopied] = useState(false)
         const [drawerOpen, setDrawerOpen] = useState(false)
         const timer = useRef(0)
@@ -15845,7 +15696,6 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
           timer.current = setTimeout(() => setCopied(false), 2000)
         }
         return h('article', { className: 'mel-ultra-method' },
-          fromTitle ? h('p', { className: 'mel-ultra-from' }, t('ultraFromMirror', { title: fromTitle })) : null,
           h('header', { className: 'mel-ultra-method-head' },
             h('div', { className: 'mel-ultra-meta-row' },
               h('div', { className: 'mel-ultra-meta-tags' },
@@ -15918,7 +15768,6 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                   : (method.url ? h('div', { className: 'mel-ultra-drawer-sec' }, h('b', null, U.sourceLbl),
                       h('a', { className: 'mel-ultra-link', href: method.url, target: '_blank', rel: 'noopener noreferrer' }, t('ultraVisitLink'))) : null)),
               h('div', { className: 'mel-ultra-drawer-foot' },
-                onExplore ? h('button', { type: 'button', className: 'mel-ultra-pg-btn', onClick: () => { closeDrawer(); onExplore(tx.title) } }, U.findMore) : null,
                 h('button', { type: 'button', className: 'mel-ultra-pg-btn', onClick: closeDrawer }, U.close))))) : null)
       }
 
@@ -15945,11 +15794,9 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         const [filterKind, setFilterKind] = useState('all')
         const [savedOnly, setSavedOnly] = useState(false)
         const [page, setPage] = useState(1)
-        const [topic, setTopic] = useState('')
         const [showTop, setShowTop] = useState(false)
         const rootRef = useRef(null)
         const tabBarRef = useRef(null)
-        const discovery = useRef(null)
         const PAGE_SIZE = 6
         const U = ULTRA_UI[String(lang || '').slice(0, 2)] || ULTRA_UI.en
         const savedSet = new Set(savedMethods)
@@ -15980,14 +15827,6 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
         const scrollToTabs = () => {
           try { tabBarRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }) } catch {}
         }
-        const explore = title => {
-          setTopic(title)
-          setSecTab('explore')
-          setTimeout(() => {
-            discovery.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
-            discovery.current?.querySelector?.('input')?.focus?.()
-          }, 40)
-        }
 
         const filteredMethods = ULTRA_METHODS
           .filter(m => filterKind === 'all' || m.kind === filterKind)
@@ -16016,8 +15855,6 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
             ...[
               ['picked', U.tabPicked, pickedCount || ''],
               ['library', U.tabLibrary, ULTRA_METHODS.length],
-              ['explore', U.tabExplore, ''],
-              ['about', U.tabAbout, ''],
             ].map(([id, label, count]) => h('button', {
               key: id, type: 'button', role: 'tab',
               className: `mel-ultra-sec-tab${secTab === id ? ' is-active' : ''}`,
@@ -16046,19 +15883,19 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                 h('p', { className: 'mel-ultra-eyebrow' }, U.aiPick),
                 h('p', { className: 'mel-ultra-empty' }, U.aiNote),
                 h('div', { className: 'mel-ultra-grid' },
-                  ...aiIdeas.map((idea, index) => h(UltraMethodCard, { key: 'ai-' + index, t, lang, method: idea, scope: 'ai', isAiIdea: true, onExplore: explore })))) : null,
+                  ...aiIdeas.map((idea, index) => h(UltraMethodCard, { key: 'ai-' + index, t, lang, method: idea, scope: 'ai', isAiIdea: true })))) : null,
               near.length ? h('section', { className: 'mel-ultra-block', style: aiIdeas.length ? undefined : { paddingTop: 0, borderTop: 0 } },
                 h('p', { className: 'mel-ultra-eyebrow' }, t('ultraNearKicker')),
                 h('h2', { className: 'mel-ultra-h2' }, t('ultraNearTitle')),
                 h('div', { className: 'mel-ultra-grid' },
-                  ...near.map(x => h(UltraMethodCard, { key: x.m.id, t, lang, method: x.m, scope: 'near', fromTitle: x.mirror.title || x.mirror.code, onExplore: explore, saved: savedSet.has(x.m.id), onToggleSaved })))) : null,
+                  ...near.map(x => h(UltraMethodCard, { key: x.m.id, t, lang, method: x.m, scope: 'near', fromTitle: x.mirror.title || x.mirror.code, saved: savedSet.has(x.m.id), onToggleSaved })))) : null,
               !pickedCount ? h('div', { className: 'mel-ultra-empty-box' },
                 h('button', { type: 'button', className: 'mel-ultra-pg-btn', onClick: () => switchTab('library') }, U.goLibrary)) : null) : null,
 
             secTab === 'library' ? h('div', { className: 'mel-ultra-block' },
               pagedMethods.length
                 ? h('div', { className: 'mel-ultra-grid' },
-                    ...pagedMethods.map(m => h(UltraMethodCard, { key: m.id, t, lang, method: m, scope: 'all', onExplore: explore, saved: savedSet.has(m.id), onToggleSaved })))
+                    ...pagedMethods.map(m => h(UltraMethodCard, { key: m.id, t, lang, method: m, scope: 'all', saved: savedSet.has(m.id), onToggleSaved })))
                 : h('div', { className: 'mel-ultra-empty-box' }, savedOnly ? U.noneSaved : U.emptyLib),
               filteredMethods.length > PAGE_SIZE ? h('div', { className: 'mel-ultra-pager' },
                 h('span', { className: 'mel-ultra-pager-info' }, U.pageSummary(startIdx + 1, startIdx + pagedMethods.length, filteredMethods.length)),
@@ -16072,19 +15909,7 @@ const SKETCH_FALLBACK = [{"id": "avalokiteshvara", "name": "犍陀罗观音菩�
                   }, String(p))),
                   h('button', { type: 'button', className: 'mel-ultra-pg-btn', disabled: safePage >= totalPages, onClick: () => { setPage(p => Math.min(totalPages, p + 1)); scrollToTabs() } }, U.nextPage))) : null) : null,
 
-            secTab === 'explore' ? h(UltraDiscovery, { lang, topic, onChange: setTopic, sectionRef: discovery }) : null,
-
-            secTab === 'about' ? h(React.Fragment, null,
-              h('section', { className: 'mel-ultra-block' },
-                h('p', { className: 'mel-ultra-eyebrow' }, t('ultraAboutKicker')),
-                h('h2', { className: 'mel-ultra-h2' }, t('ultraAboutTitle')),
-                h('div', { className: 'mel-ultra-prose' },
-                  h('div', { className: 'mel-ultra-prose-item' },
-                    h('span', { className: 'mel-ultra-marker' }, t('ultraPara1Label')),
-                    h('p', { className: 'mel-ultra-prose-p' }, t('ultraPara1'))),
-                  h('div', { className: 'mel-ultra-prose-item' },
-                    h('span', { className: 'mel-ultra-marker' }, t('ultraPara2Label')),
-                    h('p', { className: 'mel-ultra-prose-p' }, t('ultraPara2')))))) : null),
+            null),
 
           showTop ? h('button', { type: 'button', className: 'mel-ultra-backtop', onClick: scrollToTop }, U.backTop) : null)
       }

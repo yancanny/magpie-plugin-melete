@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.9.26 — 2026.12.31
+
+### 中文
+
+- 精修五个界面区块并移除装饰性冗余：`04 自画像` 去掉顶部三条线索条形图；`03 AI 的信` 原话旁注改为统一细边框卡片、单行截断来源坐标与 `11.5px` 小号「收起」按钮；`02 协作复盘` 补充建议改为双列编号卡片与圆角问题条（无月牙边），并加入纯 CSS 弹窗入场与卡片悬停轻浮动画。
+- 精简「你的新世界」：仅保留「为你挑选」与「全部方法库」两个标签页，移除「关于这一页」「延伸探索」及卡片顶部的「来自这面镜子」字样，改为「内置方法库 / 按本期协作维度匹配」。
+- 全面去谜语化与平实文案：观察卡与标题规则改为结论先行、6–18 字直白短判断（移除 `title-behavior-sentence` 拦截）；更新九语自画像展签槽位名、自由复盘小标题（`整体印象` / `执笔 AI 自述` / `留给以后的话`）及 `同词不同义`，并在 `AI 落款` 下折叠 `历史参与者` 列表。
+
+### English
+
+- Refined five UI sections without crescent borders: removed the three summary clue bars in `04 Self-portrait`; restyled margin notes in `03 Letter from AI` as clean bordered cards with single-line truncated coordinates and a compact `11.5px` close button; turned follow-up advice in `02 Collaboration Review` into a two-column numbered card grid plus rounded question bar with pure CSS modal enter and card hover motion.
+- Simplified `Your New World`: kept only the `Picks` and `Library` tabs, removed `About`, `Explore`, and the `From this mirror` card header, and switched wording to `Built-in catalog / Matched to this review`.
+- Plain-language overhaul across prompts and labels: updated card/title guidance to conclusion-first 6–18 character plain judgments (removing `title-behavior-sentence`); refreshed 9-language self-portrait placard slots, Free Review headings (`Overall impression`, `Writer AI note`, `Notes for later`), and `Multiple meanings`; folded `Recorded participants` behind `<details>` in the AI colophon.
+
 ## 0.9.25 — 2026.12.30
 
 ### 中文
