@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.27 — 2026.12.31
+
+- Backfilled the 8 localized in-app changelog files (`zh, ja, ko, es, fr, de, ru, pt`) for `0.9.26` after localized H1 headings skipped insertion, fixing the `export-qa` release check.
+- Synced the bundled skill manifest to `melete-skill 0.11.18` (Antigravity bundled `skills/melete/manifest.json`).
+
 ## 0.9.26 — 2026.12.31
 
 - Refined five UI sections without crescent borders: removed the three summary clue bars in `04 Self-portrait`; restyled margin notes in `03 Letter from AI` as clean bordered cards with single-line truncated coordinates and a compact `11.5px` close button; turned follow-up advice in `02 Collaboration Review` into a two-column numbered card grid plus rounded question bar with pure CSS modal enter and card hover motion.

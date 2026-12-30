@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.27 — 2026.12.31
+
+### 中文
+
+- 补齐 `0.9.26` 中其余 8 种语言（简中、日、韩、西、法、德、俄、葡）的插件内更新日志条目，修复本地化标题匹配遗漏导致的 `export-qa` 校验失败。
+- 同步内置技能清单至 `melete-skill 0.11.18`（Antigravity 内置 `skills/melete/manifest.json`）。
+
+### English
+
+- Backfilled the 8 localized in-app changelog files (`zh, ja, ko, es, fr, de, ru, pt`) for `0.9.26` after localized H1 headings skipped insertion, fixing the `export-qa` release check.
+- Synced the bundled skill manifest to `melete-skill 0.11.18` (Antigravity bundled `skills/melete/manifest.json`).
+
 ## 0.9.26 — 2026.12.31
 
 ### 中文

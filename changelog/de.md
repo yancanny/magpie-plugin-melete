@@ -1,5 +1,16 @@
 # Änderungsprotokoll
 
+## 0.9.27 — 2026.12.31
+
+- Die 8 fehlenden lokalisierten Änderungsprotokolle für `0.9.26` wurden nachgetragen, sodass die `export-qa`-Prüfung wieder besteht.
+- Das Manifest des gebündelten Skills wurde auf `melete-skill 0.11.18` synchronisiert.
+
+## 0.9.26 — 2026.12.31
+
+- Fünf Bereiche ohne sichelförmige Akzentränder überarbeitet: drei Hinweisbalken in `04 Selbstporträt` entfernt, Randnotizen in `03 Brief der KI` als ruhige Karten mit einzeiligen Koordinaten und kleinem `11.5px`-Schließen-Button gestaltet, Empfehlungen in `02 Zusammenarbeit` als zweispaltige nummerierte Karten plus abgerundete Fragezeile mit sanften CSS-Animationen.
+- „Deine neue Welt“ vereinfacht: nur noch die Tabs `Auswahl` und `Bibliothek`; `Über`, `Entdecken` und `Von diesem Spiegel` entfernt und auf `Integrierter Katalog / Passend zu diesem Rückblick` umgestellt.
+- Klarere Sprache in Prompts und Beschriftungen: Fazit zuerst (`title-behavior-sentence` entfernt), aktualisierte Bezeichnungen in 9 Sprachen für Selbstporträt und freien Rückblick (`Gesamteindruck` / `Notiz der KI-Autorin` / `Worte für später`) sowie einklappbare Beteiligtenliste in der KI-Signatur.
+
 ## 0.9.25 — 2026.12.30
 
 - Die Titelkarte wird nur noch in `01 Erinnerungsraum` angezeigt und per feiner Trennlinie mit der Einleitung in einer gemeinsamen Kopfkarte vereint (oben: Jahr, Titel, klappbare Zusammenfassung, Frage, Absicht und Emblem; unten: `01 · Erinnerungsraum` und Einleitung; ohne Trennlinie bei fehlenden Erinnerungsdaten).

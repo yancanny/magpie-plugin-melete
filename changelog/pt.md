@@ -1,5 +1,16 @@
 # Histórico de alterações
 
+## 0.9.27 — 2026.12.31
+
+- Adicionadas as 8 entradas localizadas que faltavam em `0.9.26`, corrigindo a falha no teste `export-qa`.
+- Manifesto da habilidade integrada sincronizado para `melete-skill 0.11.18`.
+
+## 0.9.26 — 2026.12.31
+
+- Cinco áreas refinadas sem bordas laterais em crescente: removidas as três barras de pistas em `04 Autorretrato`, notas de margem em `03 Carta da IA` em cartões limpos com coordenadas em uma linha e botão fechar de `11.5px`, e sugestões de `02 Revisão colaborativa` em grade de cartões numerados com barra arredondada e animações CSS suaves.
+- «Seu novo mundo» simplificado: mantidas apenas as abas `Escolhas` e `Biblioteca`; removidos `Sobre`, `Explorar` e o cabeçalho `Deste espelho`, atualizando para `Catálogo integrado / Combinado com esta análise`.
+- Linguagem mais direta nos prompts e rótulos: conclusão no início do cartão (`title-behavior-sentence` removido), rótulos atualizados em 9 idiomas para autorretrato e reflexão livre (`Impressão geral` / `Nota da IA autora` / `Recado para depois`) e lista de participantes recolhível na assinatura da IA.
+
 ## 0.9.25 — 2026.12.30
 
 - A capa da revisão agora aparece apenas em `01 Espaço de memória` e foi mesclada ao cabeçalho em um único cartão com linha divisória fina (topo: ano, título, resumo expansível, pergunta, intenção e emblema; base: `01 · Espaço de memória` e introdução; sem divisória se não houver dados de memória).

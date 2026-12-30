@@ -1,6 +1,6 @@
 # Melete for Magpie
 
-**Melete 2026.12.31 · Mneme Pro · 0.9.26**
+**Melete 2026.12.31 · Mneme Pro · 0.9.27**
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · Deutsch · [Русский](README.ru.md) · [Português](README.pt.md)
 

@@ -1,5 +1,16 @@
 # Notes de version
 
+## 0.9.27 — 2026.12.31
+
+- Ajout des 8 journaux localisés manquants pour `0.9.26`, corrigeant l’échec du test `export-qa`.
+- Synchronisation du manifeste de la compétence intégrée vers `melete-skill 0.11.18`.
+
+## 0.9.26 — 2026.12.31
+
+- Affinage de cinq sections sans bordure en croissant : suppression des trois barres d’indices dans `04 Autoportrait`, notes marginales de `03 Lettre de l’IA` en cartes épurées (coordonnées sur une ligne et bouton fermer `11.5px`), conseils de `02 Revue collaborative` en cartes numérotées sur deux colonnes avec barre arrondie et transitions CSS fluides.
+- Simplification de « Votre nouveau monde » : seuls les onglets `Sélection` et `Bibliothèque` restent visibles ; retrait de `À propos`, `Explorer` et de la mention `De ce miroir`, remplacés par `Catalogue intégré / Adapté à ce bilan`.
+- Formulations plus directes dans les invites et libellés : conclusions en tête (retrait de `title-behavior-sentence`), libellés mis à jour en 9 langues pour l’autoportrait et la réflexion libre (`Impression générale` / `Note de l’IA autrice` / `Mot pour la suite`), et liste des participants repliable dans la signature IA.
+
 ## 0.9.25 — 2026.12.30
 
 - La bannière de couverture est désormais réservée à `01 Espace mémoire` et fusionnée avec son en-tête en une seule carte séparée par un filet (haut : année, titre, résumé dépliable, question, intention et emblème ; bas : `01 · Espace mémoire` et chapeau ; sans filet si aucune donnée mémoire).
